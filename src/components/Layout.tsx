@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { BookOpen, ClipboardCheck, FileText, Flame, Headphones, Home, Layers, Menu, MessagesSquare, Mic, Moon, Repeat, Settings, Sparkles, Sun, Zap } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Flame, Headphones, Home, Menu, Moon, Repeat, Settings, Sun } from 'lucide-react'
 import { useSettings } from '../store/settings'
 import { streakOf, useProgress } from '../store/progress'
 import { stopSpeaking } from '../lib/speech'
@@ -15,15 +15,9 @@ import { PassiveFullPlayer } from './PassiveFullPlayer'
 const NAV = [
   { to: '/', label: 'Trang chủ', short: 'Chủ', icon: Home, end: true },
   { to: '/units', label: 'Học theo bài', short: 'Bài học', icon: BookOpen },
-  { to: '/tong-on', label: 'Tổng ôn 1–11', short: 'Tổng ôn', icon: Layers },
-  { to: '/kanji', label: 'Ôn tập Kanji', short: 'Kanji', icon: Sparkles },
-  { to: '/passive-listening', label: 'Nghe thụ động', short: 'Nghe', icon: Headphones },
-  { to: '/speed-speaking', label: 'Luyện nói cấp tốc', short: 'Nói nhanh', icon: Zap },
-  { to: '/speaking-exam', label: 'Thi Nói JPD133', short: 'Thi Nói', icon: Mic },
-  { to: '/kaiwa', label: 'Kaiwa', short: 'Kaiwa', icon: MessagesSquare },
   { to: '/review', label: 'Ôn tập', short: 'Ôn tập', icon: Repeat },
+  { to: '/passive-listening', label: 'Nghe thụ động', short: 'Nghe', icon: Headphones },
   { to: '/exams', label: 'Kiểm tra', short: 'Kiểm tra', icon: ClipboardCheck },
-  { to: '/docs', label: 'Tài liệu PDF', short: 'Tài liệu', icon: FileText },
 ]
 
 function FuriganaToggle() {
@@ -209,7 +203,7 @@ export function Layout() {
       <PassiveMiniPlayer />
       <PassiveFullPlayer />
 
-      <nav className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-8 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         {NAV.map((n) => (
           <NavLink
             key={n.to}

@@ -56,8 +56,11 @@ export function UnitPage() {
     <div>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Link to="/units" className="inline-flex items-center gap-1 text-base font-semibold text-sub hover:text-accent">
-            ← Tất cả bài học
+          <Link
+            to={unit.meta.kind === 'bai' ? '/review' : '/units'}
+            className="inline-flex items-center gap-1 text-base font-semibold text-sub hover:text-accent"
+          >
+            {unit.meta.kind === 'bai' ? '← Ôn tập Bài 1–11' : '← Học theo bài'}
           </Link>
           <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight text-ink">
             <span className="mr-3 rounded-xl bg-accent-soft px-3 py-1 text-base sm:text-lg font-bold text-accent align-middle">

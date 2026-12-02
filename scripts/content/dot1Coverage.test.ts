@@ -3,7 +3,6 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Unit } from '../../src/types'
 import { findVocabInLine, indexUnitVocab } from '../../src/lib/vocabLookup'
-import { B1_11_IDS, GRAMMAR_GROUPS_1_11 } from '../../src/lib/review11Data'
 
 const ROOT = process.cwd()
 
@@ -12,13 +11,6 @@ function loadBuiltUnit(id: string): Unit {
 }
 
 describe('Đợt 1 content & 100% vocabulary coverage', () => {
-  it('covers all Bài 1–11 units in GRAMMAR_GROUPS_1_11', () => {
-    const covered = new Set(GRAMMAR_GROUPS_1_11.flatMap((g) => g.items.map((it) => it.unitId)))
-    for (const id of B1_11_IDS) {
-      expect(covered.has(id)).toBe(true)
-    }
-  })
-
   it('ensures cd01 has classroom lectures, natural dialogues, reflex prompts, and synced vocab', () => {
     const cd01 = loadBuiltUnit('cd01')
     expect(cd01.generated.listenings.filter((l) => l.type === 'lecture').length).toBeGreaterThanOrEqual(3)

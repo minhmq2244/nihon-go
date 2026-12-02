@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Layers, MessagesSquare, Mic, Repeat, Sparkles, Target, Zap } from 'lucide-react'
-import { useIndex, unitLabel } from '../lib/data'
+import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Repeat, Target } from 'lucide-react'
+import { sortMainUnits, useIndex, unitLabel } from '../lib/data'
 import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
 import { streakOf, today, useProgress } from '../store/progress'
 import { useSettings } from '../store/settings'
@@ -34,15 +34,15 @@ function GoalRing({ value, goal }: { value: number; goal: number }) {
 
 export function Home() {
   const { data: index } = useIndex()
-  const { sets, dialogues, tests, items, days, lastPlace } = useProgress()
+  const { sets, tests, items, days, lastPlace } = useProgress()
   const goal = useSettings((s) => s.dailyGoal)
   if (!index) return <Loading />
 
-  const unitsTouched = index.units.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
-  const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? index.units[0]!
+  const mainUnits = sortMainUnits(index.units.filter((u) => u.vol === 4))
+  const mainTouched = mainUnits.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
+  const defaultUnit = mainUnits[0] ?? index.units[0]!
+  const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? defaultUnit
   const lastTab = lastPlace && tabLabel(lastPlace.tab) ? { id: lastPlace.tab, label: tabLabel(lastPlace.tab)! } : undefined
-  const kaiwaTotal = index.kaiwa.reduce((s, k) => s + k.dialogueCount, 0)
-  const kaiwaDone = Object.entries(dialogues).filter(([id, steps]) => id.startsWith('k') && steps.includes(4)).length
   // Flashcard self-marks and randomly built quiz items are not replayable on the review page.
   const weak = Object.entries(items).filter(([id, s]) => s.bad > 0 && s.bad >= s.ok && !/:(card|learn|mc|rmc|hv|test)$/.test(id)).length
   const streak = streakOf(days)
@@ -124,123 +124,69 @@ export function Home() {
         </Card>
       </div>
 
-      {/* Tổng ôn Bài 1–11 & Giáo trình tiếp nối sau Bài 11 */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Link to="/tong-on" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-accent/35 bg-gradient-to-br from-accent-soft/60 via-surface to-surface hover:border-accent hover:shadow-md flex items-center justify-between gap-4">
-            <div className="space-y-1">
+      {/* 3 Core Entry Cards */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Link to="/review" className="group">
+          <Card className="h-full p-5 sm:p-6 transition-all border-accent/35 bg-gradient-to-br from-accent-soft/60 via-surface to-surface hover:border-accent hover:shadow-md flex flex-col justify-between space-y-3">
+            <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-                <Layers size={14} /> Phần 1 · Nền tảng
+                <Repeat size={14} /> Ôn tập nền tảng
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Tổng ôn Lý thuyết Bài 1 – Bài 11
+                Ôn tập Bài 1 – Bài 11
               </h3>
               <p className="text-sm text-sub">
-                Sơ đồ Ngữ pháp, 120 Kanji lật thẻ và kho 765 Từ vựng tra cứu nhanh.
+                Học lại từng bài với đầy đủ Từ vựng, Kanji, Ngữ pháp, Đọc, Nghe, Hội thoại và Kiểm tra.
               </p>
             </div>
-            <ArrowRight size={20} className="shrink-0 text-accent group-hover:translate-x-1 transition-transform" />
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-accent">
+              Mở ôn tập <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </span>
           </Card>
         </Link>
 
         <Link to="/u/cd01/nghe" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-line hover:border-accent hover:shadow-md flex items-center justify-between gap-4">
-            <div className="space-y-1">
+          <Card className="h-full p-5 sm:p-6 transition-all border-line hover:border-accent hover:shadow-md flex flex-col justify-between space-y-3">
+            <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sub">
-                <BookOpen size={14} /> Phần 2 · Giáo trình sau Bài 11
+                <BookOpen size={14} /> Giáo trình sau Bài 11
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Bài 1: Trường học, Lớp học & Thầy cô
+                Bài 1: Trường học & Lớp học
               </h3>
               <p className="text-sm text-sub">
                 Nghe thầy cô giảng bài bằng tiếng Nhật, hội thoại khẩu ngữ tự nhiên và luyện phản xạ.
               </p>
             </div>
-            <ArrowRight size={20} className="shrink-0 text-sub group-hover:text-accent group-hover:translate-x-1 transition-transform" />
-          </Card>
-        </Link>
-      </div>
-
-      {/* Quick Access to High-Impact Features */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Link to="/speaking-exam" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-accent/40 bg-gradient-to-br from-accent/15 via-surface to-surface hover:border-accent hover:shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-wider">
-                <Mic size={13} /> Mới: Thi Nói JPD133
-              </span>
-              <span className="text-xs text-sub font-semibold group-hover:text-accent transition flex items-center gap-1">
-                Luyện ngay <ArrowRight size={14} />
-              </span>
-            </div>
-            <h3 className="mt-3 text-xl font-bold text-ink group-hover:text-accent transition">
-              🎙️ 20 Đề Speaking JPD133
-            </h3>
-            <p className="mt-1 text-sm text-sub">
-              Chuẩn đề demo 2025: Đọc đoạn văn, tranh liên hoàn 3 bước, Audio câu hỏi thi thử và gợi ý nhiều đáp án điểm 9-10.
-            </p>
-          </Card>
-        </Link>
-        <Link to="/kanji" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-surface to-surface hover:border-amber-500 hover:shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-                <Sparkles size={13} /> Mới: Ôn tập Kanji
-              </span>
-              <span className="text-xs text-sub font-semibold group-hover:text-amber-600 dark:group-hover:text-amber-400 transition flex items-center gap-1">
-                Lật thẻ ngay <ArrowRight size={14} />
-              </span>
-            </div>
-            <h3 className="mt-3 text-xl font-bold text-ink group-hover:text-amber-600 transition">
-              🀄 Ôn tập Kanji liên bài
-            </h3>
-            <p className="mt-1 text-sm text-sub">
-              Lật thẻ linh hoạt: lọc Chữ Hán đơn / Từ ghép, chọn nhanh nhóm bài thi (Bài 8 - 11) hoặc toàn bộ các bài.
-            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-sub group-hover:text-accent">
+              Vào bài nghe <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </span>
           </Card>
         </Link>
 
         <Link to="/passive-listening" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface to-surface hover:border-emerald-500 hover:shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
-                <Headphones size={13} /> Mới: Nghe thụ động
+          <Card className="h-full p-5 sm:p-6 transition-all border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface to-surface hover:border-emerald-500 hover:shadow-md flex flex-col justify-between space-y-3">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <Headphones size={14} /> Nghe thụ động
               </span>
-              <span className="text-xs text-sub font-semibold group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition flex items-center gap-1">
-                Bật nghe ngay <ArrowRight size={14} />
-              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-emerald-600 transition">
+                Nghe thụ động (Passive Listening)
+              </h3>
+              <p className="text-sm text-sub">
+                Nghe liên tục các bài hội thoại đời sống kèm lời đồng bộ và hẹn giờ tắt.
+              </p>
             </div>
-            <h3 className="mt-3 text-xl font-bold text-ink group-hover:text-emerald-600 transition">
-              🎧 Nghe thụ động (Passive Listening)
-            </h3>
-            <p className="mt-1 text-sm text-sub">
-              Mega Mix ôn thi Bài 8-11 liên tục & 10 chủ đề đời sống thực tế kèm trình phát lời đồng bộ kiểu Spotify.
-            </p>
-          </Card>
-        </Link>
-
-        <Link to="/speed-speaking" className="group">
-          <Card className="h-full p-5 sm:p-6 transition-all border-accent/30 bg-gradient-to-br from-accent/10 via-surface to-surface hover:border-accent hover:shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-wider">
-                <Zap size={13} /> Luyện phản xạ
-              </span>
-              <span className="text-xs text-sub font-semibold group-hover:text-accent transition flex items-center gap-1">
-                Luyện ngay <ArrowRight size={14} />
-              </span>
-            </div>
-            <h3 className="mt-3 text-xl font-bold text-ink group-hover:text-accent transition">
-              ⚡ Luyện nói cấp tốc (Speed Speaking)
-            </h3>
-            <p className="mt-1 text-sm text-sub">
-              Phản xạ đa tốc độ (0.8x - 1.2x), thẻ lật đảo chiều hỏi - đáp phản xạ tự nhiên.
-            </p>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              Bật nghe ngay <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </span>
           </Card>
         </Link>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Link to="/review">
+      {/* 3 Compact Stats */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Link to="/review?tab=weak">
           <Card className="h-full p-5 sm:p-6 transition-all hover:border-warn hover:shadow-md">
             <p className="flex items-center gap-2 text-base font-bold text-warn">
               <Repeat size={20} /> Ôn câu sai
@@ -255,20 +201,9 @@ export function Home() {
               <BookOpen size={20} /> Học theo bài
             </p>
             <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">
-              {unitsTouched.length}/{index.units.length}
+              {mainTouched.length}/{mainUnits.length}
             </p>
-            <ProgressBar value={unitsTouched.length / index.units.length} className="mt-2.5 h-2.5" />
-          </Card>
-        </Link>
-        <Link to="/kaiwa">
-          <Card className="h-full p-5 sm:p-6 transition-all hover:border-ok hover:shadow-md">
-            <p className="flex items-center gap-2 text-base font-bold text-ok">
-              <MessagesSquare size={20} /> Kaiwa
-            </p>
-            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">
-              {kaiwaDone}/{kaiwaTotal}
-            </p>
-            <p className="mt-1 text-[15px] font-medium text-sub">kịch bản hoàn thành</p>
+            <ProgressBar value={mainUnits.length ? mainTouched.length / mainUnits.length : 0} className="mt-2.5 h-2.5" />
           </Card>
         </Link>
         <Link to="/exams">
@@ -298,8 +233,8 @@ export function Home() {
           </Link>
         </div>
         <div className="flex gap-2.5 overflow-x-auto pb-2 pt-1">
-          {index.units.map((u) => {
-            const touched = unitsTouched.includes(u)
+          {mainUnits.map((u) => {
+            const touched = mainTouched.includes(u)
             const current = u.id === last.id
             return (
               <Link
@@ -316,9 +251,9 @@ export function Home() {
                 title={`${unitLabel(u)} · ${u.subtitle}`}
               >
                 <span className="text-[11px] font-semibold opacity-85 uppercase tracking-wide">
-                  {u.kind === 'bai' ? 'Bài' : 'CĐ'}
+                  {u.num === 0 ? 'N5+' : 'Bài'}
                 </span>
-                <span className="text-lg font-extrabold leading-none mt-0.5">{u.num}</span>
+                <span className="text-lg font-extrabold leading-none mt-0.5">{u.num === 0 ? '12–15' : u.num}</span>
               </Link>
             )
           })}
@@ -327,9 +262,9 @@ export function Home() {
 
       {!lastPlace && (
         <div className="pt-2 text-center">
-          <Link to="/u/b01">
+          <Link to="/u/cd01">
             <Button variant="cta" size="lg">
-              Bắt đầu từ Bài 1
+              Bắt đầu từ Bài 1: Trường học
             </Button>
           </Link>
         </div>

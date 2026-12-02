@@ -41,7 +41,7 @@ export function shuffle<T>(arr: readonly T[]): T[] {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j]!, a[i]!]
+      ;[a[i], a[j]] = [a[j]!, a[i]!]
   }
   return a
 }
@@ -57,3 +57,7 @@ export const VOL_NAMES: Record<number, string> = {
 
 export const unitLabel = (u: { kind: string; num: number }) =>
   u.kind === 'bai' ? `Bài ${u.num}` : u.num === 0 ? 'Chuyển tiếp N5+' : `Bài ${u.num}`
+
+/** Order main post-B11 curriculum units: Bài 1..9 first, then Chuyển tiếp N5+ (num 0). */
+export const sortMainUnits = <T extends { num: number }>(units: readonly T[]): T[] =>
+  [...units].sort((a, b) => (a.num === 0 ? 99 : a.num) - (b.num === 0 ? 99 : b.num))

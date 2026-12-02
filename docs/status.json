@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất Ca 3 (Dev) & Ca 4 (QA/QC): Thêm Tổng ôn Bài 1–11 (/tong-on), cấu trúc chuẩn sách giáo khoa trên Home/Units, nâng cấp nghe 3 nấc + phản xạ 4s + tra từ bài học và đồng bộ 100% từ vựng cho Bài 1 Trường học (cd01) & Bài 2 Konbini/Mua sắm (cd02). 20/20 test files (129/129 tests), lint, tsc, build đạt 100%."
+  "task": "Hoàn tất Ca 3 (Dev) & Ca 4 (QA/QC): Tinh gọn Sidebar còn 5 mục, dọn sạch Trang chủ 4 tầng (bỏ JPD133/Kaiwa/PDF/nhãn CĐ), đưa Bài 1–11 vào mục Ôn tập dạng bài học đầy đủ chức năng, tách Học theo bài sau Bài 11 (Bài 1 Trường học -> Bài 9 + N5+). Đạt 20/20 test files (128/128 tests), lint, tsc, build và đã push origin/main."
 }

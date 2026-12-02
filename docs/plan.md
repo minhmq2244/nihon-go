@@ -1,5 +1,5 @@
 # KẾ HOẠCH TRIỂN KHAI (IMPLEMENTATION PLAN)
-## Dự án: Nihon-App — Tổng ôn Bài 1–11 & Giáo trình Nghe – Phản xạ Chuẩn Sách Giáo Khoa
+## Dự án: Nihon-App — Tinh gọn Sidebar & Trang chủ, Tích hợp Ôn tập Bài 1–11 dạng Bài học
 
 - **Giai đoạn:** Ca 1 (BA / PM)
 - **Ngày lập:** 02/12/2026
@@ -7,43 +7,16 @@
 
 ---
 
-## 1. Chiến lược Nhánh & Quản lý Nguồn Dữ liệu
-- Phát triển trên nhánh tính năng sạch tách từ `main` hiện tại (`3468a00` + fix `FocusDeck.tsx`), chỉ merge/push lên `main` sau khi Ca 4 QA/QC đạt 100%.
-- Tận dụng pipeline biên dịch sẵn có (`scripts/build-content.ts` + `content/source/` + `content/generated/` + `scripts/content/coverage.ts`) kết hợp schema mở rộng cho dữ liệu hội thoại khẩu ngữ & nghe giảng trên lớp để:
-  - Không làm vỡ dữ liệu hay tiến độ `localStorage` của Bài 1–11.
-  - Tự động hóa kiểm tra **100% từ mới trong bài nghe/hội thoại có mặt trong Từ vựng của bài**.
-
----
-
-## 2. Các Giai đoạn Thực hiện
-
-### Ca 1 (BA / PM — Hiện tại)
-- Hoàn thiện `docs/brief.md` và `docs/plan.md`.
-- **Chốt chặn 1:** Chờ User gõ **"DUYỆT"**.
-
-### Ca 2 (UI / UX)
-- Lập `docs/design-system.md` quy định chi tiết:
-  - Giao diện chuẩn sách giáo khoa cho `Tổng ôn Bài 1–11` (3 tab: Ngữ pháp sơ đồ, Kanji 120 thẻ, Từ vựng tìm kiếm/lọc).
-  - Bố cục `Home` & `Units` chia 2 phần rõ ràng (Phần 1: Nền tảng & Tổng ôn; Phần 2: `Bài 1: Trường học & Lớp học`, `Bài 2: Konbini`, `Bài 3: Mua sắm` và các bài tiếp theo).
-  - Trình nghe hội thoại 3 nấc, đánh dấu khẩu ngữ/thể ngắn vs lịch sự, popup tra từ trực tiếp từ kho Từ vựng của bài, và chế độ Phản xạ Nghe-Đáp ngay trong `UnitPage`.
-- **Chốt chặn 2:** Chờ User gõ **"DUYỆT"**.
-
-### Ca 3 (Dev) — Chia 4 Milestone rõ ràng
-1. **Milestone 1 — Dữ liệu & Công cụ Kiểm tra Từ vựng (Content & Pipeline):**
-   - Mở rộng `src/types.ts` và `scripts/content/` (nếu cần) để hỗ trợ: (a) bài nghe giảng trên lớp / thông báo 1 chiều, (b) thẻ khẩu ngữ/sắc thái (`nuanceNotes`, `casualForm` / `politeForm`), (c) script/test kiểm định **100% từ vựng trong hội thoại & bài nghe đều tồn tại trong Từ vựng của bài**.
-   - Bổ sung & chuẩn hóa dữ liệu **Đợt 1** theo thứ tự ưu tiên ngầm:
-     - **Bài 1: Trường học & Lớp học** (ưu tiên 1: nghe thầy cô giảng bài, giao bài tập, thông báo lịch thi, hỏi bài thầy cô + nói chuyện bạn bè với `そっか`, `そうなんだ`, thể ngắn).
-     - **Bài 2: Konbini & Cửa hàng tiện lợi** (kính ngữ quầy thu ngân, thanh toán, hâm đồ, khẩu ngữ bạn đi cùng).
-     - **Bài 3: Mua sắm & Siêu thị** (hỏi vị trí/size, đồ giảm giá, đổi trả, thanh toán).
-   - Đồng bộ toàn bộ từ mới từ các bài nghe/hội thoại trên vào Từ vựng của từng bài.
-2. **Milestone 2 — Khu Tổng ôn Bài 1–11 (`/tong-on`):**
-   - Xây dựng trang tổng hợp 3 tab (Sơ đồ Ngữ pháp Bài 1–11 theo nhóm chức năng, 120 Kanji kèm lật thẻ, 765 Từ vựng có tìm kiếm & lọc).
-3. **Milestone 3 — Nâng cấp Cấu trúc `Units`, `Home` & `Layout`:**
-   - Cập nhật `Units.tsx` và `Home.tsx` theo phong cách chuẩn sách giáo khoa: nổi bật **Tổng ôn Bài 1–11** + danh sách Bài 1–11 ở Phần 1, và lộ trình sau Bài 11 bắt đầu bằng `Bài 1: Trường học & Lớp học`, `Bài 2: Konbini & Cửa hàng tiện lợi`, `Bài 3: Mua sắm & Siêu thị` ở Phần 2 (giữ các bài N4 tiếp theo ở phía sau).
-4. **Milestone 4 — Nâng cấp Trải nghiệm Nghe – Hội thoại 3 nấc – Phản xạ trong `UnitPage`:**
-   - Nâng cấp `ListeningTab` / `DialogueTab` (và giữ nguyên đầy đủ 9 phần học của bài) với tốc độ đọc `0.85x / 1.0x / 1.15x`, chế độ ẩn/hiện chữ 3 nấc, highlight khẩu ngữ, chạm từ xem nghĩa lấy trực tiếp từ Từ vựng của bài, và luyện phản xạ Nghe-Đáp 3–5 giây.
-
-### Ca 4 (QA / QC)
-- Chạy test kiểm định **100% Vocabulary Coverage** cho toàn bộ hội thoại & bài nghe Đợt 1.
-- Chạy `npm run lint`, `npx tsc -b`, `npm test`, `npm run build`.
-- Kiểm thử trình duyệt thực tế các luồng: Tổng ôn Bài 1–11, Học theo bài, Bài 1 Trường học (Nghe giảng + Hội thoại + Phản xạ + Chạm tra từ), Bài 2 Konbini, Bài 3 Mua sắm trên Desktop & Mobile.
+## 1. Quy trình 4 Ca
+- **Ca 1 (BA / PM — Hiện tại):** Hoàn thiện `docs/brief.md` & `docs/plan.md` → **Chờ User gõ "DUYỆT" (Chốt chặn 1)**.
+- **Ca 2 (UI / UX):** Cập nhật `docs/design-system.md` quy định layout chi tiết cho Sidebar 5 mục, Trang chủ 4 tầng gọn, trang `Ôn tập` (`/review` 2 tab: `Ôn tập Bài 1–11` & `Ôn câu sai`), và trang `Học theo bài` (`/units`) → **Chờ User gõ "DUYỆT" (Chốt chặn 2)**.
+- **Ca 3 (Dev):**
+  1. Cập nhật `src/components/Layout.tsx`: rút gọn `NAV` còn đúng 5 mục (`Trang chủ`, `Học theo bài`, `Ôn tập`, `Nghe thụ động`, `Kiểm tra`).
+  2. Cập nhật `src/App.tsx`: gỡ route `/tong-on` (xóa `src/pages/TongOnPage.tsx` và `src/lib/review11Data.ts` hoặc kiểm tra test liên quan). Route `/u/:id/:tab` giữ nguyên cho cả Bài 1–11 (vào từ Ôn tập) và Bài sau Bài 11 (vào từ Học theo bài); cập nhật breadcrumb/back-link ở `UnitPage.tsx` để nếu đang học `b01..b11` thì nút quay lại dẫn về `Ôn tập` (`/review`), còn `cd*` dẫn về `Học theo bài` (`/units`).
+  3. Cập nhật `src/pages/Review.tsx`: tích hợp 2 tab gọn (`Ôn tập Bài 1–11` hiển thị 11 bài theo Tập 1–3 mở vào `UnitPage` đầy đủ chức năng + đề tổng hợp Tập 1–3; `Ôn câu sai` giữ nguyên logic luyện tập câu sai).
+  4. Cập nhật `src/pages/Units.tsx`: chỉ hiển thị Phần 2 (lộ trình chính từ `Bài 1: Trường học` → `Bài 9` + `Chuyển tiếp N5+`), kèm 1 dòng dẫn nhẹ tới `/review` nếu cần ôn nền tảng Bài 1–11.
+  5. Cập nhật `src/pages/Home.tsx`: gỡ 4 thẻ không liên quan (`Speaking JPD133`, `Ôn Kanji liên bài`, `Luyện nói cấp tốc`, `Kaiwa`), giữ 3 thẻ lối vào sạch (`Ôn tập Bài 1–11`, `Bài 1: Trường học`, `Nghe thụ động`), bộ đếm 3 ô, và dải `Lộ trình của bạn` chỉ hiển thị các bài lộ trình chính (`Bài 1..9` + `N5+`).
+- **Ca 4 (QA / QC):**
+  - Cập nhật unit test (gỡ tham chiếu `review11Data` nếu xóa file, thêm test kiểm định điều hướng/nhãn mới).
+  - Chạy `npm run lint`, `npx tsc -b`, `npm test`, `npm run build`.
+  - Commit và push lên `origin/main`.

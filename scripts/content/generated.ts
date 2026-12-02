@@ -5,7 +5,7 @@ import { splitHeadings } from './markdown'
 
 const DRILL_TYPES: DrillType[] = ['FILL', 'MC', 'ORDER', 'FIX', 'TRANS', 'STAR', 'TF', 'SHORT']
 
-export class DslError extends Error {}
+export class DslError extends Error { }
 
 /** Split "stem => answers || hint >> explain" (markers in any order). */
 function splitMarkers(s: string): { head: string; answers?: string; hint?: string; explain?: string } {
