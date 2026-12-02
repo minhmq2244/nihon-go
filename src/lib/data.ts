@@ -52,7 +52,8 @@ export const VOL_NAMES: Record<number, string> = {
   1: 'Tập 1 · JPD113 · Bài 1–3',
   2: 'Tập 2 · JPD123 · Bài 4–7',
   3: 'Tập 3 · JPD133 · Bài 8–11',
-  4: 'Tập 4 · N5+ → N4 · Chủ đề 0–9',
+  4: 'Phần 2 · Giáo trình N4 & Đời sống',
 }
 
-export const unitLabel = (u: { kind: string; num: number }) => (u.kind === 'bai' ? `Bài ${u.num}` : `Chủ đề ${u.num}`)
+export const unitLabel = (u: { kind: string; num: number }) =>
+  u.kind === 'bai' ? `Bài ${u.num}` : u.num === 0 ? 'Chuyển tiếp N5+' : `Bài ${u.num}`

@@ -1,5 +1,5 @@
 // Parses practice content written in the DSL described in content/generated/README.md.
-import type { Dialogue, Drill, DrillSet, DrillType, Generated, GrammarPractice, KaiwaTopic, Line, Listening, ListeningType, Reading } from '../../src/types'
+import type { Dialogue, Drill, DrillSet, DrillType, Generated, GrammarPractice, KaiwaTopic, Line, Listening, ListeningType, Reading, ReflexPrompt } from '../../src/types'
 import { splitAlternatives } from '../../src/lib/normalize'
 import { splitHeadings } from './markdown'
 
@@ -56,19 +56,44 @@ const items = (body: string) =>
     .filter((l) => /^-\s+/.test(l))
     .map((l) => l.replace(/^-\s+/, ''))
 
-/** "### TYPE · CODE · Title" blocks inside a section. */
+/** "### TYPE · CODE · Title" blocks inside a section (skipping ### REFLEX). */
 function drillSets(body: string, idPrefix: string): DrillSet[] {
-  return splitHeadings(body, 3).blocks.map((b, si) => {
-    const [typeRaw, code = '', ...rest] = b.title.split(/\s*·\s*/)
-    const type = typeRaw!.trim().toUpperCase() as DrillType
-    if (!DRILL_TYPES.includes(type)) throw new DslError(`Loại bài không hợp lệ "${typeRaw}" trong ${idPrefix}`)
-    const id = `${idPrefix}-${code || type}${si}`
+  return splitHeadings(body, 3)
+    .blocks.filter((b) => b.title.trim().toUpperCase() !== 'REFLEX')
+    .map((b, si) => {
+      const [typeRaw, code = '', ...rest] = b.title.split(/\s*·\s*/)
+      const type = typeRaw!.trim().toUpperCase() as DrillType
+      if (!DRILL_TYPES.includes(type)) throw new DslError(`Loại bài không hợp lệ "${typeRaw}" trong ${idPrefix}`)
+      const id = `${idPrefix}-${code || type}${si}`
+      return {
+        id,
+        code: code.trim(),
+        type,
+        title: rest.join(' · ') || code,
+        items: items(b.body).map((l, i) => parseDrill(type, l, `${id}-${i + 1}`)),
+      }
+    })
+}
+
+/** Parse "### REFLEX" blocks: "- [Role] promptJp || promptVn => sampleJp || sampleVn >> note". */
+function parseReflex(body: string, idPrefix: string): ReflexPrompt[] {
+  const block = splitHeadings(body, 3).blocks.find((b) => b.title.trim().toUpperCase() === 'REFLEX')
+  if (!block) return []
+  return items(block.body).map((raw, i) => {
+    const { head, answers, explain } = splitMarkers(raw)
+    const [pJpRaw, pVn = ''] = head.split(/\s*\|\|\s*/)
+    const roleMatch = /^\[([^\]]+)\]\s*(.+)$/.exec((pJpRaw ?? '').trim())
+    const speakerLabel = roleMatch ? roleMatch[1]!.trim() : undefined
+    const promptJp = roleMatch ? roleMatch[2]!.trim() : (pJpRaw ?? '').trim()
+    const [sJp = '', sVn = ''] = (answers ?? '').split(/\s*\|\|\s*/)
     return {
-      id,
-      code: code.trim(),
-      type,
-      title: rest.join(' · ') || code,
-      items: items(b.body).map((l, i) => parseDrill(type, l, `${id}-${i + 1}`)),
+      id: `${idPrefix}-rx${i + 1}`,
+      promptJp,
+      promptVn: pVn.trim(),
+      ...(speakerLabel ? { speakerLabel } : {}),
+      sampleJp: sJp.trim(),
+      sampleVn: sVn.trim(),
+      ...(explain ? { note: explain } : {}),
     }
   })
 }
@@ -83,10 +108,16 @@ export function lineBody(s: string): Omit<Line, 'speaker'> {
   let rest = s
   let task: string | undefined
   let alts: string[] | undefined
+  let polite: string | undefined
   const t = rest.split(/\s##\s/)
   if (t.length > 1) {
     rest = t[0]!
     task = t[1]!.trim()
+  }
+  const p = rest.split(/\s@@\s/)
+  if (p.length > 1) {
+    rest = p[0]!
+    polite = p[1]!.trim()
   }
   const a = rest.split(/\s~~\s/)
   if (a.length > 1) {
@@ -94,7 +125,7 @@ export function lineBody(s: string): Omit<Line, 'speaker'> {
     alts = splitAlternatives(a[1]!)
   }
   const { head, hint, explain } = splitMarkers(rest)
-  return { jp: head, vn: hint ?? '', note: explain, alts, task }
+  return { jp: head, vn: hint ?? '', note: explain, ...(polite ? { polite } : {}), alts, task }
 }
 
 export const attr = (body: string, name: string) => new RegExp(`^@${name}:\\s*(.+)$`, 'm').exec(body)?.[1]?.trim()
@@ -126,6 +157,7 @@ export function parseDialogue(title: string, body: string, id: string): Dialogue
     .filter(Boolean)
   const vocab = parseGloss(attr(body, 'vocab'))
   const grammar = parseGloss(attr(body, 'grammar'))
+  const reflexPrompts = parseReflex(body, id)
   return {
     id,
     title,
@@ -135,6 +167,7 @@ export function parseDialogue(title: string, body: string, id: string): Dialogue
     ...(vocab.length ? { vocab } : {}),
     ...(grammar.length ? { grammar } : {}),
     ...(more?.length ? { more } : {}),
+    ...(reflexPrompts.length ? { reflexPrompts } : {}),
   }
 }
 
@@ -173,6 +206,7 @@ export function parseGenerated(md: string, unitId: string): Generated {
       }
       case 'LISTENING': {
         const [type = 'point', title = ''] = rest
+        const reflexPrompts = parseReflex(sec.body, id)
         const l: Listening = {
           id,
           type: type as ListeningType,
@@ -183,6 +217,7 @@ export function parseGenerated(md: string, unitId: string): Generated {
             .map(parseLine)
             .filter((x): x is Line => !!x),
           questions: drillSets(sec.body, id),
+          ...(reflexPrompts.length ? { reflexPrompts } : {}),
         }
         g.listenings.push(l)
         break

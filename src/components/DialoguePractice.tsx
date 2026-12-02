@@ -1,11 +1,14 @@
 // The 4-step kaiwa model: listen → shadow → guided roleplay → blind roleplay.
-import { useEffect, useState } from 'react'
-import type { Dialogue, Line } from '../types'
+import { useEffect, useMemo, useState } from 'react'
+import type { Dialogue, Line, VocabItem } from '../types'
 import { compareSpeech, listen, playUrl, record, speak, stopSpeaking, sttSupported, type SpeechMatch } from '../lib/speech'
 import { isCorrect } from '../lib/normalize'
+import { findVocabInLine, indexUnitVocab, type LookupEntry } from '../lib/vocabLookup'
 import { useProgress } from '../store/progress'
 import { Jp } from './Jp'
 import { FloatingPlayer, PlayerControls, usePlaylist } from './AudioPlayer'
+import { ReflexSection } from './ReflexSection'
+import { VocabChipsLookup } from './VocabChipsLookup'
 import { Button, Chip, JpInput, SpeakButton, cx } from './ui'
 
 const roleOf = (speaker: string): 'A' | 'B' => (speaker === 'B' ? 'B' : 'A')
@@ -56,7 +59,24 @@ function useSpeak() {
   return { busy, error, run }
 }
 
-function Bubble({ l, mine, active, children, showVn, hidden }: { l: Line; mine: boolean; active?: boolean; children?: React.ReactNode; showVn: boolean; hidden?: boolean }) {
+function Bubble({
+  l,
+  mine,
+  active,
+  children,
+  showVn,
+  hidden,
+  vocabEntries,
+}: {
+  l: Line
+  mine: boolean
+  active?: boolean
+  children?: React.ReactNode
+  showVn: boolean
+  hidden?: boolean
+  vocabEntries?: LookupEntry[]
+}) {
+  const matched = useMemo(() => (!hidden && vocabEntries?.length ? findVocabInLine(l.jp, vocabEntries) : []), [l.jp, hidden, vocabEntries])
   return (
     <div className={cx('flex', mine ? 'justify-end' : 'justify-start')}>
       <div
@@ -75,13 +95,19 @@ function Bubble({ l, mine, active, children, showVn, hidden }: { l: Line; mine: 
         )}
         {showVn && !hidden && l.vn && <p className="mt-1.5 text-base text-sub font-medium">{l.vn}</p>}
         {!hidden && l.note && <p className="mt-2 rounded-lg bg-warn-soft px-3 py-1 text-sm font-medium text-warn">💡 {l.note}</p>}
+        {!hidden && l.polite && (
+          <p className="mt-1.5 text-xs text-sub">
+            <span className="font-semibold text-accent">Dạng lịch sự:</span> <Jp text={l.polite} />
+          </p>
+        )}
+        {matched.length > 0 && <VocabChipsLookup items={matched} />}
         {children}
       </div>
     </div>
   )
 }
 
-function Step1({ d, me, onDone }: { d: Dialogue; me: string; onDone: () => void }) {
+function Step1({ d, me, onDone, vocabEntries }: { d: Dialogue; me: string; onDone: () => void; vocabEntries: LookupEntry[] }) {
   const [vn, setVn] = useState(true)
   const p = usePlaylist(
     d.lines.map((l) => ({ text: clean(l.jp), role: roleOf(l.speaker) })),
@@ -96,11 +122,11 @@ function Step1({ d, me, onDone }: { d: Dialogue; me: string; onDone: () => void 
           Dịch tiếng Việt
         </Chip>
       </div>
-      <p className="text-xs text-sub">Bấm vào một câu để nghe từ câu đó trở đi.</p>
+      <p className="text-xs text-sub">Bấm vào một câu để nghe từ câu đó trở đi, hoặc chạm vào từ gợi ý bên dưới để tra nghĩa.</p>
       <div className="space-y-2">
         {d.lines.map((l, i) => (
           <div key={i} className="cursor-pointer" onClick={() => p.playFrom(i)}>
-            <Bubble l={l} mine={l.speaker === me} active={p.cur === i} showVn={vn} />
+            <Bubble l={l} mine={l.speaker === me} active={p.cur === i} showVn={vn} vocabEntries={vocabEntries} />
           </div>
         ))}
       </div>
@@ -371,7 +397,7 @@ function Prepare({ d }: { d: Dialogue }) {
   )
 }
 
-export function DialoguePractice({ d }: { d: Dialogue }) {
+export function DialoguePractice({ d, unitVocab }: { d: Dialogue; unitVocab?: VocabItem[] }) {
   const done = useProgress((s) => s.dialogues[d.id]) ?? NONE
   const markStep = useProgress((s) => s.markDialogueStep)
   const speakers = [...new Set(d.lines.map((l) => l.speaker))]
@@ -379,6 +405,7 @@ export function DialoguePractice({ d }: { d: Dialogue }) {
   const [step, setStep] = useState(1)
   const [run, setRun] = useState(0)
   const [summary, setSummary] = useState<TurnResult[] | null>(null)
+  const vocabEntries = useMemo(() => (unitVocab?.length ? indexUnitVocab(unitVocab) : []), [unitVocab])
   useEffect(() => () => stopSpeaking(), [])
   useEffect(() => setSummary(null), [step, me, run])
 
@@ -405,7 +432,7 @@ export function DialoguePractice({ d }: { d: Dialogue }) {
           </span>
         )}
       </div>
-      {step === 1 && <Step1 d={d} me={me} onDone={() => markStep(d.id, 1)} />}
+      {step === 1 && <Step1 d={d} me={me} onDone={() => markStep(d.id, 1)} vocabEntries={vocabEntries} />}
       {step === 2 && (
         <Step2
           d={d}
@@ -441,6 +468,7 @@ export function DialoguePractice({ d }: { d: Dialogue }) {
           </div>
         </div>
       )}
+      {d.reflexPrompts && d.reflexPrompts.length > 0 && <ReflexSection prompts={d.reflexPrompts} />}
       {d.more && d.more.length > 0 && (
         <div className="rounded-2xl border border-accent/30 bg-accent-soft/40 p-4">
           <p className="mb-2 font-bold text-ink">📚 Tìm hiểu thêm sau hội thoại này</p>

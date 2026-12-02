@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ClipboardCheck, Headphones, MessagesSquare, Mic, Repeat, Sparkles, Target, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Layers, MessagesSquare, Mic, Repeat, Sparkles, Target, Zap } from 'lucide-react'
 import { useIndex, unitLabel } from '../lib/data'
 import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
 import { streakOf, today, useProgress } from '../store/progress'
@@ -122,6 +122,43 @@ export function Home() {
             {todayCount >= goal ? '🎉 Đã đạt mục tiêu hôm nay!' : `Còn ${goal - todayCount} câu đúng nữa`}
           </p>
         </Card>
+      </div>
+
+      {/* Tổng ôn Bài 1–11 & Giáo trình tiếp nối sau Bài 11 */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <Link to="/tong-on" className="group">
+          <Card className="h-full p-5 sm:p-6 transition-all border-accent/35 bg-gradient-to-br from-accent-soft/60 via-surface to-surface hover:border-accent hover:shadow-md flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                <Layers size={14} /> Phần 1 · Nền tảng
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
+                Tổng ôn Lý thuyết Bài 1 – Bài 11
+              </h3>
+              <p className="text-sm text-sub">
+                Sơ đồ Ngữ pháp, 120 Kanji lật thẻ và kho 765 Từ vựng tra cứu nhanh.
+              </p>
+            </div>
+            <ArrowRight size={20} className="shrink-0 text-accent group-hover:translate-x-1 transition-transform" />
+          </Card>
+        </Link>
+
+        <Link to="/u/cd01/nghe" className="group">
+          <Card className="h-full p-5 sm:p-6 transition-all border-line hover:border-accent hover:shadow-md flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sub">
+                <BookOpen size={14} /> Phần 2 · Giáo trình sau Bài 11
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
+                Bài 1: Trường học, Lớp học & Thầy cô
+              </h3>
+              <p className="text-sm text-sub">
+                Nghe thầy cô giảng bài bằng tiếng Nhật, hội thoại khẩu ngữ tự nhiên và luyện phản xạ.
+              </p>
+            </div>
+            <ArrowRight size={20} className="shrink-0 text-sub group-hover:text-accent group-hover:translate-x-1 transition-transform" />
+          </Card>
+        </Link>
       </div>
 
       {/* Quick Access to High-Impact Features */}

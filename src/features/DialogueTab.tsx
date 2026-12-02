@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Dialogue, Unit } from '../types'
 import { setKey } from '../lib/progressInfo'
 import { useProgress } from '../store/progress'
@@ -36,9 +36,12 @@ export function DialogueTab({ unit }: { unit: Unit }) {
   const [sel, setSel] = useState<number | null>(null)
   const dialogues = useProgress((s) => s.dialogues)
   const saveSet = useProgress((s) => s.saveSet)
-  // Topic units (CD00–09) share the dialogues of the Kaiwa topic with the same id.
-  const { data: topic } = useKaiwa(unit.meta.kind === 'cd' && !unit.generated.dialogues.length ? unit.meta.id : undefined)
-  const list = unit.generated.dialogues.length ? unit.generated.dialogues : (topic?.dialogues ?? [])
+  // Topic units (CD00–09) merge unit dialogues (priority/upgraded) with Kaiwa topic dialogues.
+  const { data: topic } = useKaiwa(unit.meta.kind === 'cd' ? unit.meta.id : undefined)
+  const list = useMemo(() => {
+    const seen = new Set(unit.generated.dialogues.map((d) => d.id))
+    return [...unit.generated.dialogues, ...(topic?.dialogues ?? []).filter((d) => !seen.has(d.id))]
+  }, [unit.generated.dialogues, topic])
   if (!list.length) return <Empty title="Hội thoại của bài này đang được bổ sung." />
   if (sel !== null) {
     const d = list[sel]!
@@ -57,7 +60,7 @@ export function DialogueTab({ unit }: { unit: Unit }) {
         </div>
         <Card>
           <h2 className="mb-3 text-xl font-bold">{d.title}</h2>
-          <DialoguePractice key={d.id} d={d} />
+          <DialoguePractice key={d.id} d={d} unitVocab={unit.vocab} />
         </Card>
       </div>
     )

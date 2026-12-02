@@ -163,10 +163,21 @@ export interface Line {
   jp: string
   vn: string
   note?: string // key chunk explanation
+  polite?: string // formal / keigo equivalent when line uses casual spoken Japanese
   alts?: string[] // natural alternatives (Kaiwa summary)
   task?: string // blind roleplay mission (VN)
   /** Speaking roleplay: answer in your own words; the line is only a model. */
   free?: boolean
+}
+
+export interface ReflexPrompt {
+  id: string
+  promptJp: string
+  promptVn: string
+  speakerLabel?: string
+  sampleJp: string
+  sampleVn: string
+  note?: string
 }
 
 export interface Reading {
@@ -181,7 +192,7 @@ export interface Reading {
   ask?: SpeakQuestion[]
 }
 
-export type ListeningType = 'task' | 'point' | 'response' | 'expression' | 'dictation' | 'cloze' | 'numbers' | 'tf'
+export type ListeningType = 'lecture' | 'task' | 'point' | 'response' | 'expression' | 'dictation' | 'cloze' | 'numbers' | 'tf'
 
 export interface Listening {
   id: string
@@ -190,6 +201,7 @@ export interface Listening {
   intro?: string
   lines: Line[]
   questions: DrillSet[]
+  reflexPrompts?: ReflexPrompt[]
 }
 
 export interface Dialogue {
@@ -203,6 +215,7 @@ export interface Dialogue {
   grammar?: { jp: string; meaning: string }[]
   /** "Tìm hiểu thêm" pointers shown after the dialogue. */
   more?: string[]
+  reflexPrompts?: ReflexPrompt[]
 }
 
 /** One question of the speaking Q&A drill. */

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ClipboardCheck } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ClipboardCheck, Layers } from 'lucide-react'
 import { VOL_NAMES, useIndex, unitLabel } from '../lib/data'
 import { useUnitProgress } from '../lib/progressInfo'
 import { useProgress } from '../store/progress'
@@ -62,11 +62,38 @@ export function Units() {
       <div>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Học theo bài</h1>
         <p className="mt-2 text-base sm:text-lg text-sub font-medium">
-          Đi lần lượt từ Bài 1 đến Chủ đề 9. Mỗi bài gồm 9 phần: lý thuyết, từ vựng, Kanji, ngữ pháp, viết, đọc, nghe, hội thoại và kiểm tra.
+          Phần 1 gồm Tổng ôn & 11 bài nền tảng; Phần 2 nối tiếp các bài N4 theo chủ đề đời sống. Mỗi bài gồm đầy đủ lý thuyết, từ vựng, Kanji, ngữ pháp, viết, đọc, nghe, hội thoại và kiểm tra.
         </p>
       </div>
+
+      {/* Tổng ôn Bài 1–11 */}
+      <Link to="/tong-on" className="block group">
+        <Card className="p-5 sm:p-6 border-accent/40 bg-gradient-to-r from-accent-soft/70 via-surface to-surface transition-all hover:border-accent hover:shadow-md">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                <Layers size={14} /> Phần 1 · Tổng hợp nền tảng
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-ink group-hover:text-accent transition">
+                Tổng ôn toàn bộ Bài 1 – Bài 11
+              </h2>
+              <p className="text-sm sm:text-base text-sub">
+                Sơ đồ Ngữ pháp theo nhóm chức năng · 120 Kanji lật thẻ nhanh · 765 Từ vựng tra cứu tức thì.
+              </p>
+            </div>
+            <Button variant="primary" size="sm">
+              Mở bảng tổng ôn <ArrowRight size={15} />
+            </Button>
+          </div>
+        </Card>
+      </Link>
+
       {([1, 2, 3, 4] as const).map((vol) => {
         const exam = index.exams.find((e) => e.vol === vol)
+        const volUnits = index.units
+          .filter((u) => u.vol === vol)
+          .slice()
+          .sort((a, b) => (vol === 4 ? (a.num === 0 ? 99 : a.num) - (b.num === 0 ? 99 : b.num) : a.num - b.num))
         return (
           <section key={vol}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -92,11 +119,9 @@ export function Units() {
               </Card>
             )}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {index.units
-                .filter((u) => u.vol === vol)
-                .map((u) => (
-                  <UnitCard key={u.id} u={u} current={u.id === lastId} />
-                ))}
+              {volUnits.map((u) => (
+                <UnitCard key={u.id} u={u} current={u.id === lastId} />
+              ))}
             </div>
           </section>
         )

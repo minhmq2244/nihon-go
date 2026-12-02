@@ -1631,7 +1631,7 @@ Yêu cầu: Chấm theo thang 100 (40/30/20/10), chỉ rõ loại lỗi từng c
 
 # Chủ đề 1　学校（がっこう）・先生（せんせい）との連絡（れんらく）
 
-**Trường học & Giao tiếp với thầy cô (Ưu tiên 1)**
+**Trường học, Lớp học & Giao tiếp với thầy cô**
 
 Phạm vi: Kính ngữ (`尊敬語`) · Khiêm nhường ngữ (`謙譲語`) · Xin phép làm gì (`〜させてください / 〜させていただけませんか`) · Lý do lịch sự (`〜ので`) · Giải thích tình huống (`〜んです / 〜んですが`) · Nhờ vả lịch sự (`〜ていただけませんか`) · Câu hỏi gián tiếp (`〜かどうか`) · Truyền đạt lời nhắn & Yêu cầu (`〜と言っていました / 〜ように言う`) · 75 từ mới · 18 kanji mới
 
@@ -1708,6 +1708,42 @@ Học xong chủ đề ưu tiên số 1 này, bạn làm được:
 | 遅（おく）れて すみません | Em xin lỗi vì đã đến muộn ạ! | Nói ngay khi bước vào lớp muộn |
 | よく わかりました | Em đã hiểu rõ rồi ạ | Đáp lại sau khi được thầy cô giải thích |
 | よろしく お伝（つた）え ください | Xin hãy chuyển lời hỏi thăm giúp tôi tới ~ | Nhờ người nghe nhắn lại lời chào cho thầy cô/bạn bè |
+
+### 2.5 Từ vựng nghe giảng trên lớp & khẩu ngữ trường học
+
+| Từ / Cụm từ | Nghĩa | Ghi chú thực tế tại Nhật |
+|---|---|---|
+| 教科書（きょうかしょ） | Sách giáo khoa | Thầy cô hay nói: `教科書（きょうかしょ）を開（ひら）いてください` |
+| 開（ひら）きます［開く］（I） | Mở (sách, trang vở) | `〜ページを開（ひら）いてください` |
+| 閉（と）じます［閉じる］（II） | Đóng, gấp (sách lại) | `本（ほん）を閉（と）じて、聞（き）いてください` |
+| 配（くば）ります［配る］（I） | Phát (tài liệu, tờ bài tập) | `プリントを配（くば）ります` |
+| 集（あつ）めます［集める］（II） | Thu lại, thu bài | `宿題（しゅくだい）を集（あつ）めます` |
+| 黒板（こくばん） | Bảng đen trên lớp | `黒板（こくばん）を見（み）てください` |
+| テスト範囲（はんい） | Phạm vi ôn thi, giới hạn đề thi | `来週（らいしゅう）のテスト範囲（はんい）` |
+| 課題（かだい） | Bài tập lớn, bài tập được giao | `今週（こんしゅう）の課題（かだい）` |
+| 提出期限（ていしゅつきげん） | Thời hạn nộp bài | |
+| ペア ／ グループ | Cặp đôi / Nhóm học tập | `ペアで話（はな）してみて` (Nói theo cặp thử xem) |
+| 例文（れいぶん） | Câu ví dụ | `例文（れいぶん）を読（よ）んでください` |
+| 文法（ぶんぽう）・発音（はつおん）・意味（いみ） | Ngữ pháp · Phát âm · Ý nghĩa | Ba từ xuất hiện liên tục trong giờ giảng tiếng Nhật |
+| 下線（かせん） | Đường gạch chân | `下線（かせん）を引（ひ）いてください` |
+| 丸（まる）・バツ | Dấu tròn (Đúng) · Dấu chéo (Sai) | `丸（まる）をつけてください` |
+| 見直（みなお）します［見直す］（I） | Xem lại, kiểm tra lại bài | `もう一回（いっかい）見直（みなお）してね` |
+| 単位（たんい）・出席率（しゅっせきりつ） | Tín chỉ · Tỷ lệ chuyên cần | Du học sinh cần giữ `出席率（しゅっせきりつ）` cao |
+| 志望校（しぼうこう）・願書（がんしょ） | Trường nguyện vọng · Đơn dự tuyển | |
+| 経済（けいざい）・可能性（かのうせい） | Kinh tế · Khả năng | |
+| リスト | Danh sách (list) | |
+| 診断書（しんだんしょ） | Giấy chẩn đoán của bác sĩ | Nộp trường khi nghỉ ốm dài ngày |
+| 遅延証明書（ちえんしょうめいしょ） | Giấy xác nhận tàu trễ | Lấy ở cửa soát vé ga khi tàu đến muộn |
+| 振替輸送（ふりかえゆそう） | Đi chuyển tiếp tuyến tàu khác (khi tàu hỏng) | |
+| 件名（けんめい） | Tiêu đề email | |
+| お世話（せわ）になっております | Lời mở đầu email trang trọng với thầy cô/người trên | |
+| そっか ／ そうなんだ | Ra vậy à / Thế à *(thân mật)* | Thán từ nghe hiểu tự nhiên với bạn bè (lịch sự: `そうですか`) |
+| なるほど | À ra thế, hiểu rồi | Dùng khi gật gù tiếp thu ý người khác |
+| まじで（？） | Thật hả? / Nghiêm túc đấy à? *(thân mật)* | Lịch sự: `本当（ほんとう）ですか` |
+| 〜じゃん | 〜đấy còn gì / 〜nhỉ *(thân mật)* | VD: `すごいじゃん` (Giỏi quá còn gì!) |
+| 〜ちゃう（← 〜てしまう） | Lỡ 〜mất rồi / Xong luôn rồi *(khẩu ngữ)* | VD: `忘（わす）れちゃった` (= `忘れてしまいました`) |
+| 〜とく（← 〜ておく） | Làm sẵn trước đi *(khẩu ngữ)* | VD: `見（み）とくね` (= `見ておきますね`) |
+| ええと ／ あのう ／ じゃあ | À ừm… / À này… / Vậy thì… | Từ đệm tự nhiên giúp giữ nhịp hội thoại |
 
 ---
 
@@ -3124,7 +3160,7 @@ Yêu cầu: Chấm theo thang 100 (40/30/20/10), chỉ rõ loại lỗi từng c
 
 # Chủ đề 2　コンビニ・お店（みせ）・買い物（かいもの）
 
-**Cửa hàng tiện lợi & Mua sắm · Nghe hiểu Kính ngữ nhân viên, Hỏi hàng, Đổi trả và Thanh toán**
+**Konbini, Siêu thị & Mua sắm**
 
 『できる日本語（にほんご） 初級（しょきゅう）』 Bài 13, 14, 18, 20 · Trọng tâm N4: Động từ khả năng (`可能形`), Nghe hiểu & đáp lại 10 câu Kính ngữ quầy thu ngân Konbini, Câu hỏi lịch sự `〜でしょうか`, Quá mức `〜すぎます`, Dễ/Khó `〜やすい／〜にくい`, Làm thử `V-てみます`, Gợi ý `N なら`, Liệt kê lý do `〜し、〜し` · 18 kanji (Tích lũy: 173 chữ)
 
@@ -3216,6 +3252,30 @@ Học xong Chủ đề 2, bạn làm được:
 | 選（えら）びます | 選ぶ | I | **選（えら）べます** | Chọn lựa: `色を 選びます` |
 | 探（さが）します | 探す | I | **探（さが）せます** | Tìm kiếm: `プレゼントを 探して います` |
 | 合（あ）います | 合う | I | — | Vừa vặn, hợp với: `サイズが 合いません` (Không vừa size) |
+
+### 2.5 Từ vựng khẩu ngữ mua sắm, siêu thị & thanh toán
+
+| Từ / Cụm từ | Nghĩa | Ghi chú thực tế tại Nhật |
+|---|---|---|
+| 割（わ）り箸（ばし） | Đũa dùng một lần (tách đôi) | `割（わ）り箸（ばし）は お付（つ）けしますか` |
+| おしぼり | Khăn ướt lau tay | Nhân viên Konbini hay hỏi kèm khi mua cơm/đồ ăn |
+| 温（あたた）め | Việc hâm nóng đồ ăn | `温（あたた）めは どうなさいますか` |
+| 別々（べつべつ） | Riêng ra, tách riêng | `袋（ふくろ）は 別々（べつべつ）にしますか` (Cho túi riêng không?) |
+| 袋（ふくろ）づめ | Tự cho hàng vào túi (ở siêu thị) | Sau khi tính tiền xong tự ra bàn `袋（ふくろ）づめ` |
+| セルフレジ | Quầy tự thanh toán | Phổ biến ở Uniqlo, siêu thị, Konbini lớn |
+| バーコード | Mã vạch | `バーコードを スキャンしてください` |
+| ポイント・アプリ | Điểm tích lũy · Ứng dụng (app) | `アプリは お持（も）ちですか` |
+| 賞味期限（しょうみきげん） | Hạn sử dụng ngon nhất (đồ khô, bánh kẹo) | |
+| 消費期限（しょうひきげん） | Hạn dùng an toàn (cơm hộp, sữa, đồ tươi) | |
+| 見切（みき）り品（ひん） | Hàng giảm giá gần hết hạn trong ngày | |
+| サイズ違（ちが）い | Khác size, đổi sang size khác | `サイズ違（ちが）いは ありますか` |
+| お直（なお）し | Sửa gấu quần/áo | `お直（なお）しは 無料（むりょう）です` |
+| 免税（めんぜい） | Miễn thuế | `免税（めんぜい）できますか` |
+| そっか ／ そうなんだ | Ra vậy à / Thế à *(thân mật)* | Lịch sự: `そうですか` |
+| うまそう（！） | Trông ngon quá! *(thân mật)* | Lịch sự: `おいしそうですね` |
+| 〜じゃん | 〜đấy còn gì / 〜nhỉ *(thân mật)* | VD: `安（やす）いじゃん！` (Rẻ thế còn gì!) |
+| 〜ちゃう（← 〜てしまう） | Lỡ 〜mất / Mua luôn *(khẩu ngữ)* | VD: `買（か）っちゃった` (= `買ってしまいました`) |
+| やっぱり | Quả nhiên là / Suy đi tính lại thì vẫn | `やっぱり こっちに しよう` |
 
 ## 3. Kanji
 
