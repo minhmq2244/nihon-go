@@ -70,8 +70,9 @@ export function indexUnitVocab(vocab: VocabItem[]): LookupEntry[] {
 
 /** Find all unit VocabItems appearing in a dialogue/listening Japanese line. */
 export function findVocabInLine(lineJp: string, entries: LookupEntry[]): VocabItem[] {
-  const plain = cleanJpText(lineJp.replace(/［|］/g, ''))
-  const read = vocabReading(lineJp.replace(/［|］/g, ''))
+  const stripSp = (s: string) => s.replace(/[\s　、，。,.!?！？「」『』［］]/g, '')
+  const plain = stripSp(cleanJpText(lineJp.replace(/［|］/g, '')))
+  const read = stripSp(vocabReading(lineJp.replace(/［|］/g, '')))
   const hits: { item: VocabItem; pos: number; len: number }[] = []
 
   for (const e of entries) {

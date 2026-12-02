@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất Ca 3 & Ca 4: Tách cd00 thành 4 bài riêng biệt Bài 12, Bài 13, Bài 14, Bài 15 trong mục Ôn tập (mỗi bài đủ toàn bộ chức năng Lý thuyết/Từ vựng/Kanji/Ngữ pháp/Đọc/Nghe/Hội thoại/Nói/Kiểm tra). Đạt 21/21 test files (133/133 tests), lint, tsc, build và đã push origin/main."
+  "task": "Hoàn tất Ca 3 & Ca 4: Mở rộng hội thoại D01–D02 của cd01 (Trường học) & cd02 (Konbini/Mua sắm) lên 30 lượt đối qua đối lại và bài nghe L15–L19 lên 12–14 câu, đồng bộ 100% từ vựng và sửa chuẩn hóa khoảng trắng vocabLookup.ts. Đạt 21/21 test files (133/133 tests), lint, tsc, build và đã push origin/main."
 }

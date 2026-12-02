@@ -1,20 +1,21 @@
 # KẾ HOẠCH TRIỂN KHAI (IMPLEMENTATION PLAN)
-## Dự án: Nihon-App — Tách `cd00` thành Bài 12, 13, 14, 15 Độc lập
+## Dự án: Nihon-App — Hội thoại ~30 Lượt Đối Qua Đối Lại (`cd01`, `cd02`)
 
-- **Giai đoạn:** Ca 1 (BA / PM)
+- **Giai đoạn:** Ca 1 & Ca 2
 - **Ngày lập:** 02/12/2026
-- **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
+- **Trạng thái:** Chờ User duyệt
 
 ---
 
 ## Các Bước Thực hiện
-1. **Ca 1 (BA/PM — Hiện tại):** Hoàn thiện `docs/brief.md` & `docs/plan.md` → **Chờ User gõ "DUYỆT" (Chốt 1)**.
-2. **Ca 2 (UI/UX):** Cập nhật `docs/design-system.md` mô tả hiển thị 4 card `Bài 12`, `Bài 13`, `Bài 14`, `Bài 15` trong `Review.tsx` → **Chờ User gõ "DUYỆT" (Chốt 2)**.
-3. **Ca 3 (Dev):**
-   - Tạo module `scripts/content/splitN5Bridge.ts`: nhận dữ liệu biên dịch của `cd00` (unit + kaiwa) và tách chuẩn xác thành 4 `Unit` độc lập `b12`, `b13`, `b14`, `b15` (`kind: 'bai'`, `num: 12..15`, `vol: 3` hoặc gắn nhóm Ôn tập `Bài 12–15`, rebuild lại `practice` cho từng bài).
-   - Tích hợp `splitN5Bridge.ts` vào `scripts/build-content.ts`: ghi `public/data/unit/b12.json`..`b15.json` và đưa `b12..b15` vào `index.json` thay cho `cd00`.
-   - Cập nhật `src/pages/Review.tsx`: thay khối `bridgeUnit` 1 card bằng lưới 4 card `Bài 12`, `Bài 13`, `Bài 14`, `Bài 15` dưới tiêu đề **`Hoàn tất N5 (Bài 12–15)`**.
-   - Cập nhật `src/pages/UnitPage.tsx` & `src/pages/Home.tsx`: mọi bài `kind === 'bai'` (`b01..b15`) khi bấm quay lại đều dẫn về `/review` (`← Ôn tập N5 (Bài 1–15)`).
-4. **Ca 4 (QA/QC):**
-   - Bổ sung unit test xác minh `b12..b15` được sinh đầy đủ các phần (`vocab`, `kanji`, `grammarPoints`, `readings`, `listenings`, `dialogues`, `speaking`, `practice`).
-   - Chạy `npm run lint`, `npx tsc -b`, `npm test`, `npm run build`, commit và push lên `origin/main`.
+1. **Mở rộng `content/generated/cd01.md`:**
+   - `L16`–`L19`: mỗi bài **12–15 câu** (bài giảng mở đầu tiết, chữa bài tập & ngữ pháp, dặn thi/tín chỉ/chuyên cần, nói chuyện giờ giải lao).
+   - `D01` (Giờ ra chơi với bạn Nhật) & `D02` (Hỏi bài thầy giáo sau tiết học): mỗi hội thoại **30 lượt đối qua đối lại**, đủ câu hỏi, giải thích, xác nhận, đổi lịch/hẹn học nhóm, kèm `@@` dạng lịch sự và `### REFLEX`.
+2. **Mở rộng `content/generated/cd02.md`:**
+   - `L15`–`L17`: mỗi bài **12–15 câu** (Konbini, siêu thị buổi tối săn đồ giảm giá, thử đồ & đổi size).
+   - `D01` (Đi Konbini cùng bạn & thanh toán quầy thu ngân) & `D02` (Siêu thị & đổi trả/sửa gấu quần áo): mỗi hội thoại **30 lượt đối qua đối lại**, kèm `@@` và `### REFLEX`.
+3. **Đồng bộ 100% Từ vựng trong `content/source/tap4.md`:**
+   - Bổ sung đầy đủ mọi từ mới phát sinh trong kịch bản 30 lượt vào mục `2.5` của `cd01` và `cd02`.
+4. **QA/QC & Push:**
+   - Cập nhật `scripts/content/dot1Coverage.test.ts` kiểm tra `lines.length >= 28` cho `D01`, `D02` và `>= 12` cho `L16..L19` / `L15..L17` + 100% vocab coverage.
+   - Chạy `npm run content`, `npm run lint`, `npx tsc -b`, `npm test`, `npm run build` và push `origin/main`.

@@ -1744,6 +1744,14 @@ Học xong chủ đề ưu tiên số 1 này, bạn làm được:
 | 〜ちゃう（← 〜てしまう） | Lỡ 〜mất rồi / Xong luôn rồi *(khẩu ngữ)* | VD: `忘（わす）れちゃった` (= `忘れてしまいました`) |
 | 〜とく（← 〜ておく） | Làm sẵn trước đi *(khẩu ngữ)* | VD: `見（み）とくね` (= `見ておきますね`) |
 | ええと ／ あのう ／ じゃあ | À ừm… / À này… / Vậy thì… | Từ đệm tự nhiên giúp giữ nhịp hội thoại |
+| 図書館（としょかん）・食堂（しょくどう） | Thư viện · Căng-tin trường | |
+| 放課後（ほうかご） | Sau giờ học (tan trường) | `放課後（ほうかご）、図書館（としょかん）へ行（い）こう` |
+| メモ（します） | Ghi chú nhanh | `忘（わす）れないうちにメモしとくね` |
+| 漢字（かんじ）テスト・出席（しゅっせき）カード | Bài kiểm tra Kanji · Thẻ điểm danh | |
+| 集中（しゅうちゅう）（します） | Tập trung | `図書館（としょかん）は静（しず）かで集中（しゅうちゅう）できる` |
+| やっぱり ／ ぜひ ／ ちょうど | Quả nhiên là / Nhất định / Vừa đúng lúc | Từ nối tự nhiên khi nói chuyện ở trường |
+| 助（たす）かる | Đỡ quá / Cứu cánh rồi | Khẩu ngữ cảm ơn thân mật (lịch sự: `助かります`) |
+| よろしいでしょうか | Có tiện / có được không ạ? *(lịch sự)* | VD: `今、よろしいでしょうか` |
 
 ---
 
@@ -3276,6 +3284,12 @@ Học xong Chủ đề 2, bạn làm được:
 | 〜じゃん | 〜đấy còn gì / 〜nhỉ *(thân mật)* | VD: `安（やす）いじゃん！` (Rẻ thế còn gì!) |
 | 〜ちゃう（← 〜てしまう） | Lỡ 〜mất / Mua luôn *(khẩu ngữ)* | VD: `買（か）っちゃった` (= `買ってしまいました`) |
 | やっぱり | Quả nhiên là / Suy đi tính lại thì vẫn | `やっぱり こっちに しよう` |
+| 人気（にんき）・限定（げんてい）・おすすめ | Nổi tiếng · Giới hạn · Món khuyên dùng | Hay thấy trên biển quảng cáo ở Konbini/siêu thị |
+| ちょうど | Vừa đúng, vừa khéo | `ちょうど半額（はんがく）になったよ` |
+| 電子（でんし）レンジ | Lò vi sóng | |
+| 合計（ごうけい） | Tổng cộng | `合計（ごうけい）980円（えん）でございます` |
+| お待（ま）たせいたしました | Xin lỗi đã để quý khách đợi | Câu chào quen thuộc của nhân viên quầy thu ngân |
+| お預（あず）かりします | Xin phép nhận (tiền/thẻ từ khách) | VD: `1,000円（えん）お預（あず）かりします` |
 
 ## 3. Kanji
 
