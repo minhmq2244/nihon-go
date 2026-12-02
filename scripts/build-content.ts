@@ -10,6 +10,7 @@ import { VerbBook, injectVerbDetails, parseUnitVerbs, parseVerbs } from './conte
 import { missingKanji, missingVocab } from './content/coverage'
 import { attachReadingQuestions, parseSpeaking } from './content/speaking'
 import { buildPractice } from './content/practice'
+import { splitCd00IntoB12To15 } from './content/splitN5Bridge'
 
 const ROOT = process.cwd()
 const OUT = join(ROOT, 'public', 'data')
@@ -30,6 +31,8 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
 
   const index: ContentIndex = { units: [], exams: [], kaiwa: [], overview: { vol4Html: '' } }
   const cdTitles: Record<string, { title: string; subtitle: string }> = {}
+  let cd00Unit: Unit | undefined
+  let cd00Kaiwa: KaiwaTopic | undefined
   const verbsDir = join(ROOT, 'content', 'generated', 'verbs')
   const verbs = existsSync(verbsDir)
     ? parseVerbs(
@@ -122,8 +125,12 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
         const miss = missingKanji(reviewKanji, generated.readings.flatMap((r) => r.lines))
         if (miss.length) gaps.push(`${raw.id} · Đọc thiếu ${miss.length} kanji Tập 1–2: ${miss.join(' ')}`)
       }
-      index.units.push(meta)
-      write(`unit/${raw.id}.json`, unit)
+      if (raw.id === 'cd00') {
+        cd00Unit = unit
+      } else {
+        index.units.push(meta)
+        write(`unit/${raw.id}.json`, unit)
+      }
     }
     if (exam) {
       const e = parseExam(exam)
@@ -143,8 +150,18 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
         errors.push(`kaiwa/${id}.md: ${e.message}`)
       }
     }
+    if (id === 'cd00') cd00Kaiwa = topic
     index.kaiwa.push(topic.meta)
     write(`kaiwa/${id}.json`, topic)
+  }
+
+  if (cd00Unit) {
+    const splitUnits = splitCd00IntoB12To15(cd00Unit, cd00Kaiwa)
+    const insertAt = index.units.findIndex((u) => u.vol === 4)
+    const metas = splitUnits.map((u) => u.meta)
+    if (insertAt >= 0) index.units.splice(insertAt, 0, ...metas)
+    else index.units.push(...metas)
+    for (const su of splitUnits) write(`unit/${su.meta.id}.json`, su)
   }
 
   write('index.json', index)

@@ -57,10 +57,10 @@ export function UnitPage() {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link
-            to={unit.meta.kind === 'bai' || unit.meta.id === 'cd00' ? '/review' : '/units'}
+            to={unit.meta.kind === 'bai' ? '/review' : '/units'}
             className="inline-flex items-center gap-1 text-base font-semibold text-sub hover:text-accent"
           >
-            {unit.meta.kind === 'bai' || unit.meta.id === 'cd00' ? '← Ôn tập N5 (Bài 1–15)' : '← Học theo bài'}
+            {unit.meta.kind === 'bai' ? '← Ôn tập N5 (Bài 1–15)' : '← Học theo bài'}
           </Link>
           <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight text-ink">
             <span className="mr-3 rounded-xl bg-accent-soft px-3 py-1 text-base sm:text-lg font-bold text-accent align-middle">
