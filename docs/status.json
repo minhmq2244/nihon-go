@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất Ca 3 (Dev) & Ca 4 (QA/QC): Tinh gọn Sidebar còn 5 mục, dọn sạch Trang chủ 4 tầng (bỏ JPD133/Kaiwa/PDF/nhãn CĐ), đưa Bài 1–11 vào mục Ôn tập dạng bài học đầy đủ chức năng, tách Học theo bài sau Bài 11 (Bài 1 Trường học -> Bài 9 + N5+). Đạt 20/20 test files (128/128 tests), lint, tsc, build và đã push origin/main."
+  "task": "Hoàn tất Ca 3 & Ca 4: Chuyển cd00 (Hoàn tất N5 12–15) sang cuối mục Ôn tập N5 (Bài 1–15), đưa Học theo bài và Lộ trình Trang chủ về đúng Bài 1 → Bài 9. Đạt 20/20 test files (128/128 tests), lint, tsc, build và đã push origin/main."
 }

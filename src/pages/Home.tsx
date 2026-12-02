@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Repeat, Target } from 'lucide-react'
-import { sortMainUnits, useIndex, unitLabel } from '../lib/data'
+import { getMainCurriculumUnits, useIndex, unitLabel } from '../lib/data'
 import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
 import { streakOf, today, useProgress } from '../store/progress'
 import { useSettings } from '../store/settings'
@@ -38,7 +38,7 @@ export function Home() {
   const goal = useSettings((s) => s.dailyGoal)
   if (!index) return <Loading />
 
-  const mainUnits = sortMainUnits(index.units.filter((u) => u.vol === 4))
+  const mainUnits = getMainCurriculumUnits(index.units)
   const mainTouched = mainUnits.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
   const defaultUnit = mainUnits[0] ?? index.units[0]!
   const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? defaultUnit
@@ -133,10 +133,10 @@ export function Home() {
                 <Repeat size={14} /> Ôn tập nền tảng
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Ôn tập Bài 1 – Bài 11
+                Ôn tập N5: Bài 1 – 15
               </h3>
               <p className="text-sm text-sub">
-                Học lại từng bài với đầy đủ Từ vựng, Kanji, Ngữ pháp, Đọc, Nghe, Hội thoại và Kiểm tra.
+                Ôn dứt điểm Bài 1–11 & Bài đệm 12–15 đầy đủ Từ vựng, Kanji, Ngữ pháp, Đọc, Nghe, Hội thoại và Kiểm tra.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-accent">
@@ -250,10 +250,8 @@ export function Home() {
                 )}
                 title={`${unitLabel(u)} · ${u.subtitle}`}
               >
-                <span className="text-[11px] font-semibold opacity-85 uppercase tracking-wide">
-                  {u.num === 0 ? 'N5+' : 'Bài'}
-                </span>
-                <span className="text-lg font-extrabold leading-none mt-0.5">{u.num === 0 ? '12–15' : u.num}</span>
+                <span className="text-[11px] font-semibold opacity-85 uppercase tracking-wide">Bài</span>
+                <span className="text-lg font-extrabold leading-none mt-0.5">{u.num}</span>
               </Link>
             )
           })}

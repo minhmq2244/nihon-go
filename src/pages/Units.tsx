@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ClipboardCheck, Repeat } from 'lucide-react'
-import { VOL_NAMES, sortMainUnits, useIndex } from '../lib/data'
+import { VOL_NAMES, getMainCurriculumUnits, useIndex } from '../lib/data'
 import { useProgress } from '../store/progress'
 import { Html } from '../components/Jp'
 import { UnitCard } from '../components/UnitCard'
@@ -14,7 +14,7 @@ export function Units() {
   if (!index) return <Loading />
 
   const exam = index.exams.find((e) => e.vol === 4)
-  const mainUnits = sortMainUnits(index.units.filter((u) => u.vol === 4))
+  const mainUnits = getMainCurriculumUnits(index.units)
 
   return (
     <div className="space-y-8">
@@ -22,12 +22,12 @@ export function Units() {
         <div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Học theo bài</h1>
           <p className="mt-2 text-base sm:text-lg text-sub font-medium">
-            Giáo trình sau Bài 11 theo các tình huống đời sống tại Nhật. Mỗi bài gồm đầy đủ lý thuyết, từ vựng, Kanji, ngữ pháp, viết, đọc, nghe, hội thoại và kiểm tra.
+            Giáo trình N4 theo các tình huống đời sống tại Nhật (Bài 1–9). Mỗi bài gồm đầy đủ lý thuyết, từ vựng, Kanji, ngữ pháp, viết, đọc, nghe, hội thoại và kiểm tra.
           </p>
         </div>
         <Link to="/review">
           <Button size="sm" variant="default">
-            <Repeat size={15} /> Cần ôn lại Bài 1–11?
+            <Repeat size={15} /> Ôn tập N5 (Bài 1–15)
           </Button>
         </Link>
       </div>

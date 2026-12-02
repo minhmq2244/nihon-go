@@ -49,6 +49,8 @@ export function Review() {
     setSearchParams(next === 'weak' ? { tab: 'weak' } : {}, { replace: true })
   }
 
+  const bridgeUnit = index.units.find((u) => u.id === 'cd00')
+
   return (
     <div className="space-y-8">
       <div>
@@ -56,14 +58,14 @@ export function Review() {
           <Repeat size={30} className="text-accent" /> Ôn tập
         </h1>
         <p className="mt-2 text-base sm:text-lg text-sub font-medium">
-          Ôn lại toàn bộ Bài 1 – Bài 11 theo đúng dạng bài học đầy đủ chức năng (Từ vựng, Kanji, Ngữ pháp, Đọc, Nghe, Hội thoại, Kiểm tra) hoặc luyện lại các câu từng làm sai.
+          Ôn dứt điểm toàn bộ nền tảng N5 (Bài 1–11 và Bài chuyển tiếp 12–15) theo dạng bài học đầy đủ chức năng trước khi bước sang Bài 1–9 N4, hoặc luyện lại các câu từng làm sai.
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <Chip active={tab === 'lessons'} onClick={() => setTab('lessons')}>
           <span className="inline-flex items-center gap-1.5">
-            <BookOpen size={15} /> Ôn tập Bài 1–11
+            <BookOpen size={15} /> Ôn tập N5 (Bài 1–15)
           </span>
         </Chip>
         <Chip active={tab === 'weak'} onClick={() => setTab('weak')}>
@@ -98,6 +100,20 @@ export function Review() {
               </section>
             )
           })}
+
+          {bridgeUnit && (
+            <section>
+              <div className="mb-4">
+                <h2 className="text-2xl font-bold text-ink">Bước đệm lên N4 · Hoàn tất N5 (Bài 12–15)</h2>
+                <p className="mt-1 text-sm text-sub">
+                  Chốt toàn bộ Thể thông thường (普通形), 〜と思う, 〜と言う, 〜なければならない trước khi bước vào Bài 1: Trường học.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <UnitCard u={bridgeUnit} current={bridgeUnit.id === lastId} />
+              </div>
+            </section>
+          )}
         </div>
       ) : !byUnit.length ? (
         <Empty title="Chưa có câu sai nào cần ôn 🎉">
