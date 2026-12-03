@@ -19,6 +19,7 @@ import { japaneseVoices, onVoicesChanged, unlockSpeechOnFirstTap } from './lib/s
 // pdf.js is large: load the PDF pages only when they are opened
 const DocsList = lazy(() => import('./pages/Docs').then((m) => ({ default: m.DocsList })))
 const DocReader = lazy(() => import('./pages/Docs').then((m) => ({ default: m.DocReader })))
+const WorkbookPage = lazy(() => import('./pages/WorkbookPage').then((m) => ({ default: m.WorkbookPage })))
 
 function useAppearance() {
   const { theme, fontSize, furigana } = useSettings()
@@ -68,6 +69,14 @@ export default function App() {
           <Route path="kaiwa/:id" element={<KaiwaTopicPage />} />
           <Route path="kaiwa/:id/:did" element={<KaiwaDialoguePage />} />
           <Route path="exams" element={<ExamList />} />
+          <Route
+            path="exams/workbook"
+            element={
+              <Suspense fallback={<Loading />}>
+                <WorkbookPage />
+              </Suspense>
+            }
+          />
           <Route path="exams/:id" element={<ExamPage />} />
           <Route path="review" element={<Review />} />
           <Route path="docs" element={<Suspense fallback={<Loading />}><DocsList /></Suspense>} />

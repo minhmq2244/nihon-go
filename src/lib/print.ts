@@ -12,7 +12,7 @@ export function printDocument(title: string, bodyHtml: string) {
   }
   w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>
-  body{font-family:'Noto Sans JP','Yu Gothic UI',Meiryo,'Hiragino Sans',sans-serif;color:#111;line-height:1.8;margin:24px 32px;font-size:14px}
+  body{font-family:'Be Vietnam Pro','Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,'Hiragino Sans',sans-serif;color:#111;line-height:1.8;margin:24px 32px;font-size:14px}
   h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:22px 0 6px;border-bottom:1px solid #ccc;padding-bottom:3px}
   .meta{color:#666;font-size:12px;margin-bottom:12px}
   .box{border:1px solid #ccc;border-radius:6px;padding:10px 12px;margin:6px 0;white-space:normal}

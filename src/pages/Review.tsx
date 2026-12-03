@@ -173,6 +173,21 @@ export function Review() {
           </Card>
         </div>
       )}
+
+      <Card className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-indigo-200/80 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/15">
+        <div>
+          <p className="text-sm font-semibold text-ink">Luyện thêm trên giấy &amp; nghe chép theo mã bài?</p>
+          <p className="text-xs text-ink-muted">
+            Tải bộ tài liệu in A4 564+ câu (N5 ôn nhanh + N4 thực chiến + đủ 16 Mondai JLPT) và tra đáp án, script trên web.
+          </p>
+        </div>
+        <Link
+          to="/exams/workbook"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shrink-0"
+        >
+          Mở Bộ Tài Liệu PDF 564+ Câu &amp; Nghe Mã Bài →
+        </Link>
+      </Card>
     </div>
   )
 }

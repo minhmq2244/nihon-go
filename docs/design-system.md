@@ -1,10 +1,12 @@
-# TÀI LIỆU DESIGN SYSTEM & KIẾN TRÚC — NÂNG CẤP TOÀN DIỆN (N5 → N4+)
-## Dự án: Nihon-App
+# TÀI LIỆU DESIGN SYSTEM & KIẾN TRÚC — NIHON-APP
+## Đợt hiện tại: Bộ Tài Liệu Bài Tập Lớn 500+ Câu (PDF) & Web Companion (`/exams/workbook`)
 
-- **Mã dự án:** NIHON-APP-2026-FULL-UPGRADE
+- **Mã dự án:** NIHON-APP-2026-WORKBOOK-500PLUS
 - **Giai đoạn:** Ca 2 (UI / UX & Kiến trúc Hệ thống)
 - **Ngày lập:** 03/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 2)
+
+> *(Các Mục 1–4 dưới đây thuộc bản nâng cấp N5→N4+ đã hoàn thành & push ở commit `4ec978e`. **Mục 5** là thiết kế chi tiết cho giai đoạn hiện tại.)*
 
 ---
 
@@ -76,3 +78,67 @@
   - Màn hình kết quả hiển thị điểm từng phần theo thang 60 (Tổng 180), đánh dấu **Đạt (合格)** nếu $\ge 90/180$ và không phần nào dưới `19/60`, kèm nút xem lại đáp án sai.
 - **SpeakingExam N4 (`src/lib/speakingExamData.ts` & `SpeakingExam.tsx`):**
   - Mở rộng `SpeakingExam` thêm trường `level?: 'N5' | 'N4'`, bổ sung 9 đề vấn đáp thực chiến tương ứng `cd01`–`cd09`, kèm bộ lọc `Tất cả / N5 / N4` ngay trên đầu danh sách đề trong `SpeakingExam`.
+
+---
+
+## 5. Design System & Kiến trúc — Bộ Tài Liệu 560+ Câu (PDF) & Web Companion
+
+### 5.1. Bảo toàn Điều hướng 5 Mục & Điểm truy cập
+- **Sidebar / Bottom Nav (`src/components/Layout.tsx`):** Giữ nguyên đúng 5 mục (`Trang chủ`, `Học theo bài`, `Ôn tập`, `Nghe thụ động`, `Kiểm tra`).
+- **Điểm truy cập Web Companion (`/exams/workbook`):**
+  - Đặt thẻ Banner nổi bật ngay đầu trang **`Kiểm tra` (`/exams`)** (*"Kho Bài Tập Lớn 560+ Câu · Tải PDF & Nghe Mã Bài · Đối Chiếu Đáp Án"*) kèm 2 nút CTA: `Mở Web Nghe & Đáp án` + `Tải PDF A4`.
+  - Gắn thêm thẻ gợi ý nhỏ ở cuối trang **`Ôn tập` (`/review`)** trỏ về `/exams/workbook` cho người muốn ôn tập tổng hợp trên giấy.
+
+### 5.2. Kiến trúc Module Dữ liệu (`src/lib/workbook/`)
+Tách module theo từng cấp độ để đảm bảo clean code, dễ mở rộng và tối ưu kiểm thử:
+- `src/lib/workbook/types.ts`: Khai báo `WorkbookSet`, `WorkbookTrack` (`code`, `title`, `kind`, `lines: { role: 'A' | 'B'; name: string; jp: string; vi: string }[]`), `WorkbookQuestion` (`num`, `section: 'practical' | 'jlpt'`, `mondai`, `prompt`, `passage?`, `situation?`, `blanks?`, `kanjiChars?`, `trackCode?`, `options?`, `answer`, `altAnswers?`, `explainVi`).
+- `src/lib/workbook/n5Sets.ts`: **3 Bộ đề Tổng ôn nhanh N5 (`WB-01..WB-03`, ~150 câu):**
+  - `WB-01`: N5 Bài 1–3 (`50 câu`)
+  - `WB-02`: N5 Bài 4–7 (`50 câu`)
+  - `WB-03`: N5 Bài 8–15 (`50 câu`)
+- `src/lib/workbook/n4Sets1.ts`, `n4Sets2.ts`, `n4Sets3.ts`: **9 Bộ đề Thực chiến Đời sống & N4 (`WB-CD01..WB-CD09`, mỗi bộ 46 câu = 414 câu · Tổng toàn bộ sách = 564 câu):**
+  - `n4Sets1.ts`: `WB-CD01` (Trường học & Kính ngữ), `WB-CD02` (Konbini & Mua sắm), `WB-CD03` (Tàu điện & Chỉ đường)
+  - `n4Sets2.ts`: `WB-CD04` (Nhà ở & Shiyakusho), `WB-CD05` (Bệnh viện & Hiệu thuốc), `WB-CD06` (Phỏng vấn & Làm thêm)
+  - `n4Sets3.ts`: `WB-CD07` (Bạn bè & Cảm xúc), `WB-CD08` (Du lịch & Tương lai), `WB-CD09` (Cho–nhận & Lễ nghi)
+- `src/lib/workbook/index.ts`: Tổng hợp `WORKBOOK_SETS`, hàm `findTrackByCode(code)` và `getWorkbookSummary()`.
+
+### 5.3. Thiết kế Cấu trúc 1 Bộ đề chuẩn (Đủ 16 Mondai JLPT + Thực chiến Nghe & Viết)
+Mỗi bộ đề N4 (`46 câu`, N5 `50 câu`) tổ chức nhất quán thành **2 Khu**:
+1. **KHU A · THỰC CHIẾN NGHE & VIẾT TAY (22 câu):**
+   - **A1 · Nghe điền từ vào hội thoại (`Cloze`, 5 câu):** `🔊 Mã WB-xxx-L01`. Đoạn hội thoại có 5 ô đánh số `[ 1 ] .. [ 5 ]` để viết từ/trợ từ nghe được.
+   - **A2 · Nghe chép chính tả (`Dictation`, 5 câu):** `🔊 Mã WB-xxx-L02`. Chừa dòng kẻ viết tay cho từng câu.
+   - **A3 · Chia thể Động từ / Kính ngữ (4 câu):** Bảng trống điền nhanh thể N5/N4 hoặc 尊敬語 / 謙譲語.
+   - **A4 · Dịch câu giao tiếp Việt → Nhật (4 câu):** Nêu tình huống đời sống + 2 dòng kẻ viết chữ Nhật.
+   - **A5 · Luyện viết Kanji trọng tâm (4 câu):** Lưới ô vuông chuẩn `11mm × 11mm` kèm đường chéo/chữ thập mờ ở tâm + ghi chú âm Hán-Việt & cách đọc.
+2. **KHU B · ĐỀ THI CHUẨN JLPT ĐỦ 16 MONDAI (24 câu):**
+   - **文字・語彙 (Từ vựng – Chữ Hán · 5 câu đủ 5 Mondai):** `問題1 漢字読み`, `問題2 表記`, `問題3 文脈規定`, `問題4 言い換え類義`, `問題5 用法`.
+   - **文法・読解 (Ngữ pháp – Đọc hiểu · 9 câu đủ 6 Mondai):** `問題1 文の文法1` (2 câu), `問題2 文の文法2 (★)` (2 câu), `問題3 文章の文法` (2 ô trong 1 đoạn văn), `問題4 内容理解（短文）` (1 câu), `問題5 内容理解（中文）` (1 câu), `問題6 情報検索` (1 câu đọc bảng/tờ rơi).
+   - **聴解 (Nghe hiểu chuẩn JLPT · 10 câu đủ 5 Mondai):**
+     - `問題1 課題理解` (2 câu · `🔊 WB-xxx-L03`): Câu hỏi + 4 lựa chọn A/B/C/D.
+     - `問題2 ポイント理解` (2 câu · `🔊 WB-xxx-L04`): Câu hỏi + 4 lựa chọn A/B/C/D.
+     - `問題3 概要理解` (2 câu · `🔊 WB-xxx-L05`): Khung ghi chú tóm tắt ý + 4 ô `1 / 2 / 3 / 4` (không in câu hỏi trước trên PDF đúng chuẩn thi thật).
+     - `問題4 発話表現` (2 câu · `🔊 WB-xxx-L06`): Khung tình huống có chỉ định người nói **`➔ Bạn`** + 3 ô `1 / 2 / 3`.
+     - `問題5 即時応答` (2 câu · `🔊 WB-xxx-L07`): Ô đánh dấu trống `1 / 2 / 3` (nghe trực tiếp câu hỏi & 3 đáp án trên băng).
+
+### 5.4. Hệ thống Xuất Bản PDF In Ấn (`scripts/build-workbook-pdf.ts`)
+- **Công cụ xuất bản:** Render HTML + CSS `@media print` qua **Microsoft Edge / Google Chrome Headless** (`--headless --print-to-pdf` đã xác minh sẵn có trên hệ thống), tạo tệp tĩnh tại `public/downloads/nihon-app-workbook-500.pdf` (không cần cài thêm gói nặng vào `node_modules`).
+- **Thông số trang PDF chuẩn A4:**
+  - `@page { size: A4; margin: 16mm 15mm; }`, đánh số trang `Page X / Y` ở footer và tên Bộ đề ở header.
+  - Font: `'Yu Gothic UI', 'Meiryo', 'Segoe UI', sans-serif` đảm bảo Kanji, Hiragana, dấu gạch chân `<u>` và tiếng Việt có dấu hiển thị sắc nét 100%.
+  - Thành phần in đặc thù: `.audio-badge` (`🔊 WB-CD01-L01`), `.write-line` (`border-bottom: 1px dashed #94a3b8; height: 8.5mm`), `.kanji-box` (`11mm × 11mm` nét chữ thập mờ `#cbd5e1`), `.star-slot` (`＿＿ ＿＿ ★ ＿＿`), `.jlpt-passage` (khung viền mảnh đánh số đoạn).
+  - **Không in đáp án hay script trong file PDF** để bảo đảm tính thực chiến khi làm bài trên giấy.
+
+### 5.5. Giao diện Web Companion (`src/pages/WorkbookPage.tsx` · `/exams/workbook`)
+- **Header Trang:**
+  - Nút `← Về Kiểm tra`, tiêu đề `Kho Bài Tập Lớn 564 Câu (PDF & Audio Mã Bài)`.
+  - Nút **`Tải Tài Liệu PDF (A4 · 564 câu)`** (`<a href=... download>`) + ô **Tìm nhanh Mã bài Nghe** (VD: gõ `CD02-L03` nhảy thẳng tới track cần nghe).
+- **Thanh Chọn Bộ Đề (12 Pill/Card gọn):** Nhóm 1 (`Ôn nhanh N5: WB-01..03`) và Nhóm 2 (`N4 Thực chiến: WB-CD01..09`).
+- **2 Tab Chức năng Chính bên trong mỗi Bộ Đề:**
+  1. **Tab `🎧 Nghe theo Mã bài` (`Audio Code Player`):**
+     - Liệt kê các Track `L01..L07` kèm nhãn dạng bài (*Cloze, Dictation, JLPT Mondai 1..5*), số câu tương ứng trên PDF.
+     - Bộ điều khiển tốc độ (`0.75x`, `0.9x`, `1.0x`, `1.15x`), nút **Lặp (`🔁 Tắt / 1 câu / Cả bài`)**, chỉ báo tiến độ lượt nói hiện tại, dùng chung engine `playLines` & `computeTurnGapMs` của `src/lib/speech.ts`.
+     - **Mặc định ẨN Script** để người học làm trên giấy; có nút nhỏ *"Hiện tạm Script"* nếu bí.
+  2. **Tab `📋 Đối chiếu Đáp án, Giải thích & Script`:**
+     - Bộ lọc theo phần (`Tất cả | Khu A: Nghe & Viết | Khu B: Chuẩn JLPT`) + công tắc **`Hiện tất cả / Ẩn tất cả`**.
+     - Mỗi câu giữ nguyên **số thứ tự & mã câu trên PDF** để tra cứu 1-1:
+       - Thẻ câu hiển thị câu hỏi tóm tắt, đáp án chuẩn tô màu `--c-ok`, nút nghe phát âm `<Jp speakable />` ngay trên đáp án phần Viết, **Script Nhật–Việt** (tự động ăn theo công tắc `ふりがな ON/OFF` trên Header + click từng dòng nghe lại) và **Giải thích chi tiết Tiếng Việt**.

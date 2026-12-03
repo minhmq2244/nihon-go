@@ -1,5 +1,5 @@
 # KẾ HOẠCH TRIỂN KHAI THEO ĐỢT (PHASED IMPLEMENTATION PLAN)
-## Dự án: Nihon-App — Nâng cấp Hoàn thiện Toàn diện (N5 → N4+)
+## Dự án: Nihon-App — Bộ Tài Liệu Bài Tập Lớn 500+ Câu (PDF) & Web Nghe Mã Bài · Đối Chiếu Đáp Án
 
 - **Giai đoạn:** Ca 1 (BA / PM)
 - **Ngày lập:** 03/12/2026
@@ -7,37 +7,31 @@
 
 ---
 
-## Lộ trình Thực hiện 3 Đợt (Tuân thủ 4 Ca phòng ban, giữ nguyên Sidebar 5 mục)
+## Lộ trình Thực hiện 3 Đợt (Chờ Duyệt xong mới sang Ca 2 UI/UX & Ca 3 Dev)
 
-### Đợt 1 — Công cụ Học thông minh, Vá lỗi & Động từ/Kính ngữ N4
-1. **Sửa bug & Shortcut:**
-   - Cập nhật `PRESETS` trong `src/pages/KanjiReviewPage.tsx`: bỏ `cd00`, thêm `b12..b15`.
-   - Mở nút `"Nghe thụ động bài này"` trong `src/pages/UnitPage.tsx` cho toàn bộ `b08..b11` và `cd01..cd09`.
-2. **Global Search (`Ctrl+K`):**
-   - Tạo index tìm kiếm nhẹ trên `public/data/index.json` + lazy load dữ liệu từ vựng/Kanji/ngữ pháp, gắn nút Search gọn trên Header (cạnh Streak/Furigana, không thêm vào Sidebar).
-3. **Spaced Repetition (SRS):**
-   - Bổ sung `src/lib/srs.ts` tính khoảng cách ôn tập (`1d → 3d → 7d → 14d → 30d`) dựa trên `ok/bad/last` trong `src/store/progress.ts`.
-   - Hiển thị huy hiệu & tab *"Đến hạn ôn (SRS)"* trong `Home.tsx` và `Review.tsx`.
-4. **Shadowing Loop & Verb/Keigo N4 Matrix:**
-   - Thêm tùy chọn `loopMode: 'off' | 'line' | 'all'` vào `AudioPlayer.tsx`, `DialoguePractice.tsx`, `ListeningTab.tsx`.
-   - Mở rộng `src/lib/verbConjugation.ts` thêm 7 thể N4 + cập nhật `src/features/VerbTab.tsx` với bộ lọc thể N4 và tab/drawer tra cứu Kính ngữ.
+### Đợt 1 — Kiến trúc Kho Dữ liệu 550+ Câu & Bộ Sinh Bài Tập Chuẩn
+1. **Thiết kế Schema & Nguồn dữ liệu (`src/lib/workbookData.ts` hoặc chia module gọn `src/lib/workbook/`):**
+   - Định nghĩa chuẩn `WorkbookSet` (`WB-01..WB-03`, `WB-CD01..WB-CD09`), `WorkbookListeningTrack` (`code: 'WB-CD01-L01'`, `lines`, `speedHint`), `WorkbookQuestion` bao trùm cả **Khu Thực chiến Nghe–Viết** (`listen-cloze`, `listen-dictation`, `write-conjugate`, `write-translate`, `write-kanji`) lẫn **100% Mondai chuẩn JLPT N5/N4** (`jlpt-kanji-read`, `jlpt-kanji-write`, `jlpt-vocab-context`, `jlpt-synonym`, `jlpt-usage`, `jlpt-grammar-sent`, `jlpt-grammar-star`, `jlpt-grammar-passage`, `jlpt-read-short`, `jlpt-read-mid`, `jlpt-read-info`, `jlpt-listen-task`, `jlpt-listen-point`, `jlpt-listen-summary`, `jlpt-listen-utterance`, `jlpt-listen-response`).
+   - Bảo đảm mỗi câu đều có: `answer`, `altAnswers?`, `explainVi`, và với bài nghe có `scriptJp + scriptVi`.
+2. **Biên soạn đầy đủ 12 Bộ đề (~560+ câu):**
+   - **Phần N5 Ôn nhanh (3 bộ đề · ~150 câu):** Tổng ôn rà lỗ hổng Bài 1–3 (`WB-01`), Bài 4–7 (`WB-02`), Bài 8–15 (`WB-03`), mỗi bộ ~50 câu đủ cả Khu Thực chiến Nghe–Viết và các Mondai JLPT N5.
+   - **Phần N4 Thực chiến (`cd01–cd09` · 9 bộ đề · ~414 câu):** Mỗi chủ đề **46 câu** gồm **Khu A Thực chiến Nghe & Viết tay** (Nghe điền từ, Chép chính tả, Chia thể/Kính ngữ, Dịch Việt–Nhật, Lưới Kanji) + **Khu B Chuẩn JLPT N4** (phủ đủ Mondai từ vựng `用法`, ngữ pháp `★` & `文章の文法`, đọc hiểu + tìm thông tin `情報検索`, nghe đủ 5 Mondai kể cả `発話表現` & `即時応答`).
 
-### Đợt 2 — Đồng bộ Chiều sâu Nội dung (`cd01–cd09` & `b12–b15`)
-1. **Khắc phục cảnh báo phủ từ:** Cập nhật bài Đọc & Nghe trong `content/generated/cd01.md` và `cd02.md` để `npm run content` về **0 cảnh báo (`gaps = 0`)**.
-2. **Nâng cấp `cd03`–`cd09` (chia 2 tiểu đợt: `cd03–cd06` rồi `cd07–cd09`):**
-   - Mỗi bài bổ sung 2 hội thoại dài ~30 lượt (`D01`, `D02`) + 3–4 bài nghe dài 12–16 câu vào `content/generated/cd0X.md`, đồng bộ 100% từ vựng vào `content/source/tap4.md`.
-   - Bổ sung bài nghe thụ động mới vào `src/lib/passiveListeningData.ts` nếu cần đồng bộ track.
-3. **Mở tab Phản xạ (`noi`) & `VocabStory` & Làm dày `b12–b15`:**
-   - Bổ sung `### REFLEX` và `### TALKS` trong `content/generated/speaking/cd01..cd09.md` & `cd00.md` (phân phối sang `b12..b15` qua `splitN5Bridge.ts`).
-   - Mở rộng `content/generated/cd00.md` + `splitN5Bridge.ts` để `b12–b15` giàu bài đọc, nghe và bài tập hơn.
-   - Thêm truyện ghép từ vựng cho `cd01–cd09` trong `src/lib/vocabStoryData.ts`.
+### Đợt 2 — Hệ thống Sinh PDF A4 Sắc Nét (`public/downloads/nihon-app-workbook-500.pdf`)
+1. **Script xuất PDF tự động (`scripts/build-workbook-pdf.ts`):**
+   - Kiểm tra công cụ render HTML → PDF trên máy (Edge/Chrome headless hoặc Playwright đã cài) với font tiếng Nhật sắc nét (`Yu Gothic` / `Meiryo` / `Noto Sans JP`), kích thước chuẩn A4 (`@page { size: A4; margin: 16mm }`), ngắt trang sạch (`break-inside: avoid`).
+   - Layout PDF gồm: Trang bìa + Lộ trình sử dụng (kết hợp Web mã bài nghe) + Mục lục 12 Bộ đề + Nội dung từng Bộ đề với **Huy hiệu Mã bài nghe (`🔊 WB-xxx`)**, **dòng kẻ viết tay**, **ô vuông luyện viết Kanji**.
+   - Xuất trực tiếp ra `public/downloads/nihon-app-workbook-500.pdf` để vừa có sẵn file mở ngay trên máy, vừa tải được trên Web.
 
-### Đợt 3 — Thi thử Chuẩn JLPT N4 & SpeakingExam N4
-1. **2 Đề thi thử Mock JLPT N4 (`jlpt-n4-01`, `jlpt-n4-02`):**
-   - Mở rộng `scripts/content/source.ts` / dữ liệu `exam` hỗ trợ cấu trúc bài thi 3 phần có `timeLimitMinutes` độc lập + phần Nghe hiểu Mondai 1–4 phát bằng `speech.ts`.
-   - Cập nhật `src/pages/Exams.tsx` (không đụng Sidebar) hiển thị thêm khu vực *Thi thử chuẩn JLPT N4* với đồng hồ đếm ngược từng phần & bảng đánh giá đỗ/trượt chi tiết theo quy chuẩn JLPT (điểm tổng ≥ 90/180, mỗi phần ≥ 19/60).
-2. **Bộ đề SpeakingExam N4:**
-   - Bổ sung thêm các đề thi vấn đáp N4 vào `src/lib/speakingExamData.ts` (bộ lọc N5 / N4 ngay trong trang `SpeakingExam`).
+### Đợt 3 — Web Companion: Phát Nghe Theo Mã Bài & Đối Chiếu Đáp Án (`/exams/workbook`)
+1. **Tích hợp điều hướng (giữ nguyên 5 mục Sidebar):**
+   - Gắn banner nổi bật *"Kho Bài Tập Lớn 500+ Câu (PDF + Audio Mã Bài & Đáp Án)"* vào trang `/exams` (`src/pages/Exams.tsx`) và đường dẫn phụ từ `/review`.
+   - Thêm route `/exams/workbook` trong `src/App.tsx`.
+2. **Giao diện Trang Web Companion (`src/pages/WorkbookPage.tsx`):**
+   - **Khu vực Tải PDF & Bộ chọn 12 Bộ đề** (`Phần 1: Ôn nhanh N5` | `Phần 2: N4 Đời sống & Thực chiến`).
+   - **Tab 1 · Bấm Nghe Theo Mã Bài:** Ô tìm nhanh theo mã (VD: `WB-CD02-L01`) + danh sách các track nghe của bộ đề đang chọn, dùng `playLines` (giọng A/B), thanh chỉnh tốc độ (`0.75x / 0.9x / 1.0x / 1.15x`), lặp lại câu/bài (`Loop`), mặc định **ẩn Script** khi đang làm trên giấy, có nút nhỏ *"Mở nhanh Script nếu cần"*.
+   - **Tab 2 · Đáp án, Giải thích & Script:** Hiển thị trực quan theo từng câu trong Bộ đề, nút *"Hiện/Ẩn tất cả đáp án"* hoặc mở lẻ từng phần (`Nghe`, `Viết`, `Trắc nghiệm`), hiển thị Script Nhật (tương thích nút Furigana ON/OFF & bấm đọc lại từng dòng) + bản dịch Tiếng Việt + giải thích lỗi hay sai.
 
-### Đảm bảo Chất lượng (Ca 4: QA / QC sau mỗi Đợt)
-- Bổ sung unit test cho `srs.ts`, `verbConjugation.ts` (các thể N4), Global Search, Loop logic, độ phủ 24 units (`gaps = 0`), và kiểm tra toàn diện `npm run content`, `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.
+### Ca 4 — Kiểm thử & Nghiệm thu Toàn diện
+- Viết `src/lib/workbookData.test.ts` kiểm chứng: tổng số câu ≥ 540, mọi Bộ đề đều có đủ 3 nhóm Nghe/Viết/Trắc nghiệm, không trùng ID/mã bài nghe, mọi bài nghe đều có `scriptJp`, `scriptVi` và `lines.length > 0`.
+- Kiểm tra file PDF sinh ra (`file size`, số trang, hiển thị chữ Nhật) + chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.

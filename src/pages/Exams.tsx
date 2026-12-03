@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Award, CheckCircle2, Clock, Headphones, Play, Square, XCircle } from 'lucide-react'
+import { Award, BookOpenCheck, CheckCircle2, Clock, Download, Headphones, Play, Square, XCircle } from 'lucide-react'
 import { VOL_NAMES, useExam, useIndex } from '../lib/data'
 import { JLPT_N4_MOCKS, scoreJlptMock, type JlptMockExam, type JlptSectionKey } from '../lib/jlptMockData'
 import { computeTurnGapMs, playLines, stopSpeaking, ttsSupported } from '../lib/speech'
@@ -52,6 +52,43 @@ export function ExamList() {
             Mỗi Tập có một đề tổng hợp. Kiểm tra cuối từng bài nằm trong tab “Kiểm tra cuối bài” của bài đó.
           </p>
         </div>
+
+        <Card className="p-5 sm:p-6 bg-indigo-50/60 dark:bg-indigo-950/20 border-indigo-200 dark:border-indigo-900">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">
+                  <BookOpenCheck className="w-3.5 h-3.5" />
+                  Tài liệu in A4 &amp; Nghe mã bài
+                </span>
+                <span className="text-xs font-medium text-ink-muted">12 bộ đề · 564 câu · 84 track nghe</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-ink">
+                Bộ Tài Liệu Ôn Luyện Lớn (564 Câu) — PDF A4 + Đáp Án &amp; Script Trực Quan
+              </h2>
+              <p className="text-sm text-ink-muted max-w-2xl">
+                Tập trung Nghe chép chính tả, Điền hội thoại thực chiến, Chia thể/Kanji và đầy đủ 16 Mondai chuẩn JLPT N5–N4. In PDF để tự làm trên giấy, sau đó bấm nghe theo mã bài và đối chiếu đáp án trên web.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={`${import.meta.env.BASE_URL}downloads/nihon-app-workbook-500.pdf`}
+                download="nihon-app-workbook-500.pdf"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-edge bg-surface text-ink hover:bg-surface-muted transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Tải PDF A4 (564 câu)
+              </a>
+              <Link
+                to="/exams/workbook"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
+              >
+                <Headphones className="w-4 h-4" />
+                Mở Web Nghe &amp; Đáp án
+              </Link>
+            </div>
+          </div>
+        </Card>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {index.exams.map((e) => {
             const h = tests[e.id] ?? []
