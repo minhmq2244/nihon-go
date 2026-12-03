@@ -1110,7 +1110,7 @@ export const CURATED_VOCAB_STORIES: Record<string, VocabStory> = {
         ]
       },
       {
-        "jp": "「どうして 日本（にほん）へ 来（き）ましたか」「アニメが 大好（だいす）きですから！」と 楽（たの）しく 話（はな）しました。",
+        "jp": "「どうして 日本（にほん）へ 来（き）ましたか？」「アニメが 大好（だいす）きですから！」と 楽（たの）しく 話（はな）しました。",
         "vn": "「Tại sao bạn lại sang Nhật Bản vậy?」「Vì mình cực kỳ yêu thích anime đấy!」, chúng tôi trò chuyện vui vẻ.",
         "vocabIds": [
           "b05-v52",

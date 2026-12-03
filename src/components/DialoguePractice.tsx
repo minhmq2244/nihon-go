@@ -1,7 +1,7 @@
 // The 4-step kaiwa model: listen → shadow → guided roleplay → blind roleplay.
 import { useEffect, useMemo, useState } from 'react'
 import type { Dialogue, Line, VocabItem } from '../types'
-import { compareSpeech, listen, playUrl, record, speak, stopSpeaking, sttSupported, type SpeechMatch } from '../lib/speech'
+import { compareSpeech, computeTurnGapMs, listen, playUrl, record, speak, stopSpeaking, sttSupported, type SpeechMatch } from '../lib/speech'
 import { isCorrect } from '../lib/normalize'
 import { findVocabInLine, indexUnitVocab, type LookupEntry } from '../lib/vocabLookup'
 import { useProgress } from '../store/progress'
@@ -111,7 +111,10 @@ function Step1({ d, me, onDone, vocabEntries }: { d: Dialogue; me: string; onDon
   const [vn, setVn] = useState(true)
   const p = usePlaylist(
     d.lines.map((l) => ({ text: clean(l.jp), role: roleOf(l.speaker) })),
-    { gapMs: 350, onEnd: onDone },
+    {
+      gapMs: (prev, next) => computeTurnGapMs(prev.text, next.text, prev.role === next.role),
+      onEnd: onDone,
+    },
   )
   return (
     <div className="space-y-3">
@@ -223,7 +226,8 @@ function Roleplay({ d, me, blind, onDone }: { d: Dialogue; me: string; blind: bo
     setTyped('')
     if (!mine) {
       let alive = true
-      void speak(clean(l.jp), { role: roleOf(l.speaker) }).then(() => alive && setTimeout(() => alive && setI((x) => x + 1), 400))
+      const gap = computeTurnGapMs(l.jp, d.lines[i + 1]?.jp, d.lines[i + 1]?.speaker === l.speaker)
+      void speak(clean(l.jp), { role: roleOf(l.speaker) }).then(() => alive && setTimeout(() => alive && setI((x) => x + 1), gap))
       return () => {
         alive = false
       }

@@ -1,20 +1,33 @@
 # TÀI LIỆU ĐẶC TẢ NGHIỆP VỤ (PROJECT BRIEF)
-## Dự án: Nihon-App — Mở rộng Hội thoại Thực tế Lên ~30 Lượt Đối Qua Đối Lại (`cd01`, `cd02`)
+## Dự án: Nihon-App — Nâng cấp Hệ thống Giọng đọc & Nhịp Ngắt Nghỉ Tiếng Nhật Tự nhiên
 
-- **Mã dự án:** NIHON-APP-2026-V7
+- **Mã dự án:** NIHON-APP-2026-TTS-PROSODY
 - **Giai đoạn:** Ca 1 (BA / PM)
-- **Ngày lập:** 02/12/2026
+- **Ngày lập:** 03/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
 
 ---
 
-## 1. Mục tiêu Điều chỉnh Thời lượng
-Theo yêu cầu của User ("tầm 30 lượt đối qua đối lại"), nâng cấp độ sâu và thời lượng nghe–phản xạ cho Đợt 1 (**Bài 1: Trường học `cd01`** và **Bài 2: Konbini & Mua sắm `cd02`**):
-1. **Hội thoại `D01` và `D02` (`cd01`, `cd02`):** Mỗi bài đạt **28–32 lượt đối qua đối lại (~30 lượt thoại)**, tương đương **2–3 phút nghe liên tục**, mô phỏng đầy đủ diễn biến tự nhiên một cuộc trò chuyện/tình huống hoàn chỉnh ngoài đời tại Nhật (mở đầu → thăm hỏi/bắt chuyện → tình huống chính → phát sinh/hỏi thêm chi tiết → hẹn lịch/thanh toán/kết thúc).
-2. **Bài nghe giảng & tình huống (`cd01-l16..l19`, `cd02-l15..l17`):** Mở rộng lên **12–16 câu/bài**, tái hiện trọn vẹn một đoạn thầy cô giảng/dặn dò trên lớp hoặc tình huống mua sắm hoàn chỉnh.
-3. **Sắc thái & Từ vựng 100%:** Đan xen dày dặn khẩu ngữ đời sống (`そっか`, `そうなんだ`, `まじで`, `〜じゃん`, `〜ちゃう`, `〜とく`, `なるほど`, `やっぱり`) cùng dạng lịch sự/kính ngữ tương ứng (`@@`), và **100% từ mới xuất hiện trong 30 lượt thoại phải có trong Từ vựng của bài đó** (`tap4.md`).
+## 1. Bối cảnh & Đánh giá Hiện trạng (Audit Findings)
+Qua kiểm tra toàn bộ luồng TTS ([src/lib/speech.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/speech.ts), [src/lib/furigana.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/furigana.ts), [src/lib/passiveEngine.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/passiveEngine.ts), `DialoguePractice.tsx`, `SpeedSpeaking.tsx`, `SpeakingExam.tsx`) và 100% kho dữ liệu tiếng Nhật trên nhánh `main`:
+1. **Lỗi nuốt chữ số đếm (`6時（じ）` $\rightarrow$ `じ`, `30分（ぷん）` $\rightarrow$ `ぷん`, `1匹（ぴき）` $\rightarrow$ `ぴき`):** Do `KANJI` regex gộp cả `0-9` vào cùng khối Kanji, `toReading()` thay cả số + lượng từ bằng mỗi phần đọc của lượng từ. Gây sai lệch nghiêm trọng ở 65 chỗ (`speakingExamData.ts`), 31 chỗ (`unit/*.json`), 27 chỗ (`passiveListeningData.ts`), 23 chỗ (`vocabStoryData.ts`).
+2. **Lỗi số tiền có dấu phẩy (`5,240円（ごせんにひゃくよんじゅうえん）` $\rightarrow$ `5,ごせんにひゃくよんじゅうえん`):** 32 chỗ trong `passiveListeningData.ts` bị đọc thừa chữ số đầu trước dãy đọc đầy đủ.
+3. **Suy giảm Pitch Accent (Cao độ/Trọng âm Nhật):** Việc chuyển 100% Kanji thành chuỗi pure Hiragana dài khiến bộ đọc TTS mất ngữ cảnh phân biệt từ đồng âm (`橋/箸`, `雨/飴`) và gãy ranh giới cụm từ, giọng đọc bị phẳng/đều.
+4. **Khoảng trắng tách từ (`wakachigaki`) làm giật cục (`92%` dữ liệu `passiveListeningData`, `99%` `vocabStoryData`, `88%` `unit/*.json`, `64%` `speedSpeakingData`):** `speechText()` giữ nguyên khoảng trắng ASCII `' '`, khiến TTS ngắt vụn từng chữ/trợ từ thay vì đọc trôi chảy theo vế câu tự nhiên.
+5. **Nhịp thở trong đoạn văn & đối thoại chưa tự nhiên:**
+   - Đoạn văn dài (`SpeedSpeaking`, `SpeakingExam`) gộp 15–30 câu vào 1 lần gọi `speak()`, thiếu nhịp thở giữa câu (`。！？……`) và dễ bị trình duyệt cắt giữa chừng.
+   - `DialoguePractice` dùng `gapMs` cố định `350ms–400ms` cho mọi lượt thoại; `SpeakingExam` hardcode `rate: 0.9` đè lên thiết lập người dùng.
+   - Tồn tại một số lỗi text/ngoặc chưa chuẩn trong dữ liệu nguồn (`【山田先生）】`, `くに（国）`, `25%（にじゅうごパーセント）`, `Tシャツ（ティーシャツ）`, câu dài 30+ chữ thiếu dấu phẩy `、`).
 
-## 2. Tiêu chuẩn Nghiệm thu
-- **AC-01:** `cd01-d01`, `cd01-d02`, `cd02-d01`, `cd02-d02` mỗi bài đạt **≥ 28 lượt thoại** (khoảng 30 lượt đối qua đối lại).
-- **AC-02:** `cd01-l16..l19` và `cd02-l15..l17` mỗi bài đạt **≥ 12 câu**.
-- **AC-03:** Toàn bộ từ mới trong các hội thoại & bài nghe mở rộng đều khớp với Từ vựng của bài; `content`, `lint`, `tsc`, `vitest`, `build` pass 100%.
+## 2. Yêu cầu Chốt sau `/grill-me`
+1. **Kiến trúc:** Tối ưu trực tiếp Web Speech API trên trình duyệt (100% realtime, không tốn chi phí server/MP3).
+2. **Chiến lược chữ (Hybrid Kanji + Kana):** Giữ Kanji (`toBase`) làm nền để TTS phát âm chuẩn trọng âm (Pitch Accent), chỉ ưu tiên đọc theo kana ở những từ dễ đọc sai / đa âm đọc (`何`, `今日`, `明日`, `1日`, `20才（はたち）`, tên riêng/katakana chú thích), đồng thời sửa triệt để lỗi rơi số đếm & dấu phẩy hàng nghìn.
+3. **Nhịp ngắt nghỉ TRONG câu & đoạn dài:** Xóa khoảng trắng tách từ (` `) khi đưa vào TTS, dọn ký tự thừa (`……`, ngoặc chú thích), tự động tách đoạn nhiều câu / vế theo dấu câu (`。！？……`) và chèn nhịp thở tự nhiên (`~180–450ms`).
+4. **Nhịp đối đáp GIỮA các lượt thoại (Dynamic Turn Pause):** Tự động điều chỉnh khoảng nghỉ theo ngữ cảnh (aizuchi/thán từ ngắn `~180ms`, đổi vai bình thường `~320ms`, ngập ngừng `……` `~550ms`), và bỏ hardcode `rate: 0.9` ở `SpeakingExam`.
+5. **Xử lý cả hai tầng:** Nâng cấp runtime (`furigana.ts`, `speech.ts`, `AudioPlayer.tsx`, `DialoguePractice.tsx`, `passiveEngine.ts`, `SpeakingExam.tsx`) VÀ sửa các lỗi text nguồn + bổ sung dấu phẩy `、` cho câu dài.
+
+## 3. Tiêu chuẩn Nghiệm thu
+- **AC-01:** 0 lỗi nuốt số đếm (`6時（じ）`, `30分（ぷん）`, `1匹（ぴき）`) và 0 lỗi số hàng nghìn (`5,240円`) trên toàn bộ dataset.
+- **AC-02:** `speechText()` xóa 100% khoảng trắng tách từ thừa, loại bỏ ký tự không đọc được (`【...】`, chú thích ngoặc đơn không phải furigana), giữ Kanji chuẩn kết hợp từ điển/quy tắc ưu tiên kana cho từ dễ nhầm.
+- **AC-03:** Các đoạn văn dài tự động ngắt thành từng câu có nhịp nghỉ giữa câu; đối thoại có nhịp nghỉ động theo ngữ cảnh (`Dynamic Turn Pause`); `SpeakingExam` dùng tốc độ theo Setting người dùng.
+- **AC-04:** Đầy đủ unit tests mới cho `furigana.ts` và `speech.ts`, chạy `npm run content`, `npm run lint`, `npx tsc -b`, `npm test`, `npm run build` pass 100%.

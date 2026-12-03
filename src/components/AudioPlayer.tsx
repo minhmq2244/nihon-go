@@ -29,7 +29,7 @@ export interface Playlist {
 
 export function usePlaylist(
   tracks: Track[],
-  opts: { gapMs?: number; voiceURI?: string; single?: boolean; onEnd?: () => void } = {},
+  opts: { gapMs?: number | ((prev: Track, next: Track) => number); voiceURI?: string; single?: boolean; onEnd?: () => void } = {},
 ): Playlist {
   const [cur, setCur] = useState<number | null>(null)
   const [pos, setPos] = useState(0)
@@ -73,7 +73,10 @@ export function usePlaylist(
           setPos(i + 1)
           return
         }
-        if (o.gapMs) await new Promise((r) => setTimeout(r, o.gapMs))
+        if (o.gapMs && i + 1 < list.length) {
+          const waitMs = typeof o.gapMs === 'function' ? o.gapMs(list[i]!, list[i + 1]!) : o.gapMs
+          if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs))
+        }
       }
       if (run.current === my) finish()
     })()

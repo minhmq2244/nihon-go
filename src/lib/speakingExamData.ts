@@ -4068,7 +4068,7 @@ export const SPEAKING_EXAMS: SpeakingExam[] = [
             {
               "level": "expanded",
               "label": "Mở rộng (Chuẩn thi)",
-              "jp": "先生（せんせい）は「危（あぶ）ないですから包丁（ほうちょう）に気（き）をつけてください」と親切（しんせつ）に教（おし）えてくれます。",
+              "jp": "先生（せんせい）は「危（あぶ）ないですから、包丁（ほうちょう）に気（き）をつけてください」と親切（しんせつ）に教（おし）えてくれます。",
               "vi": "Thầy cô ân cần dặn: 'Vì nguy hiểm nên xin hãy cẩn thận với dao làm bếp'."
             },
             {

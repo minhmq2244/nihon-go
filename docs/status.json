@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất Ca 3 & Ca 4: Mở rộng hội thoại D01–D02 của cd01 (Trường học) & cd02 (Konbini/Mua sắm) lên 30 lượt đối qua đối lại và bài nghe L15–L19 lên 12–14 câu, đồng bộ 100% từ vựng và sửa chuẩn hóa khoảng trắng vocabLookup.ts. Đạt 21/21 test files (133/133 tests), lint, tsc, build và đã push origin/main."
+  "task": "Hoàn tất Ca 3 & Ca 4 và đã push origin/main: Nâng cấp hệ thống giọng đọc & ngắt nghỉ tiếng Nhật tự nhiên (Hybrid Kanji/Kana, tách câu ngắt thở, nhịp đối thoại động, sửa lỗi nuốt số đếm/dấu phẩy). Đạt 22/22 test files (145/145 tests), oxlint 0 errors, tsc 0 errors và vite build."
 }

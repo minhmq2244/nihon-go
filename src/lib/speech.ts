@@ -1,5 +1,5 @@
 // Text-to-speech, speech recognition and recording, all through the browser's own APIs.
-import { toBase, toReading } from './furigana'
+import { toBase, toReading, toSpeechForm } from './furigana'
 import { norm } from './normalize'
 import { useSettings } from '../store/settings'
 
@@ -90,11 +90,124 @@ function pickVoice(role: 'A' | 'B'): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.voiceURI === wanted) ?? (role === 'B' ? voices[1] ?? voices[0] : voices[0])
 }
 
-/** Text as it should be spoken: kanji with given readings are replaced by their kana. */
-export const speechText = (text: string) =>
-  toReading(text)
-    .replace(/<[^>]+>/g, '')
-    .replace(/［|］|〔|〕|\*\*/g, '')
+/**
+ * Normalize Japanese text before feeding it to SpeechSynthesis:
+ * preserves Kanji pitch accent via toSpeechForm, strips wakachigaki spaces between Japanese chars,
+ * and cleans ellipsis / duplicate punctuation.
+ */
+export function speechText(text: string): string {
+  return toSpeechForm(text)
+    .replace(/[\s\u3000]+/g, ' ')
+    // Strip spaces touching Japanese chars, punctuation, or digits; preserve spaces between Latin words.
+    .replace(/([\u3000-\u30ff\u3400-\u9fff\uff00-\uffef0-9、。！？…「」『』・〜～])\s+/g, '$1')
+    .replace(/\s+([\u3000-\u30ff\u3400-\u9fff\uff00-\uffef0-9、。！？…「」『』・〜～])/g, '$1')
+    .replace(/…+/g, '…')
+    .replace(/\.{3,}/g, '…')
+    .replace(/…。/g, '…')
+    .replace(/([。！？])、+/g, '$1')
+    .replace(/^、+/, '')
+    .trim()
+}
+
+export interface SpeechChunk {
+  text: string
+  pauseAfterMs: number
+}
+
+const SPEAKABLE_CHAR = /[ぁ-ゖァ-ヺー一-鿿々〆ヶA-Za-z0-9０-９]/
+
+/**
+ * Split long or multi-sentence Japanese text at top-level sentence boundaries (ignoring punctuation
+ * inside quotation marks 「...」 / 『...』) so TTS keeps natural breathing pauses and avoids browser cutoffs.
+ */
+export function splitSpeechChunks(spoken: string): SpeechChunk[] {
+  const clean = spoken.trim()
+  if (!clean) return []
+
+  const chunks: SpeechChunk[] = []
+  let buf = ''
+  let quoteDepth = 0
+
+  const flush = (pauseAfterMs: number, replaceTrailingEllipsis = false) => {
+    let text = buf.trim()
+    buf = ''
+    if (replaceTrailingEllipsis) {
+      text = text.replace(/…+$/, '、').replace(/^、+/, '')
+    }
+    if (!text || !SPEAKABLE_CHAR.test(text)) return
+    chunks.push({ text, pauseAfterMs })
+  }
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i]!
+    buf += ch
+
+    if (ch === '「' || ch === '『' || ch === '（') {
+      quoteDepth++
+      continue
+    }
+    if (ch === '」' || ch === '』' || ch === '）') {
+      if (quoteDepth > 0) quoteDepth--
+      // Only flush after a closing quote if followed by another top-level quote (e.g. 「…？」「…」) or end of string.
+      const rest = clean.slice(i + 1).trimStart()
+      const atBoundary = rest === '' || rest.startsWith('「') || rest.startsWith('『')
+      if (quoteDepth === 0 && atBoundary && buf.length >= 2) {
+        const prev = buf[buf.length - 2]!
+        if (prev === '？' || prev === '！' || prev === '!' || prev === '?') flush(300)
+        else if (prev === '。') flush(240)
+      }
+      continue
+    }
+
+    if (quoteDepth > 0) continue
+
+    if (ch === '…') {
+      while (clean[i + 1] === '…') i++
+      flush(480, true)
+      continue
+    }
+
+    if (ch === '。' || ch === '！' || ch === '？' || ch === '!' || ch === '?') {
+      // Consume consecutive terminators like ！？ or 。！ or closing quotes immediately attached.
+      while (i + 1 < clean.length && /[。！？!?」』]/.test(clean[i + 1]!)) {
+        const nextCh = clean[++i]!
+        buf += nextCh
+        if ((nextCh === '」' || nextCh === '』') && quoteDepth > 0) quoteDepth--
+      }
+      const pause = /[？?！!]/.test(buf.slice(-3)) ? 300 : 240
+      flush(pause)
+    }
+  }
+
+  if (buf.trim()) flush(0)
+  if (chunks.length > 0) chunks[chunks.length - 1]!.pauseAfterMs = 0
+  return chunks
+}
+
+const AIZUCHI_RE =
+  /^(はい|うん|ええ|そう|そっか|そうなんだ|そうなんですね|なるほど|まじで|マジで|へえ|あ[、！!]|えっ|ほんと|本当|わかりました|いいえ|いや[、]|じゃあ)/
+const HESITATION_START_RE = /^(あのう?|あの|えっと|えーと|うーん|そのう|なんか)[、。…\s]?/
+
+/** Compute natural conversational pause (ms) between consecutive dialogue lines. */
+export function computeTurnGapMs(prevRaw: string, nextRaw?: string, sameSpeaker = false): number {
+  if (sameSpeaker) return 200
+  const strip = (s: string) =>
+    toBase(s)
+      .replace(/<[^>]+>/g, '')
+      .replace(/［|］|〔|〕|\*\*|[\s\u3000]/g, '')
+      .trim()
+
+  const prev = strip(prevRaw)
+  const next = nextRaw ? strip(nextRaw) : ''
+
+  if (/[….]{1,3}$/.test(prev) || (next && HESITATION_START_RE.test(next))) return 520
+  if (next) {
+    const coreNext = next.replace(/[。！？!?、,.]/g, '')
+    if (coreNext.length > 0 && coreNext.length <= 14 && AIZUCHI_RE.test(next)) return 180
+  }
+  if (/[？?][」』]?$/.test(prev)) return 340
+  return 300
+}
 
 let seq = 0
 let skipVoice = false // the chosen voice failed on this device: let the browser pick its default Japanese voice
@@ -113,26 +226,29 @@ export function stopSpeaking() {
   if (ttsSupported()) cut()
 }
 
-/** Speak one utterance; resolves when it ends (or is cancelled). */
-export function speak(
-  text: string,
-  opts: { role?: 'A' | 'B'; voiceURI?: string; rate?: number; pitch?: number } = {},
+function speakUtterance(
+  spoken: string,
+  my: number,
+  waitAfterCut: boolean,
+  opts: { role?: 'A' | 'B'; voiceURI?: string; rate: number; pitch: number },
 ): Promise<void> {
-  if (!ttsSupported()) return Promise.resolve()
-  const my = ++seq
-  const busy = cut()
-  // iOS Safari can be left paused after a cancel and then stays silent.
-  if (speechSynthesis.paused) speechSynthesis.resume()
   return new Promise((resolve) => {
-    const spoken = speechText(text)
+    if (my !== seq) return resolve()
     const u = new SpeechSynthesisUtterance(spoken)
     u.lang = 'ja-JP'
     const voices = voicesCache.length ? voicesCache : japaneseVoices()
     const v = opts.voiceURI ? voices.find((x) => x.voiceURI === opts.voiceURI) : pickVoice(opts.role ?? 'A')
     if (v && !skipVoice) u.voice = v
-    u.rate = opts.rate ?? useSettings.getState().rate
-    u.pitch = opts.pitch ?? 1.0
-    u.onend = () => resolve()
+    u.rate = opts.rate
+    u.pitch = opts.pitch
+    let settled = false
+    const done = () => {
+      if (settled) return
+      settled = true
+      clearTimeout(guard)
+      resolve()
+    }
+    u.onend = done
     u.onerror = (e) => {
       // Android can list a voice whose data is not installed: retry once with the default voice.
       if (u.voice && my === seq && !['interrupted', 'canceled'].includes(e.error)) {
@@ -141,17 +257,52 @@ export function speak(
         again.lang = 'ja-JP'
         again.rate = u.rate
         again.pitch = u.pitch
-        again.onend = again.onerror = () => resolve()
+        again.onend = again.onerror = done
         speechSynthesis.speak(again)
-      } else resolve()
+      } else done()
     }
     // Some browsers never fire onend (background tabs, missing voices): don't block the caller forever.
-    setTimeout(resolve, 2000 + (spoken.length * 350) / u.rate)
+    const guard = setTimeout(done, 2000 + (spoken.length * 350) / u.rate)
     // Chrome sometimes drops an utterance queued right after cancelling one that was playing, so wait a
     // moment then. Otherwise speak now: Safari on iPad only plays speech started inside the tap itself.
-    if (busy) setTimeout(() => (my === seq ? speechSynthesis.speak(u) : resolve()), 30)
+    if (waitAfterCut) setTimeout(() => (my === seq ? speechSynthesis.speak(u) : done()), 30)
     else speechSynthesis.speak(u)
   })
+}
+
+/** Speak text (splitting long/multi-sentence blocks with natural breathing pauses); resolves when done or cancelled. */
+export async function speak(
+  text: string,
+  opts: { role?: 'A' | 'B'; voiceURI?: string; rate?: number; pitch?: number } = {},
+): Promise<void> {
+  if (!ttsSupported()) return
+  const my = ++seq
+  const busy = cut()
+  // iOS Safari can be left paused after a cancel and then stays silent.
+  if (speechSynthesis.paused) speechSynthesis.resume()
+
+  const spoken = speechText(text)
+  if (!spoken) return
+  const chunks = splitSpeechChunks(spoken)
+  const rate = opts.rate ?? useSettings.getState().rate
+  const pitch = opts.pitch ?? 1.0
+  const pauseScale = Math.min(1.25, Math.max(0.75, rate))
+
+  for (let i = 0; i < chunks.length; i++) {
+    if (my !== seq) return
+    const c = chunks[i]!
+    await speakUtterance(c.text, my, i === 0 && busy, {
+      role: opts.role,
+      voiceURI: opts.voiceURI,
+      rate,
+      pitch,
+    })
+    if (my !== seq) return
+    if (c.pauseAfterMs > 0) {
+      const waitMs = Math.round(c.pauseAfterMs / pauseScale)
+      await new Promise((r) => setTimeout(r, waitMs))
+    }
+  }
 }
 
 export interface ProbeResult {
@@ -180,13 +331,19 @@ export function probeSpeech(text: string, lang: string, voice?: SpeechSynthesisV
   })
 }
 
+export interface SpeechLineItem {
+  text: string
+  role?: 'A' | 'B'
+  voiceURI?: string
+}
+
 /** Speak lines one after another; returns a function that stops playback. */
 export function playLines(
-  lines: { text: string; role?: 'A' | 'B'; voiceURI?: string }[],
+  lines: SpeechLineItem[],
   opts: {
     from?: number
     onIndex?: (i: number | null) => void
-    gapMs?: number
+    gapMs?: number | ((prev: SpeechLineItem, next: SpeechLineItem) => number)
     rate?: number | (() => number)
     pitch?: number
     voiceURI?: string
@@ -204,7 +361,9 @@ export function playLines(
         rate: currentRate,
         pitch: opts.pitch,
       })
-      if (opts.gapMs && !token.cancelled) await new Promise((r) => setTimeout(r, opts.gapMs))
+      if (token.cancelled || i + 1 >= lines.length) continue
+      const gap = typeof opts.gapMs === 'function' ? opts.gapMs(lines[i]!, lines[i + 1]!) : (opts.gapMs ?? 0)
+      if (gap > 0) await new Promise((r) => setTimeout(r, gap))
     }
     if (!token.cancelled) opts.onIndex?.(null)
   })()

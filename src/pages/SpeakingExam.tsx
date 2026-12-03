@@ -243,7 +243,7 @@ export function SpeakingExamDetail({ exam }: { exam: SpeakingExam }) {
     setReadingAudioPlaying(false)
     setPlayingSentence(sent)
     try {
-      await speak(sent, { rate: 0.9 })
+      await speak(sent)
     } finally {
       setPlayingSentence(null)
     }
@@ -277,7 +277,7 @@ export function SpeakingExamDetail({ exam }: { exam: SpeakingExam }) {
     setPlayingSentence(null)
     setReadingAudioPlaying(true)
     try {
-      await speak(exam.reading.passageJp, { rate: 0.9 })
+      await speak(exam.reading.passageJp)
     } finally {
       setReadingAudioPlaying(false)
     }

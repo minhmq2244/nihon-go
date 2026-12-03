@@ -85,7 +85,7 @@ export function SettingsPage() {
                 </option>
               ))}
             </select>
-            <Button size="sm" onClick={() => speak('こんにちは。日本語（にほんご）の 勉強（べんきょう）を 頑張（がんば）りましょう。', { role: k === 'voiceA' ? 'A' : 'B' })}>
+            <Button size="sm" onClick={() => speak('こんにちは！今朝（けさ）は 6時（じ）半（はん）に 起（お）きました。……日本語（にほんご）の 勉強（べんきょう）、頑張（がんば）りましょうね？', { role: k === 'voiceA' ? 'A' : 'B' })}>
               Thử
             </Button>
           </Row>
