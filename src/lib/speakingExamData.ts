@@ -43,6 +43,7 @@ export interface VocabularyNote {
 
 export interface SpeakingExam {
   id: string
+  level?: 'N5' | 'N4'
   title: string
   shortTitle: string
   focusGrammar: string
@@ -4421,6 +4422,825 @@ export const SPEAKING_EXAMS: SpeakingExam[] = [
               "jp": "小（ちい）さいかばんと財布（さいふ）を持（も）って行（い）きます。",
               "vi": "Tôi mang theo túi nhỏ và ví tiền."
             }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-01",
+    "level": "N4",
+    "title": "N4 Chủ đề 1 · Xin nghỉ học & Hỏi bài Giáo sư",
+    "shortTitle": "N4 · Giáo sư & Lớp học",
+    "focusGrammar": "N4 Chủ đề 1 · Kính ngữ (尊敬語・謙譲語)・〜ので・〜ていただけませんか",
+    "badge": "Đề N4 · 01",
+    "katakanaWords": ["レポート", "テスト", "メール", "プリント"],
+    "reading": {
+      "title": "研究室（けんきゅうしつ）への お願（ねが）い",
+      "passageJp": "昨日（きのう）の 授業（じゅぎょう）で、山田（やまだ）先生（せんせい）は 来週（らいしゅう）の 金曜日（きんようび）までに レポートを メールで 提出（ていしゅつ）する ように と おっしゃいました。私（わたし）は 昨日（きのう） 少（すこ）し 風邪（かぜ）を ひいて 休（やす）んだ ので、今朝（けさ） 研究室（けんきゅうしつ）へ 伺（うかが）って 先生（せんせい）に プリントを いただきました。これから 図書館（としょかん）で 辞書（じしょ）を 使（つか）いながら 頑張（がんば）って 書（か）く つもりです。",
+      "passageVi": "Trong giờ học hôm qua, thầy Yamada đã dặn rằng hãy nộp báo cáo qua email trước thứ Sáu tuần sau. Vì hôm qua tôi hơi bị cảm nên nghỉ học, sáng nay tôi đã ghé phòng nghiên cứu xin thầy tờ tài liệu. Từ giờ tôi dự định sẽ vừa dùng từ điển vừa cố gắng viết tại thư viện.",
+      "underlines": ["おっしゃいました", "伺（うかが）って", "いただきました"],
+      "vocabNotes": [
+        { "word": "おっしゃいます", "reading": "おっしゃる", "meaning": "nói (tôn kính ngữ)" },
+        { "word": "伺（うかが）う", "meaning": "đến thăm / hỏi (khiêm nhường ngữ)" },
+        { "word": "提出（ていしゅつ）する", "meaning": "nộp bài / nộp hồ sơ" }
+      ],
+      "questions": [
+        {
+          "id": "n4-01-q1",
+          "qJp": "レポートは いつまでに、何（なに）で 提出（ていしゅつ）しますか。",
+          "qVi": "Báo cáo phải nộp trước khi nào và bằng hình thức gì?",
+          "targetGrammar": "N4 Bài 1 · 〜ように + おっしゃいました",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "来週（らいしゅう）の 金曜日（きんようび）までに メールで 提出（ていしゅつ）します。", "vi": "Nộp qua email trước thứ Sáu tuần sau." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "先生（せんせい）が 来週（らいしゅう）の 金曜日（きんようび）までに メールで 提出（ていしゅつ）する ように おっしゃいました。", "vi": "Thầy dặn hãy nộp qua email trước thứ Sáu tuần sau." },
+            { "level": "alt", "label": "Khác", "jp": "金曜日（きんようび）までに メールで 送（おく）らなければ なりません。", "vi": "Phải gửi qua email trước thứ Sáu." }
+          ]
+        },
+        {
+          "id": "n4-01-q2",
+          "qJp": "今朝（けさ）、学生（がくせい）は どこへ 行（い）って 何（なに）を しましたか。",
+          "qVi": "Sáng nay sinh viên đã đi đâu và làm gì?",
+          "targetGrammar": "N4 Bài 1 · Khiêm nhường ngữ 伺います・いただきます",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "研究室（けんきゅうしつ）へ 行（い）って、プリントを もらいました。", "vi": "Đến phòng nghiên cứu và nhận tờ tài liệu." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "昨日（きのう） 休（やす）んだ ので、今朝（けさ） 先生（せんせい）の 研究室（けんきゅうしつ）へ 伺（うかが）って プリントを いただきました。", "vi": "Vì hôm qua nghỉ học nên sáng nay em tới phòng thầy xin nhận lại tờ tài liệu." },
+            { "level": "alt", "label": "Khác", "jp": "先生（せんせい）に 会（あ）って 資料（しりょう）を いただきに 参（まい）りました。", "vi": "Em đã tới gặp thầy nhận tài liệu." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Bị sốt xin nghỉ học & quay lại hỏi bài thầy giáo",
+        "timelineHint": "Buổi sáng nhắn xin nghỉ → Nghỉ ngơi uống thuốc → Hôm sau lên phòng thầy hỏi bài",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン"], "actionDescJp": "職員室（しょくいんしつ）へ 電話（でんわ）します", "actionDescVi": "Gọi điện báo xin nghỉ cho văn phòng", "sceneType": "home", "location": "Phòng trọ", "iconName": "Activity", "detailHint": "Gọi báo nghỉ học" },
+          { "stepNumber": 2, "characterLabels": ["ミン"], "actionDescJp": "部屋（へや）で 薬（くすり）を 飲（の）みます", "actionDescVi": "Nghỉ ngơi tại phòng", "sceneType": "home", "location": "Nhà trọ", "iconName": "Heart", "detailHint": "Uống thuốc nghỉ ngơi" },
+          { "stepNumber": 3, "characterLabels": ["ミン", "先生"], "actionDescJp": "研究室（けんきゅうしつ）で 質問（しつもん）します", "actionDescVi": "Hỏi bài tại phòng nghiên cứu", "sceneType": "school", "location": "Phòng nghiên cứu", "iconName": "BookOpen", "detailHint": "Hỏi bài thầy giáo" }
+        ],
+        "question": {
+          "id": "n4-01-pq",
+          "qJp": "もし 風邪（かぜ）で 授業（じゅぎょう）を 休（やす）む とき、先生（せんせい）に 何（なん）と 言（い）いますか。",
+          "qVi": "Nếu bị cảm phải nghỉ học, bạn sẽ xin phép thầy giáo thế nào?",
+          "targetGrammar": "N4 Bài 1 · 〜ので + 使役形-ていただけませんか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "熱（ねつ）が ある ので、今日（きょう）の 授業（じゅぎょう）を 休（やす）んでも いいですか。", "vi": "Vì em bị sốt nên hôm nay em nghỉ học được không ạ?" },
+            { "level": "expanded", "label": "Mở rộng", "jp": "お忙（いそが）しいところ すみません。今朝（けさ）から 熱（ねつ）が ある ので、今日（きょう）の 授業（じゅぎょう）を お休（やす）み させて いただけませんか。", "vi": "Xin lỗi lúc thầy bận ạ. Từ sáng em bị sốt nên xin thầy cho phép em nghỉ tiết hôm nay được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "体調（たいちょう）が 悪（わる）い ので、早退（そうたい）させて いただきたいんです。", "vi": "Vì sức khỏe kém nên em muốn xin phép về sớm ạ." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-01-fq1",
+          "qJp": "レポートの 書（か）き方（かた）が わからない とき、先生（せんせい）に どう お願（ねが）いしますか。",
+          "qVi": "Khi không hiểu cách viết báo cáo, bạn nhờ thầy thế nào?",
+          "targetGrammar": "N4 Bài 1 · 〜んですが・〜ていただけませんか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "すみません、書（か）き方（かた）を 教（おし）えて ください。", "vi": "Xin lỗi thầy, hãy chỉ giúp em cách viết ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "先生（せんせい）、レポートの 書（か）き方（かた）が よく わからないんですが、少（すこ）し 教（おし）えて いただけませんか。", "vi": "Thưa thầy, em chưa rõ lắm cách viết báo cáo, thầy chỉ giúp em một chút được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "お時間（じかん）が ある とき、見（み）て くださいますか。", "vi": "Lúc thầy rảnh thầy xem giúp em được không ạ?" }
+          ]
+        },
+        {
+          "id": "n4-01-fq2",
+          "qJp": "来週（らいしゅう）の テストが どこまでか 先生（せんせい）に 聞（き）く とき、何（なん）と 言（い）いますか。",
+          "qVi": "Khi hỏi thầy phạm vi kiểm tra tuần sau tới đâu, bạn nói thế nào?",
+          "targetGrammar": "N4 Bài 1 · ［Từ để hỏi ＋ 普通形］か",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "テストの 範囲（はんい）は どこまでですか。", "vi": "Phạm vi kiểm tra tới đâu ạ?" },
+            { "level": "expanded", "label": "Mở rộng", "jp": "来週（らいしゅう）の 漢字（かんじ）テストが どこまで 出（で）るか 教（おし）えて いただけませんか。", "vi": "Thầy cho em biết phạm vi thi Kanji tuần sau ra tới đâu được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "辞書（じしょ）を 使（つか）っても いいか どうか 伺（うかが）いたいんですが。", "vi": "Em muốn hỏi xem có được dùng từ điển không ạ." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-02",
+    "level": "N4",
+    "title": "N4 Chủ đề 2 · Mua sắm, Thử đồ & Đổi trả hàng",
+    "shortTitle": "N4 · Siêu thị & Đổi đồ",
+    "focusGrammar": "N4 Chủ đề 2 · 可能形・〜てみます・〜すぎます・〜し〜し",
+    "badge": "Đề N4 · 02",
+    "katakanaWords": ["サイズ", "レシート", "エコバッグ", "ポイントカード"],
+    "reading": {
+      "title": "デパートでの 買（か）い物（もの）と 交換（こうかん）",
+      "passageJp": "先週（せんしゅう）の 日曜日（にちようび）、駅（えき）の 近く（ちかく）の デパートで 冬（ふゆ）の セーターを 買（か）いに 行（い）きました。最初（さいしょ）に 青（あお）い セーターを 着（き）て みましたが、少（すこ）し 小（ちい）さ すぎました。店員（てんいん）さんに 「Mサイズは ございますか」と 聞（き）いて、白（しろ）い Mサイズに 交換（こうかん）して いただきました。この 店（みせ）は 駅（えき）から 近（ちか）いし、品物（しなもの）も 多（おお）いし、カードも 使（つか）えて とても 便利（べんり）です。",
+      "passageVi": "Chủ Nhật tuần trước tôi đi mua áo len mùa đông ở trung tâm thương mại gần ga. Ban đầu mặc thử chiếc áo len xanh thì hơi chật quá. Tôi hỏi nhân viên 'Có cỡ M không ạ' và nhờ đổi sang chiếc cỡ M màu trắng. Cửa hàng này vừa gần ga, vừa nhiều mặt hàng, lại thanh toán được bằng thẻ nên rất tiện lợi.",
+      "underlines": ["着（き）て みました", "小（ちい）さ すぎました", "ございますか"],
+      "vocabNotes": [
+        { "word": "試着（しちゃく）する", "meaning": "mặc thử đồ" },
+        { "word": "交換（こうかん）する", "meaning": "đổi hàng" },
+        { "word": "品物（しなもの）", "meaning": "hàng hóa / sản phẩm" }
+      ],
+      "questions": [
+        {
+          "id": "n4-02-q1",
+          "qJp": "最初（さいしょ）の 青（あお）い セーターは どう でしたか。",
+          "qVi": "Chiếc áo len xanh đầu tiên như thế nào?",
+          "targetGrammar": "N4 Bài 2 · 〜すぎます",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "少（すこ）し 小（ちい）さ すぎました。", "vi": "Hơi nhỏ quá ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "着（き）て みましたが、サイズが 少（すこ）し 小（ちい）さ すぎた ので 白（しろ）い Mサイズに 変（か）えました。", "vi": "Thử mặc xem nhưng cỡ hơi nhỏ quá nên đã đổi sang cỡ M màu trắng." },
+            { "level": "alt", "label": "Khác", "jp": "ちょうど よく ありませんでした。", "vi": "Không được vừa vặn lắm." }
+          ]
+        },
+        {
+          "id": "n4-02-q2",
+          "qJp": "この デパートは どうして 便利（べんり）ですか。",
+          "qVi": "Tại sao trung tâm thương mại này lại tiện lợi?",
+          "targetGrammar": "N4 Bài 2 · 〜し、〜し + 可能形",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "駅（えき）から 近（ちか）いし、カードも 使（つか）えます。", "vi": "Vừa gần ga, lại dùng được thẻ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "駅（えき）からも 近（ちか）いし、品物（しなもの）も 多（おお）いし、クレジットカードも 使（つか）える からです。", "vi": "Vì vừa gần ga, nhiều hàng hóa lại có thể dùng thẻ tín dụng ạ." },
+            { "level": "alt", "label": "Khác", "jp": "サービスが よくて 買（か）いやすい からです。", "vi": "Vì dịch vụ tốt và dễ mua sắm ạ." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "リンさん",
+        "scenarioTitle": "Mua áo về bị bẩn nên mang hóa đơn ra quầy đổi lại",
+        "timelineHint": "Phát hiện vết bẩn → Mang hóa đơn tới quầy → Đổi được áo mới",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["リン"], "actionDescJp": "シャツの 汚（よご）れに 気（き）づきます", "actionDescVi": "Phát hiện vết bẩn trên áo vừa mua", "sceneType": "home", "location": "Tại nhà", "iconName": "Package", "detailHint": "Phát hiện vết bẩn" },
+          { "stepNumber": 2, "characterLabels": ["リン", "店員"], "actionDescJp": "レシートを 見（み）せて お願（ねが）いします", "actionDescVi": "Đưa hóa đơn xin đổi hàng", "sceneType": "shop", "location": "Quầy thu ngân", "iconName": "CreditCard", "detailHint": "Đưa hóa đơn đổi áo" },
+          { "stepNumber": 3, "characterLabels": ["リン"], "actionDescJp": "新（あたら）しい 商品（しょうひん）を もらいます", "actionDescVi": "Nhận chiếc áo mới nguyên", "sceneType": "shop", "location": "Cửa hàng", "iconName": "Gift", "detailHint": "Nhận áo mới đổi" }
+        ],
+        "question": {
+          "id": "n4-02-pq",
+          "qJp": "買（か）った 服（ふく）に 汚（よご）れが あった とき、店員（てんいん）さんに どう 言（い）いますか。",
+          "qVi": "Khi phát hiện quần áo mua về bị bẩn, bạn nói với nhân viên thế nào?",
+          "targetGrammar": "N4 Bài 2 · 〜んですが・交換していただけませんか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "すみません、汚（よご）れて いるので 交換（こうかん）できますか。", "vi": "Xin lỗi, bị bẩn rồi nên có đổi được không ạ?" },
+            { "level": "expanded", "label": "Mở rộng", "jp": "昨日（きのう） こちらで 買（か）った シャツが 少（すこ）し 汚（よご）れて いたんですが、新（あたら）しい ものと 交換（こうかん）して いただけませんか。", "vi": "Chiếc áo hôm qua em mua ở đây bị bẩn một chút, anh chị đổi sang chiếc mới giúp em được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "レシートが ありますが、返品（へんぴん）できましょうか。", "vi": "Em có hóa đơn, có trả hàng được không ạ?" }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-02-fq1",
+          "qJp": "ネットショッピングと お店（みせ）での 買（か）い物（もの）、どちらが 好（す）きですか。",
+          "qVi": "Giữa mua sắm online và mua trực tiếp ở cửa hàng, bạn thích cách nào hơn?",
+          "targetGrammar": "N4 Bài 2 · 〜てみます / 〜やすい",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "お店（みせ）の ほうが 試着（しちゃく）できるので 好（す）きです。", "vi": "Tôi thích ra cửa hàng hơn vì có thể mặc thử." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "服（ふく）や 靴（くつ）を 買（か）う なら、実際（じっさい）に 着（き）て みることが できる お店（みせ）の ほうが 選（えら）びやすくて いいです。", "vi": "Nếu mua quần áo giày dép thì ra cửa hàng được mặc thử thực tế dễ chọn hơn nhiều." },
+            { "level": "alt", "label": "Khác", "jp": "ネットなら 家（いえ）で すぐ 買（か）えるし、値段（ねだん）も 安（やす）いです。", "vi": "Nếu mua qua mạng thì mua ngay tại nhà được lại giá cũng rẻ." }
+          ]
+        },
+        {
+          "id": "n4-02-fq2",
+          "qJp": "コンビニの レジで エコバッグを 持（も）って いる とき、何（なん）と 言（い）いますか。",
+          "qVi": "Ở quầy thu ngân cửa hàng tiện lợi khi đã có túi cá nhân, bạn nói thế nào?",
+          "targetGrammar": "N4 Bài 2 · Từ chối túi lịch sự",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "袋（ふくろ）は 大丈夫（だいじょうぶ）です。", "vi": "Túi thì không cần đâu ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "レジ袋（ぶくろ）は いりません。マイバッグが ありますから、この まま で お願（ねが）いします。", "vi": "Không cần túi ni-lông đâu ạ. Em có túi cá nhân rồi nên cứ để nguyên vậy ạ." },
+            { "level": "alt", "label": "Khác", "jp": "ポイントカードを お願（ねが）いして、支払い（しはらい）は クレジットカードで お願（ねが）いします。", "vi": "Tích điểm giúp em và em thanh toán bằng thẻ tín dụng ạ." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-03",
+    "level": "N4",
+    "title": "N4 Chủ đề 3 · Hỏi đường, Tàu điện & Xử lý sự cố",
+    "shortTitle": "N4 · Ga tàu & Chỉ đường",
+    "focusGrammar": "N4 Chủ đề 3 · 〜と・〜ば・どうすればいいですか・〜たところです",
+    "badge": "Đề N4 · 03",
+    "katakanaWords": ["ホーム", "ICカード", "チャージ", "タクシー"],
+    "reading": {
+      "title": "初めて（はじめて）の 乗（の）り換（か）えと 忘れ物（わすれもの）",
+      "passageJp": "今（いま）、新宿（しんじゅく）駅（えき）に 着（つ）いた ところです。駅員（えきいん）さんに 聞（き）くと、「4番線（ばんせん）の 普通（ふつう）電車（でんしゃ）に 乗（の）れば、20分（じゅっぷん）で 着（つ）く はずです」と 教（おし）えて くれました。でも さっき 電車（でんしゃ）を 降（お）りた ばかりなのに、中（なか）に 黒（くろ）い 傘（かさ）を 忘（わす）れて しまった んです。どう すれば いいか 聞（き）いたら、忘れ物（わすれもの）窓口（まどぐち）へ 行（い）って みて くださいと 言（い）われました。",
+      "passageVi": "Bây giờ tôi vừa mới tới ga Shinjuku xong. Hỏi nhân viên ga thì được chỉ rằng 'Nếu đi tàu thường ở sân ga số 4 thì chắc chắn 20 phút là tới nơi'. Thế nhưng vừa mới bước xuống tàu lúc nãy xong tôi lại lỡ quên mất chiếc ô đen trên tàu. Khi hỏi phải làm sao, nhân viên bảo tôi hãy thử ra quầy đồ thất lạc xem.",
+      "underlines": ["着（つ）いた ところです", "降（お）りた ばかり", "はずです"],
+      "vocabNotes": [
+        { "word": "乗（の）り換（か）え", "meaning": "chuyển tuyến tàu" },
+        { "word": "普通（ふつう）電車（でんしゃ）", "meaning": "tàu thường dừng mọi ga" },
+        { "word": "忘れ物（わすれもの）窓口（まどぐち）", "meaning": "quầy tiếp nhận đồ thất lạc" }
+      ],
+      "questions": [
+        {
+          "id": "n4-03-q1",
+          "qJp": "なぜ 4番線（ばんせん）の 電車（でんしゃ）に 乗（の）りますか。",
+          "qVi": "Tại sao lại đi tàu ở sân ga số 4?",
+          "targetGrammar": "N4 Bài 3 · 〜ば + はずです",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "20分（じゅっぷん）で 着（つ）く からです。", "vi": "Vì đi hết 20 phút sẽ tới nơi." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "駅員（えきいん）さんが、4番線（ばんせん）の 普通（ふつう）電車（でんしゃ）に 乗（の）れば 20分（じゅっぷん）で 着（つ）く はずだと 教（おし）えて くれた からです。", "vi": "Vì nhân viên ga chỉ rằng lên tàu thường sân ga 4 chắc chắn 20 phút là tới." },
+            { "level": "alt", "label": "Khác", "jp": "急行（きゅうこう）は 止（と）まらない から かもしれません。", "vi": "Có thể vì tàu tốc hành không dừng ở ga đó." }
+          ]
+        },
+        {
+          "id": "n4-03-q2",
+          "qJp": "傘（かさ）を 忘（わす）れた とき、どこへ 行（い）きますか。",
+          "qVi": "Khi quên ô trên tàu thì đi đâu?",
+          "targetGrammar": "N4 Bài 3 · どうすればいいですか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "忘れ物（わすれもの）窓口（まどぐち）へ 行（い）きます。", "vi": "Đến quầy đồ thất lạc." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "駅（えき）の 忘れ物（わすれもの）窓口（まどぐち）へ 行（い）って、いつ どの 電車（でんしゃ）に 乗（の）ったか 説明（せつめい）します。", "vi": "Đến quầy đồ thất lạc ở ga để mô tả xem đi chuyến tàu nào lúc mấy giờ." },
+            { "level": "alt", "label": "Khác", "jp": "改札（かいさつ）の 駅員（えきいん）さんに 調（しら）べて もらいます。", "vi": "Nhờ nhân viên ở cổng soát vé kiểm tra giúp." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Thẻ IC hết tiền ở cổng soát vé -> Nạp tại máy tính bù -> Hỏi đường ra trạm buýt",
+        "timelineHint": "Cổng báo lỗi → Nạp tiền精算機 → Hỏi đường nhân viên",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン"], "actionDescJp": "改札（かいさつ）で お金（かね）が 足（た）りません", "actionDescVi": "Thẻ IC hết tiền ngay cửa soát vé", "sceneType": "station", "location": "Cổng soát vé", "iconName": "CreditCard", "detailHint": "Kẹt thẻ hết tiền" },
+          { "stepNumber": 2, "characterLabels": ["ミン"], "actionDescJp": "精算機（せいさんき）で チャージします", "actionDescVi": "Nạp thêm tiền ở máy tự động", "sceneType": "station", "location": "Máy tinh bù", "iconName": "Bus", "detailHint": "Nạp tiền máy bù" },
+          { "stepNumber": 3, "characterLabels": ["ミン", "駅員"], "actionDescJp": "バス停（てい）の 場所（ばしょ）を 聞（き）きます", "actionDescVi": "Hỏi đường ra bến xe buýt", "sceneType": "street", "location": "Trước ga", "iconName": "MapPin", "detailHint": "Hỏi đường nhân viên ga" }
+        ],
+        "question": {
+          "id": "n4-03-pq",
+          "qJp": "電車（でんしゃ）が 大雨（おおあめ）で 止（と）まって しまったら、駅員（えきいん）さんに 何（なん）と 聞（き）きますか。",
+          "qVi": "Nếu tàu dừng chạy vì mưa lớn, bạn hỏi nhân viên ga thế nào?",
+          "targetGrammar": "N4 Bài 3 · 〜たら・どうすればいいですか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "すみません、どう すれば いいですか。", "vi": "Xin lỗi, tôi phải làm sao bây giờ ạ?" },
+            { "level": "expanded", "label": "Mở rộng", "jp": "すみません、電車（でんしゃ）が 止（と）まって しまったんですが、代（か）わりに 地下鉄（ちかてつ）か バスで 行（い）く には どう すれば いいですか。", "vi": "Xin lỗi anh, tàu dừng chạy mất rồi, nếu đi thay thế bằng tàu ngầm hoặc xe buýt thì đi thế nào ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "遅延（ちえん）証明書（しょうめいしょ）を どこで もらえれば いいでしょうか。", "vi": "Cho tôi hỏi nhận giấy xác nhận trễ tàu ở đâu ạ?" }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-03-fq1",
+          "qJp": "駅（えき）から あなたの うち（または 学校）までの 行き方（いきかた）を 教（おし）えて ください。",
+          "qVi": "Hãy chỉ đường từ nhà ga tới nhà (hoặc trường) của bạn.",
+          "targetGrammar": "N4 Bài 3 · V1 と・〜ば",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "南口（みなみぐち）を 出（で）て、まっすぐ 5分（ごふん） 歩（ある）くと 着（つ）きます。", "vi": "Ra cửa Nam rồi đi thẳng 5 phút là tới." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "東口（ひがしぐち）の 交差点（こうさてん）を まっすぐ 行（い）って、2つ目（ふたつめ）の 信号（しんごう）を 右（みぎ）の 角（かど）へ 曲（ま）がると、左（ひだり）に あり ます。", "vi": "Đi thẳng ngã tư cửa Đông rồi rẽ góc phải ở đèn tín hiệu thứ 2 là sẽ thấy bên tay trái." },
+            { "level": "alt", "label": "Khác", "jp": "バス停（てい）から 橋（はし）を 渡（わた）れば、すぐ 反対側（はんたいがわ）に 見（み）えます。", "vi": "Từ bến buýt qua cầu là thấy ngay ở phía đối diện." }
+          ]
+        },
+        {
+          "id": "n4-03-fq2",
+          "qJp": "どんなに 遅（おそ）く なっても、終電（しゅうでん）の 時間（じかん）を 確認（かくにん）しますか。",
+          "qVi": "Dù có muộn thế nào bạn cũng kiểm tra giờ chuyến tàu cuối chứ?",
+          "targetGrammar": "N4 Bài 3 · どんなに 〜ても",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "はい、スマホの アプリで 確認（かくにん）します。", "vi": "Có, tôi kiểm tra bằng app điện thoại." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "はい、どんなに 友（とも）だちと 話（はな）して いて 楽しく（たのしく）ても、終電（しゅうでん）の 15分（じゅうごふん）前（まえ）には 駅（えき）へ 戻（もど）る ように して います。", "vi": "Có, dù nói chuyện với bạn vui đến mấy, trước giờ tàu cuối 15 phút tôi luôn quay lại nhà ga." },
+            { "level": "alt", "label": "Khác", "jp": "もし 終電（しゅうでん）に 遅（おく）れても、駅（えき）の タクシー乗（の）り場（ば）から 帰（かえ）れます。", "vi": "Dù lỡ tàu cuối vẫn bắt được taxi ở bến trước ga về nhà." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-04",
+    "level": "N4",
+    "title": "N4 Chủ đề 4 · Thuê nhà, Thủ tục & Phân loại rác",
+    "shortTitle": "N4 · Nhà ở & Quy định",
+    "focusGrammar": "N4 Chủ đề 4 · 〜てあります・〜ておきます・〜ことにします・〜られています",
+    "badge": "Đề N4 · 04",
+    "katakanaWords": ["アパート", "ベランダ", "サイン", "ペットボトル"],
+    "reading": {
+      "title": "引（ひ）っ越（こ）しと ごみ出（だ）しの ルール",
+      "passageJp": "先週（せんしゅう） 新（あたら）しい アパートへ 引（ひ）っ越（こ）したので、市役所（しやくしょ）で 住民票（じゅうみんひょう）を もらいました。部屋（へや）には もう 新（あたら）しい エアコンが 付（つ）けて あります。また、この 地域（ちいき）では ごみは 燃（も）える ごみと 資源（しげん）ごみに 分（わ）けられて います。ペットボトルは 中（なか）を 洗（あら）って おいて から 水曜日（すいようび）の 朝（あさ）に 出（だ）す ことに なって います。",
+      "passageVi": "Tuần trước chuyển sang căn hộ mới nên tôi đã xin giấy chứng nhận cư trú tại tòa thị chính. Trong phòng đã gắn sẵn điều hòa mới. Ngoài ra ở khu vực này rác được phân chia thành rác cháy được và rác tài nguyên. Chai nhựa quy định phải rửa sạch sẵn bên trong rồi mang ra vào sáng thứ Tư.",
+      "underlines": ["付（つ）けて あります", "分（わ）けられて います", "洗（あら）って おいて"],
+      "vocabNotes": [
+        { "word": "住民票（じゅうみんひょう）", "meaning": "giấy chứng nhận cư trú" },
+        { "word": "資源（しげん）ごみ", "meaning": "rác tài nguyên tái chế" },
+        { "word": "指定（してい）の袋（ふくろ）", "meaning": "túi rác quy định của thành phố" }
+      ],
+      "questions": [
+        {
+          "id": "n4-04-q1",
+          "qJp": "ペットボトルを 出（だ）す 前（まえ）に 何（なに）を しますか。",
+          "qVi": "Trước khi mang chai nhựa ra đổ cần làm gì?",
+          "targetGrammar": "N4 Bài 4 · 〜ておきます・〜ことになっています",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "中（なか）を 水（みず）で 洗（あら）って おきます。", "vi": "Rửa sạch bên trong bằng nước trước." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "中（なか）を きれいに 洗（あら）って おいて から、水曜日（すいようび）の 朝（あさ） 8時（はちじ）までに 出（だ）す ことに なって います。", "vi": "Rửa sạch sẵn bên trong rồi theo quy định mang ra trước 8h sáng thứ Tư." },
+            { "level": "alt", "label": "Khác", "jp": "ラベルを はがして 資源（しげん）ごみの カゴに 入（い）れます。", "vi": "Bóc nhãn rồi bỏ vào rổ rác tài nguyên." }
+          ]
+        },
+        {
+          "id": "n4-04-q2",
+          "qJp": "引（ひ）っ越（こ）した 後（あと）で、市役所（しやくしょ）で 何（なに）を しましたか。",
+          "qVi": "Sau khi chuyển nhà bạn đã làm gì ở tòa thị chính?",
+          "targetGrammar": "N4 Bài 4 · Thủ tục hành chính",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "住民票（じゅうみんひょう）を もらいました。", "vi": "Tôi đã lấy giấy chứng nhận cư trú." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "在留（ざいりゅう）カードを 見（み）せて 転入届（てんにゅうとどけ）を 出（だ）し、住民票（じゅうみんひょう）の 手続き（てつづき）も 済（す）ませました。", "vi": "Xuất trình thẻ cư trú nộp giấy chuyển đến và làm xong thủ tục lấy giấy cư trú." },
+            { "level": "alt", "label": "Khác", "jp": "健康保険（けんこうほけん）の 住所（じゅうしょ）も 変更（へんこう）しました。", "vi": "Đổi cả địa chỉ bảo hiểm y tế nữa." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Lỡ quên chìa khóa trong phòng khi đi đổ rác -> Nhờ quản lý mở cửa",
+        "timelineHint": "Quên chìa khóa trong nhà → Khóa tự động sập → Xin bác quản lý chìa dự phòng",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン"], "actionDescJp": "カギを 置（お）いた まま 出（で）ます", "actionDescVi": "Để nguyên chìa khóa trong phòng rồi đi đổ rác", "sceneType": "home", "location": "Cửa phòng", "iconName": "Package", "detailHint": "Quên khóa trong phòng" },
+          { "stepNumber": 2, "characterLabels": ["ミン"], "actionDescJp": "ドアが 閉（し）まって 困（こま）ります", "actionDescVi": "Cửa sập lại không vào được", "sceneType": "home", "location": "Hành lang", "iconName": "Activity", "detailHint": "Đứng ngoài cửa khóa" },
+          { "stepNumber": 3, "characterLabels": ["ミン", "管理人"], "actionDescJp": "管理人（かんりにん）さんに 助（たす）けて もらいます", "actionDescVi": "Nhờ quản lý lấy chìa dự phòng", "sceneType": "office", "location": "Phòng quản lý", "iconName": "Heart", "detailHint": "Nhờ quản lý mở cửa" }
+        ],
+        "question": {
+          "id": "n4-04-pq",
+          "qJp": "カギを 部屋（へや）に 忘（わす）れて しまった とき、管理人（かんりにん）さんに どう お願（ねが）いしますか。",
+          "qVi": "Khi lỡ quên chìa khóa trong phòng, bạn nhờ bác quản lý thế nào?",
+          "targetGrammar": "N4 Bài 4 · 〜たまま・〜てしまいました",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "すみません、カギを 部屋（へや）に 忘（わす）れて しまいました。", "vi": "Xin lỗi bác, cháu lỡ quên chìa khóa trong phòng rồi ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "申（もう）し訳（わけ）ありません。ごみを 出（だ）しに 来（き）た とき、カギを 部屋（へや）に 置（お）いた まま 出（で）て しまったんですが、開（あ）けて いただけませんか。", "vi": "Xin lỗi bác. Lúc mang rác ra cháu lỡ để nguyên chìa khóa trong phòng rồi đi ra, bác mở giúp cháu được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "予備（よび）の カギを お借（か）り しても よろしいでしょうか。", "vi": "Cho cháu mượn chìa khóa dự phòng một lát được không ạ?" }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-04-fq1",
+          "qJp": "部屋（へや）を 探（さが）す とき、どんな 条件（じょうけん）を 大切（たいせつ）に しますか。",
+          "qVi": "Khi tìm phòng trọ ở Nhật, bạn coi trọng những điều kiện nào?",
+          "targetGrammar": "N4 Bài 4 · Tự do + từ vựng nhà ở",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "家賃（やちん）が 安（やす）くて、駅（えき）に 近（ちか）い 部屋（へや）が いいです。", "vi": "Phòng có tiền thuê rẻ và gần ga là tốt nhất." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "私（わたし）は 家賃（やちん）の 安（やす）さ と 駅（えき）からの 近（ちか）さ、そして 最初（さいしょ）から エアコンが 付（つ）いて いるか どうかを 確認（かくにん）します。", "vi": "Tôi kiểm tra giá thuê có rẻ không, khoảng cách gần ga và xem đã lắp sẵn điều hòa từ đầu chưa." },
+            { "level": "alt", "label": "Khác", "jp": "日当（ひあ）たりが よくて、ベランダが 広（ひろ）い 2階（にかい） 以上（いじょう）の 部屋（へや）を 選（えら）ぶ ことに して います。", "vi": "Tôi chọn phòng từ tầng 2 trở lên nắng tốt và ban công rộng." }
+          ]
+        },
+        {
+          "id": "n4-04-fq2",
+          "qJp": "地震（じしん）の ために 部屋（へや）に 何（なに）を 準備（じゅんび）して おきますか。",
+          "qVi": "Để phòng ngừa động đất, bạn chuẩn bị sẵn gì trong phòng?",
+          "targetGrammar": "N4 Bài 4 · 〜ために + 〜ておきます",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "水（みず）と 懐中電灯（かいちゅうでんとう）を 買（か）って おきます。", "vi": "Mua sẵn nước uống và đèn pin." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "いつでも 逃（に）げられる ように、玄関（げんかん）の 横（よこ）に 水（みず）と 非常（ひじょう）食（しょく）と 在留（ざいりゅう）カードの コピーを 入（い）れた リュックを 置（お）いて おきます。", "vi": "Để chạy thoát bất cứ lúc nào, tôi để sẵn ba lô đựng nước, đồ ăn khẩn cấp và bản sao thẻ cư trú cạnh cửa ra vào." },
+            { "level": "alt", "label": "Khác", "jp": "近所（きんじょ）の 避難（ひなん）場所（ばしょ）を 地図（ちず）で 確（たし）かめて おきます。", "vi": "Kiểm tra sẵn địa điểm lánh nạn gần nhà trên bản đồ." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-05",
+    "level": "N4",
+    "title": "N4 Chủ đề 5 · Phòng khám, Sức khỏe & Hiệu thuốc",
+    "shortTitle": "N4 · Bệnh viện & Sức khỏe",
+    "focusGrammar": "N4 Chủ đề 5 · 〜そうです・〜ようです・〜たほうがいい・〜ようにします",
+    "badge": "Đề N4 · 05",
+    "katakanaWords": ["クリニック", "インフルエンザ", "アレルギー", "カプセル"],
+    "reading": {
+      "title": "内科（ないか）の 診察（しんさつ）と 薬剤師（やくざいし）の 説明（せつめい）",
+      "passageJp": "昨日（きのう）から のどが 痛（いた）くて 寒気（さむけ）が したので、今朝（けさ） 健康保険証（けんこうほけんしょう）を 持（も）って 近（ちか）くの クリニックへ 行（い）きました。検査（けんさ）を して いただいた 結果（けっか）、インフルエンザでは ない ようですが、強（つよ）い 風邪（かぜ）の ようです。お医者（いしゃ）さんに 「熱（ねつ）が ある ときは お風呂（ふろ）に 入（はい）らない ほうが いいですよ」と 言（い）われた ので、薬（くすり）を 飲（の）んで ゆっくり 休（やす）む ように します。",
+      "passageVi": "Từ hôm qua đau họng và ớn lạnh nên sáng nay tôi mang thẻ bảo hiểm y tế tới phòng khám gần nhà. Sau khi được xét nghiệm, dường như không phải cúm nhưng có vẻ là cảm nặng. Vì bác sĩ dặn 'Khi sốt không nên ngâm bồn tắm đâu', tôi uống thuốc rồi cố gắng nghỉ ngơi thoải mái.",
+      "underlines": ["ない ようです", "入（はい）らない ほうが いい", "休（やす）む ように します"],
+      "vocabNotes": [
+        { "word": "問診票（もんしんひょう）", "meaning": "phiếu khai bệnh" },
+        { "word": "処方箋（しょほうせん）", "meaning": "đơn thuốc" },
+        { "word": "休養（きゅうよう）する", "meaning": "nghỉ dưỡng sức" }
+      ],
+      "questions": [
+        {
+          "id": "n4-05-q1",
+          "qJp": "検査（けんさ）の 結果（けっか）、病気（びょうき）は 何（なん）の ようですか。",
+          "qVi": "Sau khi xét nghiệm, dường như bị bệnh gì?",
+          "targetGrammar": "N4 Bài 5 · 〜ようです",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "強（つよ）い 風邪（かぜ）の ようです。", "vi": "Dường như là cảm nặng ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "インフルエンザでは ない ようですが、高（たか）い 熱（ねつ）が 出（で）る 強（つよ）い 風邪（かぜ）の ようです。", "vi": "Dường như không phải cúm mùa mà là cảm nặng có sốt cao ạ." },
+            { "level": "alt", "label": "Khác", "jp": "薬（くすり）を 飲（の）めば 3日（みっか）で 治（なお）りそう だと 言（い）われました。", "vi": "Bác sĩ bảo uống thuốc có vẻ 3 ngày là khỏi." }
+          ]
+        },
+        {
+          "id": "n4-05-q2",
+          "qJp": "熱（ねつ）が ある とき、お医者（いしゃ）さんは 何（なに）を しない ほうが いいと 言（い）いましたか。",
+          "qVi": "Khi đang sốt bác sĩ dặn không nên làm gì?",
+          "targetGrammar": "N4 Bài 5 · 〜ないほうがいいです",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "お風呂（ふろ）に 入（はい）らない ほうが いいと 言（い）われました。", "vi": "Được dặn không nên vào bồn tắm." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "体（からだ）が 疲（つか）れる ので、お風呂（ふろ）に 入（はい）ったり 外（そと）を 走（はし）ったり しない ほうが いいと 言（い）われました。", "vi": "Vì sẽ làm cơ thể mệt thêm nên bác sĩ bảo không nên ngâm bồn hay chạy bộ ngoài trời." },
+            { "level": "alt", "label": "Khác", "jp": "薬（くすり）を 飲（の）んだ あと 自転車（じてんしゃ）に 乗（の）らない ほうが いいです。", "vi": "Sau khi uống thuốc không nên đi xe đạp." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ケンさん",
+        "scenarioTitle": "Bị sốt, ho tại nhà -> Khám nội khoa -> Lấy thuốc ở hiệu thuốc",
+        "timelineHint": "Sốt ớn lạnh → Gặp bác sĩ khám → Nhận thuốc ở quầy dược sĩ",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ケン"], "actionDescJp": "朝（あさ）から 熱（ねつ）と 寒気（さむけ）が します", "actionDescVi": "Sốt 38.2 độ và ớn lạnh", "sceneType": "home", "location": "Nhà trọ", "iconName": "Activity", "detailHint": "Phát sốt ớn lạnh" },
+          { "stepNumber": 2, "characterLabels": ["ケン", "医者"], "actionDescJp": "病院（びょういん）で 問診票（もんしんひょう）を 書（か）きます", "actionDescVi": "Điền phiếu bệnh và khám bác sĩ", "sceneType": "clinic", "location": "Phòng khám", "iconName": "Heart", "detailHint": "Điền phiếu và khám bệnh" },
+          { "stepNumber": 3, "characterLabels": ["ケン", "薬剤師"], "actionDescJp": "薬局（やっきょく）で 飲（の）み方（かた）を 聞（き）きます", "actionDescVi": "Nghe dược sĩ dặn cách uống thuốc", "sceneType": "shop", "location": "Hiệu thuốc", "iconName": "BookOpen", "detailHint": "Lấy thuốc theo đơn" }
+        ],
+        "question": {
+          "id": "n4-05-pq",
+          "qJp": "お医者（いしゃ）さんに 「今日（きょう）は どう なさいましたか」と 聞（き）かれたら、どう 症状（しょうじょう）を 伝（つた）えますか。",
+          "qVi": "Nếu bác sĩ hỏi 'Hôm nay bạn thấy trong người thế nào?', bạn mô tả triệu chứng ra sao?",
+          "targetGrammar": "N4 Bài 5 · 〜んです + モー tả triệu chứng",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "昨日（きのう）から 熱（ねつ）が あって、のどが 痛（いた）いです。", "vi": "Từ hôm qua em bị sốt và đau họng ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "昨日（きのう）の 夜（よる）から 38度（ど）の 熱（ねつ）が 出（で）て、せきと 寒気（さむけ）も 止（と）まらないんです。少（すこ）し めまいも します。", "vi": "Từ tối qua em bị sốt 38 độ, ho và ớn lạnh không dứt ạ. Còn hơi chóng mặt nữa." },
+            { "level": "alt", "label": "Khác", "jp": "お腹（なか）の 調子（ちょうし）が 悪（わる）くて、少（すこ）し 吐（は）き気（け）が します。", "vi": "Bụng dạ em không ổn và thấy hơi buồn nôn ạ." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-05-fq1",
+          "qJp": "風邪（かぜ）を ひかない ように、毎日（まいにち） どんな ことを 気（き）をつけて いますか。",
+          "qVi": "Để không bị cảm, mỗi ngày bạn chú ý duy trì thói quen gì?",
+          "targetGrammar": "N4 Bài 5 · 〜ようにしています",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "外（そと）から 帰（かえ）ったら 手洗（てあら）いと うがいを する ように して います。", "vi": "Đi ngoài về tôi cố gắng rửa tay và súc họng." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "毎日（まいにち） 手洗（てあら）いと うがいを しっかり して、野菜（やさい）を たくさん 食（た）べて 早（はや）めに 寝（ね）る ように して います。", "vi": "Mỗi ngày tôi rửa tay súc họng kỹ, ăn nhiều rau và cố gắng đi ngủ sớm." },
+            { "level": "alt", "label": "Khác", "jp": "週（しゅう）に 2回（にかい）は 公園（こうえん）を 走（はし）る ように なりました。", "vi": "Tôi đã hình thành thói quen chạy bộ ở công viên tuần 2 lần." }
+          ]
+        },
+        {
+          "id": "n4-05-fq2",
+          "qJp": "友達（ともだち）が 風邪（かぜ）で 休（やす）んで いる とき、何（なに）と アドバイスしますか。",
+          "qVi": "Khi bạn bị cảm nghỉ học, bạn khuyên bạn ấy thế nào?",
+          "targetGrammar": "N4 Bài 5 · 〜たほうがいいですよ",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "早（はや）めに 病院（びょういん）へ 行（い）った ほうが いいよ。", "vi": "Cậu nên đi bệnh viện sớm đi nhé." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "無理（むり）をして 学校（がっこう）へ 行（い）かない ほうが いいよ。今日（きょう）は アルバイトも 休（やす）んで、暖（あたた）かく して 寝（ね）た ほうが いいよ。", "vi": "Đừng cố đi học làm gì. Hôm nay nghỉ cả làm thêm, giữ ấm rồi ngủ nghỉ đi." },
+            { "level": "alt", "label": "Khác", "jp": "お大事（だいじ）にね。ノートは 僕（ぼく）が コピーして 持（も）って いくよ。", "vi": "Mau khỏe nhé. Vở ghi để tớ photo mang qua cho." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-06",
+    "level": "N4",
+    "title": "N4 Chủ đề 6 · Phỏng vấn & Đi làm thêm",
+    "shortTitle": "N4 · Việc làm thêm",
+    "focusGrammar": "N4 Chủ đề 6 · V-たことがある・Vながら・使役形・使役受身・〜ずに",
+    "badge": "Đề N4 · 06",
+    "katakanaWords": ["アルバイト", "シフト", "エプロン", "ミス"],
+    "reading": {
+      "title": "カフェでの アルバイト 面接（めんせつ）と 研修（けんしゅう）",
+      "passageJp": "先週（せんしゅう）、駅（えき）の 前（まえ）の カフェで アルバイトの 面接（めんせつ）を 受（う）けました。日本（にほん）で 働（はたら）いた ことは ありませんが、国（くに）の お店（みせ）で 接客（せっきゃく）を した ことが あると 話（はな）しました。店長（てんちょう）は 優（やさ）しくて、「最初は（さいしょは） 失敗（しっぱい）しても いいから、メモを 見（み）ながら 頑張（がんば）って」と 言（い）って くれました。来週（らいしゅう） 試験（しけん）が ある ときは 休（やす）ませて いただけて 本当（ほんとう）に 助（たす）かります。",
+      "passageVi": "Tuần trước tôi đi phỏng vấn làm thêm tại quán cà phê trước nhà ga. Tôi kể rằng tuy chưa từng làm ở Nhật nhưng từng có kinh nghiệm phục vụ khách ở quán bên nước. Quản lý rất tốt bụng bảo: 'Ban đầu dù làm sai cũng không sao, hãy vừa xem ghi chú vừa cố gắng nhé'. Tuần sau lúc có kỳ thi còn được anh cho phép nghỉ ca nên đỡ quá.",
+      "underlines": ["働（はたら）いた ことは ありません", "見（み）ながら", "休（やす）ませて いただけて"],
+      "vocabNotes": [
+        { "word": "履歴書（りれきしょ）", "meaning": "sơ yếu lý lịch" },
+        { "word": "交通費（こうつうひ）", "meaning": "tiền hỗ trợ đi lại" },
+        { "word": "研修（けんしゅう）", "meaning": "đào tạo nhân viên mới" }
+      ],
+      "questions": [
+        {
+          "id": "n4-06-q1",
+          "qJp": "面接（めんせつ）で、どんな 経験（けいけん）が あると 話（はな）しましたか。",
+          "qVi": "Trong buổi phỏng vấn đã kể từng có kinh nghiệm gì?",
+          "targetGrammar": "N4 Bài 6 · 〜たことがあります",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "国（くに）の お店（みせ）で 接客（せっきゃく）を した ことが あります。", "vi": "Từng phục vụ khách ở cửa hàng bên quê nhà." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "日本（にほん）で アルバイトを した ことは ありませんが、国（くに）の 店（みせ）で お客（きゃく）さまと 接（せっ）する 仕事（しごと）を した ことが あると 話（はな）しました。", "vi": "Tuy chưa từng làm ở Nhật nhưng từng có kinh nghiệm tiếp đón khách hàng ở nước mình." },
+            { "level": "alt", "label": "Khác", "jp": "喫茶店（きっさてん）で 働（はたら）いた 経験（けいけん）が あります。", "vi": "Có kinh nghiệm làm tại quán giải khát." }
+          ]
+        },
+        {
+          "id": "n4-06-q2",
+          "qJp": "店長（てんちょう）は 研修（けんしゅう）に ついて 何（なん）と 言（い）いましたか。",
+          "qVi": "Quản lý đã khuyên nhân viên mới điều gì trong lúc đào tạo?",
+          "targetGrammar": "N4 Bài 6 · V1ながら、V2",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "メモを 見（み）ながら 頑張（がんば）って と 言（い）いました。", "vi": "Bảo hãy vừa nhìn ghi chú vừa cố gắng." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "「最初（さいしょ）は 失敗（しっぱい）しても いいから、メモを 見（み）ながら 覚（おぼ）えて 頑張（がんば）って」と 励（はげ）まして くれました。", "vi": "Anh ấy động viên ban đầu sai cũng không sao, cứ vừa xem ghi chú vừa ghi nhớ." },
+            { "level": "alt", "label": "Khác", "jp": "焦（あせ）らずに、メモを 取（と）りながら 仕事（しごと）を 覚（おぼ）える ように 言（い）われました。", "vi": "Được dặn không vội vàng, vừa ghi chép vừa học việc." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Ngày đầu vào ca -> Làm theo hướng dẫn của senpai -> Nhận lương đầu tiên",
+        "timelineHint": "Thay đồng phục rửa tay → Vừa nghe vừa ghi chú → Cuối tháng nhận lương",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン"], "actionDescJp": "制服（せいふく）と エプロンを 着（き）ます", "actionDescVi": "Thay đồng phục tạp dề", "sceneType": "shop", "location": "Phòng thay đồ", "iconName": "Package", "detailHint": "Mặc đồng phục vào ca" },
+          { "stepNumber": 2, "characterLabels": ["ミン", "先輩"], "actionDescJp": "先輩（せんぱい）に 習（なら）いながら メモします", "actionDescVi": "Vừa học việc vừa ghi chú", "sceneType": "shop", "location": "Quầy cà phê", "iconName": "Coffee", "detailHint": "Học việc cùng senpai" },
+          { "stepNumber": 3, "characterLabels": ["ミン"], "actionDescJp": "初めて（はじめて）の お給料（きゅうりょう）を もらいます", "actionDescVi": "Nhận tháng lương đầu", "sceneType": "home", "location": "Nhà trọ", "iconName": "CreditCard", "detailHint": "Nhận lương làm thêm" }
+        ],
+        "question": {
+          "id": "n4-06-pq",
+          "qJp": "学校（がっこう）の テストの 日（ひ）、店長（てんちょう）に アルバイトを 休（やす）みたいと お願（ねが）いする とき、何（なん）と 言（い）いますか。",
+          "qVi": "Ngày thi ở trường, bạn xin quản lý nghỉ ca làm thêm thế nào?",
+          "targetGrammar": "N4 Bài 6 · 使役形 + 〜ていただけませんか",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "テストが あるので、木曜日（もくようび）を 休（やす）ませて いただけませんか。", "vi": "Vì có lịch thi nên cho em nghỉ ngày thứ Năm được không ạ?" },
+            { "level": "expanded", "label": "Mở rộng", "jp": "店長（てんちょう）、来週（らいしゅう）の 木曜日（もくようび）に 大切（たいせつ）な 試験（しけん）が 入（はい）って しまった ので、金曜日（きんようび）と シフトを 交代（こうたい）させて いただけないでしょうか。", "vi": "Anh quản lý ơi, thứ Năm tuần sau em trùng lịch thi quan trọng, anh cho phép em đổi ca sang thứ Sáu được không ạ?" },
+            { "level": "alt", "label": "Khác", "jp": "遅刻（ちこく）せずに、試験（しけん）が 終（お）わったら すぐ 来（き）ますので、夕方（ゆうがた）から 働（はたら）かせて ください。", "vi": "Thi xong em tới ngay không đi muộn, cho em làm từ chiều tối ạ." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-06-fq1",
+          "qJp": "アルバイトの 面接（めんせつ）で 「なぜ この 店（みせ）を 選（えら）びましたか」と 聞（き）かれたら 何（なん）と 答（こた）えますか。",
+          "qVi": "Nếu khi phỏng vấn được hỏi 'Tại sao bạn chọn quán này?', bạn trả lời ra sao?",
+          "targetGrammar": "N4 Bài 6 · Lý do xin việc + Kính ngữ",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "駅（えき）から 近（ちか）くて 通（かよ）いやすい からです。", "vi": "Vì gần ga nên tiện đi lại ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "家（いえ）から 通（かよ）いやすいですし、お客（きゃく）さまと 笑顔（えがお）で 日本語（にほんご）を 話（はな）しながら 成長（せいちょう）したいと 思（おも）った からです。", "vi": "Vì vừa dễ đi từ nhà lại vừa muốn phát triển bản thân qua việc mỉm cười trò chuyện tiếng Nhật với khách ạ." },
+            { "level": "alt", "label": "Khác", "jp": "先輩（せんぱい）に 紹介（しょうかい）して いただき、雰囲気（ふんいき）が すばらしいと 聞（き）いた からです。", "vi": "Vì được đàn anh giới thiệu và nghe nói không khí làm việc rất tốt ạ." }
+          ]
+        },
+        {
+          "id": "n4-06-fq2",
+          "qJp": "仕事（しごと）で 同じ（おなじ） ミスを しない ために、どんな ことを して いますか。",
+          "qVi": "Để không lặp lại lỗi sai trong công việc, bạn thường làm gì?",
+          "targetGrammar": "N4 Bài 6 · 〜ずに・〜てばかりいないように",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "大切（たいせつ）な ことは 忘（わす）れずに メモして おきます。", "vi": "Những việc quan trọng tôi không quên ghi chú sẵn lại." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "失敗（しっぱい）して ばかり いない ように、先輩（せんぱい）の 説明（せつめい）を 聞（き）きながら メモを 取（と）り、確認（かくにん）せずに 出（だ）さない ように して います。", "vi": "Để không làm sai suốt, tôi vừa nghe đàn anh giải thích vừa ghi chú và không bao giờ đưa ra khi chưa kiểm tra lại." },
+            { "level": "alt", "label": "Khác", "jp": "わからない ことは そのままに せず、すぐ 質問（しつもん）します。", "vi": "Điều chưa rõ thì không để nguyên vậy mà hỏi ngay." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-07",
+    "level": "N4",
+    "title": "N4 Chủ đề 7 · Tâm sự, Rắc rối & Cảm xúc",
+    "shortTitle": "N4 · Cảm xúc & Bạn bè",
+    "focusGrammar": "N4 Chủ đề 7 · 迷惑の受身・〜のに・の (danh từ hóa)・〜てかまいません",
+    "badge": "Đề N4 · 07",
+    "katakanaWords": ["カップ", "プレゼント", "ハンカチ", "デート"],
+    "reading": {
+      "title": "散々（さんざん）な 一日（いちにち）と 友達（ともだち）の 優（やさ）しさ",
+      "passageJp": "昨日（きのう）の 朝（あさ）、家（いえ）を 出（で）た ばかり なのに、急（きゅう）に 雨（あめ）に 降（ふ）られて しまいました。電車（でんしゃ）の 中（なか）でも 隣（となり）の 人（ひと）に 足（あし）を 踏（ふ）まれて、とても がっかりしました。しかも 店（みせ）では、うっかり コップを 落（お）として 割（わ）って しまった ため 店長（てんちょう）に 叱（しか）られました。でも、親友（しんゆう）の アキさんが 「大変（たいへん）だったね」と 優（やさ）しく 慰（なぐさ）めて くれて、心（こころ）から 安心（あんしん）しました。",
+      "passageVi": "Sáng hôm qua rõ ràng vừa mới ra khỏi nhà xong thế mà đột nhiên bị mưa ướt hết. Trên tàu điện còn bị người bên cạnh dẫm lên chân làm tôi chán nản vô cùng. Đã thế ở quán vì lỡ làm rơi vỡ mất chiếc cốc nên bị quản lý mắng. Thế nhưng cô bạn thân Aki đã dịu dàng an ủi khiến tôi yên tâm từ tận đáy lòng.",
+      "underlines": ["雨（あめ）に 降（ふ）られて", "足（あし）を 踏（ふ）まれて", "割（わ）って しまった"],
+      "vocabNotes": [
+        { "word": "がっかりする", "meaning": "thất vọng, chán nản" },
+        { "word": "仲直（なかなお）りする", "meaning": "làm lành với nhau" },
+        { "word": "叱（しか）られる", "meaning": "bị mắng (bị động)" }
+      ],
+      "questions": [
+        {
+          "id": "n4-07-q1",
+          "qJp": "昨日（きのう）の 朝（あさ）、どんな 嫌（いや）な ことが ありましたか。",
+          "qVi": "Sáng hôm qua đã xảy ra những chuyện xui xẻo gì?",
+          "targetGrammar": "N4 Bài 7 · Bị động chịu thiệt hại 迷惑の受身",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "雨（あめ）に 降（ふ）られて、電車（でんしゃ）で 足（あし）を 踏（ふ）まれました。", "vi": "Bị mưa tạt ướt và bị dẫm chân trên tàu." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "家（いえ）を 出（で）た ばかりなのに 雨（あめ）に 降（ふ）られた 上（うえ）に、電車（でんしゃ）で 足（あし）を 踏（ふ）まれて、アルバイト先（さき）でも 叱（しか）られました。", "vi": "Vừa ra khỏi nhà đã dính mưa, lên tàu lại bị dẫm chân, tới chỗ làm thêm còn bị mắng." },
+            { "level": "alt", "label": "Khác", "jp": "大切（たいせつ）な コップが 割（わ）れて 叱（しか）られて しまいました。", "vi": "Làm vỡ cốc nên bị mắng." }
+          ]
+        },
+        {
+          "id": "n4-07-q2",
+          "qJp": "どうして 最後（さいご）は 安心（あんしん）しましたか。",
+          "qVi": "Tại sao cuối cùng lại cảm thấy yên tâm?",
+          "targetGrammar": "N4 Bài 7 · 〜て（cảm xúc）",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "親友（しんゆう）が 慰（なぐさ）めて くれた からです。", "vi": "Vì bạn thân đã an ủi." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "落ち込（おちこ）んで いた とき、親友（しんゆう）の アキさんが 話（はなし）を 聞（き）いて 優（やさ）しく 慰（なぐさ）めて くれた ので 安心（あんしん）しました。", "vi": "Khi đang chán nản được bạn thân lắng nghe và dịu dàng an ủi nên yên tâm hẳn." },
+            { "level": "alt", "label": "Khác", "jp": "友達（ともだち）の 優（やさ）しさを 感（かん）じて うれしく なりました。", "vi": "Cảm nhận được sự dịu dàng của bạn nên vui trở lại." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Lỡ làm vỡ cốc bạn -> Thành thật xin lỗi -> Cùng bạn uống trà làm lành",
+        "timelineHint": "Làm rơi vỡ cốc → Tới xin lỗi tặng cốc mới → Làm lành cười vui",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン"], "actionDescJp": "友達（ともだち）の カップを 割（わ）ります", "actionDescVi": "Làm rơi vỡ cốc của bạn", "sceneType": "home", "location": "Phòng bạn", "iconName": "Package", "detailHint": "Làm rơi vỡ cốc bạn" },
+          { "stepNumber": 2, "characterLabels": ["ミン", "ケン"], "actionDescJp": "正直（しょうじき）に ごめん と 謝（あやま）ります", "actionDescVi": "Thành thật xin lỗi bạn", "sceneType": "home", "location": "Cửa nhà", "iconName": "Heart", "detailHint": "Chủ động xin lỗi" },
+          { "stepNumber": 3, "characterLabels": ["ミン", "ケン"], "actionDescJp": "仲直（なかなお）り して コーヒーを 飲（の）みます", "actionDescVi": "Làm lành và uống trà cùng nhau", "sceneType": "home", "location": "Bàn ăn", "iconName": "Coffee", "detailHint": "Làm lành vui vẻ" }
+        ],
+        "question": {
+          "id": "n4-07-pq",
+          "qJp": "友達（ともだち）の 大切（たいせつ）な ものを 壊（こわ）して しまった とき、どうやって 仲直（なかなお）り しますか。",
+          "qVi": "Khi lỡ làm hỏng món đồ quý của bạn, bạn làm lành như thế nào?",
+          "targetGrammar": "N4 Bài 7 · Tha động từ + 〜てしまいました・〜のに",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "嘘（うそ）を つかずに すぐ 謝（あやま）ります。", "vi": "Không nói dối mà xin lỗi ngay lập tức." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "大切（たいせつ）な カップを 落（お）として 割（わ）って しまった とき、本当（ほんとう）の ことを 話（はな）して 「ごめんね」と 心（こころ）から 謝（あやま）れば 許（ゆる）して もらえると 思（おも）います。", "vi": "Khi lỡ làm vỡ cốc quý, nói thật và xin lỗi chân thành thì sẽ được bạn tha thứ." },
+            { "level": "alt", "label": "Khác", "jp": "新（あたら）しい お土産（みやげ）を 買（か）って 行（い）って 謝（あやま）ります。", "vi": "Mua quà mới tới tạ lỗi với bạn." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-07-fq1",
+          "qJp": "日本（にほん）へ 来（き）て から、一番（いちばん） 驚（おどろ）いた ことは 何（なん）ですか。",
+          "qVi": "Từ khi sang Nhật (hoặc học tiếng Nhật), điều khiến bạn ngạc nhiên nhất là gì?",
+          "targetGrammar": "N4 Bài 7 · Danh từ hóa の",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "電車（でんしゃ）が 時間（じかん） 通（どお）りに 来（く）る のに 驚（おどろ）きました。", "vi": "Tôi ngạc nhiên vì tàu điện đến đúng giờ chuẩn xác." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "財布（さいふ）を 駅（えき）に 忘（わす）れたのに、交番（こうばん）に 届（とど）けられて いて 無事（ぶじ）に 戻（もど）って 来（き）た のに 本当（ほんとう）に びっくりしました。", "vi": "Tôi thực sự bất ngờ khi lỡ quên ví ở ga thế mà lại được nộp đồn cảnh sát và trả về nguyên vẹn." },
+            { "level": "alt", "label": "Khác", "jp": "夜（よる）も 街（まち）が 安全（あんぜん）で 静（しず）かな のが うれしいです。", "vi": "Tôi vui vì ban đêm đường phố vẫn an toàn và yên tĩnh." }
+          ]
+        },
+        {
+          "id": "n4-07-fq2",
+          "qJp": "今（いま） 部屋（へや）の 窓（まど）を 開（あ）けて も かまいませんか。",
+          "qVi": "Bây giờ mở cửa sổ phòng ra có sao không?",
+          "targetGrammar": "N4 Bài 7 · 〜てもかまいません",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "ええ、かまいませんよ。", "vi": "Vâng, chẳng sao cả đâu." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "ええ、全（まった）く かまいませんよ。今日（きょう）は 涼（すず）しい 風（かぜ）が 吹（ふ）いて いて 気持（きも）ちが いいですから、どうぞ 開（あ）けて ください。", "vi": "Vâng chẳng sao đâu ạ. Hôm nay gió mát dễ chịu nên cứ mở tự nhiên ạ." },
+            { "level": "alt", "label": "Khác", "jp": "すみません、外（そと）が 寒（さむ）い ので 閉（し）めた ままに して いただけませんか。", "vi": "Xin lỗi, ngoài trời lạnh nên cứ để đóng nguyên giúp mình được không?" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-08",
+    "level": "N4",
+    "title": "N4 Chủ đề 8 · Kế hoạch Du lịch & Ước mơ tương lai",
+    "shortTitle": "N4 · Du lịch & Tương lai",
+    "focusGrammar": "N4 Chủ đề 8 · 意向形 + と思います・つもり・予定・〜ために・〜ば〜ほど",
+    "badge": "Đề N4 · 08",
+    "katakanaWords": ["ホテル", "ガイドブック", "チェックイン", "キャンセル"],
+    "reading": {
+      "title": "箱根（はこね）の 旅館（りょかん）と 将来（しょうらい）の 計画（けいかく）",
+      "passageJp": "来月（らいげつ）の 連休（れんきゅう）に、友達（ともだち）と 1泊（いっぱく）2日（ふつか）で 箱根（はこね）へ 旅行（りょこう）しようと 思（おも）って います。もう 温泉（おんせん）と 露天風呂（ろてんぶろ）が ある 和室（わしつ）の 旅館（りょかん）を 予約（よやく）しました。お金（かね）を 節約（せつやく）する ために、早（はや）めに 予約（よやく）すれば する ほど 料金（りょうきん）が 安（やす）く なります。来年（らいねん）は 大学（だいがく）へ 進学（しんがく）する つもりです。",
+      "passageVi": "Kỳ nghỉ dài tháng sau tôi dự định cùng bạn bè đi du lịch Hakone 2 ngày 1 đêm. Chúng tôi đã đặt trước lữ quán phòng chiếu Nhật có suối nước nóng và bồn tắm ngoài trời rồi. Để tiết kiệm tiền, đặt phòng càng sớm thì giá càng rẻ hơn. Sang năm tôi dự định học lên đại học.",
+      "underlines": ["旅行（りょこう）しようと 思（おも）って います", "予約（よやく）すれば する ほど", "進学（しんがく）する つもり"],
+      "vocabNotes": [
+        { "word": "露天風呂（ろてんぶろ）", "meaning": "bồn tắm lộ thiên ngoài trời" },
+        { "word": "1泊（いっぱく）2日（ふつか）", "meaning": "2 ngày 1 đêm" },
+        { "word": "進学（しんがく）する", "meaning": "học lên bậc cao hơn" }
+      ],
+      "questions": [
+        {
+          "id": "n4-08-q1",
+          "qJp": "どこに、どの くらいの 期間（きかん） 泊（と）まる つもりですか。",
+          "qVi": "Dự định nghỉ ở đâu và trong bao lâu?",
+          "targetGrammar": "N4 Bài 8 · 意向形 + 〜ようと思っています",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "箱根（はこね）の 旅館（りょかん）に 1泊（いっぱく）2日（ふつか）で 泊（と）まります。", "vi": "Nghỉ ở lữ quán Hakone 2 ngày 1 đêm." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "温泉（おんせん）と 露天風呂（ろてんぶろ）が 楽（たの）しめる 箱根（はこね）の 和室（わしつ）の 旅館（りょかん）に 1泊（いっぱく）2日（ふつか）で 泊（と）まろうと 思（おも）って います。", "vi": "Tôi dự định nghỉ 2 ngày 1 đêm tại lữ quán phòng kiểu Nhật có suối nóng và bồn tắm ngoài trời ở Hakone." },
+            { "level": "alt", "label": "Khác", "jp": "予約（よやく）した 旅館（りょかん）で 2食（にしょく）付（つ）き プランに する 予定（よてい）です。", "vi": "Dự kiến chọn gói kèm 2 bữa tại lữ quán đã đặt." }
+          ]
+        },
+        {
+          "id": "n4-08-q2",
+          "qJp": "どうして 早（はや）めに ホテルを 予約（よやく）しましたか。",
+          "qVi": "Tại sao lại đặt khách sạn từ sớm?",
+          "targetGrammar": "N4 Bài 8 · 〜ために・〜ば〜ほど",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "料金（りょうきん）が 安（やす）く なる からです。", "vi": "Vì giá phòng sẽ rẻ hơn." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "旅行（りょこう）の お金（かね）を 節約（せつやく）する ために、早（はや）く 予約（よやく）すれば する ほど 安（やす）く なる ので 早（はや）めに 決（き）めました。", "vi": "Để tiết kiệm chi phí du lịch, vì đặt càng sớm càng rẻ nên đã chốt sớm." },
+            { "level": "alt", "label": "Khác", "jp": "人気（にんき）の 旅館（りょかん）で 部屋（へや）が すぐ 無（な）く なる からです。", "vi": "Vì lữ quán nổi tiếng nhanh hết phòng." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "リンさん",
+        "scenarioTitle": "Lên lịch đi Kyoto -> Tham quan chùa chụp ảnh -> Mua đặc sản mang về",
+        "timelineHint": "Lên kế hoạch & đặt vé → Tham quan đền chùa → Mua đặc sản kỷ niệm",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["リン"], "actionDescJp": "ガイドブックで 計画（けいかく）を 立（た）てます", "actionDescVi": "Xem sách hướng dẫn lên lịch trình", "sceneType": "home", "location": "Tại nhà", "iconName": "BookOpen", "detailHint": "Lên kế hoạch du lịch" },
+          { "stepNumber": 2, "characterLabels": ["リン"], "actionDescJp": "お寺（てら）で 記念（きねん）写真（しゃしん）を 撮（と）ります", "actionDescVi": "Chụp ảnh kỷ niệm ở chùa cổ", "sceneType": "travel", "location": "Kyoto", "iconName": "Camera", "detailHint": "Tham quan chụp ảnh" },
+          { "stepNumber": 3, "characterLabels": ["リン"], "actionDescJp": "お土産（みやげ）を 買（か）って 帰（かえ）ります", "actionDescVi": "Mua quà đặc sản mang về", "sceneType": "shop", "location": "Nhà ga", "iconName": "Gift", "detailHint": "Mua quà mang về" }
+        ],
+        "question": {
+          "id": "n4-08-pq",
+          "qJp": "今度（こんど）の 休（やす）みに、どこへ 行（い）って 何（なに）を しようと 思（おも）って いますか。",
+          "qVi": "Kỳ nghỉ tới bạn dự định đi đâu và làm gì?",
+          "targetGrammar": "N4 Bài 8 · 意向形 + と思っています・〜予定です",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "友達（ともだち）と 京都（きょうと）へ 行（い）こうと 思（おも）って います。", "vi": "Tôi định đi Kyoto cùng bạn bè." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "友達（ともだち）と 1泊（いっぱく）2日（ふつか）で 京都（きょうと）へ 旅行（りょこう）しようと 思（おも）って います。有名（ゆうめい）な お寺（てら）を 観光（かんこう）して、名物（めいぶつ）を 食（た）べる 予定（よてい）です。", "vi": "Tôi dự định đi du lịch Kyoto 2 ngày 1 đêm với bạn, tham quan chùa nổi tiếng và thưởng thức đặc sản." },
+            { "level": "alt", "label": "Khác", "jp": "家族（かぞく）の ために 温泉（おんせん）旅行（りょこう）を 計画（けいかく）する つもりです。", "vi": "Tôi định lên kế hoạch chuyến du lịch suối nóng cho gia đình." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-08-fq1",
+          "qJp": "将来（しょうらい）の 夢（ゆめ）や 目標（もくひょう）を 叶（かな）える ために、今（いま） 何（なに）を して いますか。",
+          "qVi": "Để thực hiện ước mơ hoặc mục tiêu tương lai, hiện tại bạn đang làm gì?",
+          "targetGrammar": "N4 Bài 8 · 〜ために",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "JLPTに 合格（ごうかく）する ために 毎日（まいにち） 勉強（べんきょう）して います。", "vi": "Để đỗ JLPT mỗi ngày tôi đều học tập." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "将来（しょうらい） 日本（にほん）の IT会社（がいしゃ）で 働（はたら）く ために、今（いま）は N3の 資格（しかく）を 取（と）って、大学（だいがく）へ 進学（しんがく）する 準備（じゅんび）を して います。", "vi": "Để tương lai làm ở công ty IT Nhật Bản, hiện tôi đang chuẩn bị lấy chứng chỉ N3 và học lên đại học." },
+            { "level": "alt", "label": "Khác", "jp": "留学（りゅうがく）の 費用（ひよう）を 払（はら）う ために アルバイトを しながら 毎月（まいつき） 貯金（ちょきん）して います。", "vi": "Để trang trải học phí du học tôi vừa làm thêm vừa tiết kiệm hàng tháng." }
+          ]
+        },
+        {
+          "id": "n4-08-fq2",
+          "qJp": "日本語（にほんご）が 上手（じょうず）に なる ためには、どんな 練習（れんしゅう）が いいと 思（おも）いますか。",
+          "qVi": "Để giỏi tiếng Nhật, bạn nghĩ cách luyện tập nào là hiệu quả nhất?",
+          "targetGrammar": "N4 Bài 8 · 〜ば〜ほど・〜のに便利",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "毎日（まいにち） 声（こえ）に 出（だ）して 話（はな）す のが いいと 思（おも）います。", "vi": "Tôi nghĩ mỗi ngày nói thành tiếng là tốt nhất." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "言葉（ことば）は 使（つか）えば 使（つか）う ほど 上手（じょうず）に なる ので、毎日（まいにち） 10分（じゅっぷん）でも 音声（おんせい）を 聞（き）きながら シャドーイングする のが いいと 思（おも）います。", "vi": "Ngôn ngữ càng dùng càng giỏi, nên dù mỗi ngày 10 phút vừa nghe vừa nói nhại theo sẽ rất hiệu quả." },
+            { "level": "alt", "label": "Khác", "jp": "この アプリは 漢字（かんじ）と 発音（はつおん）を 復習（ふくしゅう）する のに とても 便利（べんり）です。", "vi": "Ứng dụng này rất tiện để ôn lại Kanji và phát âm." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-n4-09",
+    "level": "N4",
+    "title": "N4 Chủ đề 9 · Nhờ vả, Cho – nhận & Cảm ơn",
+    "shortTitle": "N4 · Cho nhận & Lễ nghi",
+    "focusGrammar": "N4 Chủ đề 9 · 〜てあげる/くれる/もらう・さしあげる/くださる/いただく・〜てほしい",
+    "badge": "Đề N4 · 09",
+    "katakanaWords": ["メッセージカード", "コーヒー", "カメラ", "プレゼント"],
+    "reading": {
+      "title": "引（ひ）っ越（こ）しの 感謝（かんしゃ）と お歳暮（せいぼ）",
+      "passageJp": "先月（せんげつ） 引（ひ）っ越（こ）した とき、タカシ先輩（せんぱい）が 車（くるま）で 重（おも）い 荷物（にもつ）を 運（はこ）んで くださいました。さらに 部屋（へや）の 机（つくえ）の 組（く）み立（た）ても 手伝（てつだ）って いただいて、本当（ほんとう）に 助（たす）かりました。お礼（れい）に 国（くに）の お菓子（かし）と コーヒーを 差（さ）し上（あ）げたら、先輩（せんぱい）は とても 喜（よろこ）んで くださいました。年末（ねんまつ）の お歳暮（せいぼ）と いう 習慣（しゅうかん）も 大切（たいせつ）に したいです。",
+      "passageVi": "Tháng trước lúc tôi chuyển nhà, đàn anh Takashi đã dùng ô tô chở giúp hành lý nặng. Không chỉ thế anh còn phụ lắp giúp bàn học trong phòng, thật sự đỡ cho tôi rất nhiều. Để cảm ơn tôi đã kính biếu anh bánh kẹo và cà phê quê nhà, anh vui lắm. Tôi cũng muốn trân trọng phong tục tặng quà cảm ơn Oseibo cuối năm.",
+      "underlines": ["運（はこ）んで くださいました", "手伝（てつだ）って いただいて", "差（さ）し上（あ）げたら"],
+      "vocabNotes": [
+        { "word": "お歳暮（せいぼ）", "meaning": "quà tri ân cuối năm tháng 12" },
+        { "word": "差（さ）し上（あ）げる", "meaning": "kính tặng (khiêm nhường ngữ)" },
+        { "word": "おかげで", "meaning": "nhờ ơn ai đó" }
+      ],
+      "questions": [
+        {
+          "id": "n4-09-q1",
+          "qJp": "タカシ先輩（せんぱい）は 引（ひ）っ越（こ）しの とき 何（なに）を して くれましたか。",
+          "qVi": "Đàn anh Takashi đã giúp những việc gì khi chuyển nhà?",
+          "targetGrammar": "N4 Bài 9 · 〜てくださる / 〜ていただく",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "車（くるま）で 荷物（にもつ）を 運（はこ）んで くださいました。", "vi": "Anh ấy chở giúp hành lý bằng ô tô." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "車（くるま）で 重（おも）い 荷物（にもつ）を 運（はこ）んで くださった 上（うえ）に、部屋（へや）の 机（つくえ）の 組（く）み立（た）ても 手伝（てつだ）って くださいました。", "vi": "Ngoài việc chở đồ nặng bằng xe, anh ấy còn phụ giúp lắp cả bàn học trong phòng." },
+            { "level": "alt", "label": "Khác", "jp": "いろいろ 親切（しんせつ）に 手伝（てつだ）って いただきました。", "vi": "Tôi đã được anh nhiệt tình giúp đỡ nhiều việc." }
+          ]
+        },
+        {
+          "id": "n4-09-q2",
+          "qJp": "お礼（れい）に タカシ先輩（せんぱい）に 何（なに）を 差（さ）し上（あ）げましたか。",
+          "qVi": "Để cảm ơn đã kính biếu đàn anh Takashi món gì?",
+          "targetGrammar": "N4 Bài 9 · さしあげます",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "国（くに）の お菓子（かし）と コーヒーを 差（さ）し上（あ）げました。", "vi": "Đã biếu bánh kẹo quê nhà và cà phê ạ." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "いつも お世話（せわ）に なって いる お礼（れい）に、実家（じっか）から 送（おく）られて 来（き）た お菓子（かし）と コーヒーを 差（さ）し上（あ）げました。", "vi": "Để cảm ơn sự giúp đỡ bấy lâu nay, tôi kính biếu anh hộp bánh gia đình gửi từ quê sang và cà phê." },
+            { "level": "alt", "label": "Khác", "jp": "お礼（れい）に お昼（ひる）ご飯（はん）も ごちそうしました。", "vi": "Tôi còn mời anh ấy một bữa cơm trưa nữa." }
+          ]
+        }
+      ]
+    },
+    "qa": {
+      "picture": {
+        "characterName": "ミンさん",
+        "scenarioTitle": "Nhờ thầy cô/đàn anh sửa bài -> Tặng quà cảm ơn cuối kỳ -> Chúc sức khỏe",
+        "timelineHint": "Nhờ sửa bài phát biểu → Biếu quà tri ân → Giữ tình cảm tốt đẹp",
+        "panels": [
+          { "stepNumber": 1, "characterLabels": ["ミン", "先生"], "actionDescJp": "先生（せんせい）に 作文（さくぶん）を 直（なお）して いただきます", "actionDescVi": "Nhờ thầy giáo sửa bài viết", "sceneType": "school", "location": "Lớp học", "iconName": "BookOpen", "detailHint": "Nhờ thầy sửa bài" },
+          { "stepNumber": 2, "characterLabels": ["ミン", "先生"], "actionDescJp": "卒業（そつぎょう）の お礼（れい）に 花（はな）を 差（さ）し上（あ）げます", "actionDescVi": "Kính tặng hoa tri ân thầy cô", "sceneType": "school", "location": "Lễ tổng kết", "iconName": "Gift", "detailHint": "Tặng quà tri ân" },
+          { "stepNumber": 3, "characterLabels": ["ミン", "友達"], "actionDescJp": "仲間（なかま）の 大切（たいせつ）さを 感（かん）じます", "actionDescVi": "Trân trọng tình bạn và lời cảm ơn", "sceneType": "home", "location": "Tiệc chia tay", "iconName": "Heart", "detailHint": "Gắn kết tình bạn" }
+        ],
+        "question": {
+          "id": "n4-09-pq",
+          "qJp": "今（いま）まで 一番（いちばん） お世話（せわ）に なった 人（ひと）は 誰（だれ）ですか。何（なに）を して くれましたか。",
+          "qVi": "Từ trước tới nay người giúp đỡ bạn nhiều nhất là ai? Họ đã làm gì cho bạn?",
+          "targetGrammar": "N4 Bài 9 · 〜てくれました / 〜てくださりました",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "日本語（にほんご）の 先生（せんせい）が 優（やさ）しく 教（おし）えて くださいました。", "vi": "Thầy/cô giáo tiếng Nhật đã tận tình dạy dỗ cho tôi." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "日本（にほん）へ 来（き）た ばかりの ころ、先輩（せんぱい）が 市役所（しやくしょ）の 手続き（てつづき）や アルバイト探（さが）しを ずっと 手伝（てつだ）って くれた おかげで、とても 助（たす）かりました。", "vi": "Hồi mới sang Nhật, nhờ đàn anh giúp đỡ suốt từ thủ tục tòa thị chính đến tìm việc làm thêm mà tôi đỡ vất vả hơn rất nhiều." },
+            { "level": "alt", "label": "Khác", "jp": "両親（りょうしん）が いつも 私（わたし）の 夢（ゆめ）を 応援（おうえん）して くれて います。", "vi": "Bố mẹ lúc nào cũng cổ vũ ước mơ của tôi." }
+          ]
+        }
+      },
+      "freeQuestions": [
+        {
+          "id": "n4-09-fq1",
+          "qJp": "お正月（しょうがつ）や 年末（ねんまつ）に 誰（だれ）かに 贈り物（おくりもの）を あげた ことは ありますか。",
+          "qVi": "Vào dịp Tết hay cuối năm bạn đã từng tặng quà cho ai chưa?",
+          "targetGrammar": "N4 Bài 9 · さしあげる / あげる + お歳暮",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "はい、両親（りょうしん）や お世話（せわ）に なった 先生（せんせい）に お菓子（かし）を 贈（おく）りました。", "vi": "Vâng, tôi đã tặng bánh kẹo cho bố mẹ và thầy cô giúp đỡ mình." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "去年（きょねん）の 12月（じゅうにがつ）に、お世話（せわ）に なった 大家（おおや）さんへ お歳暮（せいぼ）として 地元（じもと）の お茶（ちゃ）と お菓子（かし）の セットを 差（さ）し上（あ）げました。", "vi": "Tháng 12 năm ngoái tôi kính biếu bác chủ nhà bộ trà và bánh kẹo quê nhà làm quà Oseibo tri ân." },
+            { "level": "alt", "label": "Khác", "jp": "親友（しんゆう）の 誕生日（たんじょうび）に 手作（てづく）りの カードを あげました。", "vi": "Tôi tặng bạn thân thiệp tự làm nhân dịp sinh nhật." }
+          ]
+        },
+        {
+          "id": "n4-09-fq2",
+          "qJp": "友達（ともだち）や 家族（かぞく）に 「これから こう して ほしい」と 思（おも）う ことは 何（なん）ですか。",
+          "qVi": "Với bạn bè hoặc gia đình, bạn có điều gì mong muốn họ sẽ làm trong tương lai?",
+          "targetGrammar": "N4 Bài 9 · 〜てほしい・〜ないでほしい",
+          "answers": [
+            { "level": "basic", "label": "Cơ bản", "jp": "家族（かぞく）には いつまでも 健康（けんこう）で いて ほしいです。", "vi": "Tôi mong gia đình lúc nào cũng luôn khỏe mạnh." },
+            { "level": "expanded", "label": "Mở rộng", "jp": "遠く（とおく）に 住（す）んで いる 両親（りょうしん）には、仕事（しごと）を 無理（むり）しないで、いつまでも 元気（げんき）で 長生（ながい）き して ほしいと 思（おも）って います。", "vi": "Với bố mẹ ở xa, tôi mong bố mẹ đừng làm việc quá sức, luôn khỏe mạnh và sống thọ." },
+            { "level": "alt", "label": "Khác", "jp": "クラスのみんなには、卒業（そつぎょう）しても ずっと 連絡（れんらく）を 取（と）り合（あ）って ほしいです。", "vi": "Với các bạn cùng lớp, dù tốt nghiệp rồi vẫn mong mọi người luôn giữ liên lạc với nhau." }
           ]
         }
       ]

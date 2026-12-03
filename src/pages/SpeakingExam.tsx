@@ -733,6 +733,7 @@ export function SpeakingExamPage() {
   const marks = useProgress((s) => s.marks ?? {})
 
   const [search, setSearch] = useState('')
+  const [filterLevel, setFilterLevel] = useState<'all' | 'N5' | 'N4'>('all')
   const [filterLesson, setFilterLesson] = useState<string>('all')
 
   const completedCount = useMemo(() => {
@@ -741,6 +742,8 @@ export function SpeakingExamPage() {
 
   const filteredExams = useMemo(() => {
     return SPEAKING_EXAMS.filter((e) => {
+      const level = e.level ?? 'N5'
+      if (filterLevel !== 'all' && level !== filterLevel) return false
       if (filterLesson !== 'all' && !e.focusGrammar.includes(filterLesson)) return false
       if (!search.trim()) return true
       const s = search.toLowerCase()
@@ -752,7 +755,7 @@ export function SpeakingExamPage() {
         e.katakanaWords.some((w) => w.toLowerCase().includes(s))
       )
     })
-  }, [search, filterLesson])
+  }, [search, filterLevel, filterLesson])
 
   // If ID param is present, render Detail View
   if (id) {
@@ -762,7 +765,7 @@ export function SpeakingExamPage() {
         <div className="text-center py-16 space-y-4">
           <p className="text-xl font-bold text-ink">Không tìm thấy bộ đề "{id}"</p>
           <Link to="/speaking-exam">
-            <Button variant="default">Quay về danh sách 20 đề</Button>
+            <Button variant="default">Quay về danh sách {SPEAKING_EXAMS.length} đề</Button>
           </Link>
         </div>
       )
@@ -778,13 +781,13 @@ export function SpeakingExamPage() {
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent text-white font-extrabold text-xs uppercase tracking-wider">
             <Mic className="w-3.5 h-3.5" />
-            <span>Kho luyện thi Speaking JPD133</span>
+            <span>Kho luyện thi Speaking N5 & N4</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-ink">
-            20 Bộ Đề Thi Nói JPD133 (Chuẩn Demo 2025)
+            {SPEAKING_EXAMS.length} Bộ Đề Thi Nói N5 JPD133 & N4 Thực Chiến
           </h1>
           <p className="text-sm sm:text-base text-sub leading-relaxed font-medium">
-            Mô phỏng chuẩn xác định dạng phòng thi thực tế: Phần 1 Đọc đoạn văn (Kanji Bài 1–11, từ Katakana khó đọc) + 2 câu hỏi đọc hiểu; Phần 2 Miêu tả tranh liên hoàn 3 bước + 2 câu hỏi phỏng vấn tự do trọng tâm ngữ pháp <strong>Bài 8 đến Bài 11</strong>.
+            Mô phỏng chuẩn xác định dạng phòng thi: 20 đề JPD133 (<strong>Bài 8 đến Bài 11</strong>) và 9 đề thực chiến giao tiếp Nhật Bản (<strong>N4 Chủ đề 1 đến 9</strong>), kèm Đọc văn, 2 câu Đọc hiểu, Tranh 3 bước & Phỏng vấn tự do.
           </p>
         </div>
 
@@ -792,37 +795,80 @@ export function SpeakingExamPage() {
         <div className="mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-accent/15">
           <div className="flex items-center gap-2">
             <span className="font-extrabold text-2xl text-accent">{completedCount}</span>
-            <span className="text-sm font-semibold text-sub">/ 20 đề đã ôn luyện</span>
+            <span className="text-sm font-semibold text-sub">/ {SPEAKING_EXAMS.length} đề đã ôn luyện</span>
           </div>
           <div className="flex-1 max-w-xs h-2.5 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
             <div
               className="h-full bg-accent rounded-full transition-all duration-500"
-              style={{ width: `${(completedCount / 20) * 100}%` }}
+              style={{ width: `${(completedCount / SPEAKING_EXAMS.length) * 100}%` }}
             />
           </div>
           <span className="text-xs font-bold text-sub">
-            {Math.round((completedCount / 20) * 100)}% hoàn thành
+            {Math.round((completedCount / SPEAKING_EXAMS.length) * 100)}% hoàn thành
           </span>
         </div>
       </div>
 
       {/* Filters and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {/* Level Filter pills */}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {[
+              { key: 'all' as const, label: `Tất cả (${SPEAKING_EXAMS.length})` },
+              { key: 'N5' as const, label: 'JPD133 · N5 (20)' },
+              { key: 'N4' as const, label: 'Thực chiến · N4 (9)' },
+            ].map((lv) => (
+              <button
+                key={lv.key}
+                type="button"
+                onClick={() => {
+                  setFilterLevel(lv.key)
+                  setFilterLesson('all')
+                }}
+                className={cx(
+                  'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition shadow-xs cursor-pointer',
+                  filterLevel === lv.key
+                    ? 'bg-violet text-white shadow-xs'
+                    : 'bg-card text-sub hover:text-ink border border-stone-200 dark:border-stone-700',
+                )}
+              >
+                {lv.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Search input */}
+          <div className="w-full sm:w-64">
+            <input
+              type="text"
+              placeholder="Tìm theo tên đề, từ khóa..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-2xl border border-stone-300 dark:border-stone-700 bg-card px-4 py-2 text-xs sm:text-sm font-medium text-ink shadow-xs focus:ring-2 focus:ring-accent outline-hidden"
+            />
+          </div>
+        </div>
+
         {/* Lesson Filter tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-          {[
-            { key: 'all', label: 'Tất cả 20 đề' },
-            { key: 'Bài 8', label: 'Trọng tâm Bài 8' },
-            { key: 'Bài 9', label: 'Trọng tâm Bài 9' },
-            { key: 'Bài 10', label: 'Trọng tâm Bài 10' },
-            { key: 'Bài 11', label: 'Trọng tâm Bài 11' },
-          ].map((tab) => (
+          {(filterLevel === 'N4'
+            ? [{ key: 'all', label: 'Tất cả 9 chủ đề N4' }]
+            : [
+                { key: 'all', label: 'Mọi bài học' },
+                { key: 'Bài 8', label: 'N5 Bài 8' },
+                { key: 'Bài 9', label: 'N5 Bài 9' },
+                { key: 'Bài 10', label: 'N5 Bài 10' },
+                { key: 'Bài 11', label: 'N5 Bài 11' },
+                ...(filterLevel === 'all' ? [{ key: 'N4 Chủ đề', label: 'N4 Chủ đề 1–9' }] : []),
+              ]
+          ).map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setFilterLesson(tab.key)}
               className={cx(
-                'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition shadow-xs',
+                'px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer',
                 filterLesson === tab.key
                   ? 'bg-accent text-white shadow-xs'
                   : 'bg-card text-sub hover:text-ink border border-stone-200 dark:border-stone-700',
@@ -831,17 +877,6 @@ export function SpeakingExamPage() {
               {tab.label}
             </button>
           ))}
-        </div>
-
-        {/* Search input */}
-        <div className="w-full sm:w-64">
-          <input
-            type="text"
-            placeholder="Tìm theo tên đề, từ khóa..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-2xl border border-stone-300 dark:border-stone-700 bg-card px-4 py-2 text-xs sm:text-sm font-medium text-ink shadow-xs focus:ring-2 focus:ring-accent outline-hidden"
-          />
         </div>
       </div>
 

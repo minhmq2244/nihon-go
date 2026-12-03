@@ -1,52 +1,73 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookOpen, ClipboardCheck, Repeat } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Clock, Repeat } from 'lucide-react'
 import type { Unit } from '../types'
-import { VOL_NAMES, load, unitLabel, useIndex } from '../lib/data'
-import { shuffle } from '../lib/data'
+import { VOL_NAMES, load, shuffle, unitLabel, useIndex } from '../lib/data'
 import { allQuestions, unitOfItem } from '../lib/questions'
+import { getDueItemIds, NON_SRS_KEY_RE } from '../lib/srs'
 import { useProgress } from '../store/progress'
 import { DrillRunner, type Question } from '../components/Drill'
 import { UnitCard } from '../components/UnitCard'
 import { Button, Card, Chip, Empty, Loading } from '../components/ui'
 
-const isWeak = (s: { ok: number; bad: number }) => s.bad > 0 && s.bad >= s.ok
+const isWeak = (s: { ok: number; bad: number }) => s.bad > 0 && s.bad >= s.ok && true
 
-/** Review hub: (1) full lesson-style review for Bài 1–11, and (2) wrong-answer drill runner. */
+/** Review hub: (1) N5 Bài 1–15 lessons, (2) wrong-answer drill, (3) SRS due review queue. */
 export function Review() {
   const { data: index } = useIndex()
   const [searchParams, setSearchParams] = useSearchParams()
-  const tab: 'lessons' | 'weak' = searchParams.get('tab') === 'weak' ? 'weak' : 'lessons'
+  const rawTab = searchParams.get('tab')
+  const tab: 'lessons' | 'weak' | 'srs' = rawTab === 'weak' ? 'weak' : rawTab === 'srs' ? 'srs' : 'lessons'
   const lastId = useProgress((s) => s.lastPlace?.unitId)
   const items = useProgress((s) => s.items)
-  const [weakIds] = useState(() => Object.entries(items).filter(([, s]) => isWeak(s)).map(([id]) => id))
-  const unitIds = useMemo(() => [...new Set(weakIds.map(unitOfItem).filter((x): x is string => !!x))], [weakIds])
-  const [units, setUnits] = useState<Unit[] | null>(null)
+  const [weakIds] = useState(() =>
+    Object.entries(items)
+      .filter(([id, s]) => !NON_SRS_KEY_RE.test(id) && isWeak(s))
+      .map(([id]) => id),
+  )
+  const [dueIds] = useState(() => getDueItemIds(items))
+  const activeIds = tab === 'srs' ? dueIds : weakIds
+  const unitIds = useMemo(() => [...new Set(activeIds.map(unitOfItem).filter((x): x is string => !!x))], [activeIds])
+  const [unitsMap, setUnitsMap] = useState<Record<string, Unit>>({})
   const [filter, setFilter] = useState<string>('all')
 
   useEffect(() => {
-    if (!unitIds.length) return
+    const missing = unitIds.filter((id) => !unitsMap[id])
+    if (!missing.length) return
     let alive = true
-    Promise.all(unitIds.map((id) => load<Unit>(`unit/${id}.json`))).then((u) => alive && setUnits(u))
+    Promise.all(missing.map((id) => load<Unit>(`unit/${id}.json`).then((u) => [id, u] as const))).then((pairs) => {
+      if (!alive) return
+      setUnitsMap((prev) => {
+        const next = { ...prev }
+        for (const [id, u] of pairs) next[id] = u
+        return next
+      })
+    })
     return () => {
       alive = false
     }
-  }, [unitIds])
+  }, [unitIds, unitsMap])
 
   const byUnit = useMemo(() => {
-    const set = new Set(weakIds)
-    return (units ?? []).map((u) => ({ unit: u, questions: allQuestions(u).filter((q) => set.has(q.id)) })).filter((x) => x.questions.length)
-  }, [units, weakIds])
+    const set = new Set(activeIds)
+    return unitIds
+      .map((id) => unitsMap[id])
+      .filter((u): u is Unit => !!u)
+      .map((u) => ({ unit: u, questions: allQuestions(u).filter((q) => set.has(q.id)) }))
+      .filter((x) => x.questions.length)
+  }, [unitIds, unitsMap, activeIds])
 
   const questions = useMemo<Question[]>(
     () => shuffle(byUnit.filter((x) => filter === 'all' || x.unit.meta.id === filter).flatMap((x) => x.questions)).slice(0, 40),
     [byUnit, filter],
   )
 
-  if (!index || (tab === 'weak' && unitIds.length > 0 && !units)) return <Loading />
+  const unitsLoading = (tab === 'weak' || tab === 'srs') && unitIds.some((id) => !unitsMap[id])
+  if (!index || unitsLoading) return <Loading />
 
-  const setTab = (next: 'lessons' | 'weak') => {
-    setSearchParams(next === 'weak' ? { tab: 'weak' } : {}, { replace: true })
+  const setTab = (next: 'lessons' | 'weak' | 'srs') => {
+    setFilter('all')
+    setSearchParams(next === 'lessons' ? {} : { tab: next }, { replace: true })
   }
 
   const b12To15 = index.units.filter((u) => u.vol === 3 && u.num >= 12)
@@ -58,7 +79,7 @@ export function Review() {
           <Repeat size={30} className="text-accent" /> Ôn tập
         </h1>
         <p className="mt-2 text-base sm:text-lg text-sub font-medium">
-          Ôn dứt điểm toàn bộ nền tảng N5 (Bài 1–15) theo từng bài học riêng biệt đầy đủ chức năng trước khi bước sang Bài 1–9 N4, hoặc luyện lại các câu từng làm sai.
+          Ôn dứt điểm nền tảng N5 (Bài 1–15), luyện lại các câu từng làm sai hoặc ôn theo lịch nhắc Spaced Repetition (SRS).
         </p>
       </div>
 
@@ -66,6 +87,11 @@ export function Review() {
         <Chip active={tab === 'lessons'} onClick={() => setTab('lessons')}>
           <span className="inline-flex items-center gap-1.5">
             <BookOpen size={15} /> Ôn tập N5 (Bài 1–15)
+          </span>
+        </Chip>
+        <Chip active={tab === 'srs'} onClick={() => setTab('srs')}>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock size={15} /> Đến hạn ôn SRS ({dueIds.length})
           </span>
         </Chip>
         <Chip active={tab === 'weak'} onClick={() => setTab('weak')}>
@@ -118,7 +144,7 @@ export function Review() {
           )}
         </div>
       ) : !byUnit.length ? (
-        <Empty title="Chưa có câu sai nào cần ôn 🎉">
+        <Empty title={tab === 'srs' ? 'Hôm nay chưa có câu/từ nào đến hạn ôn SRS 🎉' : 'Chưa có câu sai nào cần ôn 🎉'}>
           Hãy luyện ở các bài —{' '}
           <Link className="text-accent underline" to="/units">
             vào Học theo bài
@@ -138,7 +164,12 @@ export function Review() {
             ))}
           </div>
           <Card>
-            <DrillRunner key={filter} setId={`review:${filter}`} questions={questions} title="Ôn tập câu sai" />
+            <DrillRunner
+              key={`${tab}-${filter}`}
+              setId={`${tab}:${filter}`}
+              questions={questions}
+              title={tab === 'srs' ? 'Ôn tập đến hạn (Spaced Repetition)' : 'Ôn tập câu sai'}
+            />
           </Card>
         </div>
       )}

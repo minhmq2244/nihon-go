@@ -12,6 +12,15 @@ import b08Data from '../../public/data/unit/b08.json'
 import b09Data from '../../public/data/unit/b09.json'
 import b10Data from '../../public/data/unit/b10.json'
 import b11Data from '../../public/data/unit/b11.json'
+import cd01Data from '../../public/data/unit/cd01.json'
+import cd02Data from '../../public/data/unit/cd02.json'
+import cd03Data from '../../public/data/unit/cd03.json'
+import cd04Data from '../../public/data/unit/cd04.json'
+import cd05Data from '../../public/data/unit/cd05.json'
+import cd06Data from '../../public/data/unit/cd06.json'
+import cd07Data from '../../public/data/unit/cd07.json'
+import cd08Data from '../../public/data/unit/cd08.json'
+import cd09Data from '../../public/data/unit/cd09.json'
 
 const UNIT_DATA: Record<string, Unit> = {
   b01: b01Data as unknown as Unit,
@@ -25,12 +34,24 @@ const UNIT_DATA: Record<string, Unit> = {
   b09: b09Data as unknown as Unit,
   b10: b10Data as unknown as Unit,
   b11: b11Data as unknown as Unit,
+  cd01: cd01Data as unknown as Unit,
+  cd02: cd02Data as unknown as Unit,
+  cd03: cd03Data as unknown as Unit,
+  cd04: cd04Data as unknown as Unit,
+  cd05: cd05Data as unknown as Unit,
+  cd06: cd06Data as unknown as Unit,
+  cd07: cd07Data as unknown as Unit,
+  cd08: cd08Data as unknown as Unit,
+  cd09: cd09Data as unknown as Unit,
 }
 
-describe('vocabStoryData for units b01 to b11', () => {
-  const unitIds = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11']
+describe('vocabStoryData for units b01 to b11 and cd01 to cd09', () => {
+  const unitIds = [
+    'b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11',
+    'cd01', 'cd02', 'cd03', 'cd04', 'cd05', 'cd06', 'cd07', 'cd08', 'cd09',
+  ]
 
-  it('has curated story for all 11 units (b01 through b11)', () => {
+  it('has curated story for all b01-b11 and cd01-cd09 units', () => {
     for (const id of unitIds) {
       expect(hasVocabStory(id)).toBe(true)
       const story = getVocabStory(id)

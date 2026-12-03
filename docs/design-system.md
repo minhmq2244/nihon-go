@@ -1,58 +1,78 @@
-# TÀI LIỆU DESIGN SYSTEM & KIẾN TRÚC — GIỌNG ĐỌC & NHỊP NGẮT NGHỈ TỰ NHIÊN
+# TÀI LIỆU DESIGN SYSTEM & KIẾN TRÚC — NÂNG CẤP TOÀN DIỆN (N5 → N4+)
 ## Dự án: Nihon-App
 
-- **Mã dự án:** NIHON-APP-2026-TTS-PROSODY
+- **Mã dự án:** NIHON-APP-2026-FULL-UPGRADE
 - **Giai đoạn:** Ca 2 (UI / UX & Kiến trúc Hệ thống)
 - **Ngày lập:** 03/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 2)
 
 ---
 
-## 1. Kiến trúc Tiền xử lý Văn bản Phát âm (`furigana.ts` & `speech.ts`)
-
-### 1.1. Nguyên tắc Lai thông minh (Hybrid Kanji + Kana)
-Thay vì đổi 100% Kanji thành Hiragana (`toReading`) khiến bộ đọc TTS mất ngữ điệu trọng âm (Pitch Accent), `speechText(text)` áp dụng quy tắc:
-1. **Xử lý Số đếm & Lượng từ (khắc phục tuyệt đối lỗi rơi số):**
-   - Số có dấu phẩy hàng nghìn đi kèm cách đọc (VD: `5,240円（ごせんにひゃくよんじゅうえん）`, `12,000円（いちまんにせんえん）`): bỏ dấu `,` trong cụm hoặc đọc trực tiếp số + đơn vị chuẩn (`5240円` / reading đầy đủ) để không đọc thừa chữ `"5,"`.
-   - Cụm `Số + Lượng từ（cách đọc lượng từ）` (VD: `6時（じ）`, `30分（ぷん）`, `1匹（ぴき）`, `8月（がつ）`, `15日（にち）`, `2階（かい）`, `20才（さい）`): chỉ giữ **Số + Lượng từ gốc** (`6時`, `30分`, `1匹`) khi furigana chỉ chú thích phần đơn vị. Nếu furigana là cách đọc đặc biệt bao hàm cả số (`1人（ひとり）`, `2人（ふたり）`, `20才（はたち）`, `1日（ついたち）`, `1つ（ひとつ）`, `2つ（ふたつ）`) thì dùng dạng kana tương ứng.
-2. **Giữ Kanji chuẩn + Từ điển ưu tiên Kana cho từ dễ đọc nhầm:**
-   - Mặc định giữ nguyên phần **Kanji + Okurigana** (`t`) để TTS giữ cao độ tự nhiên của người Nhật.
-   - Chỉ thay thế bằng phần đọc (`r`) khi từ thuộc nhóm đa âm đọc theo ngữ cảnh hoặc hay bị TTS đọc nhầm: `何（なに/なん）`, `明日（あした）`, `今日（きょう）`, `昨日（きのう）`, `今年（ことし）`, `方（かた/ほう）`, `日本（にほん/にっぽん）`, `一日（ついたち/いちにち）`, `大人（おとな）`, `上手（じょうず）`, `下手（へた）`, `十分（じゅうぶん）`, `人気（にんき）`, `大家（おおや）`, tên riêng có cách đọc đặc biệt, hoặc cụm ngoại lai/ký hiệu như `25%（にじゅうごパーセント）` $\rightarrow$ `25パーセント`, `Tシャツ（ティーシャツ）` $\rightarrow$ `ティーシャツ`.
-
-### 1.2. Chuẩn hóa Khoảng trắng & Ký tự Trực quan
-- **Xóa khoảng trắng tách từ (`wakachigaki`):** Loại bỏ khoảng trắng `' '` / `'　'` nằm giữa các ký tự tiếng Nhật (Hiragana, Katakana, Kanji, số, dấu câu Nhật), chỉ giữ khoảng trắng giữa các từ Latin (nếu có).
-- **Làm sạch ký tự chú thích không đọc được:**
-  - `【山田先生）】` $\rightarrow$ `山田先生。` (ngắt đoạn)
-  - `あ（っ）` $\rightarrow$ `あっ` ; `（お）茶` $\rightarrow$ `お茶` ; `くに（国）` $\rightarrow$ `くに`
-  - Loại bỏ `［`, `］`, `〔`, `〕`, `**`, thẻ HTML `<...>`.
-  - Xử lý gợi ý trong ngoặc ở câu hỏi đề thi (VD: `何をしてはいけませんか。（何をしないでくださいと言われますか）`) bằng cách ngắt hơi nhẹ hoặc tách thành câu sau rõ ràng thay vì dính liền.
+## 1. Nguyên tắc Giao diện & Ràng buộc Điều hướng
+- **Hệ màu & Token chuẩn (`src/index.css`):** Sử dụng thống nhất `--c-accent` (Primary Indigo), `--c-ok` (Success Emerald), `--c-warn` (Warning Amber), `--c-bad` (Critical Red), `--c-violet` (Exam Violet), `--c-surface`, `--c-ink`, `--c-sub`, hỗ trợ trọn vẹn Light/Dark mode.
+- **Bảo toàn Menu 5 mục (`Layout.tsx`):** Giữ nguyên đúng 5 mục điều hướng trên Sidebar & Bottom Nav (`Trang chủ`, `Học theo bài`, `Ôn tập`, `Nghe thụ động`, `Kiểm tra`). Không thêm `/kanji`, `/kaiwa`, `/speed-speaking`, `/speaking-exam`, `/docs` lên thanh điều hướng chính.
 
 ---
 
-## 2. Thiết kế Nhịp Ngắt Nghỉ (Prosody & Timing Tokens)
+## 2. Thiết kế UI/UX & Component Đợt 1
 
-### 2.1. Tách Đoạn dài & Nhịp thở Nội tại (`splitSpeechChunks`)
-Mọi văn bản dài hoặc chứa nhiều câu đưa vào `speak()` đều được tách tự động theo ranh giới dấu câu (`。`, `！`, `？`, `……`, `...`) thành các chunk tuần tự (bỏ qua chia nhỏ nếu chỉ có 1 câu đơn ngắn).
-- **Khoảng nghỉ sau dấu kết câu `。`:** `240ms` *(tỷ lệ nghịch nhẹ theo tốc độ phát để không bị trễ khi nghe nhanh)*.
-- **Khoảng nghỉ sau dấu hỏi/cảm thán `？` / `！`:** `300ms`.
-- **Khoảng nghỉ sau dấu ngập ngừng `……` / `...`:** `480ms` *(tái hiện nhịp ngập ngừng, suy nghĩ đặc trưng của người Nhật)*.
-- Nếu user gọi `stopSpeaking()` hoặc chuyển câu mới, token `seq` tăng ngay lập tức để ngắt sạch toàn bộ chuỗi chunk còn lại.
+### 2.1. Global Quick Search Modal (`src/components/GlobalSearchModal.tsx`)
+- **Điểm kích hoạt:** Nút biểu tượng kính lúp + badge phím tắt `Ctrl K` đặt gọn trên Header trên cùng (bên trái `Streak`, không chạm Sidebar) + lắng nghe phím tắt `Ctrl+K` / `Cmd+K`.
+- **Chỉ mục tìm kiếm (`public/data/search-index.json`):** Được `scripts/build-content.ts` xuất tự động thành file JSON nén gọn gàng chứa toàn bộ `Vocab`, `Kanji`, `Grammar` của cả 24 bài học (`b01..b15`, `cd01..cd09`). Chỉ tải về 1 lần khi mở Modal.
+- **Hiển thị kết quả:** Chia nhóm `Từ vựng`, `Kanji`, `Ngữ pháp`; hỗ trợ tìm tiếng Việt không dấu/có dấu, Hiragana, Katakana, Kanji; kèm nút nghe `SpeakButton`, nhãn bài học (`Bài 12`, `N4 · Bài 3`) và click điều hướng thẳng tới tab tương ứng (`/u/:id/the` hoặc `/u/:id/ngu-phap`).
 
-### 2.2. Nhịp Đối Thoại Động (`computeTurnGapMs`)
-Áp dụng cho `DialoguePractice.tsx` (Bước 1 & Roleplay) và `AudioPlayer.tsx`:
-- **Thán từ / Aizuchi đáp nhanh** (`うん`, `はい`, `ええ`, `そう`, `そっか`, `そうなんだ`, `なるほど`, `まじで`, `へえ`, `あ、...`, độ dài $\le 14$ ký tự): **`180ms`** (tạo phản hồi tự nhiên sát nhịp thật).
-- **Cùng người nói nối tiếp ý** (`prev.speaker === next.speaker`): **`200ms`**.
-- **Câu trước kết thúc bằng `……` hoặc câu sau mở bằng từ ngập ngừng (`あのう`, `えっと`, `うーん`)**: **`520ms`**.
-- **Đổi vai sau câu hỏi `？`**: **`340ms`**.
-- **Đổi vai bình thường**: **`300ms`**.
+### 2.2. Hệ thống Nhắc ôn Thông minh SRS (`src/lib/srs.ts`)
+- **Dữ liệu đầu vào:** Tái sử dụng trực tiếp `{ ok, bad, last }` đã lưu trong `useProgress.items` (không làm mất lịch sử học cũ của người dùng).
+- **Công thức tính hạn ôn:** Chu kỳ bậc thang `[1, 3, 7, 14, 30]` ngày dựa trên chỉ số thành thạo `box = Math.max(0, Math.min(4, ok - bad * 2))`. Item được xem là *Đến hạn hôm nay* khi `Date.now() - last >= intervalDays * 86400000` (hoặc `bad > ok`).
+- **Điểm hiển thị:**
+  - `Home.tsx`: Thẻ thống kê *"Đến hạn ôn hôm nay"* hiển thị số thẻ cần ôn + click mở thẳng hàng đợi ôn SRS.
+  - `Review.tsx`: Bổ sung tab chip thứ 3 *"Đến hạn ôn (SRS)"* bên cạnh *"Ôn tập N5"* và *"Ôn câu sai"*, dùng chung `DrillRunner` để luyện ngay.
+
+### 2.3. Chế độ Lặp lại luyện Shadowing (Loop Mode)
+- **Mở rộng `usePlaylist` & `FloatingPlayer` (`src/components/AudioPlayer.tsx`):**
+  - Thêm trạng thái `loopMode: 'off' | 'line' | 'all'`.
+  - Giao diện: Nút chuyển vòng `Lặp: Tắt` → `Lặp 1 câu (🔁1)` → `Lặp cả bài (🔁)` đặt ngay trong `PlayerControls` / `FloatingPlayer`.
+  - Khi `loopMode === 'line'`: lặp lại chính câu đang phát `cur` sau `gapMs` cho đến khi chuyển câu hoặc dừng.
+  - Khi `loopMode === 'all'`: phát hết câu cuối tự quay về câu `0`.
+- **Áp dụng tại:** `DialoguePractice.tsx` (Bước 1 Nghe hội thoại) và `ListeningTab.tsx` (ScriptPlayer).
+
+### 2.4. Ma trận Chia 7 Thể Động từ N4 & Bảng Kính ngữ (`verbConjugation.ts` & `VerbTab.tsx`)
+- **Mở rộng `VerbFormKey` (`src/lib/verbConjugation.ts`):**
+  - Giữ nguyên 12 thể N5 hiện có (`masu`..`teIru`) và bổ sung **8 thể N4**:
+    - `potential` (Khả năng: `〜られる / 〜える`)
+    - `volitional` (Ý chí thể ngắn: `〜よう / 〜おう`)
+    - `conditionalBa` (Điều kiện: `〜ば`)
+    - `imperative` (Mệnh lệnh: `〜ろ / 〜え`)
+    - `prohibitive` (Cấm đoán: `〜るな`)
+    - `passive` (Bị động: `〜られる`)
+    - `causative` (Sai khiến: `〜させる`)
+    - `causativePassive` (Sai khiến bị động: `〜させられる`)
+- **UI trong `VerbTab.tsx`:**
+  - Phân nhóm chip lọc rõ ràng `Nền tảng N5` vs `Chuyên sâu N4` ở phần chia thể.
+  - Bổ sung nút *"Tra bảng Kính ngữ (尊敬語 / 謙譲語)"* mở bảng đối chiếu các cặp động từ hay thi JLPT N4 (`行く/来る/いる`, `食べる/飲む`, `言う`, `見る`, `する`, `知る`, `あげる/くれる/もらう`).
+
+### 2.5. Vá lỗi `KanjiReviewPage` & Shortcut `UnitPage`
+- `KanjiReviewPage.tsx`: Đổi mảng `ids` của preset Chuyên đề thành `['b12', 'b13', 'b14', 'b15', 'cd01', ..., 'cd09']` và tách thêm preset riêng `Hoàn tất N5 (Bài 12–15)`.
+- `UnitPage.tsx`: Mở nút *"Nghe thụ động"* trên header cho toàn bộ `['b08', 'b09', 'b10', 'b11', 'cd01'..'cd09']`.
 
 ---
 
-## 3. Đồng bộ UI / UX & Dữ liệu Nguồn
+## 3. Thiết kế Dữ liệu Nội dung Đợt 2 (`content/` & `src/lib/vocabStoryData.ts`)
+- **Đảm bảo `gaps = 0` khi chạy `npm run content`:** Bổ sung văn cảnh chứa đủ 31 từ ở Đọc `cd01`, 9 từ ở Nghe `cd01`, 20 từ ở Đọc `cd02`.
+- **Chuẩn kịch bản `cd03`–`cd09`:** Mỗi file `content/generated/cd03..cd09.md` có thêm cặp `D01`, `D02` (`28–32` lượt, đủ `@@` đổi vai lịch sự/thân mật) + 3–4 bài nghe dài `12–16` câu; mọi từ mới đồng bộ về `content/source/tap4.md`.
+- **Phản xạ & Tự do (`speaking/cd01..cd09.md`, `cd00.md`):** Mỗi bài có `### REFLEX` ($\ge 5$ tình huống) và `### TALKS` ($\ge 2$ đề bài nói 1 phút) để tab `noi` kích hoạt đồng bộ trên cả 24 bài.
+- **Làm dày `b12–b15`:** Tăng thêm bài đọc, bài nghe và bài tập ngữ cảnh trong `cd00.md` + `splitN5Bridge.ts` phân phối cân bằng về `b12..b15`.
+- **`VocabStory` (`vocabStoryData.ts`):** Bổ sung truyện ghép từ theo ngữ cảnh cho `cd01`–`cd09` hiển thị đồng nhất trong `VocabStorySection`.
 
-- **Đồng bộ Tốc độ Đọc (`Settings.tsx` & `SpeakingExam.tsx`):**
-  - Loại bỏ giá trị `rate: 0.9` gán cứng trong `SpeakingExam.tsx`, sử dụng trực tiếp tốc độ từ `useSettings` để nút chỉnh tốc độ luôn nhất quán trên toàn hệ thống.
-  - Cập nhật câu đọc thử trong [Settings.tsx](file:///d:/02_Code/personalProject/Nihon-App/src/pages/Settings.tsx) thành mẫu câu đa dạng (gồm Kanji, số đếm, dấu phẩy `、`, câu hỏi/ngập ngừng) để người dùng kiểm tra ngay chất lượng giọng và nhịp ngắt nghỉ sau nâng cấp.
-- **Giữ nguyên bố cục giao diện hiện có:** Không làm thay đổi layout 4 bước hội thoại, Passive Listening Player hay Speaking Exam; mọi nâng cấp nằm ở chất lượng âm thanh, nhịp phát và độ sạch của dữ liệu nguồn.
-- **Chuẩn hóa dữ liệu nguồn (`Data Hygiene`):**
-  - Sửa lỗi typo `【山田先生）】` (`speedSpeakingData.ts`), dấu ngoặc chưa chuẩn (`vocabStoryData.ts`, `passiveListeningData.ts`), và bổ sung dấu phẩy Nhật `、` đúng vị trí ngắt cụm từ ở các câu dài $\ge 25$ chữ chưa có dấu ngắt nghỉ.
+---
+
+## 4. Thiết kế Thi thử JLPT N4 & SpeakingExam N4 (Đợt 3)
+- **Trang Đề kiểm tra (`src/pages/Exams.tsx` & `src/lib/jlptMockData.ts`):**
+  - Ngoài 4 đề cuối Tập `t1..t4`, bổ sung khu vực **"Đề thi thử chuẩn JLPT N4 (Mock Test)"** với **2 đề hoàn chỉnh (`jlpt-n4-01`, `jlpt-n4-02`)**.
+  - Giao diện phòng thi 3 chặng có đồng hồ đếm ngược độc lập từng phần:
+    1. *Kiến thức ngôn ngữ — Từ vựng / Kanji* (25 phút)
+    2. *Kiến thức ngôn ngữ — Ngữ pháp & Đọc hiểu* (55 phút, gồm ghép sao `★` & đoạn văn đọc hiểu)
+    3. *Nghe hiểu — Mondai 1–4* (35 phút, nút phát audio TTS từng câu hỏi + hiện giải thích script sau khi nộp)
+  - Màn hình kết quả hiển thị điểm từng phần theo thang 60 (Tổng 180), đánh dấu **Đạt (合格)** nếu $\ge 90/180$ và không phần nào dưới `19/60`, kèm nút xem lại đáp án sai.
+- **SpeakingExam N4 (`src/lib/speakingExamData.ts` & `SpeakingExam.tsx`):**
+  - Mở rộng `SpeakingExam` thêm trường `level?: 'N5' | 'N4'`, bổ sung 9 đề vấn đáp thực chiến tương ứng `cd01`–`cd09`, kèm bộ lọc `Tất cả / N5 / N4` ngay trên đầu danh sách đề trong `SpeakingExam`.

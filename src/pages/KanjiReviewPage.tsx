@@ -12,7 +12,8 @@ const PRESETS = [
   { id: 'tap1', label: 'Tập 1 (Bài 1 - 5)', ids: ['b01', 'b02', 'b03', 'b04', 'b05'] },
   { id: 'tap2', label: 'Tập 2 (Bài 6 - 11)', ids: ['b06', 'b07', 'b08', 'b09', 'b10', 'b11'] },
   { id: 'all-basic', label: 'Tất cả bài học (Bài 1 - 11)', ids: ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] },
-  { id: 'chude', label: 'Chuyên đề (CD00 - CD09)', ids: ['cd00', 'cd01', 'cd02', 'cd03', 'cd04', 'cd05', 'cd06', 'cd07', 'cd08', 'cd09'] },
+  { id: 'bridge', label: 'Hoàn tất N5 (Bài 12 - 15)', ids: ['b12', 'b13', 'b14', 'b15'] },
+  { id: 'chude', label: 'N4 Chủ đề (CD01 - CD09)', ids: ['cd01', 'cd02', 'cd03', 'cd04', 'cd05', 'cd06', 'cd07', 'cd08', 'cd09'] },
 ]
 
 export function KanjiReviewPage() {

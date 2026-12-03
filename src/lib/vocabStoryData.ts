@@ -2466,6 +2466,282 @@ export const CURATED_VOCAB_STORIES: Record<string, VocabStory> = {
       "b11-v44",
       "b11-v49"
     ]
+  },
+  "cd01": {
+    "unitId": "cd01",
+    "title": "研究室（けんきゅうしつ）への 相談（そうだん）と テスト準備（じゅんび）",
+    "titleVn": "Hỏi thầy tại phòng nghiên cứu & chuẩn bị thi cử",
+    "genre": "Đoạn văn Từ vựng · Lớp học & Kính ngữ N4",
+    "lines": [
+      {
+        "jp": "今朝（けさ）は 電車（でんしゃ）が 止（と）まって 少（すこ）し 遅刻（ちこく）したので、教室（きょうしつ）へ 行（い）く 前（まえ）に 職員室（しょくいんしつ）へ 連絡（れんらく）しました。",
+        "vn": "Sáng nay tàu dừng nên tôi đến trễ một chút, vì vậy trước khi lên lớp tôi đã liên hệ phòng giáo viên.",
+        "vocabIds": ["cd01-v23", "cd01-v7", "cd01-v1", "cd01-v26"]
+      },
+      {
+        "jp": "授業（じゅぎょう）で 先生（せんせい）が 配（くば）って くださった プリントを 読（よ）んで、わからない 文字（もじ）は 辞書（じしょ）で 調（しら）べました。",
+        "vn": "Tôi đọc tờ tài liệu thầy phát trong giờ học và tra từ điển những chữ chưa hiểu.",
+        "vocabIds": ["cd01-v13", "cd01-v12", "cd01-v16"]
+      },
+      {
+        "jp": "来週（らいしゅう）は 大切（たいせつ）な 試験（しけん）と 発表（はっぴょう）が ある ので、放課後（ほうかご）に 先輩（せんぱい）と 予習（よしゅう）・復習（ふくしゅう）を しました。",
+        "vn": "Tuần sau có kỳ thi quan trọng và buổi thuyết trình nên sau giờ học tôi cùng đàn anh chuẩn bị và ôn tập bài.",
+        "vocabIds": ["cd01-v2", "cd01-v28", "cd01-v30"]
+      },
+      {
+        "jp": "その後（あと）、研究室（けんきゅうしつ）を 訪（たず）ねて レポートの 提出（ていしゅつ） 締（し）め切（き）りと 奨学金（しょうがくきん）に ついて 相談（そうだん）しました。",
+        "vn": "Sau đó tôi đến phòng nghiên cứu hỏi thầy về hạn nộp báo cáo và việc xin học bổng.",
+        "vocabIds": ["cd01-v5", "cd01-v14", "cd01-v20", "cd01-v29", "cd01-v17", "cd01-v22"]
+      },
+      {
+        "jp": "事務室（じむしつ）で 在学（ざいがく） 証明書（しょうめいしょ）も もらって、無事（ぶじ）に 試験（しけん）に 合格（ごうかく） できました。",
+        "vn": "Tôi cũng lấy được giấy xác nhận tại văn phòng và đã thi đỗ suôn sẻ.",
+        "vocabIds": ["cd01-v3", "cd01-v18", "cd01-v31"]
+      }
+    ],
+    "vocabCovered": ["cd01-v1", "cd01-v2", "cd01-v3", "cd01-v4", "cd01-v5", "cd01-v6", "cd01-v7", "cd01-v10", "cd01-v12", "cd01-v13", "cd01-v14", "cd01-v16", "cd01-v17", "cd01-v18", "cd01-v19", "cd01-v20", "cd01-v22", "cd01-v23", "cd01-v24", "cd01-v26", "cd01-v28", "cd01-v29", "cd01-v30", "cd01-v31", "cd01-v32"]
+  },
+  "cd02": {
+    "unitId": "cd02",
+    "title": "コンビニと デパートでの 買（か）い物（もの）体験（たいけん）",
+    "titleVn": "Trải nghiệm mua sắm tại cửa hàng tiện lợi & bách hóa",
+    "genre": "Đoạn văn Từ vựng · Mua sắm & Đổi trả",
+    "lines": [
+      {
+        "jp": "昼休（ひるやす）みに コンビニで お弁当（べんとう）を 買（か）って、店員（てんいん）さんに 温（あたた）めて もらい、お箸（はし）と レジ袋（ぶくろ）を もらいました。",
+        "vn": "Giờ nghỉ trưa tôi mua cơm hộp ở cửa hàng tiện lợi, nhờ nhân viên hâm nóng và lấy đũa cùng túi đựng.",
+        "vocabIds": ["cd02-v3", "cd02-v4", "cd02-v5", "cd02-v1"]
+      },
+      {
+        "jp": "レジでは ポイントカードを 出（だ）して、現金（げんきん）ではなく バーコード決済（けっさい）で 支払（しはら）い、レシートも 受（う）け取（と）りました。",
+        "vn": "Ở quầy thu ngân tôi đưa thẻ tích điểm, không trả tiền mặt mà thanh toán bằng mã vạch và nhận hóa đơn.",
+        "vocabIds": ["cd02-v8", "cd02-v11", "cd02-v14", "cd02-v9"]
+      },
+      {
+        "jp": "夕方（ゆうがた）は デパートの 売（う）り場（ば）で 半額（はんがく）の コートを 見（み）つけて、試着室（しちゃくしつ）で 試着（しちゃく）して みました。",
+        "vn": "Chiều tối ở quầy bán hàng trung tâm thương mại tôi thấy chiếc áo khoác giảm nửa giá nên vào phòng thử đồ mặc thử.",
+        "vocabIds": ["cd02-v22", "cd02-v19", "cd02-v31", "cd02-v29"]
+      },
+      {
+        "jp": "白（しろ）い 色（いろ）は 少（すこ）し 汚（よご）れが 気（き）に なった ので、別（べつ）の サイズの 在庫（ざいこ）を 店員（てんいん）さんに 聞（き）きました。",
+        "vn": "Màu trắng hơi dễ dính bẩn nên tôi đã hỏi nhân viên xem còn tồn kho kích cỡ khác không.",
+        "vocabIds": ["cd02-v32", "cd02-v30", "cd02-v27", "cd02-v28", "cd02-v24"]
+      },
+      {
+        "jp": "税（ぜい）込（こ）みの 値段（ねだん）も 予算（よさん） 内（ない）だったので、クレジットカードの 一括（いっかつ）払（ばら）いで 買（か）って、領収書（りょうしゅうしょ）を もらいました。",
+        "vn": "Giá đã gồm thuế cũng vừa ngân sách nên tôi trả một lần bằng thẻ tín dụng và lấy hóa đơn đỏ.",
+        "vocabIds": ["cd02-v17", "cd02-v12", "cd02-v15", "cd02-v10"]
+      }
+    ],
+    "vocabCovered": ["cd02-v1", "cd02-v2", "cd02-v3", "cd02-v4", "cd02-v5", "cd02-v6", "cd02-v8", "cd02-v9", "cd02-v10", "cd02-v11", "cd02-v12", "cd02-v14", "cd02-v15", "cd02-v16", "cd02-v17", "cd02-v19", "cd02-v21", "cd02-v22", "cd02-v23", "cd02-v24", "cd02-v27", "cd02-v28", "cd02-v29", "cd02-v30", "cd02-v31", "cd02-v32"]
+  },
+  "cd03": {
+    "unitId": "cd03",
+    "title": "初めて（はじめて）の 新宿（しんじゅく）駅（えき）と 道案内（みちあんない）",
+    "titleVn": "Lần đầu đi qua ga Shinjuku & hỏi đường đi lại",
+    "genre": "Đoạn văn Từ vựng · Tàu điện & Giao thông",
+    "lines": [
+      {
+        "jp": "朝（あさ）、始発（しはつ）の 電車（でんしゃ）に 乗（の）って 都心（としん）へ 出（で）ましたが、急行（きゅうこう）ではなく 普通（ふつう）電車（でんしゃ）に 乗（の）って しまいました。",
+        "vn": "Buổi sáng tôi đi chuyến tàu đầu tiên vào trung tâm, nhưng lại lỡ lên tàu thường thay vì tàu tốc hành.",
+        "vocabIds": ["cd03-v8", "cd03-v1", "cd03-v4", "cd03-v2"]
+      },
+      {
+        "jp": "改札口（かいさつぐち）で ICカードの 残高（ざんだか）が 足（た）りなかった ので、精算機（せいさんき）で 1,000円（えん） チャージしました。",
+        "vn": "Ở cổng soát vé thẻ IC không đủ số dư nên tôi đã nạp 1.000 yên tại máy tính bù tiền.",
+        "vocabIds": ["cd03-v13", "cd03-v16", "cd03-v17", "cd03-v18"]
+      },
+      {
+        "jp": "道（みち）に 迷（まよ）った ので 駅員（えきいん）さんに 聞（き）くと、「歩道橋（ほどうきょう）を 渡（わた）って 交差点（こうさてん）を まっすぐ 行（い）き、2つ目（ふたつめ）の 信号（しんごう）の 角（かど）を 曲（ま）がって」と 教（おし）えて くれました。",
+        "vn": "Vì bị lạc đường nên khi hỏi nhân viên ga, chú ấy chỉ: 'Qua cầu đi bộ, đi thẳng qua ngã tư rồi rẽ ở góc đèn tín hiệu thứ hai'.",
+        "vocabIds": ["cd03-v20", "cd03-v24", "cd03-v31", "cd03-v34", "cd03-v29", "cd03-v33"]
+      },
+      {
+        "jp": "横断歩道（おうだんほどう）を 渡（わた）って 橋（はし）の 反対（はんたい）側（がわ）に ある バス停（てい）を 見（み）つけ、夕方（ゆうがた）は 終電（しゅうでん）の 時間（じかん）も 時刻表（じこくひょう）で 確認（かくにん）しました。",
+        "vn": "Băng qua vạch qua đường tôi thấy trạm xe buýt phía đối diện cây cầu, rồi kiểm tra cả giờ chuyến tàu cuối trên bảng giờ tàu.",
+        "vocabIds": ["cd03-v22", "cd03-v35", "cd03-v32", "cd03-v27", "cd03-v10", "cd03-v19"]
+      }
+    ],
+    "vocabCovered": ["cd03-v1", "cd03-v2", "cd03-v3", "cd03-v4", "cd03-v8", "cd03-v10", "cd03-v11", "cd03-v12", "cd03-v13", "cd03-v14", "cd03-v16", "cd03-v17", "cd03-v18", "cd03-v19", "cd03-v20", "cd03-v22", "cd03-v24", "cd03-v27", "cd03-v29", "cd03-v31", "cd03-v32", "cd03-v33", "cd03-v34", "cd03-v35"]
+  },
+  "cd04": {
+    "unitId": "cd04",
+    "title": "新（あたら）しい アパートへの 引（ひ）っ越（こ）しと ルール",
+    "titleVn": "Chuyển vào căn hộ mới & nội quy sinh hoạt",
+    "genre": "Đoạn văn Từ vựng · Nhà ở & Thủ tục hành chính",
+    "lines": [
+      {
+        "jp": "先週（せんしゅう）、不動産屋（ふどうさんや）で 家賃（やちん）の 安（やす）い アパートを 契約（けいやく）して 引（ひ）っ越（こ）しを しました。",
+        "vn": "Tuần trước tôi ký hợp đồng thuê một căn hộ giá rẻ qua công ty bất động sản rồi chuyển nhà.",
+        "vocabIds": ["cd04-v7", "cd04-v2", "cd04-v1", "cd04-v6", "cd04-v8"]
+      },
+      {
+        "jp": "大家（おおや）さんと 管理人（かんりにん）さんが 親切（しんせつ）で、部屋（へや）には もう エアコンも ついて いるし、ベランダや 押入（おしい）れも 広（ひろ）いです。",
+        "vn": "Bác chủ nhà và bác quản lý rất thân thiện, phòng đã có sẵn điều hòa, ban công và tủ âm tường cũng rộng rãi.",
+        "vocabIds": ["cd04-v3", "cd04-v5", "cd04-v11", "cd04-v17", "cd04-v14", "cd04-v15"]
+      },
+      {
+        "jp": "すぐ 市役所（しやくしょ）の 窓口（まどぐち）へ 行（い）って、在留（ざいりゅう）カードを 見（み）せて 住民票（じゅうみんひょう）と 国民健康保険（こくみんけんこうほけん）の 手続き（てつづき）を しました。",
+        "vn": "Tôi ra ngay quầy tòa thị chính, xuất trình thẻ cư trú để làm thủ tục giấy cư trú và bảo hiểm y tế quốc dân.",
+        "vocabIds": ["cd04-v19", "cd04-v21", "cd04-v23", "cd04-v24", "cd04-v25", "cd04-v20"]
+      },
+      {
+        "jp": "申込書（もうしこみしょ）に 新（あたら）しい 住所（じゅうしょ）を 記入（きにゅう）して、サインだけで 済（す）みました。",
+        "vn": "Tôi điền địa chỉ mới vào đơn đăng ký và chỉ cần ký tên là xong thủ tục.",
+        "vocabIds": ["cd04-v27", "cd04-v9", "cd04-v26", "cd04-v28"]
+      },
+      {
+        "jp": "家（いえ）に 帰（かえ）ってから、燃（も）える ごみや 資源（しげん）ごみの 分別（ぶんべつ） ルールを 読（よ）んで、ペットボトルを 洗（あら）って おきました。",
+        "vn": "Về nhà tôi đọc quy định phân loại rác cháy được và rác tài nguyên, rồi rửa sẵn các chai nhựa.",
+        "vocabIds": ["cd04-v29", "cd04-v30", "cd04-v34", "cd04-v33"]
+      }
+    ],
+    "vocabCovered": ["cd04-v1", "cd04-v2", "cd04-v3", "cd04-v4", "cd04-v5", "cd04-v6", "cd04-v7", "cd04-v8", "cd04-v9", "cd04-v10", "cd04-v11", "cd04-v14", "cd04-v15", "cd04-v16", "cd04-v17", "cd04-v18", "cd04-v19", "cd04-v20", "cd04-v21", "cd04-v23", "cd04-v24", "cd04-v25", "cd04-v26", "cd04-v27", "cd04-v28", "cd04-v29", "cd04-v30", "cd04-v33", "cd04-v34"]
+  },
+  "cd05": {
+    "unitId": "cd05",
+    "title": "病院（びょういん）の 内科（ないか）と 薬局（やっきょく）での 診察（しんさつ）",
+    "titleVn": "Đi khám nội khoa tại bệnh viện & lấy thuốc ở hiệu thuốc",
+    "genre": "Đoạn văn Từ vựng · Sức khỏe & Y tế",
+    "lines": [
+      {
+        "jp": "昨日（きのう）から のどが 痛（いた）くて せきや くしゃみが 止（と）まらず、今朝（けさ）は 寒気（さむけ）と 38度（ど）の 熱（ねつ）も 出（で）ました。",
+        "vn": "Từ hôm qua cổ họng đau rát, ho và hắt hơi không dứt, sáng nay tôi còn bị ớn lạnh và sốt 38 độ.",
+        "vocabIds": ["cd05-v11", "cd05-v8", "cd05-v10", "cd05-v14", "cd05-v6"]
+      },
+      {
+        "jp": "インフルエンザかも しれないと 思（おも）って、健康保険証（けんこうほけんしょう）を 持（も）って 近（ちか）くの 病院（びょういん）の 内科（ないか）へ 行（い）きました。",
+        "vn": "Nghĩ có lẽ bị cúm mùa nên tôi mang thẻ bảo hiểm y tế tới khoa Nội bệnh viện gần nhà.",
+        "vocabIds": ["cd05-v4", "cd05-v22", "cd05-v21", "cd05-v29"]
+      },
+      {
+        "jp": "受付（うけつけ）で 問診票（もんしんひょう）に アレルギーの 有無（うむ）を 書（か）いて、看護師（かんごし）さんに 呼（よ）ばれて 診察（しんさつ）室（しつ）へ 入（はい）りました。",
+        "vn": "Ở quầy tiếp nhận tôi ghi tình trạng dị ứng vào phiếu khai bệnh rồi được y tá gọi vào phòng khám.",
+        "vocabIds": ["cd05-v26", "cd05-v16", "cd05-v25", "cd05-v30"]
+      },
+      {
+        "jp": "お医者（いしゃ）さんに 検査（けんさ）を して いただいた 結果（けっか）、強（つよ）い 風邪（かぜ）の ようで、処方箋（しょほうせん）を 出（だ）して もらいました。",
+        "vn": "Sau khi được bác sĩ xét nghiệm, dường như chỉ là cảm nặng nên tôi được bác sĩ kê đơn thuốc.",
+        "vocabIds": ["cd05-v23", "cd05-v32", "cd05-v2", "cd05-v28"]
+      }
+    ],
+    "vocabCovered": ["cd05-v1", "cd05-v2", "cd05-v3", "cd05-v4", "cd05-v5", "cd05-v6", "cd05-v8", "cd05-v10", "cd05-v11", "cd05-v12", "cd05-v14", "cd05-v16", "cd05-v21", "cd05-v22", "cd05-v23", "cd05-v24", "cd05-v25", "cd05-v26", "cd05-v27", "cd05-v28", "cd05-v29", "cd05-v30", "cd05-v32"]
+  },
+  "cd06": {
+    "unitId": "cd06",
+    "title": "初めての（はじめての） アルバイト面接（めんせつ）と 職場（しょくば）の 研修（けんしゅう）",
+    "titleVn": "Buổi phỏng vấn làm thêm đầu tiên & đào tạo nơi làm việc",
+    "genre": "Đoạn văn Từ vựng · Việc làm thêm & Công sở",
+    "lines": [
+      {
+        "jp": "駅（えき）の 前（まえ）の 店（みせ）が 時給（じきゅう） 1,200円（えん）で スタッフを 募集（ぼしゅう）して いた ので、履歴書（りれきしょ）を 書（か）いて 面接（めんせつ）に 行（い）きました。",
+        "vn": "Quán trước ga đang tuyển nhân viên lương 1.200 yên/giờ nên tôi viết sơ yếu lý lịch và đi phỏng vấn.",
+        "vocabIds": ["cd06-v2", "cd06-v3", "cd06-v7", "cd06-v5"]
+      },
+      {
+        "jp": "店長（てんちょう）の 前（まえ）で 自己紹介（じこしょうかい）を して、国（くに）での 接客（せっきゃく）の 経験（けいけん）や シフトの 条件（じょうけん）を 話（はな）すと、すぐ 採用（さいよう）されました。",
+        "vn": "Trước mặt quản lý tôi tự giới thiệu, kể kinh nghiệm tiếp khách ở quê nhà và điều kiện ca làm, thế là trúng tuyển ngay.",
+        "vocabIds": ["cd06-v14", "cd06-v12", "cd06-v9", "cd06-v8", "cd06-v11", "cd06-v10"]
+      },
+      {
+        "jp": "職場（しょくば）では 制服（せいふく）と エプロンを 着（き）て、優（やさ）しい 先輩（せんぱい）や 同僚（どうりょう）と 一緒（いっしょ）に 研修（けんしゅう）を 受（う）けました。",
+        "vn": "Tại nơi làm việc tôi mặc đồng phục và tạp dề, được đào tạo cùng anh chị đi trước và đồng nghiệp thân thiện.",
+        "vocabIds": ["cd06-v13", "cd06-v24", "cd06-v18", "cd06-v20", "cd06-v28"]
+      },
+      {
+        "jp": "お客（きゃく）さまの 前（まえ）で 笑顔（えがお）で 働（はたら）き、交通費（こうつうひ）も 出（で）る ので、毎月（まいつき） の 給料（きゅうりょう）日（び）が 楽（たの）しみです。",
+        "vn": "Tôi làm việc vui vẻ trước khách hàng, lại được hỗ trợ phí đi lại nên tháng nào cũng mong tới ngày nhận lương.",
+        "vocabIds": ["cd06-v22", "cd06-v29", "cd06-v6", "cd06-v4"]
+      }
+    ],
+    "vocabCovered": ["cd06-v1", "cd06-v2", "cd06-v3", "cd06-v4", "cd06-v5", "cd06-v6", "cd06-v7", "cd06-v8", "cd06-v9", "cd06-v10", "cd06-v11", "cd06-v12", "cd06-v13", "cd06-v14", "cd06-v15", "cd06-v18", "cd06-v20", "cd06-v22", "cd06-v24", "cd06-v25", "cd06-v26", "cd06-v28", "cd06-v29"]
+  },
+  "cd07": {
+    "unitId": "cd07",
+    "title": "親友（しんゆう）との けんかと 仲直（なかなお）りの 日（ひ）",
+    "titleVn": "Trận cãi vã & ngày làm lành với người bạn thân",
+    "genre": "Đoạn văn Từ vựng · Cảm xúc & Giao tiếp bạn bè",
+    "lines": [
+      {
+        "jp": "先週（せんしゅう）、うっかり 親友（しんゆう）の 大切（たいせつ）な カップを 落（お）として 割（わ）って しまい、最初は（さいしょは） 驚（おどろ）いて 嘘（うそ）を ついて しまいました。",
+        "vn": "Tuần trước tôi lỡ đánh rơi làm vỡ chiếc cốc quý của bạn thân, lúc đầu hoảng quá nên tôi lỡ nói dối mất tiêu.",
+        "vocabIds": ["cd07-v1", "cd07-v26", "cd07-v30", "cd07-v17", "cd07-v9"]
+      },
+      {
+        "jp": "友達（ともだち）は 本当（ほんとう）の ことを 知（し）って ひどく 怒（おこ）って しまい、私（わたし）は 悲（かな）しくて 泣（な）きそうに なりました。",
+        "vn": "Bạn biết sự thật nên rất giận, tôi buồn đến nỗi suýt bật khóc.",
+        "vocabIds": ["cd07-v15", "cd07-v22", "cd07-v13"]
+      },
+      {
+        "jp": "どう すれば いいか 困（こま）って 先輩（せんぱい）に 相談（そうだん）すると、「嘘（うそ）は つかず、正直（しょうじき）に 謝（あやま）る ほうが いい」と 助言（じょげん）されました。",
+        "vn": "Lúng túng không biết làm sao nên tôi hỏi ý kiến đàn anh và được khuyên nên thành thật xin lỗi.",
+        "vocabIds": ["cd07-v16", "cd07-v8"]
+      },
+      {
+        "jp": "約束（やくそく）の 日（ひ）に 謝（あやま）ったら、友達（ともだち）は 「もう 心配（しんぱい）しないで」と 笑（わら）って 許（ゆる）して くれ、無事（ぶじ）に 仲直（なかなお）りして 安心（あんしん）しました。",
+        "vn": "Đến ngày hẹn tôi xin lỗi thì bạn mỉm cười tha thứ bảo 'Đừng lo nữa', thế là hai đứa làm lành làm tôi yên tâm hẳn.",
+        "vocabIds": ["cd07-v7", "cd07-v19", "cd07-v14", "cd07-v6", "cd07-v20"]
+      }
+    ],
+    "vocabCovered": ["cd07-v1", "cd07-v4", "cd07-v6", "cd07-v7", "cd07-v8", "cd07-v9", "cd07-v13", "cd07-v14", "cd07-v15", "cd07-v16", "cd07-v17", "cd07-v18", "cd07-v19", "cd07-v20", "cd07-v21", "cd07-v22", "cd07-v26", "cd07-v29", "cd07-v30"]
+  },
+  "cd08": {
+    "unitId": "cd08",
+    "title": "京都（きょうと）の 旅館（りょかん）計画（けいかく）と 将来（しょうらい）の 夢（ゆめ）",
+    "titleVn": "Kế hoạch du lịch Kyoto & ước mơ tương lai",
+    "genre": "Đoạn văn Từ vựng · Du lịch & Tương lai",
+    "lines": [
+      {
+        "jp": "今度（こんど）の 連休（れんきゅう）に、インターネットで 和室（わしつ）の 旅館（りょかん）を 予約（よやく）して、1泊（いっぱく）2日（ふつか）の 旅行（りょこう）の 計画（けいかく）を 立（た）てました。",
+        "vn": "Kỳ nghỉ tới tôi lên mạng đặt trước lữ quán phòng kiểu Nhật, lên kế hoạch cho chuyến đi 2 ngày 1 đêm.",
+        "vocabIds": ["cd08-v15", "cd08-v10", "cd08-v9", "cd08-v2", "cd08-v8", "cd08-v1"]
+      },
+      {
+        "jp": "午後（ごご） 3時（さんじ）に チェックインしたら、浴衣（ゆかた）に 着替（きが）えて 美（うつく）しい 自然（しぜん）の 景色（けしき）を 見（み）ながら 露天風呂（ろてんぶろ）に 入（はい）る 予定（よてい）です。",
+        "vn": "Nhận phòng lúc 3 giờ chiều xong, dự kiến tôi sẽ thay yukata và ngâm bồn tắm ngoài trời ngắm phong cảnh thiên nhiên.",
+        "vocabIds": ["cd08-v13", "cd08-v24", "cd08-v25", "cd08-v23", "cd08-v3"]
+      },
+      {
+        "jp": "翌日（よくじつ）は 有名（ゆうめい）な お寺（てら）と 美術館（びじゅつかん）を 観光（かんこう）して、記念（きねん）写真（しゃしん）を 撮（と）り、お土産（みやげ）に 地元（じもと）の 名物（めいぶつ）を 買（か）う つもりです。",
+        "vn": "Hôm sau tôi định tham quan ngôi chùa và bảo tàng mỹ thuật nổi tiếng, chụp ảnh kỷ niệm và mua đặc sản địa phương làm quà.",
+        "vocabIds": ["cd08-v22", "cd08-v21", "cd08-v17", "cd08-v28", "cd08-v26"]
+      },
+      {
+        "jp": "そして 将来（しょうらい）は 大学院（だいがくいん）へ 進学（しんがく）して、国内（こくない）だけでなく 海外（かいがい）への 出張（しゅっちょう）も ある 会社（かいしゃ）で 働（はたら）く のが 夢（ゆめ）です。",
+        "vn": "Và ước mơ tương lai của tôi là học lên cao học và làm việc ở công ty có cả chuyến công tác trong nước lẫn nước ngoài.",
+        "vocabIds": ["cd08-v31", "cd08-v35", "cd08-v34", "cd08-v29", "cd08-v30", "cd08-v32"]
+      }
+    ],
+    "vocabCovered": ["cd08-v1", "cd08-v2", "cd08-v3", "cd08-v5", "cd08-v8", "cd08-v9", "cd08-v10", "cd08-v11", "cd08-v12", "cd08-v13", "cd08-v15", "cd08-v17", "cd08-v19", "cd08-v21", "cd08-v22", "cd08-v23", "cd08-v24", "cd08-v25", "cd08-v26", "cd08-v28", "cd08-v29", "cd08-v30", "cd08-v31", "cd08-v32", "cd08-v34", "cd08-v35"]
+  },
+  "cd09": {
+    "unitId": "cd09",
+    "title": "先輩（せんぱい）への 感謝（かんしゃ）と お歳暮（せいぼ）の お礼（れい）",
+    "titleVn": "Lòng biết ơn dành cho đàn anh & quà cảm ơn Oseibo",
+    "genre": "Đoạn văn Từ vựng · Cho nhận & Lễ nghi Nhật Bản",
+    "lines": [
+      {
+        "jp": "引（ひ）っ越（こ）しの とき、先輩（せんぱい）が 重（おも）い 荷物（にもつ）を 運（はこ）ぶ のを 手伝（てつだ）って くださって、私（わたし）は 人（ひと）の 優（やさ）しさに 深（ふか）く 感謝（かんしゃ）しました。",
+        "vn": "Khi chuyển nhà được đàn anh phụ khiêng giúp hành lý nặng, tôi vô cùng biết ơn sự dịu dàng của mọi người.",
+        "vocabIds": ["cd09-v8", "cd09-v31", "cd09-v16", "cd09-v4"]
+      },
+      {
+        "jp": "先輩（せんぱい）の おかげで 良（よ）い アルバイトも 紹介（しょうかい）して いただき、いつも 親身（しんみ）に 相談（そうだん）に 乗（の）って くれました。",
+        "vn": "Nhờ anh giới thiệu việc làm thêm tốt và lúc nào cũng lắng nghe tâm sự tận tình.",
+        "vocabIds": ["cd09-v6", "cd09-v9", "cd09-v13", "cd09-v30"]
+      },
+      {
+        "jp": "お礼（れい）に 食事（しょくじ）を ごちそうして、年末（ねんまつ）の お歳暮（せいぼ）の 贈り物（おくりもの）として 故郷（こきょう）の お菓子（かし）を 差（さ）し上（あ）げました。",
+        "vn": "Để cảm ơn tôi mời anh bữa cơm và vào dịp Oseibo cuối năm đã kính biếu anh hộp bánh quê hương.",
+        "vocabIds": ["cd09-v2", "cd09-v12", "cd09-v20", "cd09-v19", "cd09-v29"]
+      },
+      {
+        "jp": "以前（いぜん） お借（か）り した 本（ほん）も 丁寧（ていねい）に 返（かえ）し、これからも 良（よ）い 人間関係（にんげんかんけい）の 大切（たいせつ）さを 忘（わす）れずに 応援（おうえん）し合（あ）いたいです。",
+        "vn": "Cuốn sách từng mượn tôi cũng trả lại cẩn thận, và sau này luôn nhớ giá trị của mối quan hệ tốt đẹp để cổ vũ lẫn nhau.",
+        "vocabIds": ["cd09-v24", "cd09-v25", "cd09-v1", "cd09-v14"]
+      }
+    ],
+    "vocabCovered": ["cd09-v1", "cd09-v2", "cd09-v4", "cd09-v6", "cd09-v8", "cd09-v9", "cd09-v12", "cd09-v13", "cd09-v14", "cd09-v15", "cd09-v16", "cd09-v17", "cd09-v19", "cd09-v20", "cd09-v24", "cd09-v25", "cd09-v29", "cd09-v30", "cd09-v31", "cd09-v32"]
   }
 }
 

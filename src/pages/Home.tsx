@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Repeat, Target } from 'lucide-react'
 import { getMainCurriculumUnits, useIndex, unitLabel } from '../lib/data'
 import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
+import { getDueItemIds } from '../lib/srs'
 import { streakOf, today, useProgress } from '../store/progress'
 import { useSettings } from '../store/settings'
 import { Jp } from '../components/Jp'
@@ -45,6 +46,7 @@ export function Home() {
   const lastTab = lastPlace && tabLabel(lastPlace.tab) ? { id: lastPlace.tab, label: tabLabel(lastPlace.tab)! } : undefined
   // Flashcard self-marks and randomly built quiz items are not replayable on the review page.
   const weak = Object.entries(items).filter(([id, s]) => s.bad > 0 && s.bad >= s.ok && !/:(card|learn|mc|rmc|hv|test)$/.test(id)).length
+  const srsDue = getDueItemIds(items).length
   const streak = streakOf(days)
   const todayCount = days[today()] ?? 0
   const recent = Object.entries(tests)
@@ -186,13 +188,15 @@ export function Home() {
 
       {/* 3 Compact Stats */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <Link to="/review?tab=weak">
+        <Link to={srsDue > 0 ? '/review?tab=srs' : '/review?tab=weak'}>
           <Card className="h-full p-5 sm:p-6 transition-all hover:border-warn hover:shadow-md">
             <p className="flex items-center gap-2 text-base font-bold text-warn">
-              <Repeat size={20} /> Ôn câu sai
+              <Repeat size={20} /> {srsDue > 0 ? 'Đến hạn ôn (SRS)' : 'Ôn câu sai'}
             </p>
-            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{weak}</p>
-            <p className="mt-1 text-[15px] font-medium text-sub">câu/từ cần ôn lại</p>
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{srsDue > 0 ? srsDue : weak}</p>
+            <p className="mt-1 text-[15px] font-medium text-sub">
+              {srsDue > 0 ? `câu/từ đến hạn (${weak} câu yếu)` : 'câu/từ cần ôn lại'}
+            </p>
           </Card>
         </Link>
         <Link to="/units">

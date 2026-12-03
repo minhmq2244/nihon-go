@@ -1,11 +1,13 @@
-// Shared playlist playback (play / pause / resume / prev / next / stop) and a player bar
+// Shared playlist playback (play / pause / resume / prev / next / loop / stop) and a player bar
 // that floats at the bottom of the screen while audio is active, so it stays reachable when scrolling.
 import { useEffect, useRef, useState } from 'react'
-import { Pause, Play, SkipBack, SkipForward, Square } from 'lucide-react'
+import { Pause, Play, Repeat, Repeat1, SkipBack, SkipForward, Square } from 'lucide-react'
 import { speak, stopSpeaking } from '../lib/speech'
 import { useSettings } from '../store/settings'
 import { SpeedControl } from './SpeedControl'
 import { cx } from './ui'
+
+export type LoopMode = 'off' | 'line' | 'all'
 
 export interface Track {
   text: string
@@ -18,6 +20,8 @@ export interface Playlist {
   paused: boolean
   active: boolean
   total: number
+  loopMode: LoopMode
+  cycleLoop: () => void
   playFrom: (i: number) => void
   pause: () => void
   resume: () => void
@@ -34,9 +38,10 @@ export function usePlaylist(
   const [cur, setCur] = useState<number | null>(null)
   const [pos, setPos] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [loopMode, setLoopMode] = useState<LoopMode>('off')
   const run = useRef(0)
-  const latest = useRef({ tracks, opts, cur, pos })
-  latest.current = { tracks, opts, cur, pos }
+  const latest = useRef({ tracks, opts, cur, pos, loopMode })
+  latest.current = { tracks, opts, cur, pos, loopMode }
 
   useEffect(
     () => () => {
@@ -58,25 +63,44 @@ export function usePlaylist(
     stopSpeaking()
     setPaused(false)
     void (async () => {
-      const { tracks: list } = latest.current
-      for (let i = Math.max(0, Math.min(from, list.length - 1)); i < list.length; i++) {
-        if (run.current !== my) return
+      let i = Math.max(0, Math.min(from, latest.current.tracks.length - 1))
+      while (i < latest.current.tracks.length) {
+        const list = latest.current.tracks
+        if (run.current !== my || !list.length) return
         setCur(i)
         setPos(i)
         const o = latest.current.opts
         await speak(list[i]!.text, { role: list[i]!.role, voiceURI: o.voiceURI, rate: useSettings.getState().rate })
         if (run.current !== my) return
+
+        const mode = latest.current.loopMode
+        if (mode === 'line') {
+          const waitMs = typeof o.gapMs === 'function' ? o.gapMs(list[i]!, list[i]!) : (o.gapMs ?? 300)
+          if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs))
+          continue
+        }
+
         if (o.single) {
-          if (i + 1 >= list.length) return finish()
+          if (i + 1 >= list.length) {
+            if (mode === 'all') {
+              i = 0
+              continue
+            }
+            return finish()
+          }
           setCur(null)
           setPaused(true)
           setPos(i + 1)
           return
         }
-        if (o.gapMs && i + 1 < list.length) {
-          const waitMs = typeof o.gapMs === 'function' ? o.gapMs(list[i]!, list[i + 1]!) : o.gapMs
+
+        const nextIdx = i + 1 < list.length ? i + 1 : mode === 'all' ? 0 : -1
+        if (nextIdx === -1) break
+        if (o.gapMs) {
+          const waitMs = typeof o.gapMs === 'function' ? o.gapMs(list[i]!, list[nextIdx]!) : o.gapMs
           if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs))
         }
+        i = nextIdx
       }
       if (run.current === my) finish()
     })()
@@ -97,6 +121,7 @@ export function usePlaylist(
   }
   const at = () => latest.current.cur ?? latest.current.pos
   const resume = () => playFrom(latest.current.pos)
+  const cycleLoop = () => setLoopMode((m) => (m === 'off' ? 'line' : m === 'line' ? 'all' : 'off'))
 
   return {
     cur,
@@ -104,6 +129,8 @@ export function usePlaylist(
     paused,
     active: cur !== null || paused,
     total: tracks.length,
+    loopMode,
+    cycleLoop,
     playFrom,
     pause,
     resume,
@@ -116,9 +143,10 @@ export function usePlaylist(
 
 const iconBtn = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-sub shadow-xs transition hover:bg-muted hover:text-ink cursor-pointer disabled:opacity-40'
 
-/** Play / pause / prev / next / stop buttons. */
+/** Play / pause / prev / next / loop / stop buttons. */
 export function PlayerControls({ p, startLabel = 'Phát cả bài', className }: { p: Playlist; startLabel?: string; className?: string }) {
   const playing = p.cur !== null
+  const loopLabel = p.loopMode === 'line' ? 'Đang lặp 1 câu' : p.loopMode === 'all' ? 'Đang lặp cả bài' : 'Lặp lại (Tắt)'
   return (
     <div className={cx('flex items-center gap-2', className)}>
       {p.active && (
@@ -136,6 +164,18 @@ export function PlayerControls({ p, startLabel = 'Phát cả bài', className }:
       >
         {playing ? <Pause size={17} /> : <Play size={17} />}
         {playing ? 'Tạm dừng' : p.paused ? 'Tiếp tục' : startLabel}
+      </button>
+      <button
+        type="button"
+        onClick={p.cycleLoop}
+        title={loopLabel}
+        aria-label={loopLabel}
+        className={cx(
+          iconBtn,
+          p.loopMode !== 'off' && 'border-accent/50 bg-accent-soft text-accent hover:bg-accent-soft',
+        )}
+      >
+        {p.loopMode === 'line' ? <Repeat1 size={18} /> : <Repeat size={18} />}
       </button>
       {p.active && (
         <>

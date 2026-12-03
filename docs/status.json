@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất Ca 3 & Ca 4 và đã push origin/main: Nâng cấp hệ thống giọng đọc & ngắt nghỉ tiếng Nhật tự nhiên (Hybrid Kanji/Kana, tách câu ngắt thở, nhịp đối thoại động, sửa lỗi nuốt số đếm/dấu phẩy). Đạt 22/22 test files (145/145 tests), oxlint 0 errors, tsc 0 errors và vite build."
+  "task": "Hoàn tất nâng cấp toàn diện 3 đợt (Đợt 1–3), kiểm thử đạt 100% và đã push lên origin/main"
 }

@@ -7,6 +7,7 @@ import { stopSpeaking } from '../lib/speech'
 import { cx } from './ui'
 import { ErrorBoundary } from './ErrorBoundary'
 import { VoiceNotice } from './VoiceNotice'
+import { GlobalSearchButton } from './GlobalSearchModal'
 import { usePassiveEngine } from '../lib/passiveEngine'
 import { usePassivePlayer } from '../store/passivePlayer'
 import { PassiveMiniPlayer } from './PassiveMiniPlayer'
@@ -179,6 +180,7 @@ export function Layout() {
           </NavLink>
           <div className="hidden md:block" />
           <div className="flex items-center gap-2.5">
+            <GlobalSearchButton />
             <Streak />
             <FuriganaToggle />
             <ThemeToggle />

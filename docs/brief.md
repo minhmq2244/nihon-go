@@ -1,33 +1,41 @@
 # TÀI LIỆU ĐẶC TẢ NGHIỆP VỤ (PROJECT BRIEF)
-## Dự án: Nihon-App — Nâng cấp Hệ thống Giọng đọc & Nhịp Ngắt Nghỉ Tiếng Nhật Tự nhiên
+## Dự án: Nihon-App — Nâng cấp Hoàn thiện Toàn diện (N5 → N4+)
 
-- **Mã dự án:** NIHON-APP-2026-TTS-PROSODY
+- **Mã dự án:** NIHON-APP-2026-FULL-UPGRADE
 - **Giai đoạn:** Ca 1 (BA / PM)
 - **Ngày lập:** 03/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
 
 ---
 
-## 1. Bối cảnh & Đánh giá Hiện trạng (Audit Findings)
-Qua kiểm tra toàn bộ luồng TTS ([src/lib/speech.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/speech.ts), [src/lib/furigana.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/furigana.ts), [src/lib/passiveEngine.ts](file:///d:/02_Code/personalProject/Nihon-App/src/lib/passiveEngine.ts), `DialoguePractice.tsx`, `SpeedSpeaking.tsx`, `SpeakingExam.tsx`) và 100% kho dữ liệu tiếng Nhật trên nhánh `main`:
-1. **Lỗi nuốt chữ số đếm (`6時（じ）` $\rightarrow$ `じ`, `30分（ぷん）` $\rightarrow$ `ぷん`, `1匹（ぴき）` $\rightarrow$ `ぴき`):** Do `KANJI` regex gộp cả `0-9` vào cùng khối Kanji, `toReading()` thay cả số + lượng từ bằng mỗi phần đọc của lượng từ. Gây sai lệch nghiêm trọng ở 65 chỗ (`speakingExamData.ts`), 31 chỗ (`unit/*.json`), 27 chỗ (`passiveListeningData.ts`), 23 chỗ (`vocabStoryData.ts`).
-2. **Lỗi số tiền có dấu phẩy (`5,240円（ごせんにひゃくよんじゅうえん）` $\rightarrow$ `5,ごせんにひゃくよんじゅうえん`):** 32 chỗ trong `passiveListeningData.ts` bị đọc thừa chữ số đầu trước dãy đọc đầy đủ.
-3. **Suy giảm Pitch Accent (Cao độ/Trọng âm Nhật):** Việc chuyển 100% Kanji thành chuỗi pure Hiragana dài khiến bộ đọc TTS mất ngữ cảnh phân biệt từ đồng âm (`橋/箸`, `雨/飴`) và gãy ranh giới cụm từ, giọng đọc bị phẳng/đều.
-4. **Khoảng trắng tách từ (`wakachigaki`) làm giật cục (`92%` dữ liệu `passiveListeningData`, `99%` `vocabStoryData`, `88%` `unit/*.json`, `64%` `speedSpeakingData`):** `speechText()` giữ nguyên khoảng trắng ASCII `' '`, khiến TTS ngắt vụn từng chữ/trợ từ thay vì đọc trôi chảy theo vế câu tự nhiên.
-5. **Nhịp thở trong đoạn văn & đối thoại chưa tự nhiên:**
-   - Đoạn văn dài (`SpeedSpeaking`, `SpeakingExam`) gộp 15–30 câu vào 1 lần gọi `speak()`, thiếu nhịp thở giữa câu (`。！？……`) và dễ bị trình duyệt cắt giữa chừng.
-   - `DialoguePractice` dùng `gapMs` cố định `350ms–400ms` cho mọi lượt thoại; `SpeakingExam` hardcode `rate: 0.9` đè lên thiết lập người dùng.
-   - Tồn tại một số lỗi text/ngoặc chưa chuẩn trong dữ liệu nguồn (`【山田先生）】`, `くに（国）`, `25%（にじゅうごパーセント）`, `Tシャツ（ティーシャツ）`, câu dài 30+ chữ thiếu dấu phẩy `、`).
+## 1. Phạm vi Được Duyệt & Giới hạn Ràng buộc
 
-## 2. Yêu cầu Chốt sau `/grill-me`
-1. **Kiến trúc:** Tối ưu trực tiếp Web Speech API trên trình duyệt (100% realtime, không tốn chi phí server/MP3).
-2. **Chiến lược chữ (Hybrid Kanji + Kana):** Giữ Kanji (`toBase`) làm nền để TTS phát âm chuẩn trọng âm (Pitch Accent), chỉ ưu tiên đọc theo kana ở những từ dễ đọc sai / đa âm đọc (`何`, `今日`, `明日`, `1日`, `20才（はたち）`, tên riêng/katakana chú thích), đồng thời sửa triệt để lỗi rơi số đếm & dấu phẩy hàng nghìn.
-3. **Nhịp ngắt nghỉ TRONG câu & đoạn dài:** Xóa khoảng trắng tách từ (` `) khi đưa vào TTS, dọn ký tự thừa (`……`, ngoặc chú thích), tự động tách đoạn nhiều câu / vế theo dấu câu (`。！？……`) và chèn nhịp thở tự nhiên (`~180–450ms`).
-4. **Nhịp đối đáp GIỮA các lượt thoại (Dynamic Turn Pause):** Tự động điều chỉnh khoảng nghỉ theo ngữ cảnh (aizuchi/thán từ ngắn `~180ms`, đổi vai bình thường `~320ms`, ngập ngừng `……` `~550ms`), và bỏ hardcode `rate: 0.9` ở `SpeakingExam`.
-5. **Xử lý cả hai tầng:** Nâng cấp runtime (`furigana.ts`, `speech.ts`, `AudioPlayer.tsx`, `DialoguePractice.tsx`, `passiveEngine.ts`, `SpeakingExam.tsx`) VÀ sửa các lỗi text nguồn + bổ sung dấu phẩy `、` cho câu dài.
+### ✅ Trong phạm vi (In-Scope)
+1. **Sửa lỗi & Tính năng UI/UX thông minh:**
+   - **Sửa bug 404 trang Ôn Kanji (`KanjiReviewPage.tsx`):** Thay thế ID không còn tồn tại `cd00` bằng `b12, b13, b14, b15` trong `PRESETS`.
+   - **Shortcut Nghe thụ động đồng bộ (`UnitPage.tsx`):** Hiện nút *"Nghe thụ động bài này"* cho cả `cd01`–`cd09` (tương tự `b08`–`b11`, kết nối thẳng `pl-cd01..pl-cd09`).
+   - **Tìm kiếm nhanh Toàn cục (`Ctrl+K` / Nút Search trên Header):** Tra cứu tức thì **1.364+ từ vựng**, **297+ Kanji** và **137+ điểm ngữ pháp** xuyên suốt 24 bài học (nhập Việt / Kana / Kanji / Romaji), bấm nghe phát âm và nhảy thẳng tới bài chứa mục đó.
+   - **Ôn tập Thông minh Spaced Repetition (SRS):** Tận dụng timestamp `last` sẵn có trong `src/store/progress.ts` để tính khoảng cách ôn (1 / 3 / 7 / 14 ngày), hiển thị hàng đợi *"Đến hạn ôn hôm nay"* tại `Home.tsx` và `Review.tsx`.
+   - **Chế độ Lặp lại luyện Shadowing (Audio Loop):** Bổ sung chế độ *Lặp 1 câu* và *Lặp cả bài/đoạn* trong `AudioPlayer.tsx`, `DialoguePractice.tsx` và `ListeningTab.tsx`.
+   - **Mở rộng Động từ & Kính ngữ N4 (`verbConjugation.ts` & `VerbTab.tsx`):** Bổ sung 7 thể N4 (*Khả năng, Ý chí, Mệnh lệnh, Cấm đoán, Điều kiện `ば`, Bị động, Sai khiến, Sai khiến bị động*) và bảng đối chiếu *Thể thường ↔ Tôn kính ngữ ↔ Khiêm nhường ngữ*.
 
-## 3. Tiêu chuẩn Nghiệm thu
-- **AC-01:** 0 lỗi nuốt số đếm (`6時（じ）`, `30分（ぷん）`, `1匹（ぴき）`) và 0 lỗi số hàng nghìn (`5,240円`) trên toàn bộ dataset.
-- **AC-02:** `speechText()` xóa 100% khoảng trắng tách từ thừa, loại bỏ ký tự không đọc được (`【...】`, chú thích ngoặc đơn không phải furigana), giữ Kanji chuẩn kết hợp từ điển/quy tắc ưu tiên kana cho từ dễ nhầm.
-- **AC-03:** Các đoạn văn dài tự động ngắt thành từng câu có nhịp nghỉ giữa câu; đối thoại có nhịp nghỉ động theo ngữ cảnh (`Dynamic Turn Pause`); `SpeakingExam` dùng tốc độ theo Setting người dùng.
-- **AC-04:** Đầy đủ unit tests mới cho `furigana.ts` và `speech.ts`, chạy `npm run content`, `npm run lint`, `npx tsc -b`, `npm test`, `npm run build` pass 100%.
+2. **Đồng bộ & Hoàn thiện Nội dung Học (24 Units):**
+   - **Vá độ phủ từ vựng (`npm run content`):** Xử lý dứt điểm 0 cảnh báo thiếu từ ở `cd01` (Đọc 31, Nghe 9) và `cd02` (Đọc 20).
+   - **Nâng cấp `cd03`–`cd09` ngang chuẩn `cd01`–`cd02`:** Mỗi bài bổ sung **2 kịch bản flagship ~30 lượt đối qua đối lại (`D01`, `D02`)** và **bài nghe tình huống dài 12–16 dòng** giàu khẩu ngữ tự nhiên (`そっか`, `そうなんだ`, `〜ちゃう`, `〜とく`, `〜じゃん`, `なるほど`), đảm bảo 100% từ mới có mặt trong bài học.
+   - **Mở khóa tab Phản xạ nói (`noi`) cho `b12`–`b15` & `cd01`–`cd09`:** Bổ sung `reflex` (phản xạ 4 giây) và `talks` (chủ đề nói 1 phút) cho tất cả 13 bài này.
+   - **Làm dày `b12`–`b15` & Mở rộng `VocabStory` (`vocabStoryData.ts`):** Tăng bài tập/đọc/nghe cho 4 bài đệm N5+ và viết truyện ghép từ vựng cho `cd01`–`cd09`.
+
+3. **Đầu ra Thi thử Chuẩn JLPT N4 & Vấn đáp N4:**
+   - **2 Đề thi thử chuẩn JLPT N4 (`Mock JLPT N4`)** tích hợp trong `/exams`: Chia 3 phần bấm giờ thật (*Từ vựng–Kanji 25p* · *Ngữ pháp–Đọc hiểu 55p* · *Nghe hiểu 35p* dùng TTS tự nhiên), tính điểm chuẩn 180 và kiểm tra ngưỡng điểm liệt từng phần (`≥ 19/60`, tổng `≥ 90/180`).
+   - **Mở rộng `SpeakingExam` (`speakingExamData.ts`):** Bổ sung bộ đề thi vấn đáp thực chiến cho bậc N4 bám sát `cd01`–`cd09`.
+
+### ⛔ Ngoài phạm vi (Out-of-Scope theo chỉ đạo User)
+- **KHÔNG** chỉnh sửa thanh điều hướng chính (`Layout.tsx`) hoặc đưa 5 trang phụ đang ẩn (`/kanji`, `/kaiwa`, `/speed-speaking`, `/speaking-exam`, `/docs`) lên menu / Trang chủ. Giữ nguyên cấu trúc 5 mục điều hướng hiện tại.
+
+---
+
+## 2. Tiêu chuẩn Nghiệm thu (Acceptance Criteria)
+- **AC-01 (UI/UX & Core Tools):** `KanjiReviewPage` tải sạch 0 lỗi 404; `UnitPage` hiện nút Nghe thụ động ở `cd01–cd09`; Global Search tra được toàn bộ Từ vựng/Kanji/Ngữ pháp; SRS tính chuẩn số câu đến hạn hôm nay; Loop hoạt động ổn định trong `AudioPlayer` & `DialoguePractice`; `VerbTab` chia chuẩn đủ thể N4 + có bảng Kính ngữ.
+- **AC-02 (Content Coverage):** `npm run content` đạt **0 cảnh báo thiếu từ (`gaps = 0`)** trên toàn bộ 24 bài; `cd03–cd09` đạt `D01/D02 >= 28 lượt` và bài nghe mở rộng `>= 12 câu`; `b12–b15` và `cd01–cd09` có đủ `reflex` + `talks`; `vocabStoryData.ts` đủ cho `cd01–cd09`.
+- **AC-03 (Mock Exams):** Có 2 đề Mock JLPT N4 hoàn chỉnh trong `/exams` với đồng hồ 3 phần + chấm điểm chuẩn JLPT, và bộ đề SpeakingExam N4 hoạt động mượt.
+- **AC-04 (Quality Gate):** `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` đều PASS 100% ở cuối mỗi đợt.

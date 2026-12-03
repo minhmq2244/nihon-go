@@ -125,6 +125,14 @@ function explainVerbForm(formKey: VerbFormKey, sentence: string): string {
   if (formKey === 'dict') {
     return 'Động từ dùng ở thể Từ điển (thể thông thường / ngắn) trong văn phong thân mật hoặc trước các cấu trúc ngữ pháp.'
   }
+  if (formKey === 'potential') return 'Động từ chia ở thể Khả năng (N4) diễn tả năng lực hoặc khả năng thực hiện hành động.'
+  if (formKey === 'volitional') return 'Động từ chia ở thể Ý chí (N4) dùng rủ rê thân mật hoặc diễn tả dự định (〜ようと思う).'
+  if (formKey === 'conditionalBa') return 'Động từ chia ở thể Điều kiện 〜ば (N4) để đặt điều kiện giả định.'
+  if (formKey === 'imperative') return 'Động từ chia ở thể Mệnh lệnh (N4) dùng trong tình huống khẩn cấp hoặc mệnh lệnh ngắn.'
+  if (formKey === 'prohibitive') return 'Động từ chia ở thể Cấm đoán 〜な (N4) mang nghĩa "không được phép làm".'
+  if (formKey === 'passive') return 'Động từ chia ở thể Bị động (N4) diễn tả đối tượng chịu tác động từ người khác.'
+  if (formKey === 'causative') return 'Động từ chia ở thể Sai khiến (N4) diễn tả việc bắt buộc hoặc cho phép ai làm gì.'
+  if (formKey === 'causativePassive') return 'Động từ chia ở thể Sai khiến bị động (N4) diễn tả việc bị ai ép phải làm.'
   return 'Động từ chia ở thể Masu lịch sự (hiện tại / tương lai) tiêu chuẩn.'
 }
 

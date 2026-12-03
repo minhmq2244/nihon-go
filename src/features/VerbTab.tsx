@@ -5,7 +5,7 @@ import { Button, Card, Chip, ProgressBar, SpeakButton, cx } from '../components/
 import { useProgress } from '../store/progress'
 import { setKey } from '../lib/progressInfo'
 import { toBase } from '../lib/furigana'
-import { conjugateVerb, getFormList, type VerbFormKey } from '../lib/verbConjugation'
+import { conjugateVerb, getFormList, KEIGO_VERB_TABLE, type VerbFormKey } from '../lib/verbConjugation'
 import { generateUnitVerbQuestions, type VerbQuestion } from '../lib/verbQuestions'
 
 // Particle color styling for clean, readable recognition
@@ -45,6 +45,8 @@ export function VerbTab({ unit }: { unit: Unit }) {
   const [showMeaning, setShowMeaning] = useState(false)
   const [activeSentenceForm, setActiveSentenceForm] = useState<VerbFormKey | null>(null)
   const [modalVerb, setModalVerb] = useState<VerbDetail | null>(null)
+  const [modalLevel, setModalLevel] = useState<'all' | 'n5' | 'n4'>('all')
+  const [showKeigoModal, setShowKeigoModal] = useState(false)
 
   // Scoring
   const [score, setScore] = useState(0)
@@ -150,6 +152,13 @@ export function VerbTab({ unit }: { unit: Unit }) {
             <span className="rounded-md bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
               {unitVerbs.length} động từ · {allQuestions.length} câu
             </span>
+            <button
+              type="button"
+              onClick={() => setShowKeigoModal(true)}
+              className="rounded-md border border-violet/40 bg-violet-soft px-2 py-0.5 text-xs font-bold text-violet hover:brightness-95 transition cursor-pointer"
+            >
+              🙇 Bảng Kính ngữ N4
+            </button>
           </div>
 
           {/* Compact streak & score pills */}
@@ -245,6 +254,12 @@ export function VerbTab({ unit }: { unit: Unit }) {
               <option value="masuNeg">Thể Phủ định (〜ません)</option>
               <option value="tai">Thể Mong muốn (〜たい)</option>
               <option value="volitionalMasu">Thể Rủ rê (〜ましょう)</option>
+              <option value="potential">N4 · Khả năng (可能形)</option>
+              <option value="volitional">N4 · Ý chí (意向形)</option>
+              <option value="conditionalBa">N4 · Điều kiện (〜ば)</option>
+              <option value="passive">N4 · Bị động (受身形)</option>
+              <option value="causative">N4 · Sai khiến (使役形)</option>
+              <option value="causativePassive">N4 · Sai khiến BĐ (使役受身)</option>
             </select>
           </div>
         </div>
@@ -478,7 +493,7 @@ export function VerbTab({ unit }: { unit: Unit }) {
               </summary>
               <div className="mt-2 space-y-2">
                 <div className="flex flex-wrap gap-1">
-                  {currentQ.allForms.slice(0, 8).map((f) => (
+                  {currentQ.allForms.map((f) => (
                     <button
                       key={f.key}
                       type="button"
@@ -742,9 +757,16 @@ export function VerbTab({ unit }: { unit: Unit }) {
               </button>
             </div>
 
-            {/* Conjugation List */}
+            {/* Conjugation List with N5 / N4 switcher */}
+            <div className="flex items-center gap-1.5">
+              {(['all', 'n5', 'n4'] as const).map((lv) => (
+                <Chip key={lv} active={modalLevel === lv} onClick={() => setModalLevel(lv)} className="px-2.5 py-1 text-xs">
+                  {lv === 'all' ? 'Tất cả (20 thể)' : lv === 'n5' ? 'Nền tảng N5 (12)' : 'Chuyên sâu N4 (8)'}
+                </Chip>
+              ))}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {getFormList(modalVerb).map((f) => (
+              {getFormList(modalVerb, modalLevel).map((f) => (
                 <div key={f.key} className="rounded-lg border border-line bg-muted/30 p-2.5 space-y-0.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-accent">{f.label}</span>
@@ -760,6 +782,64 @@ export function VerbTab({ unit }: { unit: Unit }) {
 
             <div className="pt-3 border-t border-line flex justify-end">
               <Button variant="primary" size="sm" onClick={() => setModalVerb(null)}>
+                Đóng
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* KEIGO N4 REFERENCE MODAL */}
+      {showKeigoModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Bảng Kính ngữ & Khiêm nhường ngữ N4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          onClick={() => setShowKeigoModal(false)}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-surface border border-line p-5 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between pb-3 border-b border-line">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-violet">Chuẩn JLPT N4 · 敬語</span>
+                <h3 className="text-xl font-bold text-ink">Bảng đối chiếu Động từ Kính ngữ</h3>
+                <p className="text-xs text-sub">Tôn kính ngữ (尊敬語) nâng hành động người trên · Khiêm nhường ngữ (謙譲語) hạ hành động bản thân</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowKeigoModal(false)}
+                className="rounded-full p-1.5 text-sub hover:bg-muted hover:text-ink transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-line text-sub">
+                    <th className="py-2 pr-3 font-bold">Nghĩa</th>
+                    <th className="py-2 pr-3 font-bold">Thể thường</th>
+                    <th className="py-2 pr-3 font-bold text-accent">Tôn kính ngữ (尊敬語)</th>
+                    <th className="py-2 font-bold text-ok">Khiêm nhường ngữ (謙譲語)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line/60">
+                  {KEIGO_VERB_TABLE.map((row) => (
+                    <tr key={row.meaning}>
+                      <td className="py-2.5 pr-3 font-semibold text-ink">{row.meaning}</td>
+                      <td className="py-2.5 pr-3 text-sub"><Jp text={row.plain} speakable /></td>
+                      <td className="py-2.5 pr-3 font-bold text-accent"><Jp text={row.sonkeigo} speakable /></td>
+                      <td className="py-2.5 font-bold text-ok"><Jp text={row.kenjougo} speakable /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="pt-2 border-t border-line flex justify-end">
+              <Button variant="primary" size="sm" onClick={() => setShowKeigoModal(false)}>
                 Đóng
               </Button>
             </div>

@@ -71,7 +71,7 @@ export function UnitPage() {
           <p className="mt-1.5 text-base sm:text-lg text-sub font-medium">{unit.meta.subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-base font-semibold">
-          {['b08', 'b09', 'b10', 'b11'].includes(id) && (
+          {(['b08', 'b09', 'b10', 'b11'].includes(id) || id.startsWith('cd')) && (
             <button
               type="button"
               onClick={() => {
@@ -81,7 +81,7 @@ export function UnitPage() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-3 py-1 text-sm font-bold hover:bg-emerald-500/20 active:scale-95 transition cursor-pointer"
               title="Bật nghe thụ động bài này"
             >
-              <Headphones size={16} /> Nghe thụ động bài {id.replace('b', '')}
+              <Headphones size={16} /> Nghe thụ động {unit.meta.kind === 'bai' ? `bài ${unit.meta.num}` : `N4 · Bài ${unit.meta.num}`}
             </button>
           )}
           {prev && (

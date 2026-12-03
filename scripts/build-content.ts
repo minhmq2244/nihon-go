@@ -2,6 +2,7 @@
 // Run: npx tsx scripts/build-content.ts
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { toBase, toReading } from '../src/lib/furigana'
 import type { ContentIndex, Generated, KaiwaTopic, Speaking, Unit, UnitMeta, VerbDetail } from '../src/types'
 import { parseExam, parsePractice, parseTheory, splitVolume } from './content/source'
 import { DslError, parseGenerated, parseKaiwa } from './content/generated'
@@ -33,6 +34,19 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
   const cdTitles: Record<string, { title: string; subtitle: string }> = {}
   let cd00Unit: Unit | undefined
   let cd00Kaiwa: KaiwaTopic | undefined
+  const searchItems: { t: 'v' | 'k' | 'g'; u: string; ul: string; jp: string; base: string; read: string; mean: string }[] = []
+  const addSearchForUnit = (u: Unit) => {
+    const ul = u.meta.kind === 'bai' ? `Bài ${u.meta.num}` : `N4 · Bài ${u.meta.num}`
+    for (const v of u.vocab) {
+      searchItems.push({ t: 'v', u: u.meta.id, ul, jp: v.jp, base: toBase(v.jp), read: toReading(v.jp), mean: v.meaning })
+    }
+    for (const k of u.kanji) {
+      searchItems.push({ t: 'k', u: u.meta.id, ul, jp: k.char, base: k.char, read: `${k.hanviet} ${k.onkun}`, mean: k.story || k.compounds.map((c) => `${toBase(c.jp)}: ${c.meaning}`).join(' · ') })
+    }
+    for (const g of u.grammarPoints) {
+      searchItems.push({ t: 'g', u: u.meta.id, ul, jp: stripMd(g.title), base: toBase(stripMd(g.title)), read: '', mean: stripMd(g.title) })
+    }
+  }
   const verbsDir = join(ROOT, 'content', 'generated', 'verbs')
   const verbs = existsSync(verbsDir)
     ? parseVerbs(
@@ -129,6 +143,7 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
         cd00Unit = unit
       } else {
         index.units.push(meta)
+        addSearchForUnit(unit)
         write(`unit/${raw.id}.json`, unit)
       }
     }
@@ -161,9 +176,13 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
     const metas = splitUnits.map((u) => u.meta)
     if (insertAt >= 0) index.units.splice(insertAt, 0, ...metas)
     else index.units.push(...metas)
-    for (const su of splitUnits) write(`unit/${su.meta.id}.json`, su)
+    for (const su of splitUnits) {
+      addSearchForUnit(su)
+      write(`unit/${su.meta.id}.json`, su)
+    }
   }
 
+  write('search-index.json', searchItems)
   write('index.json', index)
   return { units: index.units.length, errors, gaps }
 }
