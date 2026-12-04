@@ -135,3 +135,28 @@
   - `src/components/Layout.tsx`
   - `src/features/TheoryTab.tsx`
   - Unit test mới hoặc bổ sung (kiểm chứng toggle `hideMean` / `hideWord` trên `useSettings` & render Topbar).
+
+
+---
+
+# PHẦN BỔ SUNG #5 (04/12/2026) — VIẾT LẠI TOÀN BỘ GIẢI THÍCH 276 ĐỘNG TỪ THEO FORMAT MỚI (KANA + ROMAJI + GHÉP CÂU + SO SÁNH + HỘI THOẠI)
+
+- **Mã tác vụ:** NIHON-APP-2026-VERB-EXPLANATION-FORMAT
+- **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX) — Chờ User duyệt (`DUYỆT`)
+- **Mục tiêu & Vấn đề giải quyết:**
+  - Phần giải thích động từ hiện tại (`276` động từ qua `19` file từ `b03`–`b11` và `cd00`–`cd09`) còn nặng Kanji, chưa có phiên âm Romaji, chưa bóc tách câu hỏi của từng trợ từ, chưa dẫn người học đi từ từ đơn lên câu hoàn chỉnh, và phần so sánh / ví dụ chưa đủ trực quan cho người mới.
+  - Viết lại toàn bộ nội dung giải thích và nâng cấp UI theo bộ format sư phạm trực quan do User đề xuất, thống nhất qua `/grill-me`:
+    1. **Quy tắc viết chuẩn:** Tiếng Việt đơn giản, ngắn gọn; **tiêu đề động từ giữ Kanji + furigana** để tra cứu & khớp bảng/quiz, còn **toàn bộ ví dụ, công thức, bảng phân tích, bước ghép câu, lỗi sai, so sánh và hội thoại bên trong viết 100% hiragana/katakana (không dùng Kanji)**; mỗi ví dụ luôn có đủ **3 dòng/lớp: Tiếng Nhật (kana) · Romaji · Nghĩa tiếng Việt** với ngữ cảnh lớp học & đời sống đơn giản nhất.
+    2. **6 bước Phân tích cấu trúc & trợ từ:**
+       - (1) Công thức chung (`[ai] は [...] に/で/の [...] を + động từ`)
+       - (2) Một dòng giải nghĩa (`Ai, làm gì, cho ai, ở đâu, bằng cách nào`)
+       - (3) Bảng 3 cột: `Trợ từ | Trả lời câu hỏi | Ví dụ (kana + romaji + nghĩa)`
+       - (4) Một câu đầy đủ mẫu (kana + romaji + nghĩa)
+       - (5) Ghép từ ngắn đến dài (từng bước cộng thêm 1 thành phần)
+       - (6) Lưu ý lỗi hay gặp (`❌ sai / ✅ đúng` + mẹo nhớ, đều viết bằng kana + romaji + nghĩa)
+    3. **Khi so sánh hai từ:** Bảng rõ `Từ | Nghĩa | Khi nào dùng` + 1 ngữ cảnh thực tế cụ thể cho mỗi từ (kana + romaji + nghĩa).
+    4. **Khi người học chưa hiểu:** Không lặp lại giải thích cũ — có đoạn hội thoại ngắn A/B thực tế (kana + romaji + nghĩa + nút nghe audio), đặt trong nút bấm mở ở cuối Modal.
+    5. **Đồng bộ toàn ứng dụng:**
+       - Cột 4 bảng Từ vựng 4 cột dùng ví dụ mới (hiragana/katakana + romaji + nghĩa Việt).
+       - Modal chi tiết động từ dùng chung ở `TheoryTab`, `VerbTab`, `Flashcard (Study)`.
+       - Nâng cấp `identifyVerbForm` trong `src/lib/verbQuestions.ts` để Quiz Trợ từ & Chia thể nhận diện khớp hoàn hảo câu ví dụ 100% hiragana/katakana.

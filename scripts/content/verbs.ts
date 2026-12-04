@@ -1,11 +1,32 @@
 // Parses content/generated/verbs.md (detailed verb notes) and inserts them into the theory
 // vocabulary tables: under each verb row, an expandable row with particles, usage and 3 examples.
-import type { VerbDetail } from '../../src/types'
+import type {
+  VerbBuildStep,
+  VerbCompareRow,
+  VerbDetail,
+  VerbDialogue,
+  VerbDialogueLine,
+  VerbExampleLine,
+  VerbMistakeRow,
+  VerbParticleRow,
+} from '../../src/types'
 import { toBase, toReading } from '../../src/lib/furigana'
 import { renderInline, splitHeadings } from './markdown'
 
 const list = (v: string | undefined) => (v ?? '').split(/\s*;\s*/).filter(Boolean)
-const attr = (body: string, name: string) => new RegExp(`^@${name}:\s*(.+)$`, 'm').exec(body)?.[1]?.trim()
+const attr = (body: string, name: string) => new RegExp(`^@${name}:\\s*(.+)$`, 'm').exec(body)?.[1]?.trim()
+const attrLines = (body: string, name: string): string[] => {
+  const re = new RegExp(`^@${name}:\\s*(.+)$`, 'gm')
+  const out: string[] = []
+  let m: RegExpExecArray | null
+  while ((m = re.exec(body))) {
+    const val = m[1]?.trim()
+    if (val) out.push(val)
+  }
+  return out
+}
+
+const splitPipes = (raw: string) => raw.split(/\s*\|\|\s*/).map((s) => s.trim())
 
 const clean = (s: string) => s.replace(/\s+/g, '').replace(/^\*?\([^)]*\)\*?/, '').replace(/[［(（\[].*$/, '')
 /** Plain lookup key: kanji form without readings, spaces or trailing notes like ［返す］(I). */
@@ -49,20 +70,95 @@ export class VerbBook {
   }
 }
 
-function parseStory(body: string): { jp: string; vn: string } | undefined {
-  const m = /^@story:\s*([\s\S]*?)(?=(?:^@[a-z]+:|^-\s|\r?\n\r?\n|$))/im.exec(body)
+function parseStory(body: string): { jp: string; vn: string; romaji?: string } | undefined {
+  const m = /^@story:\s*([\s\S]*?)(?=(?:^@[a-z_]+:|^-\s|\r?\n\r?\n|$))/im.exec(body)
   if (!m) return undefined
   const content = m[1]!.trim()
   if (content.includes('||')) {
-    const [jp = '', vn = ''] = content.split(/\s*\|\|\s*/)
-    if (jp && vn) {
-      return {
-        jp: jp.trim().replace(/\s*\r?\n\s*/g, ' '),
-        vn: vn.trim().replace(/\s*\r?\n\s*/g, ' '),
-      }
+    const parts = content.split(/\s*\|\|\s*/).map((s) => s.trim().replace(/\s*\r?\n\s*/g, ' '))
+    if (parts.length >= 3 && parts[0] && parts[2]) {
+      return { jp: parts[0], romaji: parts[1] || undefined, vn: parts.slice(2).join(' · ') }
     }
+    const [jp = '', vn = ''] = parts
+    if (jp && vn) return { jp, vn }
   }
   return undefined
+}
+
+function parseExampleLine(raw: string): VerbExampleLine {
+  const parts = splitPipes(raw)
+  if (parts.length >= 3) {
+    return { jp: parts[0] ?? '', romaji: parts[1] || undefined, vn: parts.slice(2).join(' · ') }
+  }
+  return { jp: parts[0] ?? '', vn: parts[1] ?? '' }
+}
+
+function parseParticleRows(body: string): VerbParticleRow[] {
+  return attrLines(body, 'prow')
+    .map((line) => {
+      const [particle = '', question = '', jp = '', romaji = '', ...vnParts] = splitPipes(line)
+      return {
+        particle,
+        question,
+        jp,
+        romaji: romaji || undefined,
+        vn: vnParts.join(' · '),
+      }
+    })
+    .filter((r) => r.particle && r.jp)
+}
+
+function parseBuildSteps(body: string): VerbBuildStep[] {
+  return attrLines(body, 'step')
+    .map((line) => {
+      const [jp = '', romaji = '', ...vnParts] = splitPipes(line)
+      return { jp, romaji: romaji || undefined, vn: vnParts.join(' · ') }
+    })
+    .filter((s) => s.jp && s.vn)
+}
+
+function parseMistakeRows(body: string): VerbMistakeRow[] {
+  return attrLines(body, 'mrow')
+    .map((line) => {
+      const [wrongJp = '', wrongRomaji = '', rightJp = '', rightRomaji = '', vn = '', ...noteParts] = splitPipes(line)
+      return {
+        wrongJp,
+        wrongRomaji: wrongRomaji || undefined,
+        rightJp,
+        rightRomaji: rightRomaji || undefined,
+        vn,
+        note: noteParts.join(' · ') || undefined,
+      }
+    })
+    .filter((m) => m.wrongJp && m.rightJp)
+}
+
+function parseCompareRows(body: string): VerbCompareRow[] {
+  return attrLines(body, 'crow')
+    .map((line) => {
+      const [word = '', meaning = '', when = '', contextJp = '', contextRomaji = '', ...contextVnParts] = splitPipes(line)
+      return {
+        word,
+        meaning,
+        when,
+        contextJp: contextJp || undefined,
+        contextRomaji: contextRomaji || undefined,
+        contextVn: contextVnParts.join(' · ') || undefined,
+      }
+    })
+    .filter((c) => c.word && c.meaning)
+}
+
+function parseDialogue(body: string): VerbDialogue | undefined {
+  const title = attr(body, 'dlg_title') ?? 'Tình huống thực tế ngắn'
+  const lines: VerbDialogueLine[] = attrLines(body, 'dlg')
+    .map((line) => {
+      const [speaker = 'A', jp = '', romaji = '', ...vnParts] = splitPipes(line)
+      return { speaker, jp, romaji: romaji || undefined, vn: vnParts.join(' · ') }
+    })
+    .filter((l) => l.jp && l.vn)
+  if (!lines.length) return undefined
+  return { title, lines }
 }
 
 export function parseVerbList(md: string): { detail: VerbDetail; forms: string[] }[] {
@@ -71,24 +167,64 @@ export function parseVerbList(md: string): { detail: VerbDetail; forms: string[]
     const [dict = '', masu = ''] = sec.title.split(/\s*·\s*/)
     if (!attr(sec.body, 'meaning')) continue
     const story = parseStory(sec.body)
+    const particleRows = parseParticleRows(sec.body)
+    const buildSteps = parseBuildSteps(sec.body)
+    const mistakeRows = parseMistakeRows(sec.body)
+    const compareRows = parseCompareRows(sec.body)
+    const dialogue = parseDialogue(sec.body)
+    const formula = attr(sec.body, 'formula')
+    const summaryLine = attr(sec.body, 'summary')
+    const tip = attr(sec.body, 'tip')
+    const fullRaw = attr(sec.body, 'full')
+    const fullSentence = fullRaw ? parseExampleLine(fullRaw) : undefined
+
+    const rawParticles = list(attr(sec.body, 'particle'))
+    const particles =
+      rawParticles.length > 0
+        ? rawParticles
+        : particleRows.map((r) => `${r.particle} — [${r.question}] ${r.jp} (${r.vn})`)
+
+    const rawPatterns = list(attr(sec.body, 'pattern'))
+    const patterns = rawPatterns.length > 0 ? rawPatterns : formula ? [formula] : []
+
+    const rawCompare = list(attr(sec.body, 'compare'))
+    const compare =
+      rawCompare.length > 0
+        ? rawCompare
+        : compareRows.map((c) => `${c.word} (${c.meaning}) — ${c.when}`)
+
+    const rawMistakes = list(attr(sec.body, 'mistake'))
+    const mistakes =
+      rawMistakes.length > 0
+        ? rawMistakes
+        : mistakeRows.map((m) => `✗ ${m.wrongJp} → ✓ ${m.rightJp}`)
+
+    const examples = sec.body
+      .split(/\r?\n/)
+      .filter((l) => /^-\s+/.test(l))
+      .map((l) => parseExampleLine(l.replace(/^-\s+/, '')))
+
     const d: VerbDetail = {
       dict,
       masu,
       type: attr(sec.body, 'type') ?? '',
-      particles: list(attr(sec.body, 'particle')),
+      particles,
       meaning: attr(sec.body, 'meaning')!,
-      patterns: list(attr(sec.body, 'pattern')),
+      patterns,
       nuance: attr(sec.body, 'nuance'),
-      compare: list(attr(sec.body, 'compare')),
-      mistakes: list(attr(sec.body, 'mistake')),
-      examples: sec.body
-        .split(/\r?\n/)
-        .filter((l) => /^-\s+/.test(l))
-        .map((l) => {
-          const [jp = '', vn = ''] = l.replace(/^-\s+/, '').split(/\s\|\|\s/)
-          return { jp: jp.trim(), vn: vn.trim() }
-        }),
+      compare,
+      mistakes,
+      examples,
       ...(story ? { story } : {}),
+      ...(formula ? { formula } : {}),
+      ...(summaryLine ? { summaryLine } : {}),
+      ...(particleRows.length ? { particleRows } : {}),
+      ...(fullSentence ? { fullSentence } : {}),
+      ...(buildSteps.length ? { buildSteps } : {}),
+      ...(mistakeRows.length ? { mistakeRows } : {}),
+      ...(tip ? { tip } : {}),
+      ...(compareRows.length ? { compareRows } : {}),
+      ...(dialogue ? { dialogue } : {}),
     }
     const forms = [dict, masu, ...(attr(sec.body, 'alias') ?? '').split(/\s*[;,、]\s*/)].filter(Boolean)
     // する-verbs are often listed as just the noun: 結婚（けっこん）（します）
@@ -296,7 +432,8 @@ function buildFourColRow(entry: VocabRowEntry, verbs: VerbBook, used: Set<VerbDe
       .trim()
     if (chips) formulaParts.push(`<div class="vf-chips">${chips}</div>`)
     if (patternClean) {
-      formulaParts.push(`<div class="vf-pattern" data-speak="${esc(patternClean)}">${renderInline(patternClean)}</div>`)
+      const speakAttr = hasJpChar(patternClean) && !/\[/.test(patternClean) ? ` data-speak="${esc(patternClean)}"` : ''
+      formulaParts.push(`<div class="vf-pattern"${speakAttr}>${renderInline(patternClean)}</div>`)
     }
     if (entry.conjTags.length) {
       formulaParts.push(`<div class="vf-conjs">${entry.conjTags.map((t) => `<span class="vf-conj">${t}</span>`).join('')}</div>`)
@@ -325,7 +462,8 @@ function buildFourColRow(entry: VocabRowEntry, verbs: VerbBook, used: Set<VerbDe
   let col4Html = '<span class="v-empty">—</span>'
   if (primaryVerb && primaryVerb.examples.length > 0) {
     const ex = primaryVerb.examples[0]!
-    col4Html = `<div class="vex-jp" data-speak="${esc(ex.jp)}">${renderInline(ex.jp)} <span class="vex-spk" aria-hidden="true">🔊</span></div><div class="vex-vn">${esc(ex.vn)}</div>`
+    const romajiHtml = ex.romaji ? `<div class="vex-romaji">${esc(ex.romaji)}</div>` : ''
+    col4Html = `<div class="vex-jp" data-speak="${esc(ex.jp)}">${renderInline(ex.jp)} <span class="vex-spk" aria-hidden="true">🔊</span></div>${romajiHtml}<div class="vex-vn">${esc(ex.vn)}</div>`
   } else if (splitMean.extraExHtml) {
     col4Html = `<div class="vex-jp" data-speak="${esc(splitMean.extraExSpeak)}">${splitMean.extraExHtml} <span class="vex-spk" aria-hidden="true">🔊</span></div>${splitMean.extraFormulaHtml ? `<div class="vex-vn">${splitMean.extraFormulaHtml}</div>` : ''}`
   }

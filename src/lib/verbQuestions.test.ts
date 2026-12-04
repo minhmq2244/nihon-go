@@ -73,4 +73,22 @@ describe('verbQuestions', () => {
     const textWithBoth = '日本（にほん）に'
     expect(findParticleIndexOutsideParens(textWithBoth, 'に')).toBe(textWithBoth.length - 1)
   })
+
+  it('generates questions cleanly when examples are written in pure kana without Kanji', () => {
+    const kanaVerb: VerbDetail = {
+      ...sampleVerb,
+      examples: [
+        {
+          jp: 'きのう えき で せんせい に あいました。',
+          romaji: 'kinou eki de sensei ni aimashita.',
+          vn: 'Hôm qua tôi gặp thầy ở nhà ga.',
+        },
+      ],
+    }
+    const qs = generateQuestionsForVerb(kanaVerb, 'b05')
+    expect(qs.length).toBeGreaterThanOrEqual(2)
+    const qNi = qs.find((q) => q.targetParticle === 'に')!
+    expect(qNi.targetVerbText).toBe('あいました')
+    expect(qNi.targetFormKey).toBe('masuPast')
+  })
 })

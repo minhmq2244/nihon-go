@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Unit, VerbDetail } from '../types'
 import { Jp } from '../components/Jp'
+import { VerbDetailModal } from '../components/VerbDetailModal'
 import { Button, Card, Chip, ProgressBar, SpeakButton, cx } from '../components/ui'
 import { useProgress } from '../store/progress'
 import { setKey } from '../lib/progressInfo'
@@ -45,6 +46,7 @@ export function VerbTab({ unit }: { unit: Unit }) {
   const [showMeaning, setShowMeaning] = useState(false)
   const [activeSentenceForm, setActiveSentenceForm] = useState<VerbFormKey | null>(null)
   const [modalVerb, setModalVerb] = useState<VerbDetail | null>(null)
+  const [detailVerb, setDetailVerb] = useState<VerbDetail | null>(null)
   const [modalLevel, setModalLevel] = useState<'all' | 'n5' | 'n4'>('all')
   const [showKeigoModal, setShowKeigoModal] = useState(false)
 
@@ -686,6 +688,14 @@ export function VerbTab({ unit }: { unit: Unit }) {
                       size="sm"
                       variant="ghost"
                       className="text-xs py-0.5 px-2 h-auto"
+                      onClick={() => setDetailVerb(v)}
+                    >
+                      Giải thích 📝
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-xs py-0.5 px-2 h-auto"
                       onClick={() => setModalVerb(v)}
                     >
                       Bảng thể 📖
@@ -727,6 +737,15 @@ export function VerbTab({ unit }: { unit: Unit }) {
           })}
         </div>
       </details>
+
+      {detailVerb && (
+        <VerbDetailModal
+          key={detailVerb.dict}
+          verb={detailVerb}
+          unitId={unit.meta.id}
+          onClose={() => setDetailVerb(null)}
+        />
+      )}
 
       {/* CONJUGATION MODAL */}
       {modalVerb && (

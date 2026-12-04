@@ -40,6 +40,56 @@ export interface Section {
   html: string
 }
 
+export interface VerbExampleLine {
+  jp: string
+  romaji?: string
+  vn: string
+}
+
+export interface VerbParticleRow {
+  particle: string
+  question: string
+  jp: string
+  romaji?: string
+  vn: string
+}
+
+export interface VerbBuildStep {
+  jp: string
+  romaji?: string
+  vn: string
+}
+
+export interface VerbMistakeRow {
+  wrongJp: string
+  wrongRomaji?: string
+  rightJp: string
+  rightRomaji?: string
+  vn: string
+  note?: string
+}
+
+export interface VerbCompareRow {
+  word: string
+  meaning: string
+  when: string
+  contextJp?: string
+  contextRomaji?: string
+  contextVn?: string
+}
+
+export interface VerbDialogueLine {
+  speaker: string
+  jp: string
+  romaji?: string
+  vn: string
+}
+
+export interface VerbDialogue {
+  title: string
+  lines: VerbDialogueLine[]
+}
+
 export interface VerbDetail {
   dict: string // dictionary form, furigana notation
   masu: string
@@ -50,8 +100,19 @@ export interface VerbDetail {
   nuance?: string
   compare: string[]
   mistakes: string[]
-  examples: { jp: string; vn: string }[]
-  story?: { jp: string; vn: string }
+  examples: VerbExampleLine[]
+  story?: { jp: string; vn: string; romaji?: string }
+
+  // Pedagogical step-by-step verb explanation (kana-only + romaji + Vietnamese)
+  formula?: string
+  summaryLine?: string
+  particleRows?: VerbParticleRow[]
+  fullSentence?: VerbExampleLine
+  buildSteps?: VerbBuildStep[]
+  mistakeRows?: VerbMistakeRow[]
+  tip?: string
+  compareRows?: VerbCompareRow[]
+  dialogue?: VerbDialogue
 }
 
 export interface VocabItem {

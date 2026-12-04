@@ -212,3 +212,26 @@ Mỗi bộ đề N4 (`46 câu`, N5 `50 câu`) tổ chức nhất quán thành **
   - Hiển thị trên Topbar khi người dùng đang học trong trang bài (`/u/...`) — tránh gây nhiễu ở các trang không có bảng che từ vựng (như Trang chủ hay Cài đặt) — và hiển thị nhãn rõ `Che nghĩa` / `Che từ` trên `>= sm`, rút gọn thông minh (`Nghĩa` / `Từ` + icon nhỏ) trên mobile `< sm` để không ép logo `Nihongo`.
 - **Đồng bộ hai chiều với `TheoryTab.tsx`:**
   - Đọc/ghi trực tiếp qua `useSettings` (`hideMean`, `hideWord`), giúp bấm ở đầu mục `2. Từ vựng` hay bấm trên Topbar khi đang cuộn giữa trang đều cập nhật cùng một trạng thái ngay lập tức.
+
+
+---
+
+## 10. Thiết kế Giao diện Modal & Bảng Giải thích Động từ Mới (`VerbDetailModal` · Cột 4 Bảng từ vựng)
+
+- **Nguyên tắc trình bày văn bản tiếng Nhật trong giải thích:**
+  - Dòng tiêu đề trên đầu Modal vẫn giữ **Kanji + furigana** (ví dụ: `出席（しゅっせき）する · 出席（しゅっせき）します`) cùng nhãn nhóm động từ & nút nghe `🔊`.
+  - Mọi khối ví dụ, công thức, bảng phân tích, bước ghép câu, lỗi sai và hội thoại bên trong chỉ dùng **hiragana/katakana** cỡ chữ rõ, kèm dòng **`romaji`** mảnh màu `--c-sub` bên dưới và dòng **nghĩa tiếng Việt** đậm vừa dễ quét mắt.
+- **Trình tự 6 bước Phân tích Cấu trúc & Trợ từ trong Modal:**
+  1. **Công thức chung:** Khung nền `--c-accent-soft` nổi bật mẫu câu `[ai] は [...] に/で/の [...] を + động từ`.
+  2. **Một dòng giải nghĩa:** Thanh tóm tắt gọn `Ai · làm gì · cho ai · ở đâu · bằng cách nào`.
+  3. **Bảng 3 cột Trợ từ:** `Trợ từ` (chip màu phân biệt từng trợ từ `に`, `を`, `で`...) | `Trả lời câu hỏi` | `Ví dụ (kana · romaji · nghĩa + 🔊)`.
+  4. **Một câu đầy đủ:** Thẻ câu mẫu hoàn chỉnh có nút nghe `🔊`.
+  5. **Ghép từ ngắn đến dài:** Danh sách các bước `Bước 1 → Bước 2 → Bước 3 → ...` đánh số thứ tự, làm nổi nhẹ phần thành phần mới vừa ghép thêm để thấy câu mở rộng tự nhiên.
+  6. **Lỗi hay gặp & Mẹo nhớ:** Khối viền `--c-bad` liệt kê cặp `❌ sai → ✅ đúng` (kana + romaji + nghĩa) và dòng `💡 Mẹo nhớ` ngắn.
+- **Khối So sánh hai từ:**
+  - Bảng đối chiếu gọn (`Từ | Nghĩa | Khi nào dùng`) kèm thẻ **Ngữ cảnh cụ thể** cho từng từ (kana + romaji + nghĩa + 🔊).
+- **Khối "Khi người học chưa hiểu" (Thu gọn mặc định ở cuối Modal):**
+  - Nút bấm nổi bật: **`🤔 Vẫn chưa rõ cách dùng? Bấm xem hội thoại thực tế`**.
+  - Khi bấm mở: hiện bối cảnh lớp học/đời sống + 3–4 lượt thoại ngắn `A / B` (kana · romaji · nghĩa Việt · nút nghe từng câu & nghe cả đoạn).
+- **Cột 4 (`Ví dụ cụ thể`) ngoài bảng 4 cột:**
+  - Hiển thị câu ví dụ kana + nút nghe `🔊`, thêm dòng `romaji` nhỏ bên dưới và dòng nghĩa Việt (tương thích `Che từ` che phần kana + romaji, `Che nghĩa` che phần tiếng Việt).

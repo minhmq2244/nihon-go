@@ -1,4 +1,4 @@
-import { toBase } from './furigana'
+import { toBase, toReading } from './furigana'
 
 export type VerbGroup = 'I' | 'II' | 'III'
 
@@ -251,29 +251,38 @@ export function identifyVerbForm(
   const forms = conjugateVerb(verb)
   const baseSentence = toBase(sentence)
 
-  // Prioritize longer forms first to avoid partial prefix collisions
-  const sortedKeys = (Object.keys(forms) as VerbFormKey[]).sort((a, b) => forms[b].plainText.length - forms[a].plainText.length)
+  // Prioritize longer forms first to avoid partial prefix collisions (support both kanji & kana-only sentences)
+  const candidates = (Object.keys(forms) as VerbFormKey[])
+    .flatMap((k) => {
+      const plain = forms[k].plainText
+      const kana = toReading(forms[k].text).replace(/\s+/g, '')
+      const out = [{ key: k, info: forms[k], needle: plain }]
+      if (kana && kana !== plain) out.push({ key: k, info: forms[k], needle: kana })
+      return out
+    })
+    .sort((a, b) => b.needle.length - a.needle.length)
 
-  for (const k of sortedKeys) {
-    const plain = forms[k].plainText
-    const idx = baseSentence.indexOf(plain)
+  for (const c of candidates) {
+    const idx = baseSentence.indexOf(c.needle)
     if (idx !== -1) {
       return {
-        key: k,
-        info: forms[k],
+        key: c.key,
+        info: c.info,
         matchIndex: idx,
-        matchText: plain,
+        matchText: c.needle,
       }
     }
   }
 
-  // Also check if sentence ends with a variant like 〜たいです, 〜てください, etc.
-  if (baseSentence.includes(forms.tai.plainText + 'です')) {
-    return {
-      key: 'tai',
-      info: forms.tai,
-      matchIndex: baseSentence.indexOf(forms.tai.plainText),
-      matchText: forms.tai.plainText + 'です',
+  // Also check polite 〜たいです in both kanji and kana
+  for (const taiNeedle of [forms.tai.plainText, toReading(forms.tai.text).replace(/\s+/g, '')]) {
+    if (taiNeedle && baseSentence.includes(taiNeedle + 'です')) {
+      return {
+        key: 'tai',
+        info: forms.tai,
+        matchIndex: baseSentence.indexOf(taiNeedle),
+        matchText: taiNeedle + 'です',
+      }
     }
   }
 

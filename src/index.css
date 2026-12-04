@@ -253,7 +253,8 @@ ruby.ruby-interactive:hover {
 .hide-word td.vf:not(.reveal):not(.reveal-word) rt {
   visibility: hidden;
 }
-.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp {
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp,
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-romaji {
   color: transparent !important;
   background: var(--c-muted);
   border-radius: 6px;
@@ -417,6 +418,14 @@ ruby.ruby-interactive:hover {
   font-weight: 600;
   color: var(--c-ink);
   line-height: 1.5;
+}
+.prose-jp .vex-romaji {
+  margin-top: 0.14rem;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--c-accent);
+  opacity: 0.88;
+  line-height: 1.35;
 }
 .prose-jp .vex-vn {
   margin-top: 0.22rem;

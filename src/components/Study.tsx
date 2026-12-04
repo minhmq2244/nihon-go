@@ -1,6 +1,7 @@
 // Quizlet-style study modes shared by the vocab and kanji tabs.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, BookOpen, Check, ChevronLeft, ChevronRight, RotateCcw, RotateCw, Shuffle, Sparkles, Trophy } from 'lucide-react'
+import type { VerbDetail } from '../types'
 import type { Card as StudyCard } from '../lib/questions'
 import { meaningMC } from '../lib/questions'
 import { sample, shuffle } from '../lib/data'
@@ -9,6 +10,7 @@ import { toReading } from '../lib/furigana'
 import { useProgress } from '../store/progress'
 import { DrillItem, type Question } from './Drill'
 import { Jp } from './Jp'
+import { VerbDetailModal } from './VerbDetailModal'
 import { Button, Chip, ProgressBar, SpeakButton, cx } from './ui'
 
 // Distinct color styling for particle badges (matching VerbTab)
@@ -25,7 +27,13 @@ const PARTICLE_COLORS: Record<string, { bg: string; text: string; border: string
 }
 
 /** Rich back-face display for verb flashcards: readings, forms, particles (が, を, に, で...), collocations and real examples. */
-function VerbCardBack({ card }: { card: StudyCard }) {
+function VerbCardBack({
+  card,
+  onOpenDetail,
+}: {
+  card: StudyCard
+  onOpenDetail?: (v: VerbDetail) => void
+}) {
   const vd = card.verbDetail
   if (!vd) return null
 
@@ -160,9 +168,29 @@ function VerbCardBack({ card }: { card: StudyCard }) {
           <p className="text-sm sm:text-base font-bold text-ink leading-relaxed">
             <Jp text={vd.examples[0].jp} />
           </p>
+          {vd.examples[0].romaji && (
+            <p className="text-xs font-mono text-accent/90">{vd.examples[0].romaji}</p>
+          )}
           <p className="text-xs sm:text-sm text-sub font-medium">
             {vd.examples[0].vn}
           </p>
+        </div>
+      )}
+
+      {/* Full 6-step & dialogue shortcut */}
+      {onOpenDetail && (vd.formula || vd.particleRows?.length || vd.dialogue) && (
+        <div
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={() => onOpenDetail(vd)}
+            className="w-full rounded-xl border border-accent/40 bg-accent-soft/50 px-3 py-2 text-xs font-bold text-accent hover:bg-accent-soft/80 transition cursor-pointer"
+          >
+            📖 Xem phân tích 6 bước, so sánh &amp; hội thoại
+          </button>
         </div>
       )}
 
@@ -268,6 +296,7 @@ export function Flashcards({ cards, big }: { cards: StudyCard[]; big?: boolean }
   const [order, setOrder] = useState(cards)
   const [i, setI] = useState(0)
   const [flip, setFlip] = useState(false)
+  const [detailVerb, setDetailVerb] = useState<VerbDetail | null>(null)
   const [jpFront, setJpFront] = useState(true)
   const [onlyUnknown, setOnlyUnknown] = useState(false)
   const [direction, setDirection] = useState<'next' | 'prev' | null>(null)
@@ -980,7 +1009,7 @@ export function Flashcards({ cards, big }: { cards: StudyCard[]; big?: boolean }
                     (c.verbDetail || c.kanjiItem) ? 'justify-start text-left' : 'justify-center text-center'
                   )}>
                     {c.verbDetail ? (
-                      <VerbCardBack card={c} />
+                      <VerbCardBack card={c} onOpenDetail={setDetailVerb} />
                     ) : c.kanjiItem ? (
                       <KanjiCardBack card={c} />
                     ) : jpFront ? (
@@ -1113,6 +1142,14 @@ export function Flashcards({ cards, big }: { cards: StudyCard[]; big?: boolean }
             </div>
           </div>
         </div>
+      )}
+
+      {detailVerb && (
+        <VerbDetailModal
+          key={detailVerb.dict}
+          verb={detailVerb}
+          onClose={() => setDetailVerb(null)}
+        />
       )}
     </div>
   )

@@ -93,3 +93,21 @@
    - Thay `useState(false)` của `hideMean` và `hideWord` bằng state đọc từ `useSettings`, giữ đồng bộ hai chiều với cặp `<Chip>` tại đầu Mục `2. Từ vựng`.
 4. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Bổ sung unit test cho `useSettings` (`hideMean`, `hideWord`) và kiểm tra render Topbar, chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.
+
+
+---
+
+# PHẦN BỔ SUNG #5 (04/12/2026) — KẾ HOẠCH TRIỂN KHAI VIẾT LẠI 276 ĐỘNG TỪ
+
+1. **Đợt 1 — Cập nhật Type & DSL Parser (`src/types.ts`, `scripts/content/verbs.ts`, `src/lib/verbQuestions.ts`):**
+   - Mở rộng `VerbDetail` để lưu đủ: `formula`, `summaryLine`, `particleRows` (`Trợ từ | Trả lời câu hỏi | jp | romaji | vn`), `fullSentence` (`jp | romaji | vn`), `buildSteps` (`jp | romaji | vn`), `mistakeTips` (kana + romaji + nghĩa), `compareTable` (`word | meaning | when | contextJp | contextRomaji | contextVn`), `dialogue` (tình huống + các lượt thoại `speaker | jp | romaji | vn`), và `examples` chuẩn 3 thành phần (`jp | romaji | vn`).
+   - Giữ trường `particles` tương thích ngược để `extractParticleChips` (bảng 4 cột) và `getVerbParticles` (quiz) tiếp tục hoạt động chính xác.
+   - Mở rộng `identifyVerbForm` & `findParticleIndexOutsideParens` trong `src/lib/verbQuestions.ts` để khớp được các động từ chia thể viết bằng **hiragana thuần** (không cần Kanji trong câu ví dụ).
+   - Cập nhật cột 4 (`Ví dụ cụ thể`) trong `buildFourColRow` (`scripts/content/verbs.ts`) để hiển thị câu tiếng Nhật kana + dòng `romaji` + nghĩa Việt.
+2. **Đợt 2 — Nâng cấp UI hiển thị (`src/features/TheoryTab.tsx`, `src/features/VerbTab.tsx`, `src/components/Study.tsx`, `src/index.css`):**
+   - Tách/chia sẻ `VerbDetailModal` dùng thống nhất ở `TheoryTab`, `VerbTab` và `Study` (flashcard) với đầy đủ 6 bước phân tích, bảng 3 cột trợ từ tô màu pill, khung ghép câu ngắn→dài đánh số bước, khối lỗi ❌/✅ + mẹo nhớ, bảng so sánh 2 cột + ngữ cảnh, và nút **"🤔 Vẫn chưa hiểu? Bấm xem hội thoại thực tế"** bung đoạn hội thoại A/B có nút nghe phát âm.
+3. **Đợt 3 — Viết lại nội dung toàn bộ 19 file (`276` động từ):**
+   - Nhóm N5 (`9` file: `b03`, `b04`, `b05`, `b06`, `b07`, `b08`, `b09`, `b10`, `b11` — `123` động từ).
+   - Nhóm N4 (`10` file: `cd00`..`cd09` — `153` động từ).
+4. **Ca 4 — Kiểm thử tự động toàn bộ 276 động từ:**
+   - Viết test kiểm tra 100% trong 276 động từ: mọi câu ví dụ, công thức, bảng 3 cột, bước ghép câu, lỗi sai, so sánh và hội thoại **không chứa Kanji**, luôn có đủ `jp + romaji + vn`, sinh được câu hỏi quiz động từ hợp lệ ở mọi bài, và chạy pass `npm run build`, `npx tsc -b`, `npm run lint`, `npm test`.
