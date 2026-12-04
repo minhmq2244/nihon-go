@@ -234,19 +234,249 @@ ruby.ruby-interactive:hover {
 }
 
 /* Self-test on vocab tables: hide meaning or word until the cell is clicked */
-.hide-mean td.vm:not(.reveal),
-.hide-word td.vw:not(.reveal) {
+.hide-mean td.vm:not(.reveal):not(.reveal-mean),
+.hide-word td.vw:not(.reveal):not(.reveal-word),
+.hide-word td.vf:not(.reveal):not(.reveal-word) {
   color: transparent;
   background: var(--c-muted);
   cursor: pointer;
 }
-.hide-mean td.vm:not(.reveal) *,
-.hide-word td.vw:not(.reveal) * {
-  color: transparent;
+.hide-mean td.vm:not(.reveal):not(.reveal-mean) *,
+.hide-word td.vw:not(.reveal):not(.reveal-word) *,
+.hide-word td.vf:not(.reveal):not(.reveal-word) * {
+  color: transparent !important;
+  border-color: transparent !important;
+  background: transparent !important;
 }
-.hide-mean td.vm:not(.reveal) rt,
-.hide-word td.vw:not(.reveal) rt {
+.hide-mean td.vm:not(.reveal):not(.reveal-mean) rt,
+.hide-word td.vw:not(.reveal):not(.reveal-word) rt,
+.hide-word td.vf:not(.reveal):not(.reveal-word) rt {
   visibility: hidden;
+}
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp {
+  color: transparent !important;
+  background: var(--c-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp *,
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp rt {
+  color: transparent !important;
+  visibility: hidden;
+}
+.hide-mean td.vex:not(.reveal):not(.reveal-mean) .vex-vn {
+  color: transparent !important;
+  background: var(--c-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Unified 4-column Vocab & Verb table (Từ đó | Nghĩa | Công thức sử dụng | Ví dụ cụ thể) */
+.prose-jp table.vocab-4col {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 0.96rem;
+}
+.prose-jp table.vocab-4col th.col-word {
+  width: 22%;
+}
+.prose-jp table.vocab-4col th.col-mean {
+  width: 20%;
+}
+.prose-jp table.vocab-4col th.col-form {
+  width: 26%;
+}
+.prose-jp table.vocab-4col th.col-ex {
+  width: 32%;
+}
+.prose-jp table.vocab-4col th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--c-sub);
+}
+.prose-jp table.vocab-4col td {
+  padding: 0.75rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+.prose-jp table.vocab-4col tbody tr:hover {
+  background: color-mix(in srgb, var(--c-accent-soft) 24%, transparent);
+}
+.prose-jp .nowrap {
+  white-space: nowrap;
+}
+.prose-jp .vw-main {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.prose-jp .vw-sub {
+  margin-top: 0.12rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--c-sub);
+  word-break: keep-all;
+}
+.prose-jp .vw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.prose-jp .vw-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--c-muted);
+  padding: 0.12rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-sub);
+}
+.prose-jp .vd-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--c-accent-soft) 65%, transparent);
+  padding: 0.14rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--c-accent);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.prose-jp .vd-open-btn:hover {
+  filter: brightness(0.95);
+}
+.prose-jp .vd-open-btn:active {
+  transform: scale(0.97);
+}
+.prose-jp .vf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+.prose-jp .vp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--c-accent-soft) 70%, transparent);
+  padding: 0.08rem 0.42rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--c-accent);
+}
+.prose-jp .vp-chip[data-p='に'] {
+  color: var(--c-ok);
+  background: var(--c-ok-soft);
+  border-color: color-mix(in srgb, var(--c-ok) 35%, transparent);
+}
+.prose-jp .vp-chip[data-p='で'] {
+  color: var(--c-violet);
+  background: var(--c-violet-soft);
+  border-color: color-mix(in srgb, var(--c-violet) 35%, transparent);
+}
+.prose-jp .vp-chip[data-p='が'],
+.prose-jp .vp-chip[data-p='へ'] {
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+  border-color: color-mix(in srgb, var(--c-warn) 35%, transparent);
+}
+.prose-jp .vf-pattern,
+.prose-jp .vf-note {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.prose-jp .vf-conjs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+.prose-jp .vf-conj {
+  border-radius: 6px;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.78rem;
+  color: var(--c-sub);
+}
+.prose-jp .vex-jp {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.5;
+}
+.prose-jp .vex-vn {
+  margin-top: 0.22rem;
+  font-size: 0.83rem;
+  color: var(--c-sub);
+  line-height: 1.45;
+}
+.prose-jp .vex-spk {
+  font-size: 0.78em;
+  opacity: 0.72;
+  margin-left: 0.15rem;
+}
+.prose-jp .v-empty {
+  color: var(--c-sub);
+  opacity: 0.5;
+}
+
+@media (max-width: 767px) {
+  .prose-jp .table-wrap:has(table.vocab-4col) {
+    border: none;
+    overflow: visible;
+    background: transparent;
+  }
+  .prose-jp table.vocab-4col {
+    table-layout: auto;
+  }
+  .prose-jp table.vocab-4col thead {
+    display: none;
+  }
+  .prose-jp table.vocab-4col tbody,
+  .prose-jp table.vocab-4col tr,
+  .prose-jp table.vocab-4col td {
+    display: block;
+    width: 100%;
+  }
+  .prose-jp table.vocab-4col tbody tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: 0.85rem;
+    background: var(--c-surface);
+    padding: 0.65rem 0.85rem;
+  }
+  .prose-jp table.vocab-4col td {
+    border-bottom: 1px dashed color-mix(in srgb, var(--c-line) 75%, transparent);
+    padding: 0.45rem 0;
+  }
+  .prose-jp table.vocab-4col td:last-child {
+    border-bottom: none;
+    padding-bottom: 0.1rem;
+  }
+  .prose-jp table.vocab-4col td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--c-sub);
+    margin-bottom: 0.18rem;
+  }
 }
 
 @media print {

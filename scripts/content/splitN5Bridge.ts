@@ -172,6 +172,7 @@ export function splitCd00IntoB12To15(cd00: Unit, kaiwa: KaiwaTopic | undefined):
       rubricHtml: cd00.rubricHtml,
       generated,
       ...(verbs.length ? { verbs } : {}),
+      ...(cd00.theoryVerbs?.length ? { theoryVerbs: cd00.theoryVerbs } : {}),
       ...(speaking ? { speaking } : {}),
       practice: buildPractice(vocab, generated, speaking),
     }

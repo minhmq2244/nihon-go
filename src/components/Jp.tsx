@@ -53,14 +53,72 @@ export const Jp = memo(function Jp({
 })
 
 /** Pre-rendered textbook HTML. Elements with data-speak are read aloud on click. */
-export function Html({ html, className }: { html: string; className?: string }) {
+export function Html({
+  html,
+  className,
+  onVerbDetail,
+}: {
+  html: string
+  className?: string
+  onVerbDetail?: (dict: string) => void
+}) {
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const t = e.target as HTMLElement
-    const td = t.closest('td.vm, td.vw') as HTMLElement | null
-    if (td && (td.closest('.hide-mean') || td.closest('.hide-word'))) {
-      td.classList.toggle('reveal')
+    const inHideWord = !!t.closest('.hide-word')
+    const inHideMean = !!t.closest('.hide-mean')
+
+    // Handle self-test masking/reveal before triggers inside hidden areas
+    if (inHideWord) {
+      const wordTd = t.closest('td.vw, td.vf') as HTMLElement | null
+      if (wordTd && !wordTd.classList.contains('reveal-word')) {
+        wordTd.classList.add('reveal-word')
+        return
+      }
+      const exJp = t.closest('.vex-jp') as HTMLElement | null
+      const exTd = t.closest('td.vex') as HTMLElement | null
+      if ((exJp || (exTd && !t.closest('.vex-vn'))) && exTd && !exTd.classList.contains('reveal-word')) {
+        exTd.classList.add('reveal-word')
+        return
+      }
+    }
+
+    if (inHideMean) {
+      const meanTd = t.closest('td.vm') as HTMLElement | null
+      if (meanTd && !meanTd.classList.contains('reveal-mean')) {
+        meanTd.classList.add('reveal-mean')
+        return
+      }
+      const exVn = t.closest('.vex-vn') as HTMLElement | null
+      const exTd = t.closest('td.vex') as HTMLElement | null
+      if (exVn && exTd && !exTd.classList.contains('reveal-mean')) {
+        exTd.classList.add('reveal-mean')
+        return
+      }
+    }
+
+    const verbBtn = t.closest('[data-verb-detail]') as HTMLElement | null
+    if (verbBtn?.dataset.verbDetail && onVerbDetail) {
+      e.stopPropagation()
+      onVerbDetail(verbBtn.dataset.verbDetail)
       return
     }
+
+    // Allow re-hiding an already revealed cell when clicking non-button empty background
+    if (inHideWord && !t.closest('[data-speak], button')) {
+      const wordTd = t.closest('td.vw, td.vf') as HTMLElement | null
+      if (wordTd?.classList.contains('reveal-word')) {
+        wordTd.classList.remove('reveal-word')
+        return
+      }
+    }
+    if (inHideMean && !t.closest('[data-speak], button')) {
+      const meanTd = t.closest('td.vm') as HTMLElement | null
+      if (meanTd?.classList.contains('reveal-mean')) {
+        meanTd.classList.remove('reveal-mean')
+        return
+      }
+    }
+
     const el = t.closest('[data-speak]') as HTMLElement | null
     if (el?.dataset.speak) void speak(el.dataset.speak)
   }

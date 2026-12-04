@@ -142,3 +142,43 @@ Mỗi bộ đề N4 (`46 câu`, N5 `50 câu`) tổ chức nhất quán thành **
      - Bộ lọc theo phần (`Tất cả | Khu A: Nghe & Viết | Khu B: Chuẩn JLPT`) + công tắc **`Hiện tất cả / Ẩn tất cả`**.
      - Mỗi câu giữ nguyên **số thứ tự & mã câu trên PDF** để tra cứu 1-1:
        - Thẻ câu hiển thị câu hỏi tóm tắt, đáp án chuẩn tô màu `--c-ok`, nút nghe phát âm `<Jp speakable />` ngay trên đáp án phần Viết, **Script Nhật–Việt** (tự động ăn theo công tắc `ふりがな ON/OFF` trên Header + click từng dòng nghe lại) và **Giải thích chi tiết Tiếng Việt**.
+
+---
+
+## 6. Thiết kế Tài liệu Word Số đếm & Lượng từ (`D:\01_HocTap\Tieng_Nhat\Tong-hop-So-dem-va-Luong-tu-Tieng-Nhat.docx`)
+
+- **Khổ trang & Font chữ:**
+  - Khổ A4 (`210mm × 297mm`), lề chuẩn `15mm` trên/dưới/trái/phải.
+  - Font: `Segoe UI` (tiếng Việt & tiêu đề, chuẩn dấu tổ hợp) + `Yu Gothic UI` (gán trực tiếp cho EastAsia / Hiragana / Kanji để không vỡ dấu tiếng Việt lẫn chữ Nhật).
+- **Hệ màu trực quan trong Word:**
+  - Indigo `#3730A3`: Tiêu đề lớn & header bảng chính (`chữ trắng` trên nền `#3730A3` hoặc nền nhạt `#EEF2FF`).
+  - Red `#DC2626` (Bold): Tô nổi bật trực tiếp trên các **âm biến âm / bất quy tắc** (ví dụ `いっ` trong `いっぷん`, `はっ` trong `はっかい`, `ついたち`, `よじ`, `しちがつ`, `はたち`).
+  - Amber `#B45309` / nền `#FFFBEB`: Hộp lưu ý bẫy sai & quy tắc biến âm K–S–T–H.
+  - Emerald `#047857` / nền `#ECFDF5`: Hộp mẫu câu giao tiếp thực chiến ở Nhật (*Trường học, Konbini, Ga tàu, Bệnh viện/Shiyakusho*).
+- **Cấu trúc 7 Phần trong File Word:**
+  1. **Phần 1:** Số đếm thuần (`0` → `1 億`), Số thứ tự (`〜番 / 〜番目`), Số lần (`〜回`).
+  2. **Phần 2:** Ma trận Quy tắc Biến âm **K–S–T–H** & Cách dùng `4 (よん/し/よ)`, `7 (なな/しち)`, `9 (きゅう/く)`.
+  3. **Phần 3:** Thời gian (`Thứ` · `Tháng & 〜か月` · `Ngày 1–31 & 〜日間` · `Năm & 〜週間` · `Giờ, Phút, Giây, Khoảng thời gian`).
+  4. **Phần 4:** Không gian, Con người & Tiền tệ (`Tầng & 地下〜階 & Phòng 〜号室` · `Người 〜人` · `Tuổi 〜歳` · `Tiền Yên 〜円 & mệnh giá xu/tờ`).
+  5. **Phần 5:** Bộ **11 Lượng từ đời sống N5–N4** (`〜つ`, `〜個`, `〜本`, `〜枚`, `〜台`, `〜杯`, `〜匹`, `〜冊`, `〜着`, `〜足`, `〜軒` + ghi chú gọi món `〜人前 / 〜皿`) kèm câu hỏi `何〜`.
+  6. **Phần 6:** Bảng **10 cặp bẫy dễ nhầm nhất** + **4 hộp hội thoại hỏi–đáp thực chiến ở Nhật**.
+  7. **Phần 7:** **Phiếu Tự Kiểm Tra Trí Nhớ (36 câu điền Hiragana)** + Ngắt trang sang **Trang Đáp Án Đối Chiếu** ở cuối file.
+
+
+---
+
+## 7. Thiết kế Bảng Từ Vựng & Động Từ 4 Cột (`TheoryTab.tsx` · `verbs.ts` · `index.css`)
+
+- **Bảng `table.vocab-4col` trên Desktop (`>= 768px`):**
+  - Tỷ lệ cột cố định: `Từ đó (21%)` | `Nghĩa (21%)` | `Công thức sử dụng (26%)` | `Ví dụ cụ thể (32%)`.
+  - **Cột 1 (`td.vw`):** Chữ Nhật kèm Ruby Furigana (`出席する` + dòng phụ `出席します`), không ngắt dòng giữa `(します)`. Nếu có `VerbDetail`: hiện pill nhỏ `Nhóm I/II/III` + nút **`📖 Sắc thái & Lỗi sai`** (kiểu `border-accent/30 bg-accent-soft/50 text-accent`).
+  - **Cột 2 (`td.vm`):** Nghĩa tiếng Việt sạch sẽ, loại bỏ code câu ví dụ lộn xộn trong ngoặc.
+  - **Cột 3 (`td.vf`):** Các chip trợ từ tô màu (`に`, `を`, `で`, `が`, `と`, `へ`) + công thức `[Danh từ] に V` / loại từ / ghi chú ngắn.
+  - **Cột 4 (`td.vex`):** Khối `.vex-jp` (chữ Nhật bấm phát âm `data-speak` + icon `🔊` nhỏ) + `.vex-vn` (dịch Việt màu `--c-sub`).
+- **Trên Mobile (`< 768px`):**
+  - Mỗi `<tr>` của `table.vocab-4col` tự chuyển thành card bo góc xếp dọc 4 khối có nhãn nhỏ (`Từ` / `Nghĩa` / `Công thức` / `Ví dụ`) để không phải kéo thanh cuộn ngang.
+- **Tương tác Che để Ôn (`Che từ` / `Che nghĩa`):**
+  - `.hide-word`: Che toàn bộ `td.vw`, `td.vf`, và `.vex-jp` bên trong `td.vex`; bấm trực tiếp vào ô bất kỳ để `.reveal` ô đó.
+  - `.hide-mean`: Che toàn bộ `td.vm` và `.vex-vn` bên trong `td.vex`; bấm trực tiếp vào ô bất kỳ để `.reveal` ô đó.
+- **Modal Chi tiết Động từ (`VerbDetailModal` trong `TheoryTab.tsx`):**
+  - Mở khi bấm nút `📖 Sắc thái & Lỗi sai` trên bảng. Trình bày gọn gàng theo lưới: `Trợ từ đi kèm` (khung `--c-warn-soft`), `Mẫu câu & Collocations`, `Sắc thái thực chiến ở Nhật`, `Phân biệt từ dễ nhầm`, `Lỗi hay gặp ✗/✓` (viền `--c-bad`), `3 Câu ví dụ có 🔊` và `Đoạn văn ngữ cảnh` (nếu có), cùng nút dẫn tới tab `Động từ` của bài để luyện tập.

@@ -59,3 +59,43 @@
 - **AC-02 (PDF Thực chiến):** Sinh thành công file PDF sắc nét tại `public/downloads/nihon-app-workbook-500.pdf`, đúng layout A4, hiển thị chuẩn tiếng Nhật (Kanji/Kana không lỗi font `□□`), có dòng kẻ viết & ô Kanji, có Mã bài nghe khớp 100% với Web.
 - **AC-03 (Web Companion):** Truy cập mượt tại `/exams/workbook` (qua `/exams`), phát được TTS theo từng Mã bài nghe với nút tốc độ & lặp, có chế độ Ẩn/Hiện đáp án, Script Nhật–Việt (tôn trọng công tắc Furigana) và giải thích chi tiết từng câu.
 - **AC-04 (Quality Gate):** `npx tsc -b`, `npm run lint`, `npm test` (bổ sung unit test kiểm tra cấu trúc ≥ 500 câu, mã bài nghe duy nhất và khớp giữa dữ liệu & bộ phát), `npm run build` đều PASS 100%.
+
+---
+
+# PHẦN BỔ SUNG (04/12/2026) — CẨM NANG WORD SỐ ĐẾM & LƯỢNG TỪ TIẾNG NHẬT
+
+- **Mã tác vụ:** NIHON-WORD-COUNTERS-2026
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/grill-me`
+- **Tệp đầu ra mục tiêu:** `D:\01_HocTap\Tieng_Nhat\Tong-hop-So-dem-va-Luong-tu-Tieng-Nhat.docx`
+
+## 1. Mục tiêu & Phạm vi
+- Bổ sung tài liệu tổng hợp **Số đếm & Lượng từ tiếng Nhật** (phần đang thiếu trong bộ PDF tổng hợp ở `D:\01_HocTap\Tieng_Nhat\`).
+- **Phạm vi nội dung (Đầy đủ thực chiến N5–N4 đi Nhật):**
+  1. Số đếm thuần (`0` đến `1 億`), số thứ tự (`〜番 / 〜番目`), số lần (`〜回`), quy tắc biến âm gốc **K–S–T–H** và cặp `4 / 7 / 9`.
+  2. Thời gian: Thứ (`〜曜日`), Tháng (`〜月`), Khoảng tháng (`〜か月`), Ngày trong tháng (`1日〜31日` + `〜日間`), Năm (`〜年`, niên hiệu Nhật), Tuần (`〜週間`), Giờ–Phút–Giây (`〜時・〜分・〜秒・〜時間`).
+  3. Không gian, Con người & Tiền tệ: Tầng (`〜階`, `地下〜階` B1/B2, `〜号室`), Người (`〜人`), Tuổi (`〜歳`), Tiền Yên (`〜円`, đồng xu & tiền giấy).
+  4. Bộ 11 lượng từ đời sống N5–N4 (`〜つ`, `〜個`, `〜本`, `〜枚`, `〜台`, `〜杯`, `〜匹`, `〜冊`, `〜着`, `〜足`, `〜軒` + lưu ý gọi món `〜人前 / 〜皿`) kèm câu hỏi nghi vấn (`何〜 / いくつ / いくら`).
+  5. Bảng đối chiếu 10 cặp bẫy hay nhầm, 4 hộp hội thoại thực chiến ở Nhật (Trường học, Konbini, Ga tàu, Bệnh viện/Shiyakusho), và **Phiếu tự kiểm tra điền tay 36 câu** + **Trang đáp án tách riêng ở cuối**.
+- **Quy tắc hiển thị chữ:** Chỉ dùng **Kanji + Hiragana** (không Romaji để luyện đọc mặt chữ thật), **tô màu đỏ + in đậm** các âm biến âm/bất quy tắc.
+- **Ràng buộc:** Không chỉnh sửa mã nguồn web app `Nihon-App` cho tác vụ này; xuất trực tiếp file Word (`.docx`) vào `D:\01_HocTap\Tieng_Nhat\`.
+
+---
+
+# PHẦN BỔ SUNG #2 (04/12/2026) — THIẾT KẾ LẠI BẢNG TỪ VỰNG & ĐỘNG TỪ (THEORYTAB · 4 CỘT)
+
+- **Mã tác vụ:** NIHON-APP-2026-VOCAB-4COL
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/grill-me`
+- **Mục tiêu:** Thay thế hoàn toàn bảng từ vựng ghép đôi (`Từ | Nghĩa | Từ | Nghĩa`) bị rớt chữ xấu và các dòng `▸ 📘 Chi tiết ...` chen giữa từng hàng trong tab Lý thuyết bằng **bảng 4 cột thống nhất (`Từ đó | Nghĩa | Công thức sử dụng | Ví dụ cụ thể`)** kèm Popup/Drawer chi tiết động từ.
+
+## 1. Phạm vi & Yêu cầu Nghiệp vụ
+1. **Áp dụng đồng bộ cho toàn bộ 24 bài học (`b01–b15` & `cd01–cd09`):**
+   - Mọi bảng từ vựng ở Mục 2 (`Từ vựng`) của cả N5 và N4 chuẩn hóa về đúng **1 từ / 1 hàng** với 4 cột:
+     - **Cột 1 — `Từ đó`:** Với Động từ có `VerbDetail`, ưu tiên hiển thị đủ **Kanji + Furigana** (`出席する · 出席します`), chống rớt chữ giữa từ, kèm badge nhóm động từ + nút nhỏ **`📖 Sắc thái & Lỗi sai`**.
+     - **Cột 2 — `Nghĩa`:** Nghĩa tiếng Việt gọn sạch (tách các cụm ví dụ đóng mở ngoặc ra cột Công thức/Ví dụ).
+     - **Cột 3 — `Công thức sử dụng`:** Trợ từ đi kèm nổi màu (`に`, `を`, `で`...) + mẫu kết hợp (`[Buổi] に 出席します`, hoặc loại từ/cách ghép cho Danh/Tính từ).
+     - **Cột 4 — `Ví dụ cụ thể`:** Câu ví dụ tiếng Nhật hoàn chỉnh (click để nghe audio 🔊) + bản dịch tiếng Việt bên dưới.
+2. **Popup/Drawer Chi tiết Động từ (không chen hàng vào bảng):**
+   - Bấm **`📖 Sắc thái & Lỗi sai`** trên bất kỳ dòng động từ nào sẽ mở hộp Modal/Drawer thoáng rộng hiển thị trọn vẹn: *Trợ từ đầy đủ*, *Mẫu câu (`patterns`)*, *Sắc thái thực tế (`nuance`)*, *Phân biệt (`compare`)*, *Lỗi hay gặp (`mistakes`: ✗ vs ✓)*, *3 câu ví dụ nghe được*, *Đoạn văn ngữ cảnh (`story`)* và nút chuyển nhanh sang Tab Động từ.
+3. **Tương thích `Che từ / Che nghĩa` & `ふりがな ON/OFF`:**
+   - **Bật `Che từ`:** Che cột `Từ đó`, cột `Công thức sử dụng` và phần chữ Nhật của cột `Ví dụ cụ thể` (bấm từng ô để lật mở).
+   - **Bật `Che nghĩa`:** Che cột `Nghĩa` và phần dịch tiếng Việt ở cột `Ví dụ cụ thể` (bấm từng ô để lật mở).

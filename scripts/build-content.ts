@@ -110,14 +110,23 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
       let unitVerbs: VerbDetail[] = []
       if (existsSync(verbFile)) {
         unitVerbs = parseUnitVerbs(readFileSync(verbFile, 'utf8'))
-      } else if (usedVerbs.size > 0) {
+      }
+      const renderedTheory = theory.sections.map((sec) =>
+        sec.id === '2' ? { ...sec, html: injectVerbDetails(sec.html, verbs, usedVerbs) } : sec,
+      )
+      if (!existsSync(verbFile) && usedVerbs.size > 0) {
         unitVerbs = Array.from(usedVerbs)
       }
+      // Ensure every verb referenced by Section 2 buttons is resolvable in TheoryTab
+      const theoryVerbMap = new Map<string, VerbDetail>()
+      for (const v of unitVerbs) theoryVerbMap.set(v.dict, v)
+      for (const v of usedVerbs) if (!theoryVerbMap.has(v.dict)) theoryVerbMap.set(v.dict, v)
+      const theoryVerbs = Array.from(theoryVerbMap.values())
+
       const unit: Unit = {
         meta,
         info: render(headerLines.filter((l) => !/^\*\*.+\*\*$/.test(l.trim()) && l.trim() !== '---').join('\n')),
-        // verb notes go only into the vocabulary section (2)
-        theory: theory.sections.map((sec) => (sec.id === '2' ? { ...sec, html: injectVerbDetails(sec.html, verbs, usedVerbs) } : sec)),
+        theory: renderedTheory,
         grammarPoints: theory.grammarPoints,
         vocab: theory.vocab,
         kanji: theory.kanji,
@@ -125,6 +134,7 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
         ...practice,
         generated,
         ...(unitVerbs.length ? { verbs: unitVerbs } : {}),
+        ...(theoryVerbs.length ? { theoryVerbs } : {}),
         ...(speaking ? { speaking } : {}),
         practice: buildPractice(theory.vocab, generated, speaking),
       }

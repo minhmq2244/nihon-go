@@ -350,6 +350,8 @@ export interface Unit {
   generated: Generated
   /** Verbs parsed for this unit (from content/generated/verbs/*.md). */
   verbs?: VerbDetail[]
+  /** Verbs referenced in Section 2 theory tables (for inline modal lookup on any unit). */
+  theoryVerbs?: VerbDetail[]
   /** Luyện nói tab (only some units have it). */
   speaking?: Speaking
   practice: Practice

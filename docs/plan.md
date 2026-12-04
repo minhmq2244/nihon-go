@@ -35,3 +35,30 @@
 ### Ca 4 — Kiểm thử & Nghiệm thu Toàn diện
 - Viết `src/lib/workbookData.test.ts` kiểm chứng: tổng số câu ≥ 540, mọi Bộ đề đều có đủ 3 nhóm Nghe/Viết/Trắc nghiệm, không trùng ID/mã bài nghe, mọi bài nghe đều có `scriptJp`, `scriptVi` và `lines.length > 0`.
 - Kiểm tra file PDF sinh ra (`file size`, số trang, hiển thị chữ Nhật) + chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.
+
+---
+
+# PHẦN BỔ SUNG (04/12/2026) — KẾ HOẠCH TẠO FILE WORD SỐ ĐẾM & LƯỢNG TỪ
+
+1. **Ca 1 & Ca 2 (Đã hoàn tất phỏng vấn `/grill-me` & thiết kế):**
+   - Chốt cấu trúc 7 phần nội dung, bảng màu nhấn biến âm (đỏ `#DC2626` in đậm trên Hiragana), layout A4 chuẩn cho Word (`Segoe UI` + `Yu Gothic UI`), bảng đáp án ngắt trang riêng.
+2. **Ca 3 (Dev — Sinh file `.docx` qua `python-docx`):**
+   - Viết script tạo tài liệu tạm tại thư mục scratch để xuất `D:\01_HocTap\Tieng_Nhat\Tong-hop-So-dem-va-Luong-tu-Tieng-Nhat.docx` với đầy đủ định dạng bảng, header/footer đánh số trang, tô màu biến âm tự động theo từng ký tự âm tiết, giữ `cantSplit` trên từng dòng bảng và `tblHeader` lặp lại tiêu đề bảng khi sang trang.
+3. **Ca 4 (QA/QC — Kiểm tra nội dung & hiển thị):**
+   - Kiểm tra cấu trúc `.docx` bằng Python: xác minh đủ số bảng, không rỗng ô, đúng số câu tự kiểm tra = đúng số đáp án trang cuối, và chuyển thử `.docx` → kiểm tra hiển thị font tiếng Việt + tiếng Nhật (hoặc kiểm tra XML run font không vỡ chữ).
+
+---
+
+# PHẦN BỔ SUNG #2 (04/12/2026) — KẾ HOẠCH NÂNG CẤP BẢNG TỪ VỰNG 4 CỘT (24 BÀI)
+
+1. **Đợt 1 — Chuẩn hóa Parser & Bộ chuyển đổi Bảng 4 Cột (`scripts/content/verbs.ts` & `scripts/build-content.ts`):**
+   - Tách sạch bảng ghép đôi (`Từ | Nghĩa | Từ | Nghĩa` ở `tap4.md`) và bảng 3 cột (`tap1..3.md`) trong Mục 2 sang chuẩn chung `table.vocab-4col` (`Từ đó | Nghĩa | Công thức sử dụng | Ví dụ cụ thể`).
+   - Tự động ánh xạ `VerbDetail` để đưa Kanji+Furigana chuẩn lên Cột 1, tách cụm ví dụ trong ngoặc sang Cột 3/4, bỏ hoàn toàn `<tr class="verb-detail">` chen ngang, thay bằng nút `data-verb-detail="..."` gọn gàng.
+   - Chạy `npm run content` build lại `public/data/unit/*.json`, đảm bảo `0 gaps` và giữ nguyên `unit.verbs`, `theory.vocab`, `search-index.json`.
+2. **Đợt 2 — CSS 4 Cột, Mobile Card & Chế độ Che Từ/Nghĩa (`src/index.css` & `src/components/Jp.tsx`):**
+   - Chia tỷ lệ rộng 4 cột chuẩn Desktop (chống ngắt giữa `（します）`), tự chuyển dạng Card dọc sạch đẹp trên màn hình `< 768px`.
+   - Mở rộng `.hide-word` / `.hide-mean` và click lật mở ô `.td.vw, .td.vf, .td.vm, .td.vex` trong `Jp.tsx` (`Html`).
+3. **Đợt 3 — Drawer/Modal Chi tiết Động từ trong `TheoryTab.tsx`:**
+   - Lắng nghe click vào `[data-verb-detail]` từ bảng, tra trong `unit.verbs` để mở Modal chi tiết động từ đầy đủ (kèm nút nghe từng câu ví dụ, Kính ngữ/chia thể và nút dẫn sang `/dong-tu`).
+4. **Ca 4 — Kiểm thử & Nghiệm thu Toàn diện:**
+   - Kiểm tra trực tiếp HTML bảng của cả N5 (`b01`, `b06`, `b08`) và N4 (`cd01`..`cd09`), bổ sung unit test kiểm tra chuyển đổi 4 cột ở `scripts/content/verbs.ts`, chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.
