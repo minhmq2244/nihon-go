@@ -1,5 +1,5 @@
 import type { WorkbookSet } from './types'
-import { clozeQ, conjQ, dictQ, jlptQ, kanjiGridQ, transQ } from './helpers'
+import { clozeQ, conjQ, dictQ, jlptQ, readPracQ, transQ } from './helpers'
 
 export const N5_WORKBOOK_SETS: WorkbookSet[] = [
   // =====================================================================
@@ -135,56 +135,98 @@ export const N5_WORKBOOK_SETS: WorkbookSet[] = [
       transQ('wb-01', 16, 'Quyển sách này của anh Tanaka phải không? — Không, của tôi.', 'この 本（ほん）は 田中（たなか）さんの ですか。— いいえ、私（わたし）の です。', 'Trợ từ の thay cho danh từ đã biết để chỉ sở hữu.'),
       transQ('wb-01', 17, 'Ngân hàng làm việc từ 9 giờ sáng đến 3 giờ chiều thứ Sáu.', '銀行（ぎんこう）は 午前（ごぜん） 9時（くじ）から 金曜日（きんようび）の 午後（ごご） 3時（さんじ）まで です。', 'Mốc bắt đầu から và kết thúc まで.'),
       transQ('wb-01', 18, 'Ngày mai tôi sẽ đi siêu thị cùng mẹ lúc 10 giờ.', '明日（あした）、10時（じゅうじ）に 母（はは）と スーパーへ 行（い）きます。', 'Thời điểm cố định dùng に; đi cùng ai dùng と; đi đâu dùng へ.'),
-      kanjiGridQ('wb-01', 19, { char: '校', reading: 'こう', hanViet: 'GIÁO', meaning: 'trường học' }, '学校（がっこう）· 高校（こうこう）', 'Chú ý bộ Mộc bên trái + bộ Giao bên phải.'),
-      kanjiGridQ('wb-01', 20, { char: '語', reading: 'ご', hanViet: 'NGỮ', meaning: 'ngôn ngữ' }, '日本語（にほんご）· 英語（えいご）', 'Bộ Ngôn (言) bên trái, Ngũ + Khẩu bên phải.'),
-      kanjiGridQ('wb-01', 21, { char: '円', reading: 'えん', hanViet: 'VIÊN', meaning: 'đồng yên / tròn' }, '百円（ひゃくえん）· 千円（せんえん）', '4 nét dứt khoát từ ngoài vào trong.'),
-      kanjiGridQ('wb-01', 22, { char: '曜', reading: 'よう', hanViet: 'DIỆU', meaning: 'ngày trong tuần' }, '月曜日（げつようび）· 何曜日', 'Bộ Nhật (日) + 2 bộ Vũ + 隹.'),
-      // Khu B: 16 Mondai JLPT (23..50)
-      jlptQ('wb-01', 23, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あした <u>大学</u>へ 行（い）きます。', ['だいがく', 'たいがく', 'だいかく', 'おおがく'], 0, '大学 đọc là だいがく (đại học).'),
-      jlptQ('wb-01', 24, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', 'この かばんは <u>せんえん</u> です。', ['百円', '千円', '万円', '十円'], 1, 'せんえん = 千円 (1.000 yên).'),
-      jlptQ('wb-01', 25, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', '「（　　）は どちらですか。」「アメリカです。」', ['おなまえ', 'おくに', 'おしごと', 'なんじ'], 1, 'Trả lời tên quốc gia → hỏi お国（くに）は どちらですか.'),
-      jlptQ('wb-01', 26, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'わたしは 毎日（まいにち） <u>6時（ろくじ）に</u> 会社（かいしゃ）へ 行（い）きます。', ['あさ 6時ごろ', 'ごご 6時', 'まいにち', 'よる 6時'], 0, 'Trong 4 phương án, あさ 6時ごろ gần khung giờ đi làm buổi sáng nhất.'),
-      jlptQ('wb-01', 27, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「おなじ」:', [
+      readPracQ(
+        'wb-01',
+        19,
+        'Tại trường Sakura hôm nay, sinh viên mới họp định hướng ở phòng nào và bắt đầu lúc mấy giờ?',
+        '103号室（ごうしつ） · 午前（ごぜん）9時（くじ）30分（さんじゅっぷん）から',
+        'Trong thông báo ghi rõ: sáng 9:30 tập trung hướng dẫn tại phòng 103 tầng 1.',
+        {
+          title: 'Thông báo thực tế · Lịch định hướng tân sinh viên Trường Nhật ngữ Sakura',
+          bodyJp:
+            '新入生（しんにゅうせい）のみなさんへ\n今日（きょう）は 木曜日（もくようび）です。午前（ごぜん） 9時（くじ）30分（さんじゅっぷん）から 1階（いっかい）の 103号室（ごうしつ）で 学校（がっこう）の オリエンテーションが あります。学生証（がくせいしょう）の しゃしんと ペンを 持（も）って 来（き）て ください。\n昼休（ひるやす）みは 12時（じゅうにじ）15分（じゅうごふん）から 1時（いちじ）15分（じゅうごふん）まで です。午後（ごご）は 2時（にじ）から 図書館（としょかん）の 見学会（けんがくかい）が あります。103号室（ごうしつ）の まえに 集（あつ）まって ください。',
+          bodyVi:
+            'Gửi các bạn tân sinh viên: Hôm nay là thứ Năm. Từ 9:30 sáng có buổi định hướng tại phòng 103 tầng 1. Hãy mang theo ảnh thẻ sinh viên và bút. Giờ nghỉ trưa từ 12:15 đến 1:15 chiều. Buổi chiều từ 2:00 có buổi tham quan thư viện, tập trung trước phòng 103.',
+        },
+        ['1階 103号室、9時30分から'],
+      ),
+      readPracQ(
+        'wb-01',
+        20,
+        'Sinh viên cần mang theo hai món đồ gì vào buổi sáng, và buổi chiều mấy giờ tập trung đi tham quan thư viện?',
+        '学生証（がくせいしょう）の しゃしんと ペン · 午後（ごご）2時（にじ）',
+        'Đoạn 1 dặn mang ảnh thẻ sinh viên và bút; đoạn 2 ghi 2 giờ chiều tham quan thư viện.',
+        {
+          title: 'Thông báo thực tế · Lịch định hướng tân sinh viên Trường Nhật ngữ Sakura',
+          bodyJp:
+            '新入生（しんにゅうせい）のみなさんへ\n今日（きょう）は 木曜日（もくようび）です。午前（ごぜん） 9時（くじ）30分（さんじゅっぷん）から 1階（いっかい）の 103号室（ごうしつ）で 学校（がっこう）の オリエンテーションが あります。学生証（がくせいしょう）の しゃしんと ペンを 持（も）って 来（き）て ください。\n昼休（ひるやす）みは 12時（じゅうにじ）15分（じゅうごふん）から 1時（いちじ）15分（じゅうごふん）まで です。午後（ごご）は 2時（にじ）から 図書館（としょかん）の 見学会（けんがくかい）が あります。103号室（ごうしつ）の まえに 集（あつ）まって ください。',
+          bodyVi:
+            'Gửi các bạn tân sinh viên: Hôm nay là thứ Năm. Từ 9:30 sáng có buổi định hướng tại phòng 103 tầng 1. Hãy mang theo ảnh thẻ sinh viên và bút. Giờ nghỉ trưa từ 12:15 đến 1:15 chiều. Buổi chiều từ 2:00 có buổi tham quan thư viện, tập trung trước phòng 103.',
+        },
+        ['しゃしんとペン · 2時'],
+      ),
+      // Khu B: 16 Mondai JLPT (21..50)
+      jlptQ('wb-01', 21, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あした <u>大学</u>へ 行（い）きます。', ['だいがく', 'たいがく', 'だいかく', 'おおがく'], 0, '大学 đọc là だいがく (đại học).'),
+      jlptQ('wb-01', 22, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', 'この かばんは <u>せんえん</u> です。', ['百円', '千円', '万円', '十円'], 1, 'せんえん = 千円 (1.000 yên).'),
+      jlptQ('wb-01', 23, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', '「（　　）は どちらですか。」「アメリカです。」', ['おなまえ', 'おくに', 'おしごと', 'なんじ'], 1, 'Trả lời tên quốc gia → hỏi お国（くに）は どちらですか.'),
+      jlptQ('wb-01', 24, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'わたしは 毎日（まいにち） <u>6時（ろくじ）に</u> 会社（かいしゃ）へ 行（い）きます。', ['あさ 6時ごろ', 'ごご 6時', 'まいにち', 'よる 6時'], 0, 'Trong 4 phương án, あさ 6時ごろ gần khung giờ đi làm buổi sáng nhất.'),
+      jlptQ('wb-01', 25, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「おなじ」:', [
         'わたしと ミンさんは おなじ 大学（だいがく）です。',
         'この ほんは とても おなじ です。',
         'おなじ 9時（くじ）に 帰（かえ）りますか。',
         'おなじ カバンを いくら ですか。',
       ], 0, 'おなじ + N = giống nhau / cùng một (cùng trường đại học).'),
-      jlptQ('wb-01', 28, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'わたし （　　） 会社員（かいしゃいん）です。田中（たなか）さん （　　） 会社員（かいしゃいん）です。', ['は ／ と', 'は ／ も', 'も ／ は', 'の ／ も'], 1, 'Chủ đề đầu dùng は, câu thứ hai mang nghĩa "cũng" dùng も.'),
-      jlptQ('wb-01', 29, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '毎日（まいにち） 何時（なんじ）（　　） 何時（なんじ）まで 勉強（べんきょう）しますか。', ['に', 'で', 'から', 'へ'], 2, 'Cặp đi với まで luôn là から (từ ~ đến ~).'),
-      jlptQ('wb-01', 30, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'これは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ ですか。', ['わたし', 'の', '日本語（にほんご）の', '本（ほん）'], 2, 'Thứ tự đúng: [わたし] [の] [★ 日本語の] [本] ですか (Đây có phải sách tiếng Nhật của tôi không?).'),
-      jlptQ('wb-01', 31, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 行（い）きます。', ['まいあさ', '7時（しちじ）に', 'へ', 'がっこう'], 3, 'Thứ tự đúng: [まいあさ] [7時に] [★ がっこう] [へ] 行きます.'),
-      jlptQ('wb-01', 32, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 32 ) trong đoạn văn: 「土曜日（どようび）に デパート （ 32 ） 行（い）きました。」', ['へ', 'が', 'を', 'の'], 0, 'Đi tới địa điểm dùng trợ từ chỉ hướng へ.', {
+      jlptQ('wb-01', 26, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'わたし （　　） 会社員（かいしゃいん）です。田中（たなか）さん （　　） 会社員（かいしゃいん）です。', ['は ／ と', 'は ／ も', 'も ／ は', 'の ／ も'], 1, 'Chủ đề đầu dùng は, câu thứ hai mang nghĩa "cũng" dùng も.'),
+      jlptQ('wb-01', 27, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '毎日（まいにち） 何時（なんじ）（　　） 何時（なんじ）まで 勉強（べんきょう）しますか。', ['に', 'で', 'から', 'へ'], 2, 'Cặp đi với まで luôn là から (từ ~ đến ~).'),
+      jlptQ('wb-01', 28, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'これは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ ですか。', ['わたし', 'の', '日本語（にほんご）の', '本（ほん）'], 2, 'Thứ tự đúng: [わたし] [の] [★ 日本語の] [本] ですか (Đây có phải sách tiếng Nhật của tôi không?).'),
+      jlptQ('wb-01', 29, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 行（い）きます。', ['まいあさ', '7時（しちじ）に', 'へ', 'がっこう'], 3, 'Thứ tự đúng: [まいあさ] [7時に] [★ がっこう] [へ] 行きます.'),
+      jlptQ('wb-01', 30, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 30 ) trong đoạn văn: 「土曜日（どようび）に デパート （ 30 ） 行（い）きました。」', ['へ', 'が', 'を', 'の'], 0, 'Đi tới địa điểm dùng trợ từ chỉ hướng へ.', {
         passage: {
           title: 'Đoạn văn · Cuối tuần của Nam',
-          bodyJp: 'わたしは ナムです。ベトナムの 大学（だいがく）の 学生（がくせい）です。土曜日（どようび）に デパート （ 32 ） 行（い）きました。そこ （ 33 ） 日本語（にほんご）の ノートを 買（か）いました。',
+          bodyJp: 'わたしは ナムです。ベトナムの 大学（だいがく）の 学生（がくせい）です。土曜日（どようび）に デパート （ 30 ） 行（い）きました。そこ （ 31 ） 日本語（にほんご）の ノートを 買（か）いました。',
           bodyVi: 'Tôi là Nam, sinh viên đại học Việt Nam. Thứ Bảy tôi đã đi bách hóa và mua vở tiếng Nhật ở đó.',
         },
       }),
-      jlptQ('wb-01', 33, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 33 ) trong đoạn văn ở trên:', ['に', 'で', 'へ', 'から'], 1, 'Mua sắm (hành động) tại địa điểm đó dùng trợ từ で.'),
-      jlptQ('wb-01', 34, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '田中（たなか）さんは 何時（なんじ）から 何時（なんじ）まで 働（はたら）きますか。', ['8時（はちじ）から 5時（ごじ）まで', '9時（くじ）から 5時（ごじ）まで', '9時（くじ）から 6時（ろくじ）まで', '10時（じゅうじ）から 5時（ごじ）まで'], 1, 'Trong bài ghi rõ: 9時から 5時まで働きます.', {
+      jlptQ('wb-01', 31, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 31 ) trong đoạn văn ở trên:', ['に', 'で', 'へ', 'から'], 1, 'Mua sắm (hành động) tại địa điểm đó dùng trợ từ で.'),
+      jlptQ('wb-01', 32, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '田中（たなか）さんは 会社（かいしゃ）の 休（やす）みの 日（ひ）に よく 何（なに）を しますか。', ['毎日（まいにち） 8時（はちじ）まで 会社（かいしゃ）で 働（はたら）きます', '図書館（としょかん）で 日本語（にほんご）や 歴史（れきし）の 本（ほん）を 読（よ）んだり します', '9時（くじ）から 5時（ごじ）まで スーパーで アルバイトします', '朝（あさ） 5時（ごじ）に 会社（かいしゃ）へ 行（い）きます'], 1, 'Thứ 2–6 làm 9:00–17:00, nghỉ thứ 7 & CN để nghỉ ngơi và đọc sách ở thư viện.', {
         passage: {
-          title: 'Bài đọc ngắn · Một ngày của Tanaka',
-          bodyJp: '田中（たなか）さんは 会社員（かいしゃいん）です。月曜日（げつようび）から 金曜日（きんようび）まで 9時（くじ）から 5時（ごじ）まで 働（はたら）きます。土曜日（どようび）と 日曜日（にちようび）は 休（やす）みです。',
-          bodyVi: 'Anh Tanaka là nhân viên công ty. Từ thứ Hai đến thứ Sáu anh làm từ 9 giờ đến 5 giờ. Thứ Bảy và Chủ Nhật nghỉ.',
+          title: 'Bài đọc ngắn 1 · Một tuần làm việc của Tanaka',
+          bodyJp:
+            '田中（たなか）さんは 東京（とうきょう）の 会社（かいしゃ）の 社員（しゃいん）です。月曜日（げつようび）から 金曜日（きんようび）まで 朝（あさ） 9時（くじ）から 夕方（ゆうがた） 5時（ごじ）まで 働（はたら）きます。家（いえ）から 会社（かいしゃ）まで 電車（でんしゃ）で 40分（よんじゅっぷん）ぐらい かかります。土曜日（どようび）と 日曜日（にちようび）は 会社（かいしゃ）が 休（やす）みですから、よく 図書館（としょかん）へ 行（い）って 本（ほん）を 読（よ）みます。',
+          bodyVi:
+            'Anh Tanaka là nhân viên một công ty ở Tokyo. Từ thứ Hai đến thứ Sáu anh làm việc từ 9 giờ sáng đến 5 giờ chiều. Từ nhà đến công ty đi tàu mất khoảng 40 phút. Thứ Bảy và Chủ Nhật công ty nghỉ nên anh hay đến thư viện đọc sách.',
         },
       }),
-      jlptQ('wb-01', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', 'ミンさんと リンさんは 今日（きょう）の 午後（ごご）、どこで 会（あ）いますか。', ['1階（いっかい）の 銀行（ぎんこう）', '図書館（としょかん）', '駅（えき）の 前（まえ）', '食堂（しょくどう）'], 1, 'Hai bạn hẹn gặp ở thư viện vào 2 giờ chiều.', {
+      jlptQ('wb-01', 33, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', 'ナムさんの カバンと 傘（かさ）は いくら でしたか。', ['カバンは 1,800円（えん）で、傘（かさ）は 500円（えん）でした', 'カバンは 2,500円（えん）で、傘（かさ）は 800円（えん）でした', 'カバンは 3,000円（えん）で、傘（かさ）は 無料（むりょう）でした', 'ぜんぶで 5,000円（えん）でした'], 1, 'Trong bài ghi rõ ba lô 2,500 yên và ô 800 yên.', {
         passage: {
-          title: 'Bài đọc trung bình · Lịch hẹn ngày thứ Tư',
-          bodyJp: 'ミンさん、こんにちは。リンです。今日（きょう）は 水曜日（すいようび）ですね。午前（ごぜん）は 教室（きょうしつ）で 授業（じゅぎょう）が あります。授業（じゅぎょう）の あと、12時（じゅうにじ）に 食堂（しょくどう）で お昼（ひる）を 食（た）べましょう。午後（ごご） 2時（にじ）から 4時（よじ）まで 図書館（としょかん）で 会（あ）いましょう。ノートと ペンを 忘（わす）れないで くださいね。',
-          bodyVi: 'Chào Minh, mình là Linh. Hôm nay là thứ Tư nhỉ. Buổi sáng có giờ học trên lớp. Sau giờ học, 12 giờ cùng ăn trưa ở căng-tin. Từ 2 giờ đến 4 giờ chiều gặp nhau ở thư viện nhé.',
+          title: 'Bài đọc ngắn 2 · Mua đồ chuẩn bị nhập học',
+          bodyJp:
+            'きのう、ナムさんは 駅前（えきまえ）の スーパーへ 買（か）い物（もの）に 行（い）きました。黒（くろ）い カバンは 2,500円（にせんごひゃくえん）で、青（あお）い 傘（かさ）は 800円（はっぴゃくえん）でした。日本（にほん）の ノートは 1冊（いっさつ） 150円（ひゃくごじゅうえん）でしたから、3冊（さんさつ） 買（か）いました。レジの 人（ひと）は とても 親切（しんせつ）でした。',
+          bodyVi:
+            'Hôm qua Nam đi mua sắm ở siêu thị trước ga. Cái cặp đen giá 2.500 yên, cái ô xanh giá 800 yên. Vở Nhật 150 yên/quyển nên Nam mua 3 quyển. Nhân viên thu ngân rất thân thiện.',
         },
       }),
-      jlptQ('wb-01', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Bây giờ là 11 giờ sáng Chủ Nhật. Nam có mua sách ở hiệu sách Sakura được không?', ['Có, mở đến 7 giờ tối', 'Không, Chủ Nhật đóng cửa', 'Có, mở từ 1 giờ chiều', 'Không, chỉ mở buổi sáng'], 0, 'Tra bảng giờ: Chủ Nhật mở 10:00–19:00 → lúc 11:00 sáng mở cửa bình thường.', {
+      jlptQ('wb-01', 34, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', 'ミンさんと リンさんは 今日（きょう）の 午後（ごご）、何時（なんじ）から 何時（なんじ）まで どこで 勉強（べんきょう）しますか。', ['午後（ごご） 1時（いちじ）から 3時（さんじ）まで 食堂（しょくどう）', '午後（ごご） 2時（にじ）から 4時（よじ）まで 図書館（としょかん）', '午前（ごぜん） 9時（くじ）から 12時（じゅうにじ）まで 駅（えき）', '午後（ごご） 4時（よじ）から 6時（ろくじ）まで 銀行（ぎんこう）'], 1, 'Linh hẹn 12:15 ăn trưa ở căng-tin và 14:00–16:00 cùng học tại thư viện.', {
+        passage: {
+          title: 'Bài đọc trung bình · Tin nhắn kế hoạch ngày thứ Tư',
+          bodyJp:
+            'ミンさん、こんにちは。リンです。今日（きょう）は 水曜日（すいようび）ですね。\n午前（ごぜん）は 2階（にかい）の 教室（きょうしつ）で 日本語（にほんご）の 授業（じゅぎょう）が あります。授業（じゅぎょう）は 12時（じゅうにじ）に 終（お）わりますから、12時（じゅうにじ）15分（じゅうごふん）に 1階（いっかい）の 食堂（しょくどう）で 一緒（いっしょ）に お昼（ひる）を 食（た）べましょう。そこは 安（やす）くて おいしいですよ。\n午後（ごご） 2時（にじ）から 4時（よじ）まで 図書館（としょかん）の 3階（さんがい）で 宿題（しゅくだい）を しましょう。4時（よじ）の あと、わたしは 銀行（ぎんこう）へ 行（い）って お金（かね）を 下（お）ろします。ノートと ペンを 忘（わす）れないで くださいね。',
+          bodyVi:
+            'Chào Minh, mình là Linh. Hôm nay là thứ Tư nhỉ. Buổi sáng có tiết tiếng Nhật ở phòng tầng 2. Tiết học kết thúc lúc 12:00 nên 12:15 mình cùng ăn trưa ở căng-tin tầng 1 nhé, ở đó rẻ và ngon lắm. Từ 2:00 đến 4:00 chiều mình làm bài tập ở tầng 3 thư viện. Sau 4:00 mình qua ngân hàng rút tiền. Đừng quên vở và bút nhé.',
+        },
+      }),
+      jlptQ('wb-01', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', '4時（よじ）の あとで、リンさんは 何（なに）を しますか。', ['食堂（しょくどう）で お昼（ひる）を 食（た）べます', '銀行（ぎんこう）へ 行（い）きます', '教室（きょうしつ）へ 戻（もど）ります', '駅（えき）で 友（とも）だちと 会（あ）います'], 1, 'Cuối đoạn thư ghi rõ: "Sau 4 giờ mình đến ngân hàng rút tiền".'),
+      jlptQ('wb-01', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Hôm nay là Thứ Ba lúc 11:00 sáng, bạn muốn ghé hiệu sách Sakura mua sách ngoại văn. Có mua được không?', ['Có, tầng 1 và tầng 2 đều mở từ 10:00 sáng', 'Không, Thứ Ba là ngày nghỉ định kỳ toàn cửa hàng', 'Có, chỉ đóng cửa vào Thứ Tư', 'Chỉ mua được sách ở tầng 1'], 1, 'Trong bảng ghi rõ Ngày nghỉ định kỳ (定休日) là Thứ Ba hàng tuần (毎週 火曜日).', {
         passage: {
           title: 'Thông báo · Giờ mở cửa Hiệu sách Sakura (さくら本屋)',
-          bodyJp: 'さくら本屋（ほんや）の ご案内（あんない）',
-          bodyVi: 'Thông tin giờ mở cửa hiệu sách Sakura.',
+          bodyJp: 'さくら本屋（ほんや） ご案内（あんない） · 駅前（えきまえ）ビル 1〜2階（かい）',
+          bodyVi: 'Bảng thông tin giờ mở cửa và tầng sách tại hiệu sách Sakura.',
           tableRows: [
-            ['月〜金 (Thứ 2 – Thứ 6)', '9:00 〜 21:00'],
-            ['土・日 (Thứ 7 & Chủ Nhật)', '10:00 〜 19:00'],
-            ['休み (Ngày nghỉ)', '火曜日（かようび）'],
+            ['月・水・木・金 (T2, T4, T5, T6)', '9:30 〜 21:00 (Tầng 1: Sách phổ thông / Tầng 2: Sách học ngoại ngữ)'],
+            ['土・日・祝 (T7, CN, Ngày lễ)', '10:00 〜 19:30'],
+            ['定休日 (Ngày nghỉ định kỳ)', '毎週 火曜日 (Nghỉ toàn bộ thứ Ba hàng tuần)'],
+            ['学生割引 (Giảm giá sinh viên)', 'Giảm 10% sách ngoại ngữ khi xuất trình 学生証 (trừ tạp chí)'],
+            ['※ Lưu ý', 'Tầng 2 đóng quầy thu ngân sớm hơn tầng 1 là 30 phút (20:30 ngày thường).'],
           ],
         },
       }),
@@ -337,57 +379,98 @@ export const N5_WORKBOOK_SETS: WorkbookSet[] = [
       transQ('wb-02', 16, 'Giữa cà phê và trà xanh, bạn thích loại nào hơn? — Tôi thích trà xanh hơn.', 'コーヒーと お茶（ちゃ）と どちらが 好（す）きですか。— お茶（ちゃ）の ほうが 好（す）きです。', 'Mẫu so sánh 2 đối tượng N1 と N2 と どちらが.'),
       transQ('wb-02', 17, 'Chú mèo đang ngủ ở dưới cái bàn kia.', 'あの 机（つくえ）の 下（した）に 猫（ねこ）が います。', 'Động vật dùng います (không dùng あります).'),
       transQ('wb-02', 18, 'Tôi chụp ảnh ở trong bảo tàng có được không? — Xin lỗi, không được đâu.', '美術館（びじゅつかん）の 中（なか）で 写真（しゃしん）を 撮（と）っても いいですか。— すみません、ちょっと…。', 'Xin phép: V-てもいいですか; từ chối khéo: すみません、ちょっと….'),
-      kanjiGridQ('wb-02', 19, { char: '買', reading: 'か・バイ', hanViet: 'MÃI', meaning: 'mua' }, '買（か）います・買（か）い物（もの）', 'Trên là chữ Tứ/Võng (罒), dưới là chữ Bối (貝).'),
-      kanjiGridQ('wb-02', 20, { char: '週', reading: 'しゅう', hanViet: 'CHU', meaning: 'tuần lễ' }, '今週（こんしゅう）・来週（らいしゅう）', 'Chữ Chu (周) + bộ Sước (辶).'),
-      kanjiGridQ('wb-02', 21, { char: '読', reading: 'よ・ドク', hanViet: 'ĐỘC', meaning: 'đọc' }, '読（よ）みます・読書（どくしょ）', 'Bộ Ngôn (言) bên trái + chữ 売 bên phải.'),
-      kanjiGridQ('wb-02', 22, { char: '野', reading: 'の・ヤ', hanViet: 'DÃ', meaning: 'cánh đồng / rau' }, '野菜（やさい）・野球（やきゅう）', 'Bộ Lý (里) bên trái + 予 bên phải.'),
-      // Khu B: 16 Mondai JLPT
-      jlptQ('wb-02', 23, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あしたの 朝（あさ）、<u>肉</u>と さかなを 買（か）います。', ['にく', 'さかな', 'やさい', 'たまご'], 0, '肉 đọc là にく (thịt).'),
-      jlptQ('wb-02', 24, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', '駅（えき）の <u>にしぐち</u>で 会（あ）いましょう。', ['東口', '西口', '南口', '北口'], 1, 'にし = 西 (hướng Tây).'),
-      jlptQ('wb-02', 25, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', 'きょうは （　　）が ありますから、遊（あそ）びに 行（い）けません。', ['ようじ', 'きっさてん', 'てんき', 'きっぷ'], 0, '用事（ようじ）があります = có việc bận.'),
-      jlptQ('wb-02', 26, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'この りんごは <u>あまり おいしく ないです</u>。', ['とても おいしいです', 'すこし まずいです', 'ぜんぜん おいしいです', 'いちばん おいしいです'], 1, 'あまり〜ない = không ~ lắm (gần nghĩa với hơi không ngon).'),
-      jlptQ('wb-02', 27, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「いろいろ」:', [
+      readPracQ(
+        'wb-02',
+        19,
+        'Nhân viên cửa hàng đang ghi chú món gì bị hết hàng hôm nay, và ngày mai mấy giờ có hàng lại?',
+        '牛乳（ぎゅうにゅう）と たまご · 明日（あした）の 午前（ごぜん）10時（じゅうじ）ごろ',
+        'Trong tờ ghi chú ghi rõ: hôm nay sữa bò và trứng hết hàng sớm; sáng mai khoảng 10 giờ xe giao hàng sẽ chở tới.',
+        {
+          title: 'Ghi chú thực tế · Bảng báo hết hàng tại Siêu thị Midori',
+          bodyJp:
+            'おきゃくさまへ\nいつも みどりスーパーを ご利用（りよう）いただき、ありがとうございます。今日（きょう）は 天気（てんき）が とても よかった ので、たくさん おきゃくさまが 来（き）ました。そのため、牛乳（ぎゅうにゅう）と たまごは 午後（ごご） 3時（さんじ）に ぜんぶ 売（う）り切（き）れました。\n明日（あした）の 午前（ごぜん） 10時（じゅうじ）ごろ 新（あたら）しい 牛乳（ぎゅうにゅう）と たまごが 店（みせ）に 届（とど）きます。また、パンは 1階（いっかい）の 入口（いりぐち）の 横（よこ）に まだ たくさん あります。よろしく お願（ねが）いします。',
+          bodyVi:
+            'Kính gửi quý khách: Cảm ơn quý khách đã luôn sử dụng Siêu thị Midori. Hôm nay thời tiết rất đẹp nên có nhiều khách đến, vì vậy sữa bò và trứng đã bán hết sạch vào 3 giờ chiều. Khoảng 10 giờ sáng mai sữa và trứng mới sẽ giao tới cửa hàng. Ngoài ra bánh mì vẫn còn rất nhiều ở cạnh lối vào tầng 1.',
+        },
+        ['ぎゅうにゅうとたまご · 10じごろ'],
+      ),
+      readPracQ(
+        'wb-02',
+        20,
+        'Nếu bây giờ khách vẫn muốn mua bánh mì ở siêu thị này thì tìm ở đâu?',
+        '1階（いっかい）の 入口（いりぐち）の 横（よこ）',
+        'Câu cuối ghi rõ bánh mì còn nhiều ở cạnh lối vào tầng 1 (1階の 入口の 横).',
+        {
+          title: 'Ghi chú thực tế · Bảng báo hết hàng tại Siêu thị Midori',
+          bodyJp:
+            'おきゃくさまへ\nいつも みどりスーパーを ご利用（りよう）いただき、ありがとうございます。今日（きょう）は 天気（てんき）が とても よかった ので、たくさん おきゃくさまが 来（き）ました。そのため、牛乳（ぎゅうにゅう）と たまごは 午後（ごご） 3時（さんじ）に ぜんぶ 売（う）り切（き）れました。\n明日（あした）の 午前（ごぜん） 10時（じゅうじ）ごろ 新（あたら）しい 牛乳（ぎゅうにゅう）と たまごが 店（みせ）に 届（とど）きます。また、パンは 1階（いっかい）の 入口（いりぐち）の 横（よこ）に まだ たくさん あります。よろしく お願（ねが）いします。',
+          bodyVi:
+            'Kính gửi quý khách: Cảm ơn quý khách đã luôn sử dụng Siêu thị Midori. Hôm nay thời tiết rất đẹp nên có nhiều khách đến, vì vậy sữa bò và trứng đã bán hết sạch vào 3 giờ chiều. Khoảng 10 giờ sáng mai sữa và trứng mới sẽ giao tới cửa hàng. Ngoài ra bánh mì vẫn còn rất nhiều ở cạnh lối vào tầng 1.',
+        },
+        ['1かいの いりぐちの よこ'],
+      ),
+      // Khu B: 16 Mondai JLPT (21..50)
+      jlptQ('wb-02', 21, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あしたの 朝（あさ）、<u>肉</u>と さかなを 買（か）います。', ['にく', 'さかな', 'やさい', 'たまご'], 0, '肉 đọc là にく (thịt).'),
+      jlptQ('wb-02', 22, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', '駅（えき）の <u>にしぐち</u>で 会（あ）いましょう。', ['東口', '西口', '南口', '北口'], 1, 'にし = 西 (hướng Tây).'),
+      jlptQ('wb-02', 23, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', 'きょうは （　　）が ありますから、遊（あそ）びに 行（い）けません。', ['ようじ', 'きっさてん', 'てんき', 'きっぷ'], 0, '用事（ようじ）があります = có việc bận.'),
+      jlptQ('wb-02', 24, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'この りんごは <u>あまり おいしく ないです</u>。', ['とても おいしいです', 'すこし まずいです', 'ぜんぜん おいしいです', 'いちばん おいしいです'], 1, 'あまり〜ない = không ~ lắm (gần nghĩa với hơi không ngon).'),
+      jlptQ('wb-02', 25, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「いろいろ」:', [
         'スーパーで いろいろな やさいを 買（か）いました。',
         'この やさいは とても いろいろ です。',
         'きょうは いろいろ 6時（ろくじ）に 起（お）きます。',
         'わたしは コーヒーが いろいろ 好（す）きです。',
       ], 0, 'いろいろな + N = nhiều loại ~ đa dạng.'),
-      jlptQ('wb-02', 28, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'わたしは あたらしい パソコン（　　） ほしいです。', ['を', 'が', 'に', 'で'], 1, 'Cấu trúc sở hữu mong muốn: N が ほしいです.'),
-      jlptQ('wb-02', 29, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'あした 公園（こうえん）（　　） お祭（まつ）り（　　） あります。', ['に ／ が', 'で ／ が', 'へ ／ を', 'で ／ を'], 1, 'Sự kiện diễn ra tại đâu dùng で + N が あります.'),
-      jlptQ('wb-02', 30, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'きのう ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 買（か）いました。', ['スーパー', 'で', 'おいしい', 'すしを'], 2, 'Thứ tự đúng: [スーパー] [で] [★ おいしい] [すしを] 買いました (Hôm qua tôi đã mua sushi ngon ở siêu thị).'),
-      jlptQ('wb-02', 31, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 寝（ね）ます。', ['を', 'テレビ', '見（み）て', 'から'], 3, 'Thứ tự đúng: [テレビ] [を] [見て] [★ から] 寝ます (Xem TV xong rồi ngủ).'),
-      jlptQ('wb-02', 32, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 32 ) trong đoạn văn: 「とても にぎやか（ 32 ） おいしい 店（みせ）でした。」', ['な', 'で', 'い', 'に'], 1, 'Nối 2 tính từ na + い: な-Adj bỏ な + で (にぎやかで).', {
+      jlptQ('wb-02', 26, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'わたしは あたらしい パソコン（　　） ほしいです。', ['を', 'が', 'に', 'で'], 1, 'Cấu trúc sở hữu mong muốn: N が ほしいです.'),
+      jlptQ('wb-02', 27, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', 'あした 公園（こうえん）（　　） お祭（まつ）り（　　） あります。', ['に ／ が', 'で ／ が', 'へ ／ を', 'で ／ を'], 1, 'Sự kiện diễn ra tại đâu dùng で + N が あります.'),
+      jlptQ('wb-02', 28, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'きのう ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 買（か）いました。', ['スーパー', 'で', 'おいしい', 'すしを'], 2, 'Thứ tự đúng: [スーパー] [で] [★ おいしい] [すしを] 買いました (Hôm qua tôi đã mua sushi ngon ở siêu thị).'),
+      jlptQ('wb-02', 29, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 寝（ね）ます。', ['を', 'テレビ', '見（み）て', 'から'], 3, 'Thứ tự đúng: [テレビ] [を] [見て] [★ から] 寝ます (Xem TV xong rồi ngủ).'),
+      jlptQ('wb-02', 30, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 30 ) trong đoạn văn: 「とても にぎやか（ 30 ） おいしい 店（みせ）でした。」', ['な', 'で', 'い', 'に'], 1, 'Nối 2 tính từ na + い: な-Adj bỏ な + で (にぎやかで).', {
         passage: {
           title: 'Đoạn văn · Bữa tối cùng bạn',
-          bodyJp: 'きのうの 夜（よる）、友（とも）だちと レストランへ 行（い）きました。とても にぎやか （ 32 ） おいしい 店（みせ）でした。わたしは 日本（にほん）の 料理（りょうり） （ 33 ） てんぷらが いちばん 好（す）きです。',
+          bodyJp: 'きのうの 夜（よる）、友（とも）だちと レストランへ 行（い）きました。とても にぎやか （ 30 ） おいしい 店（みせ）でした。わたしは 日本（にほん）の 料理（りょうり） （ 31 ） てんぷらが いちばん 好（す）きです。',
           bodyVi: 'Tối qua tôi đi nhà hàng với bạn. Đó là quán rất náo nhiệt và ngon. Trong các món Nhật tôi thích tempura nhất.',
         },
       }),
-      jlptQ('wb-02', 33, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 33 ) trong đoạn văn ở trên:', ['で', 'の 中（なか）で', 'より', 'から'], 1, 'Chọn cái nhất trong nhóm dùng N の 中（なか）で.'),
-      jlptQ('wb-02', 34, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '昨日（きのう）の 天気（てんき）と お祭（まつ）りは どう でしたか。', ['雨（あめ）でしたが、お祭（まつ）りは 楽（たの）しかったです', '晴（は）れでしたが、お祭（まつ）りは あまり 楽（たの）しくなかったです', '雨（あめ）で、お祭（まつ）りは ありませんでした', '寒（さむ）くて、とても 静（しず）かでした'], 0, 'Dù mưa nhưng lễ hội vẫn rất náo nhiệt và vui.', {
+      jlptQ('wb-02', 31, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 31 ) trong đoạn văn ở trên:', ['で', 'の 中（なか）で', 'より', 'から'], 1, 'Chọn cái nhất trong nhóm dùng N の 中（なか）で.'),
+      jlptQ('wb-02', 32, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '昨日（きのう）の 天気（てんき）と お祭（まつ）りは どう でしたか。', ['雨（あめ）でしたが、お祭（まつ）りは 楽（たの）しかったです', '晴（は）れでしたが、お祭（まつ）りは あまり 楽（たの）しくなかったです', '雨（あめ）で、お祭（まつ）りは ありませんでした', '寒（さむ）くて、とても 静（しず）かでした'], 0, 'Dù sáng có mưa nhưng lễ hội vẫn đông vui, náo nhiệt.', {
         passage: {
-          title: 'Bài đọc ngắn · Nhật ký ngày Chủ Nhật',
-          bodyJp: 'きのうは 日曜日（にちようび）でした。朝から 雨（あめ）でしたが、公園（こうえん）で 大（おお）きい お祭（まつ）りが ありました。人（ひと）が たくさん いて、とても にぎやかで 楽（たの）しかったです。',
-          bodyVi: 'Hôm qua là Chủ Nhật. Từ sáng trời mưa nhưng ở công viên có lễ hội lớn. Đông người lắm, rất náo nhiệt và vui.',
+          title: 'Bài đọc ngắn 1 · Nhật ký ngày Chủ Nhật',
+          bodyJp:
+            'きのうは 日曜日（にちようび）でした。朝から 少（すこ）し 冷（つめ）たい 雨（あめ）が 降（ふ）って いました。でも 午後（ごご）に なると、公園（こうえん）で 毎年（まいとし） 開催（かいさい）される 大（おお）きい お祭（まつ）りが 始（はじ）まりました。町（まち）の 人（ひと）や 外国（がいこく）の 留学生（りゅうがくせい）も たくさん 集（あつ）まって、お好み焼き（おこのみやき）や たこ焼（や）きの 屋台（やたい）が 並（なら）んで、とても にぎやかで 楽（たの）しかったです。',
+          bodyVi:
+            'Hôm qua là Chủ Nhật. Từ sáng trời có mưa hơi lạnh, nhưng sang chiều ở công viên đã diễn ra lễ hội lớn tổ chức hằng năm. Người dân khu phố và rất nhiều du học sinh nước ngoài tụ tập đông đúc, các sạp hàng okonomiyaki, takoyaki xếp hàng dài, vô cùng náo nhiệt và vui.',
         },
       }),
-      jlptQ('wb-02', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', 'リンさんは 今日（きょう）の 午後（ごご）、どう やって ホアさんの 家（いえ）へ 行（い）きますか。', ['自転車（じてんしゃ）で まっすぐ 行（い）きます', 'バスで 行（い）って、花屋（はなや）の 角（かど）を 左（ひだり）へ 曲（ま）がります', '電車（でんしゃ）で 行（い）って、郵便局（ゆうびんきょく）の 右（みぎ）へ 行（い）きます', '歩（ある）いて 1時間（いちじかん） かかります'], 1, 'Hướng dẫn ghi đi xe buýt tới công viên rồi rẽ trái ở góc tiệm hoa.', {
+      jlptQ('wb-02', 33, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', 'ケンさんは 先週（せんしゅう）の 土曜日（どようび）、なぜ 疲（つか）れましたか。', ['電車（でんしゃ）が 3時間（さんじかん） 止（と）まった から', '朝（あさ）から 夕方（ゆうがた）まで ずっと 歩（ある）いて 山（やま）に 登（のぼ）った から', '会社（かいしゃ）の 仕事（しごと）が 夜（よる）遅（おそ）くまで あった から', '友（とも）だちと 喧嘩（けんか）した から'], 1, 'Trong bài nêu lý do leo núi đi bộ từ sáng tới chiều nên khá mệt nhưng cảnh rất đẹp.', {
         passage: {
-          title: 'Bài đọc trung bình · Thư chỉ đường đến nhà bạn',
-          bodyJp: 'リンさんへ。きょうは うちで 一緒（いっしょ）に 晩（ばん）ご飯（はん）を 作（つく）りましょう。駅（えき）から バスで 「みどり公園（こうえん）」まで 来（き）て ください。バスを 降（お）りて から、花屋（はなや）の 角（かど）を 左（ひだり）へ 曲（ま）がって、3分（さんぷん） 歩（ある）いて ください。白（しろ）い アパートが わたしの うちです。お肉（にく）と 野菜（やさい）は もう 買（か）いましたから、何（なに）も 買（か）わなくても いいですよ。ホア',
-          bodyVi: 'Gửi Linh. Hôm nay cùng nấu cơm tối ở nhà mình nhé. Từ ga bắt xe buýt tới công viên Midori, xuống xe rẽ trái góc tiệm hoa đi bộ 3 phút là thấy căn hộ trắng. Thịt rau mình mua rồi nên không cần mua gì đâu.',
+          title: 'Bài đọc ngắn 2 · Chuyến leo núi cuối tuần',
+          bodyJp:
+            '先週（せんしゅう）の 土曜日（どようび）、ケンさんは クラスメート 4人（よにん）と 電車（でんしゃ）で 高尾山（たかおさん）へ 行（い）きました。駅（えき）から 朝（あさ） 9時（くじ）に 出発（しゅっぱつ）して、夕方（ゆうがた） 4時（よじ）まで ずっと 山道（やまみち）を 歩（ある）きました。足（あし）が とても 痛（いた）くて 疲（つか）れましたが、山頂（さんちょう）から 見（み）た 富士山（ふじさん）と 紅葉（こうよう）は 忘（わす）れられない ほど きれい でした。',
+          bodyVi:
+            'Thứ Bảy tuần trước Ken cùng 4 bạn cùng lớp đi tàu đến núi Takao. Xuất phát từ ga lúc 9 giờ sáng và đi bộ đường núi suốt tới 4 giờ chiều. Chân rất đau và mệt nhưng núi Phú Sĩ cùng lá đỏ nhìn từ đỉnh đẹp đến mức không thể nào quên.',
         },
       }),
-      jlptQ('wb-02', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Bạn muốn đi tham quan bằng tàu điện nhanh nhất (ít thời gian hơn xe buýt) và giá dưới 1,000 yên. Chọn tuyến nào?', ['Chuyến A (Xe buýt nhanh)', 'Chuyến B (Tàu điện thường)', 'Chuyến C (Tàu tốc hành)', 'Chuyến D (Taxi)'], 1, 'Tàu thường hết 35 phút (nhanh hơn xe buýt 50 phút) và giá 600 yên (< 1,000 yên).', {
+      jlptQ('wb-02', 34, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', 'リンさんは 今日（きょう）の 午後（ごご）、どう やって ホアさんの 家（いえ）へ 行（い）きますか。', ['自転車（じてんしゃ）で まっすぐ 行（い）きます', 'バスで 「みどり公園（こうえん）」まで 行（い）って、花屋（はなや）の 角（かど）を 左（ひだり）へ 曲（ま）がります', '電車（でんしゃ）で 行（い）って、郵便局（ゆうびんきょく）の 右（みぎ）へ 行（い）きます', '駅（えき）から 歩（ある）いて 1時間（いちじかん） かかります'], 1, 'Đi xe buýt đến công viên Midori, xuống xe rẽ trái góc tiệm hoa rồi đi 3 phút.', {
         passage: {
-          title: 'Bảng so sánh phương tiện đi công viên Sakura',
+          title: 'Bài đọc trung bình · Thư chỉ đường & chuẩn bị bữa tối',
+          bodyJp:
+            'リンさんへ。\nきょうは 試験（しけん）が 終（お）わりましたから、うちで 一緒（いっしょ）に 晩（ばん）ご飯（はん）を 作（つく）って お祝（いわ）いしましょう。午後（ごご） 5時（ごじ）ごろ 来（き）て くださいね。\n来（く）るとき、北駅（きたえき）の 2番（にばん）の バス停（てい）から バスに 乗（の）って、「みどり公園（こうえん）」で 降（お）りて ください。バスを 降（お）りて から、すぐ 前（まえ）の 交差点（こうさてん）に 小（ちい）さい 花屋（はなや）が あります。その 花屋（はなや）の 角（かど）を 左（ひだり）へ 曲（ま）がって、まっすぐ 3分（さんぷん） 歩（ある）いて ください。郵便局（ゆうびんきょく）の 隣（となり）の 白（しろ）い アパート、202号室（にごうしつ）が わたしの 部屋（へや）です。\nお肉（にく）と 野菜（やさい）と ジュースは もう スーパーで 買（か）って 冷蔵庫（れいぞうこ）に 入（い）れましたから、お土産（みやげ）や 食べ物（たべもの）は 何（なに）も 買（か）わなくても いいですよ。では、夕方（ゆうがた） 待（ま）って いますね。\nホア',
+          bodyVi:
+            'Gửi Linh. Hôm nay thi xong rồi nên cùng qua nhà mình nấu cơm tối ăn mừng nhé. Khoảng 5 giờ chiều bạn tới nha. Lúc đi thì lên xe buýt ở trạm số 2 ga Bắc và xuống tại "Công viên Midori". Xuống xe ngay ngã tư phía trước có tiệm hoa nhỏ. Rẽ trái ở góc tiệm hoa đó, đi thẳng 3 phút là thấy khu căn hộ trắng cạnh bưu điện, phòng 202 là phòng mình. Thịt, rau và nước ép mình mua sẵn bỏ tủ lạnh rồi nên bạn không cần mua đồ ăn hay quà gì đâu nhé. Hẹn chiều gặp bạn. Hoa.',
+        },
+      }),
+      jlptQ('wb-02', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', 'リンさんは ホアさんの 家（いえ）へ 行（い）く 前（まえ）に、スーパーで 何（なに）を 買（か）わなければ なりませんか。', ['お肉（にく）と 野菜（やさい）を 買（か）います', 'ジュースと お菓子（かし）を 買（か）います', '何（なに）も 買（か）わなくても いいです', 'お土産（みやげ）を 2つ 買（か）います'], 2, 'Cuối thư Hoa viết rõ đã mua hết thịt, rau, nước ép bỏ tủ lạnh nên không cần mua bất cứ thứ gì (何（なに）も 買（か）わなくても いいです).'),
+      jlptQ('wb-02', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Nhóm bạn 3 người muốn đi công viên Sakura thật nhanh (mất dưới 35 phút) và ngân sách tối đa 1,500 yên/người cho cả lượt đi và về (khứ hồi). Chọn tuyến nào?', ['Chuyến A (Xe buýt nhanh)', 'Chuyến B (Tàu điện thường)', 'Chuyến C (Tàu tốc hành)', 'Chuyến D (Taxi chia 3)'], 2, 'Lượt đi + về tuyến C dùng vé khứ hồi 1,500 yên (<= 1,500 yên) và chỉ mất 20 phút (< 35 phút)!', {
+        passage: {
+          title: 'Bảng so sánh tuyến đi công viên Sakura (Giá 1 chiều / Khứ hồi)',
           bodyJp: '駅（えき）から さくら公園（こうえん）までの 交通（こうつう）案内（あんない）',
           bodyVi: 'Thông tin tuyến xe từ ga tới công viên Sakura.',
           tableRows: [
-            ['Chuyến A · Xe buýt', '50 phút · 400 yên'],
-            ['Chuyến B · Tàu thường', '35 phút · 600 yên'],
-            ['Chuyến C · Tàu tốc hành', '20 phút · 1,200 yên'],
-            ['Chuyến D · Taxi', '25 phút · 3,500 yên'],
+            ['Chuyến A · Xe buýt thành phố', '50 phút/chiều · 400 yên (Khứ hồi 800 yên)'],
+            ['Chuyến B · Tàu điện thường', '38 phút/chiều · 600 yên (Khứ hồi 1,100 yên)'],
+            ['Chuyến C · Tàu tốc hành (特急)', '20 phút/chiều · 900 yên (Vé khứ hồi ưu đãi: 1,500 yên)'],
+            ['Chuyến D · Taxi nhóm 3 người', '25 phút/chiều · 3,600 yên/xe (Khứ hồi 7,200 yên/xe ≈ 2,400 yên/người)'],
+            ['※ Lưu ý giờ tàu', 'Chuyến C chạy 30 phút/chuyến, không dừng ở ga giữa đường.'],
           ],
         },
       }),
@@ -540,57 +623,99 @@ export const N5_WORKBOOK_SETS: WorkbookSet[] = [
       transQ('wb-03', 16, 'Trước khi ăn cơm tôi rửa tay, sau khi học xong tôi chơi thể thao.', 'ご飯（はん）を 食（た）べる 前（まえ）に 手（て）を 洗（あら）います。勉強（べんきょう）した 後（あと）で スポーツを します。', 'V(từ điển) + 前に vs V(た) + 後で.'),
       transQ('wb-03', 17, 'Đi tàu điện và đi xe đạp, cách nào tiện hơn? — Xe đạp rẻ hơn.', '電車（でんしゃ）で 行（い）く のと 自転車（じてんしゃ）で 行（い）く のと、どちらが 便利（べんり）ですか。— 自転車（じてんしゃ）の ほうが 安（やす）いです。', 'Danh từ hóa V(từ điển) + の.'),
       transQ('wb-03', 18, 'Trên biển báo có viết "Cấm chụp ảnh ở đây".', '看板（かんばん）に 「ここで 写真（しゃしん）を 撮（と）るな」と 書（か）いて あります。', 'Trích dẫn quy định tĩnh dùng 〜と書いてあります.'),
-      kanjiGridQ('wb-03', 19, { char: '族', reading: 'ぞく', hanViet: 'TỘC', meaning: 'gia đình, bộ tộc' }, '家族（かぞく）· 水族館（すいぞくかん）', 'Bộ Phương (方) trái + 矢 phải.'),
-      kanjiGridQ('wb-03', 20, { char: '勉', reading: 'べん', hanViet: 'MIỄN', meaning: 'chăm chỉ' }, '勉強（べんきょう）', 'Miện (免) + Lực (力).'),
-      kanjiGridQ('wb-03', 21, { char: '風', reading: 'かぜ・フウ', hanViet: 'PHONG', meaning: 'gió / phong cách' }, '台風（たいふう）・風邪（かぜ）', 'Bộ Kỷ (几) bao ngoài chữ Trùng (虫).'),
-      kanjiGridQ('wb-03', 22, { char: '思', reading: 'おも・シ', hanViet: 'TƯ', meaning: 'suy nghĩ' }, '思（おも）います・思（おも）い出（で）', 'Trên Điền (田), dưới Tâm (心).'),
-      // Khu B: 16 Mondai JLPT (23..50)
-      jlptQ('wb-03', 23, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あしたは <u>天気</u>が いい でしょう。', ['でんき', 'てんき', 'げんき', 'てんぎ'], 1, '天気 đọc là てんき (thời tiết); 電気 mới là でんき.'),
-      jlptQ('wb-03', 24, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', '夏休（なつやす）みに <u>りょこう</u>に 行（い）きます。', ['旅校', '旅行', '旅高', '旅交'], 1, 'りょこう = 旅行 (du lịch).'),
-      jlptQ('wb-03', 25, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', 'この 辞書（じしょ）は 日本語（にほんご）の 勉強（べんきょう）に とても （　　）。', ['役（やく）に 立（た）ちます', '知（し）りません', '歩（ある）きます', '脱（ぬ）ぎます'], 0, '役に立ちます = có ích / giúp ích cho việc gì.'),
-      jlptQ('wb-03', 26, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'わたしは 日本語（にほんご）が <u>だんだん</u> 上手（じょうず）に なりました。', ['すこしずつ', 'ぜんぜん', 'ときどき', 'きゅうに'], 0, 'だんだん = dần dần, từng chút một (すこしずつ).'),
-      jlptQ('wb-03', 27, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「なかなか」:', [
+      readPracQ(
+        'wb-03',
+        19,
+        'Trong khu nhà trọ Sakura, người ở có thể bỏ rác đốt được (もえるゴミ) vào những thứ nào trong tuần và trước mấy giờ sáng?',
+        '火曜日（かようび）と 金曜日（きんようび）の 朝（あさ） 8時（はちじ）30分（さんじゅっぷん）まで',
+        'Bảng quy định ghi rõ rác đốt được thu gom vào thứ Ba và thứ Sáu hàng tuần, phải mang ra trước 8:30 sáng.',
+        {
+          title: 'Nội quy thực tế · Quy định phân loại rác & sinh hoạt Ký túc xá Sakura',
+          bodyJp:
+            'さくら寮（りょう）の ルールについて\nみなさん、毎日（まいにち） 元気（げんき）に 勉強（べんきょう）して いますか。寮（りょう）の 中（なか）で みんなが 気持（きも）ちよく 暮（く）らす ために、ルールを 守（まも）らなければ なりません。\n1. もえる ゴミは 火曜日（かようび）と 金曜日（きんようび）の 朝（あさ） 8時（はちじ）30分（さんじゅっぷん）までに 1階（いっかい）の ゴミ置（お）き場（ば）へ 出（だ）して ください。夜（よる）の うちは 出（だ）さないで ください。\n2. 夜（よる） 10時（じゅうじ）を 過（す）ぎたら、テレビや 音楽（おんがく）の 音（おと）を 小（ちい）さく して ください。\n3. 友（とも）だちを 部屋（へや）に 呼（よ）ぶ とき、午後（ごご） 9時（くじ）までに 帰（かえ）って もらって ください。',
+          bodyVi:
+            'Về nội quy ký túc xá Sakura: Để mọi người sống thoải mái cần tuân thủ quy định: (1) Rác đốt được mang ra khu để rác tầng 1 trước 8:30 sáng thứ Ba & thứ Sáu, không vứt từ tối hôm trước. (2) Sau 10 giờ tối phải vặn nhỏ TV và nhạc. (3) Khi mời bạn tới phòng, bạn phải về trước 9 giờ tối.',
+        },
+        ['火・金 8:30まで'],
+      ),
+      readPracQ(
+        'wb-03',
+        20,
+        'Buổi tối nếu có bạn đến chơi phòng thì chậm nhất mấy giờ bạn phải ra về, và sau 10 giờ tối cần chú ý điều gì?',
+        '午後（ごご）9時（くじ）までに 帰（かえ）る · テレビや 音楽（おんがく）の 音（おと）を 小（ちい）さく する',
+        'Mục 2 và 3 quy định: khách đến chơi phải về trước 9 giờ tối; sau 10 giờ tối giảm âm lượng TV và nhạc.',
+        {
+          title: 'Nội quy thực tế · Quy định phân loại rác & sinh hoạt Ký túc xá Sakura',
+          bodyJp:
+            'さくら寮（りょう）の ルールについて\nみなさん、毎日（まいにち） 元気（げんき）に 勉強（べんきょう）して いますか。寮（りょう）の 中（なか）で みんなが 気持（きも）ちよく 暮（く）らす ために、ルールを 守（まも）らなければ なりません。\n1. もえる ゴミは 火曜日（かようび）と 金曜日（きんようび）の 朝（あさ） 8時（はちじ）30分（さんじゅっぷん）までに 1階（いっかい）の ゴミ置（お）き場（ば）へ 出（だ）して ください。夜（よる）の うちは 出（だ）さないで ください。\n2. 夜（よる） 10時（じゅうじ）を 過（す）ぎたら、テレビや 音楽（おんがく）の 音（おと）を 小（ちい）さく して ください。\n3. 友（とも）だちを 部屋（へや）に 呼（よ）ぶ とき、午後（ごご） 9時（くじ）までに 帰（かえ）って もらって ください。',
+          bodyVi:
+            'Về nội quy ký túc xá Sakura: Để mọi người sống thoải mái cần tuân thủ quy định: (1) Rác đốt được mang ra khu để rác tầng 1 trước 8:30 sáng thứ Ba & thứ Sáu, không vứt từ tối hôm trước. (2) Sau 10 giờ tối phải vặn nhỏ TV và nhạc. (3) Khi mời bạn tới phòng, bạn phải về trước 9 giờ tối.',
+        },
+        ['9時まで · 音を小さくする'],
+      ),
+      // Khu B: 16 Mondai JLPT (21..50)
+      jlptQ('wb-03', 21, 'jlpt-kanji-read', 'Khu B · 文字・語彙 問題1 漢字読み', 'あしたは <u>天気</u>が いい でしょう。', ['でんき', 'てんき', 'げんき', 'てんぎ'], 1, '天気 đọc là てんき (thời tiết); 電気 mới là でんき.'),
+      jlptQ('wb-03', 22, 'jlpt-kanji-write', 'Khu B · 文字・語彙 問題2 表記', '夏休（なつやす）みに <u>りょこう</u>に 行（い）きます。', ['旅校', '旅行', '旅高', '旅交'], 1, 'りょこう = 旅行 (du lịch).'),
+      jlptQ('wb-03', 23, 'jlpt-vocab-context', 'Khu B · 文字・語彙 問題3 文脈規定', 'この 辞書（じしょ）は 日本語（にほんご）の 勉強（べんきょう）に とても （　　）。', ['役（やく）に 立（た）ちます', '知（し）りません', '歩（ある）きます', '脱（ぬ）ぎます'], 0, '役に立ちます = có ích / giúp ích cho việc gì.'),
+      jlptQ('wb-03', 24, 'jlpt-synonym', 'Khu B · 文字・語彙 問題4 言い換え類義', 'わたしは 日本語（にほんご）が <u>だんだん</u> 上手（じょうず）に なりました。', ['すこしずつ', 'ぜんぜん', 'ときどき', 'きゅうに'], 0, 'だんだん = dần dần, từng chút một (すこしずつ).'),
+      jlptQ('wb-03', 25, 'jlpt-usage', 'Khu B · 文字・語彙 問題5 用法', 'Chọn câu dùng ĐÚNG từ 「なかなか」:', [
         '漢字（かんじ）は むずかしくて、なかなか 覚（おぼ）えられません。',
         'きのう なかなか 10時（じゅうじ）に 寝（ね）ました。',
         'この りんごは なかなか 100円（えん）です。',
         'あした なかなか 学校（がっこう）へ 行（い）きます。',
       ], 0, 'なかなか + Phủ định = mãi vẫn không thể ~.'),
-      jlptQ('wb-03', 28, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '部屋（へや）に 入（はい）る （　　）、靴（くつ）を 脱（ぬ）がなければ なりません。', ['あとで', 'まえに', 'ながら', 'から'], 1, 'V(từ điển) + 前に: trước khi làm gì.'),
-      jlptQ('wb-03', 29, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '田中（たなか）さんは 明日（あした） 東京（とうきょう）へ 行（い）く （　　） 言（い）って いました。', ['の', 'を', 'と', 'が'], 2, 'Trích dẫn gián tiếp lời nói dùng trợ từ と.'),
-      jlptQ('wb-03', 30, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'きのう ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 読（よ）んで います。', ['買（か）った', 'デパートで', '本（ほん）を', 'わたしが'], 0, 'Thứ tự: [わたしが] [デパートで] [★ 買った] [本を] 読んでいます (Đang đọc cuốn sách mà tôi đã mua ở bách hóa hôm qua).'),
-      jlptQ('wb-03', 31, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 思（おも）います。', ['とても', '便利（べんり）だ', '日本（にほん）の 生活（せいかつ）は', 'と'], 1, 'Thứ tự đúng: [日本の生活は] [とても] [★ 便利だ] [と] 思います (Tôi nghĩ cuộc sống ở Nhật rất tiện lợi).'),
-      jlptQ('wb-03', 32, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 32 ) trong đoạn văn: 「毎日（まいにち） （ 32 ） 練習（れんしゅう）する のが 大切（たいせつ）だ と 思（おも）います。」', ['休（やす）む', '休（やす）まないで', '休（やす）んで', '休（やす）んだ'], 1, 'Luyện tập mỗi ngày mà không nghỉ: V-ないで.', {
+      jlptQ('wb-03', 26, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '部屋（へや）に 入（はい）る （　　）、靴（くつ）を 脱（ぬ）がなければ なりません。', ['あとで', 'まえに', 'ながら', 'から'], 1, 'V(từ điển) + 前に: trước khi làm gì.'),
+      jlptQ('wb-03', 27, 'jlpt-grammar-sent', 'Khu B · 文法 問題1 文の文法1', '田中（たなか）さんは 明日（あした） 東京（とうきょう）へ 行（い）く （　　） 言（い）って いました。', ['の', 'を', 'と', 'が'], 2, 'Trích dẫn gián tiếp lời nói dùng trợ từ と.'),
+      jlptQ('wb-03', 28, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'きのう ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 読（よ）んで います。', ['買（か）った', 'デパートで', '本（ほん）を', 'わたしが'], 0, 'Thứ tự: [わたしが] [デパートで] [★ 買った] [本を] 読んでいます (Đang đọc cuốn sách mà tôi đã mua ở bách hóa hôm qua).'),
+      jlptQ('wb-03', 29, 'jlpt-grammar-star', 'Khu B · 文法 問題2 文の文法2 (★)', 'わたしは ＿＿＿　＿＿＿　<u>★</u>　＿＿＿ 思（おも）います。', ['とても', '便利（べんり）だ', '日本（にほん）の 生活（せいかつ）は', 'と'], 1, 'Thứ tự đúng: [日本の生活は] [とても] [★ 便利だ] [と] 思います (Tôi nghĩ cuộc sống ở Nhật rất tiện lợi).'),
+      jlptQ('wb-03', 30, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 30 ) trong đoạn văn: 「毎日（まいにち） （ 30 ） 練習（れんしゅう）する のが 大切（たいせつ）だ と 思（おも）います。」', ['休（やす）む', '休（やす）まないで', '休（やす）んで', '休（やす）んだ'], 1, 'Luyện tập mỗi ngày mà không nghỉ: V-ないで.', {
         passage: {
           title: 'Đoạn văn · Kinh nghiệm học tiếng Nhật',
-          bodyJp: '日本（にほん）へ 来（き）た ばかりの とき、わたしは 日本語（にほんご）が わかりませんでした。でも 毎日（まいにち） （ 32 ） 練習（れんしゅう）する のが 大切（たいせつ）だ （ 33 ） 思（おも）います。',
+          bodyJp: '日本（にほん）へ 来（き）た ばかりの とき、わたしは 日本語（にほんご）が わかりませんでした。でも 毎日（まいにち） （ 30 ） 練習（れんしゅう）する のが 大切（たいせつ）だ （ 31 ） 思（おも）います。',
           bodyVi: 'Hồi mới sang Nhật tôi không hiểu tiếng Nhật. Nhưng tôi nghĩ việc luyện tập mỗi ngày không nghỉ rất quan trọng.',
         },
       }),
-      jlptQ('wb-03', 33, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 33 ) trong đoạn văn ở trên:', ['を', 'が', 'と', 'に'], 2, 'Cụm nêu ý kiến cá nhân luôn dùng 〜と思います.'),
-      jlptQ('wb-03', 34, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '美術館（びじゅつかん）の 中（なか）で 何（なに）を しては いけませんか。', ['靴（くつ）を 脱（ぬ）ぐ こと', '絵（え）を 見（み）る こと', '大（おお）きい 声（こえ）で 話（はな）したり 写真（しゃしん）を 撮（と）ったり する こと', '静（しず）かに 歩（ある）く こと'], 2, 'Biển báo ghi không nói chuyện lớn tiếng và không chụp ảnh.', {
+      jlptQ('wb-03', 31, 'jlpt-grammar-passage', 'Khu B · 文法 問題3 文章の文法', 'Điền ô ( 31 ) trong đoạn văn ở trên:', ['を', 'が', 'と', 'に'], 2, 'Cụm nêu ý kiến cá nhân luôn dùng 〜と思います.'),
+      jlptQ('wb-03', 32, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', '美術館（びじゅつかん）の 中（なか）で 何（なに）を しては いけませんか。', ['靴（くつ）を 脱（ぬ）ぐ こと', '絵（え）を ゆっくり 見（み）る こと', '大（おお）きい 声（こえ）で 話（はな）したり 写真（しゃしん）を 撮（と）ったり する こと', '静（しず）かに 歩（ある）く こと'], 2, 'Biển báo ghi không nói lớn tiếng, không chụp ảnh bằng flash hay điện thoại, không chạm vào tranh.', {
         passage: {
-          title: 'Bài đọc ngắn · Biển báo tại Bảo tàng',
-          bodyJp: '美術館（びじゅつかん）の 入口（いりぐち）の 看板（かんばん）には 「大（おお）きい 声（こえ）で 話（はな）すな。写真（しゃしん）を 撮（と）らないで ください」と 書（か）いて あります。みんなが 静（しず）かに 絵（え）を 楽（たの）しむ ための ルールです。',
-          bodyVi: 'Biển báo trước cổng bảo tàng viết: "Không nói lớn tiếng. Xin đừng chụp ảnh". Đây là quy định để mọi người ngắm tranh yên tĩnh.',
+          title: 'Bài đọc ngắn 1 · Biển báo tại Bảo tàng Mỹ thuật',
+          bodyJp:
+            '美術館（びじゅつかん）の 入口（いりぐち）の 大（おお）きい 看板（かんばん）には 「大（おお）きい 声（こえ）で 話（はな）すな。カメラや スマホで 写真（しゃしん）を 撮（と）らないで ください。また、絵（え）に 触（さわ）っては いけません」と 書（か）いて あります。みんなが 静（しず）かに 作品（さくひん）を 楽（たの）しむ ための 大切（たいせつ）な ルールです。入口（いりぐち）で 大きい 荷（に）物（もつ）を 預（あず）けて から 入（はい）って ください。',
+          bodyVi:
+            'Biển báo lớn trước cổng bảo tàng viết: "Không nói lớn tiếng. Xin đừng chụp ảnh bằng máy ảnh hay điện thoại. Ngoài ra không được chạm vào tranh." Đây là quy định quan trọng để mọi người yên tĩnh thưởng thức tác phẩm. Hãy gửi hành lý lớn ở cổng trước khi vào.',
         },
       }),
-      jlptQ('wb-03', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', '筆者（ひっしゃ）は 今（いま）、毎朝（まいあさ） 何（なに）を して いますか。', ['8時（はちじ）まで 寝（ね）て います', '公園（こうえん）を 走（はし）ったり ニュースを 聞（き）いたり して います', '車（くるま）を 運転（うんてん）して います', '何（なに）も して いません'], 1, 'Hiện tác giả chạy bộ ở công viên hoặc nghe tin tức mỗi sáng.', {
+      jlptQ('wb-03', 33, 'jlpt-read-short', 'Khu B · 読解 問題4 内容理解（短文）', 'ミンさんは どうして 今週（こんしゅう）の アルバイトを 休（やす）みますか。', ['風邪（かぜ）を 引（ひ）いて 熱（ねつ）が ある から', '土曜日（どようび）に 国（くに）の 家族（かぞく）が 日本（にほん）へ 遊（あそ）びに 来（く）る から', '日本語（にほんご）の 試験（しけん）に 落（お）ちた から', '自転車（じてんしゃ）が 壊（こわ）れた から'], 1, 'Trong email gửi quản lý cửa hàng, Minh xin nghỉ thứ Bảy vì gia đình từ Việt Nam sang chơi.', {
         passage: {
-          title: 'Bài đọc trung bình · Cuộc sống trước đây và bây giờ',
-          bodyJp: 'ベトナムに いた とき、わたしは 朝（あさ） 8時（はちじ）ごろ 起（お）きて、あまり 運動（うんどう）しませんでした。でも 日本（にほん）へ 来（き）て から、生活（せいかつ）が 変（か）わりました。今（いま）は 毎朝（まいあさ） 6時（ろくじ）に 起（お）きて、公園（こうえん）を 走（はし）ったり、日本語（にほんご）の ニュースを 聞（き）いたり して います。学校（がっこう）まで 駅（えき）から 歩（ある）いて 15分（じゅうごふん） かかりますが、健康（けんこう）の ために いい と 思（おも）います。',
-          bodyVi: 'Khi ở Việt Nam tôi thường dậy lúc 8 giờ và ít vận động. Nhưng từ khi sang Nhật, hiện tại mỗi sáng tôi dậy lúc 6 giờ, chạy bộ ở công viên và nghe tin tức tiếng Nhật.',
+          title: 'Bài đọc ngắn 2 · Tin nhắn xin nghỉ làm thêm',
+          bodyJp:
+            '店長（てんちょう）、お疲れ様（おつかれさま）です。ミンです。\n今週（こんしゅう）の 土曜日（どようび）、ベトナムから 両親（りょうしん）が 日本（にほん）へ 来（き）ます。空港（くうこう）まで 迎（むか）えに 行（い）って、一緒（いっしょ）に 浅草（あさくさ）を 案内（あんない）したいと 思（おも）います。ですから、土曜日（どようび）の 午後（ごご）の アルバイトを 休（やす）ませて いただけませんか。日曜日（にちようび）は 朝（あさ）から 働（はたら）けます。よろしく お願（ねが）いします。',
+          bodyVi:
+            'Chào anh quản lý, em là Minh. Thứ Bảy tuần này bố mẹ em từ Việt Nam sang Nhật. Em muốn ra sân bay đón và dẫn bố mẹ đi tham quan Asakusa, nên anh cho phép em xin nghỉ ca chiều thứ Bảy được không ạ? Chủ Nhật em có thể làm từ sáng ạ.',
         },
       }),
-      jlptQ('wb-03', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Bạn muốn đi tour núi Phú Sĩ vào Chủ Nhật, cần giá dưới 8,000 yên và bao gồm bữa trưa. Chọn tour nào?', ['Tour A (Thứ Bảy)', 'Tour B (Chủ Nhật · Có bữa trưa)', 'Tour C (Chủ Nhật · Không bữa trưa)', 'Tour D (Thứ Sáu)'], 1, 'Tour B đi Chủ Nhật, giá 7,500 yên (< 8,000) và bao gồm bữa trưa.', {
+      jlptQ('wb-03', 34, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', '筆者（ひっしゃ）は 日本（にほん）へ 来（き）て から、生活（せいかつ）が どう 変（か）わりましたか。', ['朝（あさ） 8時（はちじ）に 起（お）きて、車（くるま）で 通学（つうがく）する ように なりました', '毎朝（まいあさ） 早（はや）く 起（お）きて、運動（うんどう）したり ニュースを 聞（き）いたり する ように なりました', '全然（ぜんぜん） 運動（うんどう）しなく なりました', 'テレビを 見（み）ながら 朝（あさ）ごはんを 毎日（まいにち） 2時間（にじかん） 食（た）べます'], 1, 'Hiện tại mỗi sáng 6h dậy chạy bộ công viên và nghe tin tức tiếng Nhật.', {
         passage: {
-          title: 'Tờ rơi · Bus Tour cuối tuần',
-          bodyJp: '週末（しゅうまつ）バスツアー ご案内（あんない）',
-          bodyVi: 'Thông tin tour xe buýt cuối tuần.',
+          title: 'Bài đọc trung bình · Sự thay đổi thói quen sau khi sang Nhật',
+          bodyJp:
+            'ベトナムに いた とき、わたしは 朝（あさ） 8時（はちじ）ごろ 起（お）きて、あまり 運動（うんどう）しませんでした。大学（だいがく）へも 毎日（まいにち） バイクで 通（かよ）って いましたから、歩（ある）く 時間（じかん）は ほとんど ありませんでした。\nでも 日本（にほん）へ 来（き）て から、生活（せいかつ）が 大（おお）きく 変（か）わりました。今（いま）は 毎朝（まいあさ） 6時（ろくじ）に 起（お）きて、近く（ちかく）の 公園（こうえん）を 30分（さんじゅっぷん） 走（はし）ったり、スマホで 日本語（にほんご）の ニュースを 聞（き）いたり して います。学校（がっこう）まで 駅（えき）から 歩（ある）いて 15分（じゅうごふん） かかりますが、最初（さいしょ）は 疲（つか）れました。今（いま）は 毎日（まいにち） よく 歩（ある）く ので、体（からだ）が 前（まえ）より 丈夫（じょうぶ）に なりました。\nこれからも 健康（けんこう）の ために、この よい 習慣（しゅうかん）を 続（つづ）けたい と 思（おも）います。',
+          bodyVi:
+            'Khi còn ở Việt Nam, tôi thường dậy khoảng 8 giờ sáng và ít vận động. Đến trường đại học cũng chạy xe máy mỗi ngày nên hầu như chẳng có thời gian đi bộ. Nhưng sau khi sang Nhật, cuộc sống thay đổi hẳn: hiện tại sáng nào tôi cũng dậy lúc 6 giờ, chạy bộ 30 phút ở công viên gần nhà và nghe tin tức tiếng Nhật. Từ ga đi bộ tới trường mất 15 phút, lúc đầu cũng mệt nhưng giờ đi bộ quen nên người khỏe hơn trước nhiều. Tôi muốn tiếp tục duy trì thói quen tốt này vì sức khỏe.',
+        },
+      }),
+      jlptQ('wb-03', 35, 'jlpt-read-mid', 'Khu B · 読解 問題5 内容理解（中文）', '筆者（ひっしゃ）の 体（からだ）が 今（いま） 前（まえ）より 丈夫（じょうぶ）に なった 一番（いちばん）の 理由（りゆう）は 何（なん）ですか。', ['日本（にほん）で バイクを 買（か）った から', '毎日（まいにち） 走（はし）ったり 学校（がっこう）まで よく 歩（ある）いたり して いる から', '薬（くすり）を たくさん 飲（の）んで いる から', '朝（あさ） 遅（おそ）くまで 寝（ね）て いる から'], 1, 'Đoạn 2 giải thích rõ: do mỗi ngày chạy bộ và đi bộ nhiều từ ga tới trường nên cơ thể khỏe hơn trước.'),
+      jlptQ('wb-03', 36, 'jlpt-read-info', 'Khu B · 読解 問題6 情報検索', 'Bạn muốn đi tour núi Phú Sĩ vào Chủ Nhật, cần giá dưới 8,000 yên và bao gồm bữa trưa. Chọn tour nào?', ['Tour A (Thứ Bảy)', 'Tour B (Chủ Nhật · 7,500 yên · Có bữa trưa)', 'Tour C (Chủ Nhật · 6,000 yên · Không bữa trưa)', 'Tour E (Chủ Nhật · 7,200 yên · Chỉ đi tàu, bữa trưa tự túc)'], 1, 'Tour B đi Chủ Nhật, giá 7,500 yên (< 8,000) và bao gồm bữa trưa Bento núi Phú Sĩ.', {
+        passage: {
+          title: 'Tờ rơi · Bus Tour cuối tuần Núi Phú Sĩ',
+          bodyJp: '週末（しゅうまつ） 富士山（ふじさん） バスツアー ご案内（あんない）',
+          bodyVi: 'Bảng thông tin các gói tour du lịch cuối tuần.',
           tableRows: [
-            ['Tour A · Thứ 7', '7,000 yên · Có bữa trưa'],
-            ['Tour B · Chủ Nhật', '7,500 yên · Có bữa trưa'],
-            ['Tour C · Chủ Nhật', '6,000 yên · Không có bữa trưa'],
-            ['Tour D · Thứ 6', '8,500 yên · Có bữa trưa'],
+            ['Tour A · Thứ 7 (08:00–18:00)', '7,000 yên · Có bữa trưa · Đón tại ga Shinjuku'],
+            ['Tour B · Chủ Nhật (08:00–18:00)', '7,500 yên · Có bữa trưa Bento · Đón tại ga Tokyo'],
+            ['Tour C · Chủ Nhật (09:00–17:30)', '6,000 yên · Không có bữa trưa'],
+            ['Tour D · Thứ 6 (08:00–18:00)', '8,500 yên · Có bữa trưa · Tặng vé tắm suối nước nóng'],
+            ['Tour E · Chủ Nhật (10:00–19:00)', '7,200 yên · Không bữa trưa · Ghé trung tâm mua sắm Outlet'],
+            ['※ Lưu ý đặt vé', 'Trẻ em giảm 2,000 yên. Trời mưa vẫn khởi hành bình thường.'],
           ],
         },
       }),

@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { BookOpen, ClipboardCheck, Flame, Headphones, Home, Menu, Moon, Repeat, Settings, Sun } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Eye, EyeOff, Flame, Headphones, Home, Menu, Moon, Repeat, Settings, Sun } from 'lucide-react'
 import { useSettings } from '../store/settings'
 import { streakOf, useProgress } from '../store/progress'
 import { stopSpeaking } from '../lib/speech'
@@ -28,13 +28,58 @@ function FuriganaToggle() {
       type="button"
       onClick={() => set({ furigana: !furigana })}
       className={cx(
-        'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition shadow-xs',
+        'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition shadow-xs cursor-pointer',
         furigana ? 'bg-accent-soft text-accent ring-1 ring-accent/30' : 'bg-muted text-sub hover:text-ink',
       )}
       title="Bật/tắt furigana"
     >
       <span lang="ja" className="font-bold">ふりがな</span> {furigana ? 'ON' : 'OFF'}
     </button>
+  )
+}
+
+function VocabMaskToggles({ compact = false }: { compact?: boolean }) {
+  const hideMean = useSettings((s) => s.hideMean)
+  const hideWord = useSettings((s) => s.hideWord)
+  const set = useSettings((s) => s.set)
+
+  const items = [
+    {
+      key: 'hideMean' as const,
+      active: hideMean,
+      label: 'Che nghĩa',
+      short: 'Nghĩa',
+      title: 'Ẩn/hiện cột nghĩa tiếng Việt và dịch ví dụ để tự kiểm tra',
+    },
+    {
+      key: 'hideWord' as const,
+      active: hideWord,
+      label: 'Che từ',
+      short: 'Từ',
+      title: 'Ẩn/hiện từ tiếng Nhật và công thức sử dụng để tự kiểm tra',
+    },
+  ]
+
+  return (
+    <>
+      {items.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          aria-pressed={item.active}
+          onClick={() => set({ [item.key]: !item.active })}
+          className={cx(
+            'flex items-center gap-1.5 rounded-full font-semibold transition shadow-xs cursor-pointer',
+            compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm',
+            item.active ? 'bg-accent-soft text-accent ring-1 ring-accent/30' : 'bg-muted text-sub hover:text-ink',
+          )}
+          title={item.title}
+        >
+          {item.active ? <EyeOff size={compact ? 13 : 15} className="shrink-0" /> : <Eye size={compact ? 13 : 15} className="shrink-0" />}
+          <span>{compact ? item.short : item.label}</span>
+        </button>
+      ))}
+    </>
   )
 }
 
@@ -72,6 +117,7 @@ function Streak() {
 
 export function Layout() {
   const { pathname } = useLocation()
+  const isUnitRoute = pathname.startsWith('/u/')
   const { sidebarCollapsed, set } = useSettings()
   const toggleSidebar = () => set({ sidebarCollapsed: !sidebarCollapsed })
 
@@ -182,6 +228,11 @@ export function Layout() {
           <div className="flex items-center gap-2.5">
             <GlobalSearchButton />
             <Streak />
+            {isUnitRoute && (
+              <div className="hidden sm:flex items-center gap-2">
+                <VocabMaskToggles />
+              </div>
+            )}
             <FuriganaToggle />
             <ThemeToggle />
             <NavLink
@@ -193,6 +244,12 @@ export function Layout() {
             </NavLink>
           </div>
         </div>
+        {isUnitRoute && (
+          <div className="flex sm:hidden items-center justify-end gap-2 border-t border-line/60 px-6 py-1.5 bg-surface/90">
+            <span className="mr-auto text-xs font-medium text-sub">Tự kiểm tra:</span>
+            <VocabMaskToggles compact />
+          </div>
+        )}
       </header>
 
       <main className="w-full px-6 md:px-10 lg:px-12 pt-6 pb-28 md:pb-12">

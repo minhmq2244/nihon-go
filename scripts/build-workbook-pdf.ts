@@ -147,11 +147,15 @@ function renderQuestionHtml(
     showPassage && q.passage
       ? `<div class="passage-box">
           <p class="passage-title">${esc(q.passage.title)}</p>
-          <p class="passage-body jp">${formatJp(q.passage.bodyJp)}</p>
+          ${q.passage.bodyJp
+            .split(/\n+/)
+            .filter((p) => p.trim().length > 0)
+            .map((p) => `<p class="passage-body jp">${formatJp(p)}</p>`)
+            .join('')}
           ${
             q.passage.tableRows
               ? `<table class="info-table">
-                  ${q.passage.tableRows.map(([c1, c2]) => `<tr><th>${esc(c1)}</th><td>${esc(c2)}</td></tr>`).join('')}
+                  ${q.passage.tableRows.map(([c1, c2]) => `<tr><th>${formatJp(c1)}</th><td>${formatJp(c2)}</td></tr>`).join('')}
                 </table>`
               : ''
           }
@@ -185,20 +189,12 @@ function renderQuestionHtml(
       </div>`
   }
 
-  if (q.kind === 'write-kanji' && q.kanjiTarget) {
-    const boxes = Array.from({ length: 6 }, () => '<div class="kanji-box"></div>').join('')
-    return `
-      <div class="q-card kanji-card no-break">
+  if (q.kind === 'read-practical') {
+    return `${passageBox}
+      <div class="q-card no-break">
         <div class="q-row"><span class="q-num">Câu ${q.num}.</span> <span>${esc(q.prompt)}</span></div>
-        <div class="kanji-practice-row">
-          <div class="kanji-demo">${esc(q.kanjiTarget.char)}</div>
-          <div class="kanji-info">
-            <div><strong>Âm Hán Việt:</strong> ${esc(q.kanjiTarget.hanViet)}</div>
-            <div><strong>Cách đọc:</strong> <span class="jp">${esc(q.kanjiTarget.reading)}</span></div>
-            <div><strong>Nghĩa:</strong> ${esc(q.kanjiTarget.meaning)}</div>
-          </div>
-          <div class="kanji-grid">${boxes}</div>
-        </div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
       </div>`
   }
 
@@ -439,6 +435,7 @@ function buildHtmlDocument(pageMap: Record<string, number> = {}): string {
   }
   .passage-title { margin: 0 0 4px; font-size: 8.5pt; font-weight: 800; color: #4338ca; text-transform: uppercase; }
   .passage-body { margin: 0; line-height: 1.65; }
+  .passage-body + .passage-body { margin-top: 5px; }
   .info-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8.8pt; }
   .info-table th, .info-table td { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: left; }
   .info-table th { background: #e2e8f0; width: 34%; }
@@ -463,35 +460,6 @@ function buildHtmlDocument(pageMap: Record<string, number> = {}): string {
     border-bottom: 1px dashed #94a3b8;
     height: 8mm;
     margin-left: 16px;
-  }
-
-  .kanji-practice-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 6px 0 4px 16px;
-  }
-  .kanji-demo {
-    width: 14mm;
-    height: 14mm;
-    border: 1.5px solid #334155;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20pt;
-    font-weight: 700;
-    font-family: 'Yu Gothic UI', 'Meiryo', serif;
-    background: #f8fafc;
-  }
-  .kanji-info { font-size: 8pt; color: #334155; min-width: 44mm; line-height: 1.35; }
-  .kanji-grid { display: flex; gap: 2mm; }
-  .kanji-box {
-    width: 11.5mm;
-    height: 11.5mm;
-    border: 1px solid #64748b;
-    background-image:
-      linear-gradient(to right, transparent 49%, #cbd5e1 49%, #cbd5e1 51%, transparent 51%),
-      linear-gradient(to bottom, transparent 49%, #cbd5e1 49%, #cbd5e1 51%, transparent 51%);
   }
 
   .options-grid {
@@ -523,7 +491,7 @@ function buildHtmlDocument(pageMap: Record<string, number> = {}): string {
       <span class="cover-tag">Nihon-App · Phiên bản In Ấn Thực Chiến</span>
       <h1>TUYỂN TẬP BÀI TẬP LỚN<br/>${stats.totalQuestions} CÂU NGHE – VIẾT – JLPT</h1>
       <p class="cover-lead">
-        Bộ tài liệu tổng hợp bao phủ trọn vẹn <strong>N5 (Bài 1–15)</strong> và <strong>N4 Đời sống Nhật Bản (Chủ đề 1–9)</strong>, kết hợp thực hành viết tay, chép chính tả và đầy đủ 16 Mondai chuẩn kỳ thi JLPT thật.
+        Bộ tài liệu tổng hợp bao phủ trọn vẹn <strong>N5 (Bài 1–15)</strong> và <strong>N4 Đời sống Nhật Bản (Chủ đề 1–9)</strong>, kết hợp nghe chép chính tả, viết câu, đọc hiểu thông báo – email thực tế và đầy đủ 16 Mondai chuẩn kỳ thi JLPT thật.
       </p>
       <div class="stats-grid">
         <div class="stat-box"><span class="num">${stats.setCount}</span><span class="lbl">Bộ đề chuyên đề</span></div>

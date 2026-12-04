@@ -1,4 +1,4 @@
-import type { WorkbookKanjiTarget, WorkbookPassage, WorkbookQuestion, WorkbookQuestionKind } from './types'
+import type { WorkbookPassage, WorkbookQuestion, WorkbookQuestionKind } from './types'
 
 export function clozeQ(
   setId: string,
@@ -90,22 +90,25 @@ export function transQ(
   }
 }
 
-export function kanjiGridQ(
+export function readPracQ(
   setId: string,
   num: number,
-  target: WorkbookKanjiTarget,
-  compoundExample: string,
+  prompt: string,
+  answer: string,
   explainVi: string,
+  passage: WorkbookPassage,
+  altAnswers?: string[],
 ): WorkbookQuestion {
   return {
     id: `${setId}-q${num}`,
     num,
     section: 'practical',
-    partLabel: 'Khu A · A5 Luyện viết Kanji trọng tâm',
-    kind: 'write-kanji',
-    prompt: `Luyện viết chữ「${target.char}」(${target.hanViet} · ${target.meaning}) — Từ ghép: ${compoundExample}`,
-    kanjiTarget: target,
-    answer: `${target.char} (${target.reading}) — ${compoundExample}`,
+    partLabel: 'Khu A · A5 Đọc hiểu thông báo & Viết câu trả lời thực tế',
+    kind: 'read-practical',
+    prompt,
+    passage,
+    answer,
+    ...(altAnswers ? { altAnswers } : {}),
     explainVi,
   }
 }
@@ -115,7 +118,7 @@ export function jlptQ(
   num: number,
   kind: Exclude<
     WorkbookQuestionKind,
-    'listen-cloze' | 'listen-dictation' | 'write-conjugate' | 'write-translate' | 'write-kanji'
+    'listen-cloze' | 'listen-dictation' | 'write-conjugate' | 'write-translate' | 'read-practical'
   >,
   partLabel: string,
   prompt: string,

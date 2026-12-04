@@ -99,3 +99,39 @@
 3. **Tương thích `Che từ / Che nghĩa` & `ふりがな ON/OFF`:**
    - **Bật `Che từ`:** Che cột `Từ đó`, cột `Công thức sử dụng` và phần chữ Nhật của cột `Ví dụ cụ thể` (bấm từng ô để lật mở).
    - **Bật `Che nghĩa`:** Che cột `Nghĩa` và phần dịch tiếng Việt ở cột `Ví dụ cụ thể` (bấm từng ô để lật mở).
+
+
+---
+
+# PHẦN BỔ SUNG #3 (04/12/2026) — BỎ CHÉP KANJI, NÂNG CẤP & KÉO DÀI BÀI ĐỌC HIỂU WORKBOOK (12 BỘ ĐỀ)
+
+- **Mã tác vụ:** NIHON-APP-2026-WORKBOOK-READING-UPGRADE
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User duyệt (Chốt chặn 1 & 2)
+- **Mục tiêu:**
+  1. **Loại bỏ hoàn toàn phần luyện viết/chép Kanji (`A5 · write-kanji` — 48 câu trên 12 bộ đề)** khỏi cả dữ liệu Workbook, PDF in A4 (bỏ lưới ô vuông tập viết Kanji) lẫn Web Companion `/exams/workbook`.
+  2. **Thay thế bằng Bài đọc hiểu nhiều hơn & dài hơn (nâng tổng số câu Đọc hiểu toàn Workbook từ `36` câu lên `84` câu, vẫn giữ tổng quy mô `564` câu = `50` câu/bộ N5 & `46` câu/bộ N4):**
+     - **Ở Khu A (`A5 mới · Đọc hiểu & Viết câu trả lời thực tế` — 2 câu/bộ = 24 câu):** Đọc email, tin nhắn, thông báo/nội quy đời sống tại Nhật (~180–260 ký tự chữ Nhật thật, không tính furigana) rồi tự viết tay câu trả lời ra dòng kẻ trên PDF.
+     - **Ở Khu B (`読解` mở rộng từ `3` → `5` câu/bộ = 60 câu):**
+       - `問題4 内容理解（短文）`: tăng lên **2 bài đọc ngắn/bộ**, mỗi bài kéo dài ~180–250 ký tự chữ Nhật thật (gấp ~2 lần trước đây).
+       - `問題5 内容理解（中文）`: kéo dài lên **~340–480 ký tự chữ Nhật thật (2–3 đoạn văn hoàn chỉnh)** kèm **2 câu hỏi** đọc sâu (chi tiết + lý do/ý chính tác giả).
+       - `問題6 情報検索`: bổ sung thông tin bảng biểu `5–6` dòng + điều kiện/chú ý ngoại lệ (`※`) chuẩn đề JLPT thực tế.
+
+
+---
+
+# PHẦN BỔ SUNG #4 (04/12/2026) — ĐƯA NÚT `CHE NGHĨA` & `CHE TỪ` LÊN THANH TOPBAR CỐ ĐỊNH (`sticky header`)
+
+- **Mã tác vụ:** NIHON-APP-2026-TOPBAR-MASK-TOGGLES
+- **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX) — Chờ User duyệt (`DUYỆT`)
+- **Bối cảnh & Vấn đề:**
+  - Hiện tại hai nút `Che nghĩa` và `Che từ` đang đặt cố định trong tiêu đề Mục `2. Từ vựng` ở `src/features/TheoryTab.tsx` (dùng state cục bộ `useState`).
+  - Khi người học cuộn xuống xem các bảng từ vựng dài (dạng 4 cột nhiều nhóm), hai nút này trôi mất khỏi màn hình, buộc phải cuộn ngược lên đầu mục mới bật/tắt lại được chế độ che tự kiểm tra.
+- **Mục tiêu:**
+  1. Đưa bộ nút bật/tắt **`Che nghĩa`** và **`Che từ`** lên **thanh Topbar cố định phía trên** (`<header>` trong `src/components/Layout.tsx`), nằm cạnh pill `ふりがな ON/OFF` như ảnh chụp màn hình User cung cấp, để bấm bất kỳ lúc nào khi đang cuộn trang.
+  2. Chuyển trạng thái `hideMean` và `hideWord` lên store dùng chung (`useSettings` trong `src/store/settings.ts`) để nút trên Topbar và nút tại mục `2. Từ vựng` trong `TheoryTab.tsx` **đồng bộ hai chiều tức thì** (và giữ trạng thái khi chuyển giữa các bài `Bài 1 → Bài 2…`).
+  3. Đảm bảo giao diện Topbar gọn gàng trên cả Desktop lẫn Mobile (không tràn dòng ở màn hình nhỏ).
+- **Phạm vi file dự kiến:**
+  - `src/store/settings.ts`
+  - `src/components/Layout.tsx`
+  - `src/features/TheoryTab.tsx`
+  - Unit test mới hoặc bổ sung (kiểm chứng toggle `hideMean` / `hideWord` trên `useSettings` & render Topbar).

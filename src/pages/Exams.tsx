@@ -67,7 +67,7 @@ export function ExamList() {
                 Bộ Tài Liệu Ôn Luyện Lớn (564 Câu) — PDF A4 + Đáp Án &amp; Script Trực Quan
               </h2>
               <p className="text-sm text-ink-muted max-w-2xl">
-                Tập trung Nghe chép chính tả, Điền hội thoại thực chiến, Chia thể/Kanji và đầy đủ 16 Mondai chuẩn JLPT N5–N4. In PDF để tự làm trên giấy, sau đó bấm nghe theo mã bài và đối chiếu đáp án trên web.
+                Tập trung Nghe chép chính tả, Điền hội thoại thực chiến, Chia thể, Đọc hiểu thực chiến và đầy đủ 16 Mondai chuẩn JLPT N5–N4. In PDF để tự làm trên giấy, sau đó bấm nghe theo mã bài và đối chiếu đáp án trên web.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">

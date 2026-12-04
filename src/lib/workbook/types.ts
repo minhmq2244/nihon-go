@@ -6,7 +6,7 @@ export type WorkbookQuestionKind =
   | 'listen-dictation'
   | 'write-conjugate'
   | 'write-translate'
-  | 'write-kanji'
+  | 'read-practical'
   // Khu B · Đủ 16 Mondai Chuẩn JLPT N5/N4
   | 'jlpt-kanji-read'
   | 'jlpt-kanji-write'
@@ -71,13 +71,6 @@ export interface WorkbookPassage {
   tableRows?: [string, string][]
 }
 
-export interface WorkbookKanjiTarget {
-  char: string
-  reading: string
-  hanViet: string
-  meaning: string
-}
-
 export interface WorkbookQuestion {
   id: string
   /** Question number inside its WorkbookSet (1..50 or 1..46) */
@@ -89,7 +82,6 @@ export interface WorkbookQuestion {
   prompt: string
   subPrompt?: string
   passage?: WorkbookPassage
-  kanjiTarget?: WorkbookKanjiTarget
   options?: string[]
   answerIndex?: number
   answer: string

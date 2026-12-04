@@ -215,7 +215,7 @@ export function WorkbookPage() {
               Tài Liệu PDF 564+ Câu & Nghe Mã Bài · Đối Chiếu Đáp Án
             </h1>
             <p className="text-sm sm:text-base text-sub">
-              Tải bản PDF in trên giấy A4 (đủ dòng kẻ viết tay & lưới Kanji, 0 lộ đáp án). Khi gặp huy hiệu{' '}
+              Tải bản PDF in trên giấy A4 (đủ dòng kẻ viết tay &amp; bài đọc hiểu dài chuẩn thực tế, 0 lộ đáp án). Khi gặp huy hiệu{' '}
               <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold text-accent">🔊 WB-...</code> trên PDF, bấm nghe trực tiếp tại đây và đối chiếu đáp án + script sau khi làm xong.
             </p>
           </div>
@@ -492,7 +492,7 @@ export function WorkbookPage() {
                 Tất cả ({currentSet.questions.length})
               </Chip>
               <Chip active={sectionFilter === 'practical'} onClick={() => setSectionFilter('practical')}>
-                Khu A · Nghe & Viết ({currentSet.questions.filter((q) => q.section === 'practical').length})
+                Khu A · Nghe, Viết &amp; Đọc ({currentSet.questions.filter((q) => q.section === 'practical').length})
               </Chip>
               <Chip active={sectionFilter === 'jlpt'} onClick={() => setSectionFilter('jlpt')}>
                 Khu B · 16 Mondai JLPT ({currentSet.questions.filter((q) => q.section === 'jlpt').length})
@@ -552,25 +552,42 @@ export function WorkbookPage() {
                     </div>
 
                     {q.passage && (
-                      <details className="rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm">
+                      <details
+                        open={q.kind === 'read-practical' ? true : undefined}
+                        className="rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm"
+                      >
                         <summary className="cursor-pointer font-bold text-accent">
                           📄 Xem bài đọc / bảng thông tin: {q.passage.title}
                         </summary>
                         <div className="mt-2 space-y-2">
-                          <p className="leading-relaxed text-ink">
-                            <Jp text={q.passage.bodyJp} speakable />
-                          </p>
+                          <div className="space-y-1.5 leading-relaxed text-ink">
+                            {q.passage.bodyJp
+                              .split(/\n+/)
+                              .filter((p) => p.trim().length > 0)
+                              .map((p, pi) => (
+                                <p key={pi}>
+                                  <Jp text={p} speakable />
+                                </p>
+                              ))}
+                          </div>
                           {q.passage.tableRows && (
                             <div className="grid gap-1 text-xs">
                               {q.passage.tableRows.map(([c1, c2], ri) => (
-                                <div key={ri} className="flex justify-between rounded bg-card px-2.5 py-1.5 border border-line">
+                                <div key={ri} className="flex justify-between gap-3 rounded bg-card px-2.5 py-1.5 border border-line">
                                   <span className="font-bold">{c1}</span>
-                                  <span className="text-sub">{c2}</span>
+                                  <span className="text-sub text-right">{c2}</span>
                                 </div>
                               ))}
                             </div>
                           )}
-                          <p className="text-xs text-sub border-t border-line pt-1.5">{q.passage.bodyVi}</p>
+                          <div className="space-y-1 text-xs text-sub border-t border-line pt-1.5">
+                            {q.passage.bodyVi
+                              .split(/\n+/)
+                              .filter((p) => p.trim().length > 0)
+                              .map((p, pi) => (
+                                <p key={pi}>{p}</p>
+                              ))}
+                          </div>
                         </div>
                       </details>
                     )}

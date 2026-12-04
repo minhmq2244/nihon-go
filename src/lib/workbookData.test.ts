@@ -6,7 +6,7 @@ import {
   getWorkbookStats,
   groupQuestionsByPart,
 } from './workbook'
-import type { WorkbookQuestionKind } from './workbook/types'
+import type { WorkbookQuestion, WorkbookQuestionKind } from './workbook/types'
 
 const ALL_JLPT_MONDAI_KINDS: WorkbookQuestionKind[] = [
   'jlpt-kanji-read',
@@ -32,7 +32,7 @@ const ALL_PRACTICAL_KINDS: WorkbookQuestionKind[] = [
   'listen-dictation',
   'write-conjugate',
   'write-translate',
-  'write-kanji',
+  'read-practical',
 ]
 
 describe('Workbook 564+ data integrity', () => {
@@ -42,8 +42,8 @@ describe('Workbook 564+ data integrity', () => {
     expect(stats.totalQuestions).toBeGreaterThanOrEqual(500)
     expect(stats.totalQuestions).toBe(564)
     expect(stats.totalTracks).toBe(84)
-    expect(stats.practicalCount).toBe(264)
-    expect(stats.jlptCount).toBe(300)
+    expect(stats.practicalCount).toBe(240)
+    expect(stats.jlptCount).toBe(324)
   })
 
   it('has unique set IDs and lookup helpers resolve correctly', () => {
@@ -125,5 +125,46 @@ describe('Workbook 564+ data integrity', () => {
       }
     }
     expect(presentKinds.size).toBe(ALL_PRACTICAL_KINDS.length + ALL_JLPT_MONDAI_KINDS.length)
+  })
+
+  it('provides 7 reading questions per set (84 total) with expanded passages and no kanji grids', () => {
+    let totalReading = 0
+    for (const s of WORKBOOK_SETS) {
+      const counts = {
+        prac: 0,
+        short: 0,
+        mid: 0,
+        info: 0,
+      }
+      const midPassages: NonNullable<WorkbookQuestion['passage']>[] = []
+      for (const q of s.questions) {
+        expect((q.kind as string) === 'write-kanji').toBe(false)
+        if (q.kind === 'read-practical') {
+          counts.prac += 1
+          expect(q.passage).toBeDefined()
+          expect(q.passage!.bodyJp.length).toBeGreaterThanOrEqual(180)
+          expect(q.passage!.bodyVi.trim().length).toBeGreaterThan(20)
+        } else if (q.kind === 'jlpt-read-short') {
+          counts.short += 1
+          expect(q.passage).toBeDefined()
+          expect(q.passage!.bodyJp.length).toBeGreaterThanOrEqual(150)
+        } else if (q.kind === 'jlpt-read-mid') {
+          counts.mid += 1
+          if (q.passage) {
+            midPassages.push(q.passage)
+            expect(q.passage.bodyJp.length).toBeGreaterThanOrEqual(300)
+            expect(q.passage.bodyJp).toContain('\n')
+          }
+        } else if (q.kind === 'jlpt-read-info') {
+          counts.info += 1
+          expect(q.passage).toBeDefined()
+          expect(q.passage!.tableRows?.length ?? 0).toBeGreaterThanOrEqual(5)
+        }
+      }
+      expect(midPassages.length).toBeGreaterThanOrEqual(1)
+      expect(counts).toEqual({ prac: 2, short: 2, mid: 2, info: 1 })
+      totalReading += counts.prac + counts.short + counts.mid + counts.info
+    }
+    expect(totalReading).toBe(84)
   })
 })

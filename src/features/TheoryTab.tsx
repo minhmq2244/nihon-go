@@ -7,12 +7,14 @@ import { KanjiReadingPractice } from '../components/KanjiReadingPractice'
 import { VocabStorySection } from '../components/VocabStorySection'
 import { Button, Card, Chip, SpeakButton, cx } from '../components/ui'
 import { useProgress } from '../store/progress'
+import { useSettings } from '../store/settings'
 import { setKey } from '../lib/progressInfo'
 import { hasVocabStory } from '../lib/vocabStoryData'
 
 export function TheoryTab({ unit }: { unit: Unit }) {
-  const [hideMean, setHideMean] = useState(false)
-  const [hideWord, setHideWord] = useState(false)
+  const hideMean = useSettings((s) => s.hideMean)
+  const hideWord = useSettings((s) => s.hideWord)
+  const setSettings = useSettings((s) => s.set)
   const [activeVerb, setActiveVerb] = useState<VerbDetail | null>(null)
   const saveSet = useProgress((s) => s.saveSet)
   useEffect(() => saveSet(setKey(unit.meta.id, 'ly-thuyet', 'seen'), 1, 1), [unit.meta.id, saveSet])
@@ -101,10 +103,10 @@ export function TheoryTab({ unit }: { unit: Unit }) {
                   <h2 className="text-2xl font-bold text-ink">{s.title}</h2>
                   {s.id === '2' && (
                     <div className="no-print flex gap-2">
-                      <Chip active={hideMean} onClick={() => setHideMean(!hideMean)}>
+                      <Chip active={hideMean} onClick={() => setSettings({ hideMean: !hideMean })}>
                         Che nghĩa
                       </Chip>
-                      <Chip active={hideWord} onClick={() => setHideWord(!hideWord)}>
+                      <Chip active={hideWord} onClick={() => setSettings({ hideWord: !hideWord })}>
                         Che từ
                       </Chip>
                     </div>

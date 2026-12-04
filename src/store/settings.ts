@@ -8,6 +8,8 @@ interface Settings {
   theme: Theme
   fontSize: FontSize
   furigana: boolean
+  hideMean: boolean
+  hideWord: boolean
   romaji: boolean // type romaji, get kana
   sidebarCollapsed: boolean
   voiceA: string // voiceURI; '' = first Japanese voice
@@ -18,12 +20,24 @@ interface Settings {
   set: (p: Partial<Omit<Settings, 'set'>>) => void
 }
 
+export function migrateSettings(state: unknown, version: number): Settings {
+  const s = (state ?? {}) as Partial<Settings>
+  return {
+    ...s,
+    romaji: version < 1 ? true : (s.romaji ?? true),
+    hideMean: s.hideMean ?? false,
+    hideWord: s.hideWord ?? false,
+  } as Settings
+}
+
 export const useSettings = create<Settings>()(
   persist(
     (set) => ({
       theme: 'system',
       fontSize: 'base',
       furigana: true,
+      hideMean: false,
+      hideWord: false,
       romaji: true,
       sidebarCollapsed: false,
       voiceA: '',
@@ -35,9 +49,10 @@ export const useSettings = create<Settings>()(
     }),
     {
       name: 'nihon-settings',
-      version: 1,
+      version: 2,
       // v1: romaji → kana typing is on by default (answers are graded by reading, so no IME is needed).
-      migrate: (state, version) => (version < 1 ? { ...(state as Settings), romaji: true } : (state as Settings)),
+      // v2: hideMean / hideWord defaults ensure vocab masking stays synced between topbar and TheoryTab.
+      migrate: migrateSettings,
     },
   ),
 )

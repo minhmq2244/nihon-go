@@ -62,3 +62,34 @@
    - Lắng nghe click vào `[data-verb-detail]` từ bảng, tra trong `unit.verbs` để mở Modal chi tiết động từ đầy đủ (kèm nút nghe từng câu ví dụ, Kính ngữ/chia thể và nút dẫn sang `/dong-tu`).
 4. **Ca 4 — Kiểm thử & Nghiệm thu Toàn diện:**
    - Kiểm tra trực tiếp HTML bảng của cả N5 (`b01`, `b06`, `b08`) và N4 (`cd01`..`cd09`), bổ sung unit test kiểm tra chuyển đổi 4 cột ở `scripts/content/verbs.ts`, chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.
+
+
+---
+
+# PHẦN BỔ SUNG #3 (04/12/2026) — KẾ HOẠCH CẬP NHẬT WORKBOOK BỎ CHÉP KANJI & TĂNG BÀI ĐỌC
+
+1. **Đợt 1 — Cập nhật Schema & Helpers (`src/lib/workbook/types.ts`, `helpers.ts`):**
+   - Bỏ `write-kanji` / `kanjiTarget`, bổ sung `read-practical` (`readPracQ`) cho **Khu A5 · Đọc thực tế & Viết câu trả lời**.
+2. **Đợt 2 — Biên soạn lại 12 Bộ đề (`n5Sets.ts`, `n4Sets1.ts`, `n4Sets2.ts`, `n4Sets3.ts`):**
+   - Gỡ bỏ `48` câu chép Kanji (`4` câu/bộ).
+   - Bổ sung `24` câu Đọc thực tế & Viết câu trả lời (`2` câu/bộ ở Khu A5) + `24` câu Đọc hiểu JLPT mở rộng (thêm 1 đoạn ngắn `問題4` + thêm 1 câu hỏi cho bài đọc dài `問題5`), đồng thời **kéo dài gấp 2–2,5 lần** toàn bộ các bài đọc hiện có ở cả 12 bộ đề và cập nhật lại số thứ tự câu `1..N` + `questionNumbers` của các track nghe.
+3. **Đợt 3 — Cập nhật Bộ xuất PDF (`scripts/build-workbook-pdf.ts`) & Web (`WorkbookPage.tsx`, `Exams.tsx`):**
+   - Bỏ giao diện lưới ô vuông chép Kanji, bổ sung thẻ bài đọc thực tế có dòng kẻ viết tay cho `read-practical` và render thoáng nhiều đoạn cho bài đọc dài.
+   - Chạy lại `npm run workbook:pdf` xuất PDF A4 mới (giữ mục lục tự động 2 lớp & sạch lỗi font).
+4. **Ca 4 — Cập nhật Test & Kiểm thử (`workbookData.test.ts`):**
+   - Xác minh không còn `write-kanji`, mỗi bộ đủ `7` câu Đọc hiểu (`84` câu đọc toàn sách, `>= 564` câu tổng), chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và quét lại 100% trang PDF.
+
+
+---
+
+# PHẦN BỔ SUNG #4 (04/12/2026) — KẾ HOẠCH ĐƯA `CHE NGHĨA` / `CHE TỪ` LÊN TOPBAR
+
+1. **Đợt 1 — Store trạng thái dùng chung (`src/store/settings.ts`):**
+   - Bổ sung `hideMean: boolean` (mặc định `false`) và `hideWord: boolean` (mặc định `false`) vào `useSettings` để cả `Layout` và `TheoryTab` đọc/ghi đồng bộ qua `set({ hideMean: ... })` / `set({ hideWord: ... })`.
+2. **Đợt 2 — Topbar Toggle (`src/components/Layout.tsx`):**
+   - Thêm component `VocabMaskToggles` (2 pill `Che nghĩa` & `Che từ` với icon `EyeOff` / `Eye` gọn nhẹ) đặt ngay cạnh `<FuriganaToggle />` trong `<header>` sticky (`top-0 z-20`).
+   - Trên màn hình nhỏ (`< sm`), rút gọn nhãn hoặc chỉ hiện khi đang ở trang bài học (`/u/...`) để thanh header mobile không bị vỡ bố cục; trên Desktop/Tablet hiển thị đầy đủ nhãn `Che nghĩa` · `Che từ` dễ nhìn.
+3. **Đợt 3 — Đồng bộ `TheoryTab` (`src/features/TheoryTab.tsx`):**
+   - Thay `useState(false)` của `hideMean` và `hideWord` bằng state đọc từ `useSettings`, giữ đồng bộ hai chiều với cặp `<Chip>` tại đầu Mục `2. Từ vựng`.
+4. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Bổ sung unit test cho `useSettings` (`hideMean`, `hideWord`) và kiểm tra render Topbar, chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`.

@@ -182,3 +182,33 @@ Mỗi bộ đề N4 (`46 câu`, N5 `50 câu`) tổ chức nhất quán thành **
   - `.hide-mean`: Che toàn bộ `td.vm` và `.vex-vn` bên trong `td.vex`; bấm trực tiếp vào ô bất kỳ để `.reveal` ô đó.
 - **Modal Chi tiết Động từ (`VerbDetailModal` trong `TheoryTab.tsx`):**
   - Mở khi bấm nút `📖 Sắc thái & Lỗi sai` trên bảng. Trình bày gọn gàng theo lưới: `Trợ từ đi kèm` (khung `--c-warn-soft`), `Mẫu câu & Collocations`, `Sắc thái thực chiến ở Nhật`, `Phân biệt từ dễ nhầm`, `Lỗi hay gặp ✗/✓` (viền `--c-bad`), `3 Câu ví dụ có 🔊` và `Đoạn văn ngữ cảnh` (nếu có), cùng nút dẫn tới tab `Động từ` của bài để luyện tập.
+
+
+---
+
+## 8. Thiết kế Cập nhật Workbook Bỏ Chép Kanji & Mở rộng Bài đọc
+
+- **Khu A5 mới (PDF & Web — thay thế lưới ô vuông Kanji):**
+  - Khung **Thông báo / Tin nhắn / Email Nhật Bản thực tế** (`.passage-box` kèm tiêu đề ngữ cảnh đời sống như *Tin nhắn LINE xin đổi ca*, *Thông báo bảo trì nước*, *Email xác nhận lịch hẹn*, *Biển quy định ký túc xá*).
+  - **2 câu hỏi viết tay ngắn** ngay dưới đoạn văn kèm `2 dòng kẻ` trên PDF để người học tự đọc hiểu và viết ra thông tin cốt lõi bằng tiếng Nhật hoặc giải thích cụ thể; trên Web có sẵn bản dịch + đáp án chuẩn + nút nghe đọc toàn đoạn văn.
+- **Khu B · 読解 (PDF & Web):**
+  - `問題4 内容理解（短文）`: 2 đoạn văn ngắn độc lập (~180–250 chữ Nhật thật/đoạn).
+  - `問題5 内容理解（中文）`: 1 bài đọc nhiều đoạn (~340–480 chữ Nhật thật, ngắt đoạn rõ ràng) dùng chung cho 2 câu hỏi liên tiếp (PDF hiển thị khung bài đọc **1 lần duy nhất** phía trên 2 câu hỏi, không lặp lại).
+  - `問題6 情報検索`: Bảng thông tin 5–6 dòng kèm dòng lưu ý điều kiện (`※ Lưu ý`).
+
+
+---
+
+## 9. Thiết kế Bộ nút `Che nghĩa` & `Che từ` trên Thanh Topbar Cố định (`Layout.tsx`)
+
+- **Vị trí trên `<header>` (bám dính `sticky top-0 z-20`):**
+  - Xếp trên cụm công cụ bên phải, ngay bên trái `<FuriganaToggle />`:
+    `[🔍 Tra cứu nhanh Ctrl K]` · `[🔥 2]` · **`[🙈 Che nghĩa]` `[👁️‍🗨️ Che từ]`** · `[ふりがな ON]` · `[☀️/🌙]`
+- **Ngôn ngữ thị giác & Trạng thái (khớp 100% thiết kế `FuriganaToggle`):**
+  - Dạng pill `rounded-full px-3 py-1.5 text-sm font-semibold transition shadow-xs cursor-pointer`.
+  - **Tắt (`false`):** nền `bg-muted text-sub hover:text-ink` (hài hòa với `ふりがな OFF`).
+  - **Bật (`true`):** nền `bg-accent-soft text-accent ring-1 ring-accent/30` (đồng bộ tông xanh indigo với `ふりがな ON`), kèm `aria-pressed={active}` và `title` giải thích bấm vào ô bị che để lật xem đáp án.
+- **Hiển thị theo ngữ cảnh & Responsive:**
+  - Hiển thị trên Topbar khi người dùng đang học trong trang bài (`/u/...`) — tránh gây nhiễu ở các trang không có bảng che từ vựng (như Trang chủ hay Cài đặt) — và hiển thị nhãn rõ `Che nghĩa` / `Che từ` trên `>= sm`, rút gọn thông minh (`Nghĩa` / `Từ` + icon nhỏ) trên mobile `< sm` để không ép logo `Nihongo`.
+- **Đồng bộ hai chiều với `TheoryTab.tsx`:**
+  - Đọc/ghi trực tiếp qua `useSettings` (`hideMean`, `hideWord`), giúp bấm ở đầu mục `2. Từ vựng` hay bấm trên Topbar khi đang cuộn giữa trang đều cập nhật cùng một trạng thái ngay lập tức.

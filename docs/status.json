@@ -1,4 +1,4 @@
 {
-  "phase": "qa",
-  "task": "Hoàn thành và phát hành Bảng Từ vựng & Động từ 4 cột (24 bài) + Modal Sắc thái/Lỗi sai lên GitHub"
+  "phase": "waiting_approval",
+  "task": "Đã kiểm thử (27/27 test pass, build pass) và push Workbook đọc hiểu mở rộng + nút Che nghĩa / Che từ Topbar lên GitHub"
 }
