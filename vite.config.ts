@@ -41,5 +41,5 @@ function pdfjsAssets(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), contentWatcher(), pdfjsAssets()],
-  server: { watch: { ignored: ['**/public/data/**'] } },
+  server: { watch: { ignored: ['**/public/data/**', '**/.claude/worktrees/**'] } },
 })
