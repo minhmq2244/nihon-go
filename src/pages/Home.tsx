@@ -126,15 +126,15 @@ export function Home() {
         </Card>
       </div>
 
-      <Link to="/study-plan" className="group block">
+      <Link to="/learning-path" className="group block">
         <Card className="border-accent/30 bg-gradient-to-r from-accent-soft/70 via-surface to-cta/10 p-5 transition hover:border-accent hover:shadow-md sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="rounded-xl bg-accent p-2.5 text-white"><CalendarDays size={22} /></span>
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-accent">Lộ trình tăng tốc 8 tuần</span>
-                <h2 className="mt-1 text-xl font-extrabold text-ink">Hôm nay học gì? Ôn gì? Nói gì?</h2>
-                <p className="mt-1 text-sm font-medium text-sub">Lịch 8:00–22:00: ôn Bài 1–11, học mới theo thứ tự, ưu tiên trường học → konbini và luyện JLPT N4.</p>
+                <span className="text-xs font-bold uppercase tracking-wider text-accent">Lộ trình học chính</span>
+                <h2 className="mt-1 text-xl font-extrabold text-ink">Ôn Bài 1–11 → Bài 12–15 → Trường học → Konbini</h2>
+                <p className="mt-1 text-sm font-medium text-sub">Đi đúng chặng tiếp theo: học mới theo thứ tự, ôn nghe–nói có chọn lọc và mở thẳng tới nội dung cần học.</p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-on-cta">Mở lịch học <ArrowRight size={16} /></span>

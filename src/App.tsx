@@ -14,6 +14,7 @@ import { KanjiReviewPage } from './pages/KanjiReviewPage'
 import { SettingsPage } from './pages/Settings'
 import { Review } from './pages/Review'
 import { StudyPlan } from './pages/StudyPlan'
+import { LearningPath } from './pages/LearningPath'
 import { Loading } from './components/ui'
 import { japaneseVoices, onVoicesChanged, unlockSpeechOnFirstTap } from './lib/speech'
 
@@ -81,6 +82,7 @@ export default function App() {
           <Route path="exams/:id" element={<ExamPage />} />
           <Route path="review" element={<Review />} />
           <Route path="study-plan" element={<StudyPlan />} />
+          <Route path="learning-path" element={<LearningPath />} />
           <Route path="docs" element={<Suspense fallback={<Loading />}><DocsList /></Suspense>} />
           <Route path="docs/:id" element={<Suspense fallback={<Loading />}><DocReader /></Suspense>} />
           <Route path="settings" element={<SettingsPage />} />

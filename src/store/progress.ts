@@ -13,7 +13,7 @@ export interface ItemStat {
   last: number
 }
 
-interface ProgressData {
+export interface ProgressData {
   /** Vocab / kanji items and individual drills, keyed by id. */
   items: Record<string, ItemStat>
   /** Best and latest score per practice set (drill set, reading, listening, exercise…). */
