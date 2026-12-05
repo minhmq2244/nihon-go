@@ -29,7 +29,7 @@ export const DAILY_BLOCKS: DailyBlock[] = [
   { time: '09:30–11:00', title: 'Bài học chính', detail: 'Học nội dung mới theo thứ tự lộ trình, không mở bài lan man.', kind: 'new' },
   { time: '14:00–15:15', title: 'Nghe – nói theo bài', detail: 'Nghe mù, mở script, nhại lại và tự trả lời.', kind: 'speaking' },
   { time: '15:30–16:30', title: 'Hội thoại ngữ cảnh', detail: 'Dùng lại từ của bài trong tình huống trường học hoặc konbini.', kind: 'speaking' },
-  { time: '19:00–20:15', title: 'JLPT N4', detail: 'Làm bài theo đúng mẫu đã học và ghi lại lỗ hổng.', kind: 'jlpt' },
+  { time: '19:00–20:15', title: 'JLPT N4 · Nghe phản xạ', detail: 'Làm 2–3 track nghe theo chuẩn JLPT, chữa transcript và ghi lại dạng bẫy.', kind: 'jlpt' },
   { time: '20:30–22:00', title: 'Ôn nhẹ & nghe lại', detail: 'Làm lại câu yếu, nghe lại hội thoại và chốt tiến độ ngày.', kind: 'light' },
 ]
 
@@ -46,7 +46,7 @@ export const STUDY_PLAN: WeekPlan[] = [
   {
     week: 1,
     title: 'Chẩn đoán và nối lại nền tảng',
-    focus: 'Bài 1–11',
+    focus: 'Nền tảng giao tiếp · Bài 1–11',
     outcome: 'Biết chính xác lỗ hổng, không học lại toàn bộ từ đầu.',
     days: [
       day(1, 'Chẩn đoán nền', 'Bài 1–3: nghe và nói câu cốt lõi', 'Bài 11: câu hỏi – đáp về cuộc sống', 'Giới thiệu bản thân trong lớp', 'Đề chẩn đoán ngắn'),
@@ -61,7 +61,7 @@ export const STUDY_PLAN: WeekPlan[] = [
   {
     week: 2,
     title: 'Hoàn tất cầu nối N5',
-    focus: 'Bài 12–15 / CD00',
+    focus: 'Cầu nối N5 → N4',
     outcome: 'Dùng được thể thường và các mẫu nối quan trọng trước N4.',
     days: Array.from({ length: 7 }, (_, i) => day(i + 1, ['Thể thường', 'Nghĩa vụ', 'Trước – sau', 'Phỏng đoán', 'Ý kiến', 'Định ngữ', 'Đề tuần 2'][i]!, 'Ôn câu yếu tuần 1', 'CD00: mẫu trọng tâm theo ngày', 'Hội thoại học tập dùng thể thường', 'Bài tập + nói + nghe theo mẫu')),
   },
@@ -70,7 +70,7 @@ export const STUDY_PLAN: WeekPlan[] = [
     title: 'Trường học: nghe giáo viên và phản hồi',
     focus: 'Trường học · CD01',
     outcome: 'Xử lý được các câu hỏi và tình huống cơ bản với giáo viên.',
-    days: Array.from({ length: 7 }, (_, i) => day(i + 1, ['Hỏi lại', 'Xin giải thích', 'Xin phép', 'Báo đi muộn', 'Nộp bài', 'Ôn hội thoại', 'Đề tuần 3'][i]!, 'Ôn Bài 1–11 theo từ yếu', 'CD01: câu cứu nguy và kính ngữ cần dùng', 'Giáo viên hỏi – bạn trả lời', 'Nghe mù + nhập vai')),
+    days: Array.from({ length: 7 }, (_, i) => day(i + 1, ['Hỏi lại', 'Xin giải thích', 'Xin phép', 'Báo đi muộn', 'Nộp bài', 'Ôn hội thoại', 'Đề tuần 3'][i]!, 'Ôn lại từ và mẫu câu yếu theo chủ đề', 'CD01: câu cứu nguy và kính ngữ cần dùng', 'Giáo viên hỏi – bạn trả lời', 'Nghe mù + nhập vai')),
   },
   {
     week: 4,

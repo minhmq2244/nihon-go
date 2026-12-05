@@ -25,16 +25,16 @@
 }
 
 :root {
-  --c-bg: #f4f6fb;
+  --c-bg: #f5f7fb;
   --c-surface: #ffffff;
-  --c-muted: #eef1f7;
-  --c-line: #e3e8f2;
-  --c-ink: #1d2433;
-  --c-sub: #5b6475;
-  --c-accent: #3b5bdb;
-  --c-accent-soft: #e7edff;
+  --c-muted: #edf1f7;
+  --c-line: #dfe5ef;
+  --c-ink: #172033;
+  --c-sub: #596579;
+  --c-accent: #3157c7;
+  --c-accent-soft: #e8edff;
   --c-cta: #ffd43b;
-  --c-on-cta: #5c4400;
+  --c-on-cta: #4c3900;
   --c-ok: #0b7a5c;
   --c-ok-soft: #e6fcf5;
   --c-bad: #c92a2a;
@@ -85,12 +85,25 @@ html.fs-lg {
 
 body {
   margin: 0;
-  background: var(--c-bg);
+  background:
+    radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--c-accent-soft) 72%, transparent), transparent 32rem),
+    var(--c-bg);
   color: var(--c-ink);
   font-family: var(--font-sans);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-accent) 65%, transparent);
+  outline-offset: 3px;
 }
 
 ruby {

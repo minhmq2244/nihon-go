@@ -3,11 +3,14 @@ import {
   B01_LESSON_SECTIONS,
   b01LessonPath,
   b01ProgressKey,
+  lessonPath,
+  lessonProgressKey,
   lessonSectionProgress,
-  type B01LessonSectionId,
+  lessonSections,
+  type LessonSectionId,
 } from './learningLesson'
 
-describe('Bài 1 learning lesson manifest', () => {
+describe('guided lesson manifest', () => {
   it('keeps the free-navigation lesson sections in learning order', () => {
     expect(B01_LESSON_SECTIONS.map((section) => section.id)).toEqual([
       'overview',
@@ -31,6 +34,20 @@ describe('Bài 1 learning lesson manifest', () => {
     expect(new Set(B01_LESSON_SECTIONS.map((section) => section.progressKey)).size).toBe(B01_LESSON_SECTIONS.length)
   })
 
+  it('generates the same section set for every unit, scoped to that unit', () => {
+    const cd02 = lessonSections('cd02')
+    expect(cd02.map((section) => section.id)).toEqual(B01_LESSON_SECTIONS.map((section) => section.id))
+    expect(lessonPath('cd02', 'dialogue')).toBe('/learning-path/cd02/dialogue')
+    expect(lessonProgressKey('cd02', 'dialogue')).toBe('cd02:learning-path:dialogue')
+    expect(new Set(cd02.map((section) => section.progressKey)).size).toBe(cd02.length)
+  })
+
+  it('keeps progress of different units independent', () => {
+    const progress = { marks: {}, sets: { 'cd02:learning-path:shadowing': { last: { correct: 1, total: 1, at: 1 }, best: 1 } } }
+    expect(lessonSectionProgress('cd02', 'shadowing', progress)).toEqual({ done: 1, total: 1, ratio: 1 })
+    expect(lessonSectionProgress('b01', 'shadowing', progress)).toEqual({ done: 0, total: 1, ratio: 0 })
+  })
+
   it('does not invent an older unit for Bài 1 foundation review', () => {
     const foundation = B01_LESSON_SECTIONS.find((section) => section.id === 'foundation-review')
     expect(foundation?.kind).toBe('foundation-review')
@@ -39,7 +56,7 @@ describe('Bài 1 learning lesson manifest', () => {
   })
 
   it('calculates section progress from marks and sets without requiring a gate', () => {
-    const id: B01LessonSectionId = 'shadowing'
+    const id: LessonSectionId = 'shadowing'
     expect(lessonSectionProgress(id, { marks: {}, sets: {} })).toEqual({ done: 0, total: 1, ratio: 0 })
     expect(lessonSectionProgress(id, { marks: {}, sets: { [b01ProgressKey(id)]: { last: { correct: 1, total: 1, at: 1 }, best: 1 } } })).toEqual({ done: 1, total: 1, ratio: 1 })
   })

@@ -252,7 +252,7 @@ export function Layout() {
         )}
       </header>
 
-      <main className="w-full px-6 md:px-10 lg:px-12 pt-6 pb-28 md:pb-12">
+      <main className="mx-auto w-full max-w-[1480px] px-4 pt-5 pb-28 sm:px-6 md:px-10 md:pt-7 md:pb-12 lg:px-12">
         <VoiceNotice />
         <ErrorBoundary resetKey={pathname}>
           <Outlet />

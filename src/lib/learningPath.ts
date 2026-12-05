@@ -17,8 +17,8 @@ export interface LearningStage {
 export const LEARNING_STAGES: LearningStage[] = [
   {
     id: 'review-1-3',
-    title: 'Ôn nền Bài 1–3',
-    subtitle: 'Giới thiệu, mua sắm, giờ giấc và động từ nền',
+    title: 'Làm quen và sinh hoạt cơ bản',
+    subtitle: 'Tự giới thiệu, mua sắm, giờ giấc và động từ nền qua tình huống đời sống',
     kind: 'review',
     unitIds: ['b01', 'b02', 'b03'],
     links: [{ label: 'Mở ôn tập câu yếu', to: '/review?tab=weak' }, { label: 'Luyện nghe Bài 1', to: '/u/b01/luyen-nghe' }, { label: 'Luyện nói Bài 3', to: '/u/b03/luyen-noi' }],
@@ -26,8 +26,8 @@ export const LEARNING_STAGES: LearningStage[] = [
   },
   {
     id: 'review-4-7',
-    title: 'Ôn trọng tâm Bài 4–7',
-    subtitle: 'Tính từ, quá khứ, rủ rê, thể て và xin phép',
+    title: 'Kết nối và trò chuyện tự nhiên',
+    subtitle: 'Kể trải nghiệm, rủ bạn, xin phép và dùng thể て trong đời sống',
     kind: 'review',
     unitIds: ['b04', 'b05', 'b06', 'b07'],
     links: [{ label: 'Luyện nghe Bài 7', to: '/u/b07/luyen-nghe' }, { label: 'Luyện nói Bài 7', to: '/u/b07/luyen-noi' }, { label: 'Ôn SRS', to: '/review?tab=srs' }],
@@ -35,8 +35,8 @@ export const LEARNING_STAGES: LearningStage[] = [
   },
   {
     id: 'review-8-11',
-    title: 'Ôn duy trì Bài 8–11',
-    subtitle: 'Gia đình, khả năng, chỉ đường và hội thoại thân mật',
+    title: 'Đi lại, gia đình và cuộc sống',
+    subtitle: 'Nói về người thân, khả năng, chỉ đường và thay đổi trong cuộc sống',
     kind: 'review',
     unitIds: ['b08', 'b09', 'b10', 'b11'],
     links: [{ label: 'Luyện nói Bài 11', to: '/u/b11/luyen-noi' }, { label: 'Hội thoại Bài 11', to: '/u/b11/hoi-thoai' }, { label: 'Ôn câu sai', to: '/review?tab=weak' }],
@@ -44,8 +44,8 @@ export const LEARNING_STAGES: LearningStage[] = [
   },
   {
     id: 'bridge-12-15',
-    title: 'Bắt đầu Bài 12–15',
-    subtitle: 'Cầu nối từ N5 sang N4: thể thường, lý do, ý kiến và định ngữ',
+    title: 'Cầu nối N5 → N4',
+    subtitle: 'Thời tiết, quy định, định ngữ, ý kiến và thể thường trong hội thoại',
     kind: 'bridge',
     unitIds: ['b12', 'b13', 'b14', 'b15'],
     primaryUnit: 'b12',
@@ -74,8 +74,8 @@ export const LEARNING_STAGES: LearningStage[] = [
   },
   {
     id: 'n4-contexts',
-    title: 'Tiếp tục N4 theo ngữ cảnh',
-    subtitle: 'Tàu điện, nhà ở, bệnh viện, làm thêm, kế hoạch và nhờ vả',
+    title: 'Đời sống Nhật Bản',
+    subtitle: 'Tàu điện, nhà ở, sức khỏe và các tình huống cần xử lý ngay',
     kind: 'context',
     unitIds: ['cd03', 'cd04', 'cd05', 'cd06', 'cd07', 'cd08', 'cd09'],
     primaryUnit: 'cd03',

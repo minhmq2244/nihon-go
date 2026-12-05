@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, ClipboardCheck, Headphones, Repeat, Target } from 'lucide-react'
-import { getMainCurriculumUnits, useIndex, unitLabel } from '../lib/data'
+import { useIndex, unitLabel } from '../lib/data'
+import { topicUnits } from '../lib/curriculum'
 import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
 import { getDueItemIds } from '../lib/srs'
 import { streakOf, today, useProgress } from '../store/progress'
@@ -39,7 +40,7 @@ export function Home() {
   const goal = useSettings((s) => s.dailyGoal)
   if (!index) return <Loading />
 
-  const mainUnits = getMainCurriculumUnits(index.units)
+  const mainUnits = topicUnits(index.units).map(({ unit }) => unit)
   const mainTouched = mainUnits.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
   const defaultUnit = mainUnits[0] ?? index.units[0]!
   const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? defaultUnit
@@ -133,8 +134,8 @@ export function Home() {
               <span className="rounded-xl bg-accent p-2.5 text-white"><CalendarDays size={22} /></span>
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-accent">Lộ trình học chính</span>
-                <h2 className="mt-1 text-xl font-extrabold text-ink">Ôn Bài 1–11 → Bài 12–15 → Trường học → Konbini</h2>
-                <p className="mt-1 text-sm font-medium text-sub">Đi đúng chặng tiếp theo: học mới theo thứ tự, ôn nghe–nói có chọn lọc và mở thẳng tới nội dung cần học.</p>
+                <h2 className="mt-1 text-xl font-extrabold text-ink">24 chủ đề thực tế → Trường học → Konbini → N4+</h2>
+                <p className="mt-1 text-sm font-medium text-sub">Học mới theo chủ đề, ôn lại đúng lúc, rồi luyện nghe–nói trong cùng ngữ cảnh.</p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-on-cta">Mở lịch học <ArrowRight size={16} /></span>
@@ -151,10 +152,10 @@ export function Home() {
                 <Repeat size={14} /> Ôn tập nền tảng
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Ôn tập N5: Bài 1 – 15
+                Ôn nền N5 theo chủ đề
               </h3>
               <p className="text-sm text-sub">
-                Ôn dứt điểm Bài 1–11 & Bài đệm 12–15 đầy đủ Từ vựng, Kanji, Ngữ pháp, Đọc, Nghe, Hội thoại và Kiểm tra.
+                Ôn từ vựng, Kanji, ngữ pháp, đọc, nghe và hội thoại theo những gì bạn hay quên.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-accent">

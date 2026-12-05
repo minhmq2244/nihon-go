@@ -15,7 +15,7 @@ export function Button({
     <button
       type="button"
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer',
+        'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer',
         size === 'sm' ? 'px-3.5 py-1.5 text-sm' : size === 'lg' ? 'px-6 py-3.5 text-lg font-bold' : 'px-5 py-2.5 text-base',
         variant === 'primary' && 'bg-accent text-white shadow-sm hover:brightness-110',
         variant === 'cta' && 'bg-cta text-on-cta shadow-sm hover:brightness-105',
@@ -31,7 +31,7 @@ export function Button({
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('rounded-2xl border border-line bg-surface p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:p-6', className)}>{children}</div>
+  return <div className={cx('rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.32)] sm:p-6', className)}>{children}</div>
 }
 
 export function Chip({ active, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) {

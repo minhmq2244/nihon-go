@@ -42,7 +42,7 @@ export function StudyPlan() {
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Học mới, ôn cũ, nói được mỗi ngày</h1>
             <p className="mt-2 max-w-3xl text-base font-medium leading-relaxed text-sub sm:text-lg">
-              Mỗi ngày có ôn nền Bài 1–11, bài học mới theo thứ tự, nghe–nói theo ngữ cảnh và luyện JLPT. Trường học đi trước, konbini theo sau.
+              Mỗi ngày có ôn nền theo chủ đề, bài học mới theo thứ tự, nghe–nói theo ngữ cảnh và luyện JLPT. Trường học đi trước, konbini theo sau.
             </p>
           </div>
           <div className="min-w-44 rounded-2xl border border-line bg-surface/80 p-4">
