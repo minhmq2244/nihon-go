@@ -1,6 +1,7 @@
 import type { ProgressData } from '../store/progress'
+import { b01LessonSections } from './b01Lesson'
 
-export type LessonSectionId = 'overview' | 'vocab' | 'kanji' | 'grammar' | 'dialogue' | 'shadowing' | 'reading' | 'foundation-review' | 'final-review'
+export type LessonSectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review' | 'vocab' | 'kanji' | 'grammar' | 'dialogue' | 'foundation-review' | 'final-review'
 export type B01LessonSectionId = LessonSectionId
 export type LessonSectionKind = LessonSectionId
 export type B01LessonSectionKind = LessonSectionKind
@@ -33,7 +34,10 @@ const SECTION_DEFS: readonly Omit<LessonSection, 'href' | 'progressKey'>[] = [
 ]
 
 export function lessonSections(unitId: string): readonly LessonSection[] {
-  return SECTION_DEFS.map((item) => ({ ...item, href: `/learning-path/${unitId}/${item.id}`, progressKey: `${unitId}:learning-path:${item.id}` }))
+  const defs = unitId === 'b01'
+    ? b01LessonSections().map((item) => ({ ...item, kind: item.id, shortLabel: item.label, total: 1 }))
+    : SECTION_DEFS
+  return defs.map((item) => ({ ...item, href: `/learning-path/${unitId}/${item.id}`, progressKey: `${unitId}:learning-path:${item.id}` }))
 }
 
 export function lessonPath(unitId: string, id: LessonSectionId = 'overview'): string {

@@ -1,0 +1,161 @@
+export type B01SectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review'
+export type B01DialogueFocus = 'old' | 'new' | 'mixed'
+export type B01ShadowingKind = 'vocab' | 'structure' | 'verb'
+
+export interface B01LessonSection { id: B01SectionId; label: string; description: string }
+export interface B01QuestionPattern { intent: string; questionJp: string; romaji: string; meaningVi: string; answerFrame: string; noteVi: string }
+export interface B01PlainFormRow { category: string; polite: string; plain: string; noteVi: string }
+export interface B01DialogueLine { speaker: 'A' | 'B'; jp: string; romaji: string; vi: string }
+export interface B01Dialogue { id: string; title: string; goal: string; focus: B01DialogueFocus; usesPlainForm?: boolean; lines: B01DialogueLine[] }
+export interface B01ShadowingItem { jp: string; romaji: string; vi: string; step?: number; particle?: string }
+export interface B01ShadowingTrack { id: string; kind: B01ShadowingKind; title: string; description: string; items: B01ShadowingItem[] }
+
+const line = (speaker: 'A' | 'B', jp: string, romaji: string, vi: string): B01DialogueLine => ({ speaker, jp, romaji, vi })
+
+const longIntroductionDialogue: B01Dialogue = {
+  id: 'b01-introduction-class',
+  title: 'Làm quen với bạn cùng lớp',
+  goal: 'Giới thiệu bản thân, hỏi thông tin cơ bản và tìm điểm chung.',
+  focus: 'mixed',
+  lines: [
+    line('A', 'はじめまして。わたしは ミンです。', 'Hajimemashite. Watashi wa Min desu.', 'Rất vui được gặp bạn. Mình là Minh.'),
+    line('B', 'はじめまして。わたしは リナです。', 'Hajimemashite. Watashi wa Rina desu.', 'Rất vui được gặp bạn. Mình là Rina.'),
+    line('A', 'リナさんは どこの ひとですか。', 'Rina-san wa doko no hito desu ka.', 'Bạn Rina là người nước nào vậy?'),
+    line('B', 'ベトナムの ひとです。ミンさんも ベトナムじんですか。', 'Betonamu no hito desu. Min-san mo Betonamujin desu ka.', 'Mình là người Việt Nam. Bạn Minh cũng là người Việt Nam à?'),
+    line('A', 'はい、そうです。ホーチミンから きました。', 'Hai, sou desu. Ho-Chi-Min kara kimashita.', 'Ừ, đúng vậy. Mình đến từ Thành phố Hồ Chí Minh.'),
+    line('B', 'そうですか。いま、どこに すんでいますか。', 'Sou desu ka. Ima, doko ni sunde imasu ka.', 'Vậy à. Bây giờ bạn đang sống ở đâu?'),
+    line('A', 'さくらりょうに すんでいます。リナさんは？', 'Sakura-ryou ni sunde imasu. Rina-san wa?', 'Mình sống ở ký túc xá Sakura. Còn bạn Rina?'),
+    line('B', 'わたしも さくらりょうです。', 'Watashi mo Sakura-ryou desu.', 'Mình cũng ở ký túc xá Sakura.'),
+    line('A', 'なんさいですか。', 'Nan-sai desu ka.', 'Bạn bao nhiêu tuổi?'),
+    line('B', 'にじゅうさいです。ミンさんは おいくつですか。', 'Nijuu-sai desu. Min-san wa oikutsu desu ka.', 'Mình 20 tuổi. Còn bạn Minh bao nhiêu tuổi?'),
+    line('A', 'にじゅういっさいです。たんじょうびは いつですか。', 'Nijuu-issai desu. Tanjoubi wa itsu desu ka.', 'Mình 21 tuổi. Sinh nhật bạn là khi nào?'),
+    line('B', 'ごがつ みっかです。ミンさんの たんじょうびは？', 'Gogatsu mikka desu. Min-san no tanjoubi wa?', 'Ngày 3 tháng 5. Còn sinh nhật bạn Minh?'),
+    line('A', 'じゅういちがつ じゅうよっかです。', 'Juuichigatsu juuyokka desu.', 'Ngày 14 tháng 11.'),
+    line('B', 'ミンさんは がくせいですか。', 'Min-san wa gakusei desu ka.', 'Bạn Minh là học sinh/sinh viên à?'),
+    line('A', 'はい。にほんごの がくせいです。リナさんも がくせいですか。', 'Hai. Nihongo no gakusei desu. Rina-san mo gakusei desu ka.', 'Ừ. Mình là học viên tiếng Nhật. Bạn Rina cũng là học viên à?'),
+    line('B', 'はい、そうです。まいにち くじから べんきょうします。', 'Hai, sou desu. Mainichi kuji kara benkyou shimasu.', 'Ừ. Mỗi ngày mình học từ 9 giờ.'),
+    line('A', 'わたしは はちじはんから べんきょうします。', 'Watashi wa hachiji-han kara benkyou shimasu.', 'Mình học từ 8 giờ rưỡi.'),
+    line('B', 'じゃあ、あした いっしょに べんきょうしませんか。', 'Jaa, ashita issho ni benkyou shimasen ka.', 'Vậy ngày mai chúng ta cùng học nhé?'),
+    line('A', 'いいですね。あした きゅうじに としょかんで あいましょう。', 'Ii desu ne. Ashita kyuuji ni toshokan de aimashou.', 'Được đấy. Ngày mai gặp nhau ở thư viện lúc 9 giờ nhé.'),
+  ],
+}
+
+const dialogues: B01Dialogue[] = [
+  longIntroductionDialogue,
+  { id: 'b01-teacher', title: 'Gặp giáo viên lần đầu', goal: 'Chào hỏi lịch sự và nói mình học lớp nào.', focus: 'new', lines: [
+    line('A', 'せんせい、はじめまして。わたしは ミンです。', 'Sensei, hajimemashite. Watashi wa Min desu.', 'Thưa cô, rất vui được gặp cô. Em là Minh.'),
+    line('B', 'はじめまして。ミンさんは どのクラスですか。', 'Hajimemashite. Min-san wa dono kurasu desu ka.', 'Rất vui được gặp em. Em Minh học lớp nào?'),
+    line('A', 'Aクラスです。よろしく おねがいします。', 'Ee-kurasu desu. Yoroshiku onegaishimasu.', 'Em học lớp A. Mong cô giúp đỡ ạ.'),
+    line('B', 'こちらこそ、よろしく おねがいします。', 'Kochira koso, yoroshiku onegaishimasu.', 'Cô cũng mong em giúp đỡ.'),
+    line('A', 'せんせいは どこに すんでいますか。', 'Sensei wa doko ni sunde imasu ka.', 'Cô đang sống ở đâu ạ?'),
+    line('B', 'とうきょうに すんでいます。', 'Toukyou ni sunde imasu.', 'Cô sống ở Tokyo.'),
+    line('A', 'わたしは さくらりょうに すんでいます。', 'Watashi wa Sakura-ryou ni sunde imasu.', 'Em sống ở ký túc xá Sakura.'),
+    line('B', 'そうですか。がっこうまで どうやって きますか。', 'Sou desu ka. Gakkou made dou yatte kimasu ka.', 'Vậy à. Em đến trường bằng cách nào?'),
+    line('A', 'でんしゃで きます。', 'Densha de kimasu.', 'Em đi tàu điện ạ.'),
+    line('B', 'あしたも きょうしつで あいましょう。', 'Ashita mo kyoushitsu de aimashou.', 'Ngày mai chúng ta gặp lại ở lớp nhé.'),
+  ] },
+  { id: 'b01-time-birthday', title: 'Hỏi giờ học và sinh nhật', goal: 'Hỏi giờ, tháng, ngày và sinh nhật.', focus: 'old', lines: [
+    line('A', 'きょうは なんじから べんきょうしますか。', 'Kyou wa nanji kara benkyou shimasu ka.', 'Hôm nay học từ mấy giờ?'),
+    line('B', 'ごぜん くじから です。', 'Gozen kuji kara desu.', 'Từ 9 giờ sáng.'),
+    line('A', 'なんじまで ですか。', 'Nanji made desu ka.', 'Đến mấy giờ?'),
+    line('B', 'じゅういちじまで です。', 'Juuichi-ji made desu.', 'Đến 11 giờ.'),
+    line('A', 'たんじょうびは いつですか。', 'Tanjoubi wa itsu desu ka.', 'Sinh nhật bạn là khi nào?'),
+    line('B', 'しちがつ なのかです。', 'Shichigatsu nanoka desu.', 'Ngày 7 tháng 7.'),
+    line('A', 'なのかは どう よみますか。', 'Nanoka wa dou yomimasu ka.', 'Ngày 7 đọc như thế nào?'),
+    line('B', 'なのかです。', 'Nanoka desu.', 'Đọc là nanoka.'),
+    line('A', 'わたしの たんじょうびは くがつ ここのかです。', 'Watashi no tanjoubi wa kugatsu kokonoka desu.', 'Sinh nhật mình là ngày 9 tháng 9.'),
+    line('B', 'おぼえやすいですね。', 'Oboeyasui desu ne.', 'Dễ nhớ nhỉ.'),
+  ] },
+  { id: 'b01-plain-chat', title: 'Nói thân mật với bạn cùng phòng', goal: 'Nhận biết và dùng thể thường trong câu quen thuộc.', focus: 'new', usesPlainForm: true, lines: [
+    line('A', 'あした、がっこうに いく？', 'Ashita, gakkou ni iku?', 'Ngày mai cậu có đi học không?'),
+    line('B', 'うん、いくよ。', 'Un, iku yo.', 'Ừ, có đi.'),
+    line('A', 'きょう べんきょうした？', 'Kyou benkyou shita?', 'Hôm nay cậu đã học chưa?'),
+    line('B', 'まだ していない。', 'Mada shite inai.', 'Chưa học.'),
+    line('A', 'じゃあ、いっしょに しよう。', 'Jaa, issho ni shiyou.', 'Vậy cùng học đi.'),
+    line('B', 'いいね。', 'Ii ne.', 'Được đấy.'),
+    line('A', 'にほんごは むずかしい？', 'Nihongo wa muzukashii?', 'Tiếng Nhật khó không?'),
+    line('B', 'ちょっと むずかしいけど、おもしろい。', 'Chotto muzukashii kedo, omoshiroi.', 'Hơi khó nhưng thú vị.'),
+    line('A', 'あした くじに おきる？', 'Ashita kuji ni okiru?', 'Ngày mai cậu dậy lúc 9 giờ à?'),
+    line('B', 'うん。おやすみ。', 'Un. Oyasumi.', 'Ừ. Ngủ ngon.'),
+  ] },
+  { id: 'b01-ask-back', title: 'Hỏi lại để tiếp tục cuộc nói chuyện', goal: 'Không chỉ trả lời mà biết hỏi lại người đối diện.', focus: 'mixed', lines: [
+    line('A', 'おしごとは なんですか。', 'Oshigoto wa nan desu ka.', 'Bạn làm nghề gì?'),
+    line('B', 'かいしゃいんです。ミンさんは？', 'Kaishain desu. Min-san wa?', 'Mình là nhân viên công ty. Còn bạn Minh?'),
+    line('A', 'がくせいです。どこで はたらいていますか。', 'Gakusei desu. Doko de hataraite imasu ka.', 'Mình là sinh viên. Bạn làm việc ở đâu?'),
+    line('B', 'えきの ちかくで はたらいています。', 'Eki no chikaku de hataraite imasu.', 'Mình làm việc gần nhà ga.'),
+    line('A', 'なんじから なんじまでですか。', 'Nanji kara nanji made desu ka.', 'Từ mấy giờ đến mấy giờ?'),
+    line('B', 'ごぜん くじから ごご ごじまでです。', 'Gozen kuji kara gogo goji made desu.', 'Từ 9 giờ sáng đến 5 giờ chiều.'),
+    line('A', 'たいへんですね。やすみは いつですか。', 'Taihen desu ne. Yasumi wa itsu desu ka.', 'Vất vả nhỉ. Ngày nghỉ là khi nào?'),
+    line('B', 'にちようびです。ミンさんの やすみは？', 'Nichiyoubi desu. Min-san no yasumi wa?', 'Chủ nhật. Còn ngày nghỉ của bạn Minh?'),
+    line('A', 'どようびと にちようびです。', 'Doyoubi to nichiyoubi desu.', 'Thứ bảy và chủ nhật.'),
+    line('B', 'じゃあ、こんど いっしょに でかけましょう。', 'Jaa, kondo issho ni dekakemashou.', 'Vậy lần tới cùng đi chơi nhé.'),
+  ] },
+  { id: 'b01-school-review', title: 'Ôn nền trong bối cảnh lớp học', goal: 'Dùng giờ, địa điểm, sở thích và khả năng trong tình huống mới.', focus: 'old', lines: [
+    line('A', 'この きょうしつは どこですか。', 'Kono kyoushitsu wa doko desu ka.', 'Phòng học này ở đâu?'),
+    line('B', 'にかいです。', 'Nikai desu.', 'Ở tầng hai.'),
+    line('A', 'しずかな きょうしつですね。', 'Shizuka na kyoushitsu desu ne.', 'Phòng học yên tĩnh nhỉ.'),
+    line('B', 'はい。ここで よく べんきょうします。', 'Hai. Koko de yoku benkyou shimasu.', 'Ừ. Mình thường học ở đây.'),
+    line('A', 'にほんごが すきですか。', 'Nihongo ga suki desu ka.', 'Bạn có thích tiếng Nhật không?'),
+    line('B', 'はい、すきです。ひらがなが よめます。', 'Hai, suki desu. Hiragana ga yomemasu.', 'Có, mình thích. Mình đọc được hiragana.'),
+    line('A', 'すごいですね。かんじも よめますか。', 'Sugoi desu ne. Kanji mo yomemasu ka.', 'Giỏi quá. Bạn cũng đọc được Kanji à?'),
+    line('B', 'まだ すこしだけです。', 'Mada sukoshi dake desu.', 'Mới chỉ một ít thôi.'),
+    line('A', 'いっしょに れんしゅうしましょう。', 'Issho ni renshuu shimashou.', 'Cùng luyện tập nhé.'),
+    line('B', 'はい、がんばりましょう。', 'Hai, ganbarimashou.', 'Ừ, cùng cố gắng nhé.'),
+  ] },
+]
+
+export const B01_LESSON_MANIFEST = {
+  sections: [
+    { id: 'overview', label: 'Bản đồ bài học', description: 'Bạn sẽ nói được gì sau Bài 1.' },
+    { id: 'communication-map', label: 'Bản đồ giao tiếp', description: 'Các nhóm câu hỏi và tình huống cần dùng.' },
+    { id: 'foundation-questions', label: 'Câu hỏi nền', description: 'Học cả cách hỏi, cách trả lời và cách hỏi lại.' },
+    { id: 'plain-form', label: 'Thể thường', description: 'Học riêng trước khi gặp trong hội thoại thân mật.' },
+    { id: 'dialogues', label: 'Hội thoại', description: 'Nghe các cuộc trò chuyện có kiến thức cũ và mới.' },
+    { id: 'shadowing', label: 'Shadowing', description: 'Luyện từ vựng, cấu trúc, động từ và trợ từ.' },
+    { id: 'reading', label: 'Đọc hiểu', description: 'Đọc tin nhắn và thông báo ngắn về lớp học.' },
+    { id: 'review', label: 'Chốt bài', description: 'Tự đánh giá phần đã nói được.' },
+  ] as B01LessonSection[],
+  questionPatterns: [
+    { intent: 'name', questionJp: 'おなまえは なんですか。', romaji: 'Onamae wa nan desu ka.', meaningVi: 'Bạn tên là gì?', answerFrame: 'わたしは ___ です。', noteVi: 'Cách hỏi lịch sự khi mới gặp.' },
+    { intent: 'nationality', questionJp: 'どこの ひとですか。', romaji: 'Doko no hito desu ka.', meaningVi: 'Bạn là người nước nào?', answerFrame: '___ の ひとです。', noteVi: 'Có thể nói quốc gia + の ひと hoặc ___じん.' },
+    { intent: 'occupation', questionJp: 'おしごとは なんですか。', romaji: 'Oshigoto wa nan desu ka.', meaningVi: 'Bạn làm nghề gì?', answerFrame: '___ です。', noteVi: 'おしごと lịch sự hơn しごと.' },
+    { intent: 'school', questionJp: 'どこの がくせいですか。', romaji: 'Doko no gakusei desu ka.', meaningVi: 'Bạn là học sinh/sinh viên trường nào?', answerFrame: '___ の がくせいです。', noteVi: 'Dùng の để nối trường và người học.' },
+    { intent: 'age', questionJp: 'なんさいですか。／おいくつですか。', romaji: 'Nan-sai desu ka. / Oikutsu desu ka.', meaningVi: 'Bạn bao nhiêu tuổi?', answerFrame: '___さいです。', noteVi: 'おいくつ lịch sự và mềm hơn.' },
+    { intent: 'residence', questionJp: 'どこに すんでいますか。', romaji: 'Doko ni sunde imasu ka.', meaningVi: 'Bạn đang sống ở đâu?', answerFrame: '___に すんでいます。', noteVi: 'に đánh dấu nơi đang cư trú.' },
+    { intent: 'time', questionJp: 'なんじから なんじまでですか。', romaji: 'Nanji kara nanji made desu ka.', meaningVi: 'Từ mấy giờ đến mấy giờ?', answerFrame: '___じから ___じまでです。', noteVi: 'から là mốc bắt đầu, まで là mốc kết thúc.' },
+    { intent: 'birthday', questionJp: 'たんじょうびは いつですか。', romaji: 'Tanjoubi wa itsu desu ka.', meaningVi: 'Sinh nhật bạn là khi nào?', answerFrame: '___がつ ___かです。', noteVi: 'Cần học riêng cách đọc ngày đặc biệt như ついたち, みっか, なのか, ここのか, とおか.' },
+  ] as B01QuestionPattern[],
+  plainForm: [
+    { category: 'Động từ hiện tại', polite: 'いきます', plain: 'いく', noteVi: 'Dùng trong nói thân mật và trước một số cấu trúc.' },
+    { category: 'Động từ phủ định', polite: 'いきません', plain: 'いかない', noteVi: 'ない là phủ định thể thường.' },
+    { category: 'Động từ quá khứ', polite: 'いきました', plain: 'いった', noteVi: 'Dạng た dùng để kể việc đã xảy ra.' },
+    { category: 'Động từ quá khứ phủ định', polite: 'いきませんでした', plain: 'いかなかった', noteVi: 'Kết hợp ない → なかった.' },
+    { category: 'Tính từ い', polite: 'おもしろいです', plain: 'おもしろい', noteVi: 'Thường bỏ です trong nói thân mật.' },
+    { category: 'Tính từ な / danh từ', polite: 'しずかです', plain: 'しずかだ', noteVi: 'だ là dạng thường của です trong câu khẳng định.' },
+  ] as B01PlainFormRow[],
+  dialogues,
+  shadowing: [
+    { id: 'b01-shadow-vocab', kind: 'vocab', title: 'Từ vựng làm quen', description: 'Nói từ, cụm từ và câu ngắn.', items: [
+      { jp: 'はじめまして', romaji: 'Hajimemashite', vi: 'Rất vui được gặp bạn' },
+      { jp: 'ベトナムの ひと', romaji: 'Betonamu no hito', vi: 'Người Việt Nam' },
+      { jp: 'さくらりょうに すんでいます', romaji: 'Sakura-ryou ni sunde imasu', vi: 'Đang sống ở ký túc xá Sakura' },
+      { jp: 'にほんごの がくせい', romaji: 'Nihongo no gakusei', vi: 'Học viên tiếng Nhật' },
+    ] },
+    { id: 'b01-shadow-structure', kind: 'structure', title: 'Ghép câu giới thiệu', description: 'Tăng dần câu từ ngắn đến dài.', items: [
+      { jp: 'がくせいです。', romaji: 'Gakusei desu.', vi: 'Là học sinh/sinh viên.', step: 1 },
+      { jp: 'にほんごの がくせいです。', romaji: 'Nihongo no gakusei desu.', vi: 'Là học viên tiếng Nhật.', step: 2, particle: 'の' },
+      { jp: 'さくらりょうの にほんごの がくせいです。', romaji: 'Sakura-ryou no nihongo no gakusei desu.', vi: 'Là học viên tiếng Nhật ở ký túc xá Sakura.', step: 3, particle: 'の' },
+      { jp: 'わたしは さくらりょうの にほんごの がくせいです。', romaji: 'Watashi wa Sakura-ryou no nihongo no gakusei desu.', vi: 'Mình là học viên tiếng Nhật ở ký túc xá Sakura.', step: 4, particle: 'は' },
+    ] },
+    { id: 'b01-shadow-verb', kind: 'verb', title: 'Động từ すむ và べんきょうする', description: 'Luyện trợ từ, thời gian, phủ định và xin phép.', items: [
+      { jp: 'さくらりょうに すんでいます。', romaji: 'Sakura-ryou ni sunde imasu.', vi: 'Tôi sống ở ký túc xá Sakura.', particle: 'に', step: 1 },
+      { jp: 'まいにち べんきょうします。', romaji: 'Mainichi benkyou shimasu.', vi: 'Tôi học mỗi ngày.', particle: '—', step: 2 },
+      { jp: 'あした べんきょうしません。', romaji: 'Ashita benkyou shimasen.', vi: 'Ngày mai tôi không học.', particle: '—', step: 3 },
+      { jp: 'あした いっしょに べんきょうしませんか。', romaji: 'Ashita issho ni benkyou shimasen ka.', vi: 'Ngày mai cùng học nhé?', particle: 'に', step: 4 },
+    ] },
+  ] as B01ShadowingTrack[],
+}
+
+export function b01LessonSections(): B01LessonSection[] { return B01_LESSON_MANIFEST.sections }
+export function b01DialogueSets(): B01Dialogue[] { return B01_LESSON_MANIFEST.dialogues }
+export function b01ShadowingTracks(): B01ShadowingTrack[] { return B01_LESSON_MANIFEST.shadowing }

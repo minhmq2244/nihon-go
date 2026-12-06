@@ -11,17 +11,16 @@ import {
 } from './learningLesson'
 
 describe('guided lesson manifest', () => {
-  it('keeps the free-navigation lesson sections in learning order', () => {
+  it('keeps the redesigned Bài 1 sections in communication-first order', () => {
     expect(B01_LESSON_SECTIONS.map((section) => section.id)).toEqual([
       'overview',
-      'vocab',
-      'kanji',
-      'grammar',
-      'dialogue',
+      'communication-map',
+      'foundation-questions',
+      'plain-form',
+      'dialogues',
       'shadowing',
       'reading',
-      'foundation-review',
-      'final-review',
+      'review',
     ])
     expect(B01_LESSON_SECTIONS.every((section) => section.href.startsWith('/learning-path/b01/'))).toBe(true)
   })
@@ -34,9 +33,9 @@ describe('guided lesson manifest', () => {
     expect(new Set(B01_LESSON_SECTIONS.map((section) => section.progressKey)).size).toBe(B01_LESSON_SECTIONS.length)
   })
 
-  it('generates the same section set for every unit, scoped to that unit', () => {
+  it('keeps the legacy section set for other units, scoped to that unit', () => {
     const cd02 = lessonSections('cd02')
-    expect(cd02.map((section) => section.id)).toEqual(B01_LESSON_SECTIONS.map((section) => section.id))
+    expect(cd02.map((section) => section.id)).toEqual(['overview', 'vocab', 'kanji', 'grammar', 'dialogue', 'shadowing', 'reading', 'foundation-review', 'final-review'])
     expect(lessonPath('cd02', 'dialogue')).toBe('/learning-path/cd02/dialogue')
     expect(lessonProgressKey('cd02', 'dialogue')).toBe('cd02:learning-path:dialogue')
     expect(new Set(cd02.map((section) => section.progressKey)).size).toBe(cd02.length)
@@ -48,11 +47,9 @@ describe('guided lesson manifest', () => {
     expect(lessonSectionProgress('b01', 'shadowing', progress)).toEqual({ done: 0, total: 1, ratio: 0 })
   })
 
-  it('does not invent an older unit for Bài 1 foundation review', () => {
-    const foundation = B01_LESSON_SECTIONS.find((section) => section.id === 'foundation-review')
-    expect(foundation?.kind).toBe('foundation-review')
-    expect(foundation?.priorUnitId).toBeUndefined()
-    expect(foundation?.honestFallback).toBe(true)
+  it('keeps Bài 1 foundation content inside its communication modules', () => {
+    expect(B01_LESSON_SECTIONS.some((section) => section.id === 'foundation-questions')).toBe(true)
+    expect(B01_LESSON_SECTIONS.some((section) => section.id === 'foundation-review')).toBe(false)
   })
 
   it('calculates section progress from marks and sets without requiring a gate', () => {
