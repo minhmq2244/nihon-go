@@ -160,3 +160,22 @@
        - Cột 4 bảng Từ vựng 4 cột dùng ví dụ mới (hiragana/katakana + romaji + nghĩa Việt).
        - Modal chi tiết động từ dùng chung ở `TheoryTab`, `VerbTab`, `Flashcard (Study)`.
        - Nâng cấp `identifyVerbForm` trong `src/lib/verbQuestions.ts` để Quiz Trợ từ & Chia thể nhận diện khớp hoàn hảo câu ví dụ 100% hiragana/katakana.
+
+
+---
+
+# PHẦN BỔ SUNG #6 (07/12/2026) — ĐƯA CẢ LOCAL & GITHUB (`origin/main`) VỀ ĐÚNG BẢN NGÀY 05/12/2026 (`ccf3839`)
+
+- **Mã tác vụ:** NIHON-APP-2026-RESTORE-DEC05
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User duyệt (`DUYỆT`)
+- **Phân tích lịch sử Git (`git branch -a` / `git log --all`):**
+  - **Local `main` (`HEAD`):** đang đứng tại **`ccf3839` (`2026-12-05 23:50:54`)** — `feat: complete guided learning path and workbook`.
+  - **GitHub (`origin/main` + worktree `redesign-bai-1`):** đang đi trước **5 commit ngày 06/12/2026**:
+    1. `ca962c3` (`06/12 09:30`) — `feat: redesign Bai 1 communication lesson`
+    2. `7cff916` (`06/12 10:00`) — `fix: scope lesson sections per unit`
+    3. `05817e2` (`06/12 13:14`) — `feat: show only Bài 1 in learning path` (`Units.tsx`, `Units.test.ts`)
+    4. `a2ecf5c` (`06/12 14:02`) — `feat: complete Bai 1 learning modules` (`Home.tsx`, `B01LessonSections.tsx`, `b01Lesson.ts`)
+    5. `27dca4b` (`06/12 15:56`, `origin/main`) — `fix: align Bai 1 with school lesson scope`
+  - **Mục tiêu User xác nhận:** Quay về **ngày 5/12 (`ccf3839`)**, bỏ toàn bộ loạt thay đổi Bài 1 / lộ trình chỉ-hiện-Bài-1 ngày `06/12` đang nằm trên `origin/main`.
+- **Phương án thực thi đề xuất:**
+  - Kéo nhánh về đúng nội dung `ccf3839` (05/12/2026): hoặc tạo **1 commit `revert` trên đỉnh `origin/main`** (`git revert --no-commit ccf3839..27dca4b`, an toàn lịch sử không cần `--force`) hoặc **`git push --force-with-lease origin main`** từ `ccf3839` theo lựa chọn của User, sau đó chạy kiểm thử đầy đủ (`tsc -b`, `oxlint`, `vitest`, `npm run build`).

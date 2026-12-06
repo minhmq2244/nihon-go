@@ -111,3 +111,16 @@
    - Nhóm N4 (`10` file: `cd00`..`cd09` — `153` động từ).
 4. **Ca 4 — Kiểm thử tự động toàn bộ 276 động từ:**
    - Viết test kiểm tra 100% trong 276 động từ: mọi câu ví dụ, công thức, bảng 3 cột, bước ghép câu, lỗi sai, so sánh và hội thoại **không chứa Kanji**, luôn có đủ `jp + romaji + vn`, sinh được câu hỏi quiz động từ hợp lệ ở mọi bài, và chạy pass `npm run build`, `npx tsc -b`, `npm run lint`, `npm test`.
+
+
+---
+
+# PHẦN BỔ SUNG #6 (07/12/2026) — KẾ HOẠCH ĐƯA `origin/main` VỀ BẢN NGÀY 05/12/2026 (`ccf3839`)
+
+1. **Chốt phương thức với User (`DUYỆT`):**
+   - Xác nhận đưa `origin/main` từ `27dca4b` (06/12) về trạng thái cuối ngày `05/12` (`ccf3839`) bằng **`git revert` thành 1 commit mới** hay **`git push --force-with-lease`** thẳng `ccf3839`.
+   - Xác nhận có giữ hay dọn `docs/superpowers/`.
+2. **Đợt 1 — Thực thi khôi phục & đồng bộ nhánh `main`:**
+   - Bảo đảm cây mã nguồn local và nhánh `main` khớp đúng bản `ccf3839` (xóa 5 commit ngày 06/12 hoặc revert sạch toàn bộ `ccf3839..27dca4b`).
+3. **Ca 4 — Kiểm thử & Nghiệm thu trước khi push:**
+   - Chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` bảo đảm trạng thái ngày `05/12` xanh 100%, rồi push lên `origin/main`.

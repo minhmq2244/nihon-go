@@ -34,10 +34,10 @@ function SectionIntro({ eyebrow, title, description, children }: { eyebrow: stri
 export function LessonOverview({ unit }: { unit: Unit }) {
   const goals = unit.meta.id === 'b01'
     ? [
-      ['01', 'Vào lớp học', 'Chào giáo viên, xác nhận lớp và tìm phòng học.'],
-      ['02', 'Hỏi bài', 'Nói chưa hiểu, xin nhắc lại và hỏi bạn cùng lớp.'],
-      ['03', 'Lịch học', 'Hỏi ngày, giờ bắt đầu, giờ kết thúc và phòng học.'],
-      ['04', 'Trao đổi trong lớp', 'Dùng lịch sự và thể thường đúng với giáo viên, bạn học.'],
+      ['01', 'Tự giới thiệu', 'Tên, quốc tịch, nghề nghiệp và trường học.'],
+      ['02', 'Hỏi người mới quen', 'Tên, quê quán, công việc và sở thích một cách lịch sự.'],
+      ['03', 'Tìm điểm chung', 'Dùng も・と và phản hồi tự nhiên 同じですね.'],
+      ['04', 'Nói tuổi và sinh nhật', 'Đọc tuổi, tháng và ngày với những cách đọc đặc biệt.'],
     ]
     : [
       ['01', 'Hiểu tình huống', unit.meta.subtitle],
