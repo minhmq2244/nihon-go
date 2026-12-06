@@ -2,6 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { B01_LESSON_MANIFEST, b01DialogueSets, b01Grammar, b01Kanji, b01LessonSections, b01ShadowingTracks, b01Vocabulary } from './b01Lesson'
 
 describe('Bài 1 integrated communication manifest', () => {
+  it('is identified as Trường học và lớp học, not a generic introduction lesson', () => {
+    expect(B01_LESSON_MANIFEST.title).toBe('Trường học và lớp học')
+    expect(B01_LESSON_MANIFEST.dialogues.some((dialogue) => dialogue.title.includes('lịch học'))).toBe(true)
+    expect(B01_LESSON_MANIFEST.dialogues.some((dialogue) => dialogue.title.includes('Hỏi lại'))).toBe(true)
+  })
+
+  it('keeps introduction as one classroom situation rather than the lesson identity', () => {
+    expect(B01_LESSON_MANIFEST.dialogues[0]?.title).not.toBe('Làm quen với bạn cùng lớp')
+    expect(B01_LESSON_MANIFEST.shadowing[0]?.title).not.toContain('làm quen')
+  })
+
   it('defines the communication-first section order', () => {
     expect(b01LessonSections().map((section) => section.id)).toEqual([
       'overview',

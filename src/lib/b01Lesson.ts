@@ -44,9 +44,9 @@ export function b01Grammar(): B01GrammarPoint[] { return grammar }
 const line = (speaker: 'A' | 'B', jp: string, romaji: string, vi: string): B01DialogueLine => ({ speaker, jp, romaji, vi })
 
 const longIntroductionDialogue: B01Dialogue = {
-  id: 'b01-introduction-class',
-  title: 'Làm quen với bạn cùng lớp',
-  goal: 'Giới thiệu bản thân, hỏi thông tin cơ bản và tìm điểm chung.',
+  id: 'b01-classroom-first-day',
+  title: 'Ngày đầu ở lớp học',
+  goal: 'Vào lớp, chào giáo viên, giới thiệu ngắn và hỏi thông tin cần thiết.',
   focus: 'mixed',
   lines: [
     line('A', 'はじめまして。わたしは ミンです。', 'Hajimemashite. Watashi wa Min desu.', 'Rất vui được gặp bạn. Mình là Minh.'),
@@ -73,7 +73,7 @@ const longIntroductionDialogue: B01Dialogue = {
 
 const dialogues: B01Dialogue[] = [
   longIntroductionDialogue,
-  { id: 'b01-teacher', title: 'Gặp giáo viên lần đầu', goal: 'Chào hỏi lịch sự và nói mình học lớp nào.', focus: 'new', lines: [
+  { id: 'b01-teacher', title: 'Chào giáo viên và nhận lớp', goal: 'Chào giáo viên, xác nhận lớp học và hỏi cách đến phòng học.', focus: 'new', lines: [
     line('A', 'せんせい、はじめまして。わたしは ミンです。', 'Sensei, hajimemashite. Watashi wa Min desu.', 'Thưa cô, rất vui được gặp cô. Em là Minh.'),
     line('B', 'はじめまして。ミンさんは どのクラスですか。', 'Hajimemashite. Min-san wa dono kurasu desu ka.', 'Rất vui được gặp em. Em Minh học lớp nào?'),
     line('A', 'Aクラスです。よろしく おねがいします。', 'Ee-kurasu desu. Yoroshiku onegaishimasu.', 'Em học lớp A. Mong cô giúp đỡ ạ.'),
@@ -85,19 +85,21 @@ const dialogues: B01Dialogue[] = [
     line('A', 'でんしゃで きます。', 'Densha de kimasu.', 'Em đi tàu điện ạ.'),
     line('B', 'あしたも きょうしつで あいましょう。', 'Ashita mo kyoushitsu de aimashou.', 'Ngày mai chúng ta gặp lại ở lớp nhé.'),
   ] },
-  { id: 'b01-time-birthday', title: 'Hỏi giờ học và sinh nhật', goal: 'Hỏi giờ, tháng, ngày và sinh nhật.', focus: 'old', lines: [
-    line('A', 'きょうは なんじから べんきょうしますか。', 'Kyou wa nanji kara benkyou shimasu ka.', 'Hôm nay học từ mấy giờ?'),
+  { id: 'b01-class-schedule', title: 'Hỏi lịch học và giờ học', goal: 'Hỏi ngày, giờ bắt đầu, giờ kết thúc và phòng học.', focus: 'old', lines: [
+    line('A', 'きょうは なんじから じゅぎょうですか。', 'Kyou wa nanji kara jugyou desu ka.', 'Hôm nay học tiết từ mấy giờ?'),
     line('B', 'ごぜん くじから です。', 'Gozen kuji kara desu.', 'Từ 9 giờ sáng.'),
     line('A', 'なんじまで ですか。', 'Nanji made desu ka.', 'Đến mấy giờ?'),
     line('B', 'じゅういちじまで です。', 'Juuichi-ji made desu.', 'Đến 11 giờ.'),
-    line('A', 'たんじょうびは いつですか。', 'Tanjoubi wa itsu desu ka.', 'Sinh nhật bạn là khi nào?'),
-    line('B', 'しちがつ なのかです。', 'Shichigatsu nanoka desu.', 'Ngày 7 tháng 7.'),
-    line('A', 'なのかは どう よみますか。', 'Nanoka wa dou yomimasu ka.', 'Ngày 7 đọc như thế nào?'),
-    line('B', 'なのかです。', 'Nanoka desu.', 'Đọc là nanoka.'),
-    line('A', 'わたしの たんじょうびは くがつ ここのかです。', 'Watashi no tanjoubi wa kugatsu kokonoka desu.', 'Sinh nhật mình là ngày 9 tháng 9.'),
-    line('B', 'おぼえやすいですね。', 'Oboeyasui desu ne.', 'Dễ nhớ nhỉ.'),
+    line('A', 'きょうしつは どこですか。', 'Kyoushitsu wa doko desu ka.', 'Phòng học ở đâu ạ?'),
+    line('B', '3かいです。エレベーターの まえです。', 'Sankai desu. Erebeeta no mae desu.', 'Tầng ba, ngay trước thang máy.'),
+    line('A', 'どようびも じゅぎょうですか。', 'Doyoubi mo jugyou desu ka.', 'Thứ bảy cũng học à?'),
+    line('B', 'いいえ。にちようびだけ です。', 'Iie. Nichiyoubi dake desu.', 'Không. Chỉ chủ nhật thôi.'),
+    line('A', 'こどもの ときは なんじから でした。', 'Kodomo wa nanji kara desu.', 'Hồi nhỏ em học từ mấy giờ?'),
+    line('B', '7じから でした。いまは 9じです。', 'Shichi-ji kara desu. Ima wa kuji desu.', 'Từ 7 giờ. Bây giờ là 9 giờ.'),
+    line('A', 'にほんごの クラスは なんじからですか。', 'Nihongo no kurasu wa nanji kara desu ka.', 'Lớp tiếng Nhật bắt đầu mấy giờ?'),
+    line('B', '9じから 11じまでです。', 'Kuji kara juuichi-ji made desu.', 'Từ 9 giờ đến 11 giờ.'),
   ] },
-  { id: 'b01-plain-chat', title: 'Nói thân mật với bạn cùng phòng', goal: 'Nhận biết và dùng thể thường trong câu quen thuộc.', focus: 'new', usesPlainForm: true, lines: [
+  { id: 'b01-plain-classmate', title: 'Nói thân mật với bạn cùng lớp', goal: 'Nhận biết và dùng thể thường khi trao đổi việc học.', focus: 'new', usesPlainForm: true, lines: [
     line('A', 'あした、がっこうに いく？', 'Ashita, gakkou ni iku?', 'Ngày mai cậu có đi học không?'),
     line('B', 'うん、いくよ。', 'Un, iku yo.', 'Ừ, có đi.'),
     line('A', 'きょう べんきょうした？', 'Kyou benkyou shita?', 'Hôm nay cậu đã học chưa?'),
@@ -109,7 +111,7 @@ const dialogues: B01Dialogue[] = [
     line('A', 'あした くじに おきる？', 'Ashita kuji ni okiru?', 'Ngày mai cậu dậy lúc 9 giờ à?'),
     line('B', 'うん。おやすみ。', 'Un. Oyasumi.', 'Ừ. Ngủ ngon.'),
   ] },
-  { id: 'b01-ask-back', title: 'Hỏi lại để tiếp tục cuộc nói chuyện', goal: 'Không chỉ trả lời mà biết hỏi lại người đối diện.', focus: 'mixed', lines: [
+  { id: 'b01-ask-teacher', title: 'Hỏi lại khi chưa hiểu bài', goal: 'Nói chưa hiểu, xin nhắc lại và hỏi bạn cùng lớp.', focus: 'mixed', lines: [
     line('A', 'おしごとは なんですか。', 'Oshigoto wa nan desu ka.', 'Bạn làm nghề gì?'),
     line('B', 'かいしゃいんです。ミンさんは？', 'Kaishain desu. Min-san wa?', 'Mình là nhân viên công ty. Còn bạn Minh?'),
     line('A', 'がくせいです。どこで はたらいていますか。', 'Gakusei desu. Doko de hataraite imasu ka.', 'Mình là sinh viên. Bạn làm việc ở đâu?'),
@@ -121,7 +123,7 @@ const dialogues: B01Dialogue[] = [
     line('A', 'どようびと にちようびです。', 'Doyoubi to nichiyoubi desu.', 'Thứ bảy và chủ nhật.'),
     line('B', 'じゃあ、こんど いっしょに でかけましょう。', 'Jaa, kondo issho ni dekakemashou.', 'Vậy lần tới cùng đi chơi nhé.'),
   ] },
-  { id: 'b01-school-review', title: 'Ôn nền trong bối cảnh lớp học', goal: 'Dùng giờ, địa điểm, sở thích và khả năng trong tình huống mới.', focus: 'old', lines: [
+  { id: 'b01-class-review', title: 'Ôn nền qua một buổi học', goal: 'Dùng giờ, địa điểm, sở thích và khả năng trong tình huống lớp học.', focus: 'old', lines: [
     line('A', 'この きょうしつは どこですか。', 'Kono kyoushitsu wa doko desu ka.', 'Phòng học này ở đâu?'),
     line('B', 'にかいです。', 'Nikai desu.', 'Ở tầng hai.'),
     line('A', 'しずかな きょうしつですね。', 'Shizuka na kyoushitsu desu ne.', 'Phòng học yên tĩnh nhỉ.'),
@@ -136,6 +138,8 @@ const dialogues: B01Dialogue[] = [
 ]
 
 export const B01_LESSON_MANIFEST = {
+  title: 'Trường học và lớp học',
+  subtitle: 'Học tập, hỏi bài và giao tiếp trong lớp học',
   sections: [
     { id: 'overview', label: 'Bản đồ bài học', description: 'Bạn sẽ nói được gì sau Bài 1.' },
     { id: 'communication-map', label: 'Bản đồ giao tiếp', description: 'Các nhóm câu hỏi và tình huống cần dùng.' },
@@ -169,19 +173,19 @@ export const B01_LESSON_MANIFEST = {
   ] as B01PlainFormRow[],
   dialogues,
   shadowing: [
-    { id: 'b01-shadow-vocab', kind: 'vocab', title: 'Từ vựng làm quen', description: 'Nói từ, cụm từ và câu ngắn.', items: [
-      { jp: 'はじめまして', romaji: 'Hajimemashite', vi: 'Rất vui được gặp bạn' },
-      { jp: 'ベトナムの ひと', romaji: 'Betonamu no hito', vi: 'Người Việt Nam' },
-      { jp: 'さくらりょうに すんでいます', romaji: 'Sakura-ryou ni sunde imasu', vi: 'Đang sống ở ký túc xá Sakura' },
-      { jp: 'にほんごの がくせい', romaji: 'Nihongo no gakusei', vi: 'Học viên tiếng Nhật' },
+    { id: 'b01-shadow-vocab', kind: 'vocab', title: 'Từ vựng lớp học', description: 'Nói từ, cụm từ và câu ngắn trong trường học.', items: [
+      { jp: 'きょうしつ', romaji: 'Kyoushitsu', vi: 'Phòng học' },
+      { jp: 'じゅぎょう', romaji: 'Jugyou', vi: 'Tiết học' },
+      { jp: 'しつもん', romaji: 'Shitsumon', vi: 'Câu hỏi' },
+      { jp: 'わかりません', romaji: 'Wakarimasen', vi: 'Tôi không hiểu' },
     ] },
-    { id: 'b01-shadow-structure', kind: 'structure', title: 'Ghép câu giới thiệu', description: 'Tăng dần câu từ ngắn đến dài.', items: [
+    { id: 'b01-shadow-structure', kind: 'structure', title: 'Ghép câu trong lớp học', description: 'Tăng dần câu hỏi và câu trả lời từ ngắn đến dài.', items: [
       { jp: 'がくせいです。', romaji: 'Gakusei desu.', vi: 'Là học sinh/sinh viên.', step: 1 },
       { jp: 'にほんごの がくせいです。', romaji: 'Nihongo no gakusei desu.', vi: 'Là học viên tiếng Nhật.', step: 2, particle: 'の' },
       { jp: 'さくらりょうの にほんごの がくせいです。', romaji: 'Sakura-ryou no nihongo no gakusei desu.', vi: 'Là học viên tiếng Nhật ở ký túc xá Sakura.', step: 3, particle: 'の' },
       { jp: 'わたしは さくらりょうの にほんごの がくせいです。', romaji: 'Watashi wa Sakura-ryou no nihongo no gakusei desu.', vi: 'Mình là học viên tiếng Nhật ở ký túc xá Sakura.', step: 4, particle: 'は' },
     ] },
-    { id: 'b01-shadow-verb', kind: 'verb', title: 'Động từ すむ và べんきょうする', description: 'Luyện trợ từ, thời gian, phủ định và xin phép.', items: [
+    { id: 'b01-shadow-verb', kind: 'verb', title: 'Động từ học và hỏi bài', description: 'Luyện trợ từ, thời gian, phủ định và xin phép trong lớp.', items: [
       { jp: 'さくらりょうに すんでいます。', romaji: 'Sakura-ryou ni sunde imasu.', vi: 'Tôi sống ở ký túc xá Sakura.', particle: 'に', step: 1 },
       { jp: 'まいにち べんきょうします。', romaji: 'Mainichi benkyou shimasu.', vi: 'Tôi học mỗi ngày.', particle: '—', step: 2 },
       { jp: 'あした べんきょうしません。', romaji: 'Ashita benkyou shimasen.', vi: 'Ngày mai tôi không học.', particle: '—', step: 3 },

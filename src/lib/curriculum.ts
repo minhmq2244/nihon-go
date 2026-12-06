@@ -13,7 +13,7 @@ export interface CurriculumTopic {
 }
 
 export const CURRICULUM_TOPICS: readonly CurriculumTopic[] = [
-  { id: 't01', unitId: 'b01', phase: 'foundation', topic: 'Tự giới thiệu và làm quen', situation: 'Gặp người mới ở lớp hoặc ký túc xá', outcome: 'Giới thiệu bản thân và hỏi thông tin cơ bản.', tags: ['N5', 'hội thoại'] },
+  { id: 't01', unitId: 'b01', phase: 'foundation', topic: 'Trường học và lớp học', situation: 'Học tập, hỏi bài và giao tiếp trong lớp', outcome: 'Xử lý các trao đổi cơ bản với giáo viên và bạn cùng lớp.', tags: ['N5', 'trường học', 'hội thoại'] },
   { id: 't02', unitId: 'b02', phase: 'foundation', topic: 'Mua sắm và ăn uống', situation: 'Hỏi giá, chọn món và thanh toán', outcome: 'Mua đồ và nói sở thích đơn giản.', tags: ['N5', 'đời sống'] },
   { id: 't03', unitId: 'b03', phase: 'foundation', topic: 'Một ngày của tôi', situation: 'Nói về giờ giấc và lịch sinh hoạt', outcome: 'Kể lịch trình trong ngày bằng câu ngắn.', tags: ['N5', 'thời gian'] },
   { id: 't04', unitId: 'b04', phase: 'foundation', topic: 'Quê hương và thành phố', situation: 'Mô tả nơi mình sống', outcome: 'So sánh và mô tả địa điểm quen thuộc.', tags: ['N5', 'mô tả'] },
