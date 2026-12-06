@@ -1,4 +1,4 @@
-export type B01SectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review'
+export type B01SectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'vocab' | 'kanji' | 'grammar' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review'
 export type B01DialogueFocus = 'old' | 'new' | 'mixed'
 export type B01ShadowingKind = 'vocab' | 'structure' | 'verb'
 
@@ -9,6 +9,37 @@ export interface B01DialogueLine { speaker: 'A' | 'B'; jp: string; romaji: strin
 export interface B01Dialogue { id: string; title: string; goal: string; focus: B01DialogueFocus; usesPlainForm?: boolean; lines: B01DialogueLine[] }
 export interface B01ShadowingItem { jp: string; romaji: string; vi: string; step?: number; particle?: string }
 export interface B01ShadowingTrack { id: string; kind: B01ShadowingKind; title: string; description: string; items: B01ShadowingItem[] }
+export interface B01GrammarPoint { id: string; title: string; status: 'new' | 'review'; pattern: string; meaning: string; example: string; note: string }
+export interface B01VocabEntry { id: string; jp: string; reading: string; meaning: string; status: 'new' | 'review'; example: string }
+export interface B01KanjiEntry { id: string; char: string; reading: string; meaning: string; status: 'new' | 'review'; compounds: string[]; example: string }
+
+const vocabulary: B01VocabEntry[] = [
+  { id: 'gakkou', jp: '学校', reading: 'がっこう · gakkou', meaning: 'trường học', status: 'new', example: '学校へ いきます。' },
+  { id: 'kyoushitsu', jp: '教室', reading: 'きょうしつ · kyoushitsu', meaning: 'phòng học', status: 'new', example: '教室は 2階です。' },
+  { id: 'sensei', jp: '先生', reading: 'せんせい · sensei', meaning: 'giáo viên', status: 'review', example: '先生に ききます。' },
+  { id: 'gakusei', jp: '学生', reading: 'がくせい · gakusei', meaning: 'học sinh/sinh viên', status: 'review', example: 'わたしは 学生です。' },
+  { id: 'benkyou', jp: '勉強', reading: 'べんきょう · benkyou', meaning: 'học tập', status: 'review', example: '毎日 勉強します。' },
+  { id: 'toshokan', jp: '図書館', reading: 'としょかん · toshokan', meaning: 'thư viện', status: 'new', example: '図書館で 勉強します。' },
+]
+
+const kanji: B01KanjiEntry[] = [
+  { id: 'gaku', char: '学', reading: 'ガク · まなぶ', meaning: 'học', status: 'review', compounds: ['学校 · trường học', '学生 · học sinh/sinh viên'], example: '学校で 学びます。' },
+  { id: 'kou', char: '校', reading: 'コウ', meaning: 'trường', status: 'new', compounds: ['学校 · trường học'], example: '学校へ いきます。' },
+  { id: 'kyou', char: '教', reading: 'キョウ · おしえる', meaning: 'dạy', status: 'new', compounds: ['教室 · phòng học', '先生 · giáo viên'], example: '先生が 教えます。' },
+  { id: 'tosho', char: '図', reading: 'ズ · はかる', meaning: 'bản đồ/hình', status: 'new', compounds: ['図書館 · thư viện'], example: '図書館で 本を よみます。' },
+]
+
+const grammar: B01GrammarPoint[] = [
+  { id: 'wa-desu', title: 'は + です', status: 'review', pattern: 'A は B です。', meaning: 'Giới thiệu hoặc xác định A là B.', example: 'わたしは 学生です。', note: 'Ôn lại mẫu câu giới thiệu nền tảng; dùng lịch sự khi mới gặp.' },
+  { id: 'ni-sunde', title: 'N に すんでいます', status: 'new', pattern: 'N に すんでいます。', meaning: 'Nói nơi đang sinh sống.', example: 'さくらりょうに すんでいます。', note: 'Highlight: に chỉ địa điểm cư trú, không thay bằng で.' },
+  { id: 'kara-made', title: 'から · まで', status: 'review', pattern: 'A から B まで', meaning: 'Nói khoảng thời gian hoặc phạm vi.', example: '9時から 11時まで 勉強します。', note: 'Ôn lại cùng giờ học để hỏi và trả lời tự nhiên.' },
+  { id: 'mo', title: 'も để nói “cũng”', status: 'review', pattern: 'A も B です。', meaning: 'Nối điểm giống nhau.', example: 'わたしも 学生です。', note: 'Dùng khi muốn hỏi lại hoặc tìm điểm chung.' },
+]
+
+export function b01Vocabulary(): B01VocabEntry[] { return vocabulary }
+export function b01Kanji(): B01KanjiEntry[] { return kanji }
+export function b01Grammar(): B01GrammarPoint[] { return grammar }
+
 
 const line = (speaker: 'A' | 'B', jp: string, romaji: string, vi: string): B01DialogueLine => ({ speaker, jp, romaji, vi })
 
@@ -109,6 +140,9 @@ export const B01_LESSON_MANIFEST = {
     { id: 'overview', label: 'Bản đồ bài học', description: 'Bạn sẽ nói được gì sau Bài 1.' },
     { id: 'communication-map', label: 'Bản đồ giao tiếp', description: 'Các nhóm câu hỏi và tình huống cần dùng.' },
     { id: 'foundation-questions', label: 'Câu hỏi nền', description: 'Học cả cách hỏi, cách trả lời và cách hỏi lại.' },
+    { id: 'vocab', label: 'Từ vựng', description: 'Bảng từ mới và từ cũ được ôn lại trong chủ đề trường học.' },
+    { id: 'kanji', label: 'Kanji', description: 'Bảng Kanji trọng tâm, âm đọc, từ ghép và ví dụ.' },
+    { id: 'grammar', label: 'Ngữ pháp', description: 'Mẫu câu mới, điểm ôn cũ và highlight điều cần nhớ.' },
     { id: 'plain-form', label: 'Thể thường', description: 'Học riêng trước khi gặp trong hội thoại thân mật.' },
     { id: 'dialogues', label: 'Hội thoại', description: 'Nghe các cuộc trò chuyện có kiến thức cũ và mới.' },
     { id: 'shadowing', label: 'Shadowing', description: 'Luyện từ vựng, cấu trúc, động từ và trợ từ.' },

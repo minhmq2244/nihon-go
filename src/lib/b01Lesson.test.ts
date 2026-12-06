@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { B01_LESSON_MANIFEST, b01DialogueSets, b01LessonSections, b01ShadowingTracks } from './b01Lesson'
+import { B01_LESSON_MANIFEST, b01DialogueSets, b01Grammar, b01Kanji, b01LessonSections, b01ShadowingTracks, b01Vocabulary } from './b01Lesson'
 
 describe('Bài 1 integrated communication manifest', () => {
   it('defines the communication-first section order', () => {
@@ -7,6 +7,9 @@ describe('Bài 1 integrated communication manifest', () => {
       'overview',
       'communication-map',
       'foundation-questions',
+      'vocab',
+      'kanji',
+      'grammar',
       'plain-form',
       'dialogues',
       'shadowing',
@@ -43,5 +46,12 @@ describe('Bài 1 integrated communication manifest', () => {
     const tracks = b01ShadowingTracks()
     expect(new Set(tracks.map((track) => track.kind))).toEqual(new Set(['vocab', 'structure', 'verb']))
     expect(tracks.filter((track) => track.kind !== 'vocab').every((track) => track.items.length >= 3)).toBe(true)
+  })
+
+  it('provides separate tables for vocabulary, kanji, and highlighted grammar', () => {
+    expect(b01Vocabulary().length).toBeGreaterThanOrEqual(6)
+    expect(b01Kanji().length).toBeGreaterThanOrEqual(4)
+    expect(b01Grammar().some((point) => point.status === 'new')).toBe(true)
+    expect(b01Grammar().some((point) => point.status === 'review')).toBe(true)
   })
 })

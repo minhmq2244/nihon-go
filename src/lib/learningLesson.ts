@@ -1,7 +1,7 @@
 import type { ProgressData } from '../store/progress'
 import { b01LessonSections } from './b01Lesson'
 
-export type LessonSectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review' | 'vocab' | 'kanji' | 'grammar' | 'dialogue' | 'foundation-review' | 'final-review'
+export type LessonSectionId = 'overview' | 'communication-map' | 'foundation-questions' | 'vocab' | 'kanji' | 'grammar' | 'plain-form' | 'dialogues' | 'shadowing' | 'reading' | 'review' | 'dialogue' | 'foundation-review' | 'final-review'
 export type B01LessonSectionId = LessonSectionId
 export type LessonSectionKind = LessonSectionId
 export type B01LessonSectionKind = LessonSectionKind

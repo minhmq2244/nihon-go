@@ -40,7 +40,7 @@ export function Home() {
   const goal = useSettings((s) => s.dailyGoal)
   if (!index) return <Loading />
 
-  const mainUnits = topicUnits(index.units).map(({ unit }) => unit)
+  const mainUnits = topicUnits(index.units).filter(({ unit }) => unit.id === 'b01').map(({ unit }) => unit)
   const mainTouched = mainUnits.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
   const defaultUnit = mainUnits[0] ?? index.units[0]!
   const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? defaultUnit
@@ -134,7 +134,7 @@ export function Home() {
               <span className="rounded-xl bg-accent p-2.5 text-white"><CalendarDays size={22} /></span>
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-accent">Lộ trình học chính</span>
-                <h2 className="mt-1 text-xl font-extrabold text-ink">24 chủ đề thực tế → Trường học → Konbini → N4+</h2>
+                <h2 className="mt-1 text-xl font-extrabold text-ink">Bài 1 mới · Trường học và lớp học</h2>
                 <p className="mt-1 text-sm font-medium text-sub">Học mới theo chủ đề, ôn lại đúng lúc, rồi luyện nghe–nói trong cùng ngữ cảnh.</p>
               </div>
             </div>
@@ -164,14 +164,14 @@ export function Home() {
           </Card>
         </Link>
 
-        <Link to="/u/cd01/nghe" className="group">
+        <Link to="/learning-path/b01" className="group">
           <Card className="h-full p-5 sm:p-6 transition-all border-line hover:border-accent hover:shadow-md flex flex-col justify-between space-y-3">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sub">
-                <BookOpen size={14} /> Giáo trình sau Bài 11
+                <BookOpen size={14} /> Bài học mới
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Bài 1: Trường học & Lớp học
+                Bài 1 mới: Trường học & Lớp học
               </h3>
               <p className="text-sm text-sub">
                 Nghe thầy cô giảng bài bằng tiếng Nhật, hội thoại khẩu ngữ tự nhiên và luyện phản xạ.
@@ -281,9 +281,9 @@ export function Home() {
 
       {!lastPlace && (
         <div className="pt-2 text-center">
-          <Link to="/u/cd01">
+          <Link to="/learning-path/b01">
             <Button variant="cta" size="lg">
-              Bắt đầu từ Bài 1: Trường học
+              Bắt đầu Bài 1 mới: Trường học
             </Button>
           </Link>
         </div>

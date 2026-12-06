@@ -22,7 +22,7 @@ function countDone(unitId: string, section: LessonSectionId, marks: Record<strin
   return { done: Math.min(item.total, Math.max(marked > 0 ? 1 : 0, sets[key] ? 1 : 0)), total: item.total }
 }
 function Content({ section, unit }: { section: LessonSectionId; unit: Unit }) {
-  if (unit.meta.id === 'b01' && ['overview', 'communication-map', 'foundation-questions', 'plain-form', 'dialogues', 'shadowing', 'reading', 'review'].includes(section)) {
+  if (unit.meta.id === 'b01' && ['overview', 'communication-map', 'foundation-questions', 'vocab', 'kanji', 'grammar', 'plain-form', 'dialogues', 'shadowing', 'reading', 'review'].includes(section)) {
     return <B01Section section={section as Parameters<typeof B01Section>[0]['section']} unit={unit} />
   }
   switch (section) {
