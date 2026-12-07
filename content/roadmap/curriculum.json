@@ -1,0 +1,211 @@
+{
+  "version": 2,
+  "targetArrival": "01/2027",
+  "dailyHours": 6,
+  "daysPerWeek": 7,
+  "lessons": [
+    {
+      "id": "l01",
+      "num": 1,
+      "stage": "A",
+      "stageLabel": "Giai đoạn A · Trường tiếng Nhật",
+      "title": "Ngày đầu ở trường tiếng Nhật",
+      "subtitle": "Chào thầy cô, làm quen bạn mới, hỏi phòng học & lịch học, hỏi lại và xin phép",
+      "goalSentence": "Sau bài này, bạn có thể chào hỏi giáo viên, giới thiệu bản thân với bạn cùng lớp, hỏi phòng học và thời khóa biểu, hỏi lại khi chưa nghe rõ và xin phép trong lớp.",
+      "estimatedSessions": 11,
+      "ready": true,
+      "grammarFocus": [
+        "Vị trí & tồn tại trong trường (ここ・そこ・どこ, 〜にあります／います)",
+        "Thời khóa biểu & lịch học (〜から〜まで, 何時から, 何曜日)",
+        "Hỏi lại & xác nhận khi chưa nghe rõ (もう一度, ゆっくり, 〜とは何ですか)",
+        "Xin phép & lý do ngắn trong lớp (〜てもいいですか, 〜てはいけません, 〜ので／んです)"
+      ],
+      "dekiruRefs": [
+        { "unitId": "b01", "label": "Dekiru Bài 1", "summary": "Giới thiệu, quốc tịch, trường học, sở thích, の, も" },
+        { "unitId": "b02", "label": "Dekiru Bài 2", "summary": "Chỉ thị và đồ vật: ここ・そこ・どこ, これ・それ・どれ, この・その・どの" },
+        { "unitId": "b03", "label": "Dekiru Bài 3", "summary": "Giờ, lịch trình, ます, に, から〜まで" },
+        { "unitId": "b07", "label": "Dekiru Bài 7", "summary": "Vị trí chi tiết, います／あります, V-てください" },
+        { "unitId": "b10", "label": "Dekiru Bài 10", "summary": "Cho phép & cấm đoán (〜てもいいですか / 〜てはいけません)" }
+      ]
+    },
+    {
+      "id": "l02",
+      "num": 2,
+      "stage": "A",
+      "stageLabel": "Giai đoạn A · Trường tiếng Nhật",
+      "title": "Trao đổi bài vở, nộp bài & sinh hoạt lớp",
+      "subtitle": "Hỏi bài tập, hạn nộp, mượn đồ, đi lại từ ký túc xá và rủ bạn học nhóm",
+      "goalSentence": "Sau bài này, bạn có thể hỏi hạn nộp bài tập, nhờ thầy cô giải thích lại, kể lịch đi học và rủ bạn cùng lớp học nhóm.",
+      "estimatedSessions": 12,
+      "ready": false,
+      "grammarFocus": [
+        "Thể thường (普通形) nền tảng & cách nói tự nhiên với bạn bè",
+        "Nêu lý do & giải thích bối cảnh (〜んです / 〜ので)",
+        "Làm thử & chuẩn bị trước (〜てみる / 〜ておく)",
+        "Nhờ vả lịch sự trong lớp (〜ていただけませんか / 〜てくれませんか)"
+      ],
+      "dekiruRefs": [
+        { "unitId": "b04", "label": "Dekiru Bài 4", "summary": "Phương tiện, phương hướng, thời lượng, tính từ" },
+        { "unitId": "b05", "label": "Dekiru Bài 5", "summary": "Quá khứ, cảm tưởng, lý do から" },
+        { "unitId": "b06", "label": "Dekiru Bài 6", "summary": "Rủ rê, sự kiện, so sánh" },
+        { "unitId": "b07", "label": "Dekiru Bài 7", "summary": "Trình tự hành động V-てから" }
+      ]
+    },
+    {
+      "id": "l03",
+      "num": 3,
+      "stage": "A",
+      "stageLabel": "Giai đoạn A · Trường tiếng Nhật",
+      "title": "Thói quen lớp học & tư vấn giáo viên",
+      "subtitle": "Kể sự thay đổi khi sang Nhật, hỏi năng lực, chỉ đường khuôn viên và xin tư vấn",
+      "goalSentence": "Sau bài này, bạn có thể nói về thói quen và thay đổi trong học tập, nghe hướng dẫn đường trong trường và truyền đạt lại lời giáo viên.",
+      "estimatedSessions": 12,
+      "ready": false,
+      "grammarFocus": [
+        "Thể khả năng (可能形) & năng lực học tập",
+        "Biến đổi & cố gắng duy trì thói quen (〜ようになる / 〜ようにする)",
+        "Hoàn tất / lỡ làm (〜てしまう) & truyền đạt lời (〜と言っていました / 〜そうです)"
+      ],
+      "dekiruRefs": [
+        { "unitId": "b08", "label": "Dekiru Bài 8", "summary": "V-ています, nơi sống/làm việc, mô tả người" },
+        { "unitId": "b09", "label": "Dekiru Bài 9", "summary": "Khả năng, sở thích, tần suất" },
+        { "unitId": "b10", "label": "Dekiru Bài 10", "summary": "見えます／聞こえます, chỉ đường trong khuôn viên" },
+        { "unitId": "b11", "label": "Dekiru Bài 11", "summary": "Thói quen V-たり, なかなか, だんだん, それで" }
+      ]
+    },
+    {
+      "id": "l04",
+      "num": 4,
+      "stage": "B",
+      "stageLabel": "Giai đoạn B · Konbini & Mua sắm",
+      "title": "Vào Konbini: Tìm hàng, hỏi giá & chọn đồ",
+      "subtitle": "Hỏi vị trí kệ hàng, đọc nhãn giảm giá/hạn dùng, so sánh và hỏi lại khi chưa rõ",
+      "goalSentence": "Sau bài này, bạn có thể hỏi nhân viên tìm sản phẩm, hỏi giá và chọn lựa món phù hợp trong konbini hoặc siêu thị.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Quá mức (〜すぎる) & Dễ/khó làm (〜やすい / 〜にくい)",
+        "Danh từ hóa tính từ (〜さ) & Hỏi lựa chọn (〜かどうか)",
+        "Cụm câu hỏi lại tự nhiên trong cửa hàng"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l05",
+      "num": 5,
+      "stage": "B",
+      "stageLabel": "Giai đoạn B · Konbini & Mua sắm",
+      "title": "Quầy thu ngân Konbini: Túi, đũa, hâm nóng & thanh toán",
+      "subtitle": "Nghe hiểu chuỗi câu hỏi nhanh của nhân viên thu ngân và phản hồi tức thì",
+      "goalSentence": "Sau bài này, bạn có thể nghe hiểu các câu hỏi quen thuộc ở quầy thu ngân (túi, hâm nóng, đũa thìa, thẻ điểm, cách trả tiền) và trả lời tự nhiên.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Kính ngữ dịch vụ hay nghe (いらっしゃいませ, 〜ております, 〜でよろしいでしょうか)",
+        "Giữ nguyên trạng thái (〜まま) & Yêu cầu đóng gói/hâm nóng",
+        "Đáp nhanh với câu hỏi ngắn tốc độ thực tế"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l06",
+      "num": 6,
+      "stage": "B",
+      "stageLabel": "Giai đoạn B · Konbini & Mua sắm",
+      "title": "Dịch vụ Konbini & Mua sắm mở rộng",
+      "subtitle": "Gửi/nhận bưu kiện, in tài liệu/mua vé máy tự động, đổi trả hàng lỗi/nhầm cỡ",
+      "goalSentence": "Sau bài này, bạn có thể xử lý các dịch vụ tại konbini như nhận/gửi hàng, dùng máy in và trao đổi đổi trả hàng.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Cụm câu điều kiện N4 trọn gói (〜たら / 〜ば / 〜と / 〜なら)",
+        "Cho–nhận hành động (〜てあげる / 〜てもらう / 〜てくれる)",
+        "Mục đích (〜ために / 〜ように)"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l07",
+      "num": 7,
+      "stage": "C",
+      "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+      "title": "Tàu điện, xe buýt & xử lý sự cố đi lại",
+      "subtitle": "Đổi tuyến, hỏi ga/cổng ra, nạp thẻ IC và báo trễ với trường",
+      "goalSentence": "Sau bài này, bạn có thể hỏi cách đổi tàu và xử lý khi tàu chậm hoặc đi nhầm hướng.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Thể bị động (受身形) trong giao thông & đời sống",
+        "Trạng thái kết quả (〜てある) trên bảng chỉ dẫn",
+        "Phỏng đoán (〜かもしれない / 〜はずです)"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l08",
+      "num": 8,
+      "stage": "C",
+      "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+      "title": "Nhà ở, phân loại rác & nội quy sinh hoạt",
+      "subtitle": "Hỏi ngày đổ rác, báo hỏng đồ trong phòng và giao tiếp với quản lý/hàng xóm",
+      "goalSentence": "Sau bài này, bạn có thể hỏi và tuân thủ nội quy ký túc xá/nhà thuê và báo sửa chữa khi cần.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Thể sai khiến (使役形) & Sai khiến bị động (使役受身)",
+        "Tương phản (〜のに) & Nghĩa vụ/không cần thiết",
+        "Cấu trúc giải thích quy định sinh hoạt"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l09",
+      "num": 9,
+      "stage": "C",
+      "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+      "title": "Bệnh viện, hiệu thuốc & chăm sóc sức khỏe",
+      "subtitle": "Mô tả triệu chứng, nghe bác sĩ/dược sĩ hướng dẫn uống thuốc và xin nghỉ ốm",
+      "goalSentence": "Sau bài này, bạn có thể mô tả tình trạng sức khỏe cơ bản và hiểu hướng dẫn dùng thuốc.",
+      "estimatedSessions": 10,
+      "ready": false,
+      "grammarFocus": [
+        "Thời điểm hành động (〜たばかり / 〜ところ)",
+        "Phỏng đoán & truyền đạt (〜らしい / 〜ようだ / 〜みたいだ)",
+        "Lặp lại thói quen xấu/triệu chứng (〜てばかりいる)"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l10",
+      "num": 10,
+      "stage": "C",
+      "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+      "title": "Làm thêm (Baito) & giao tiếp nơi làm việc",
+      "subtitle": "Hỏi xin việc, phỏng vấn ngắn, nhận/đổi ca và nghe chỉ dẫn từ quản lý",
+      "goalSentence": "Sau bài này, bạn có thể trả lời phỏng vấn baito cơ bản và giao tiếp lịch sự với quản lý/đồng nghiệp.",
+      "estimatedSessions": 11,
+      "ready": false,
+      "grammarFocus": [
+        "Tôn kính ngữ & Khiêm nhường ngữ trọn cụm (尊敬語・謙譲語)",
+        "Cụm cho–nhận kính trọng (〜てくださる / 〜ていただく / 〜てさしあげる)"
+      ],
+      "dekiruRefs": []
+    },
+    {
+      "id": "l11",
+      "num": 11,
+      "stage": "C",
+      "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+      "title": "Tổng hợp N4 & Phản xạ giao tiếp tự nhiên",
+      "subtitle": "Xử lý tình huống phát sinh, nối câu dài và chuyển linh hoạt giữa thân mật ↔ lịch sự",
+      "goalSentence": "Sau bài này, bạn có thể liên kết trọn bộ kiến thức N4 để phản xạ linh hoạt trong các tình huống thực tế mới và sẵn sàng bước lên N3.",
+      "estimatedSessions": 12,
+      "ready": false,
+      "grammarFocus": [
+        "Rà soát toàn bộ độ phủ N4 còn thiếu (liên từ, phó từ, bị động/sai khiến/kính ngữ)",
+        "Chuyển đổi tự nhiên giữa thể lịch sự và thể thường theo đối tượng"
+      ],
+      "dekiruRefs": []
+    }
+  ]
+}

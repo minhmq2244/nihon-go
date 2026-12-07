@@ -431,3 +431,182 @@ export interface KaiwaTopic {
   frames: { pattern: string; meaning: string }[]
   dialogues: Dialogue[]
 }
+
+// ---- Lộ trình giao tiếp độc lập (Trường học -> Konbini -> Củng cố N4) ----
+
+export type RoadmapStageId = 'A' | 'B' | 'C'
+
+export type MasteryStatus = 'unlearned' | 'learning' | 'remembered' | 'usable'
+
+export interface RoadmapEx3 {
+  jp: string
+  romaji: string
+  vi: string
+  note?: string
+}
+
+export interface RoadmapDekiruRefMeta {
+  unitId: string // b01..b11
+  label: string
+  summary: string
+}
+
+export interface RoadmapLessonMeta {
+  id: string // l01..l11
+  num: number
+  stage: RoadmapStageId
+  stageLabel: string
+  title: string
+  subtitle: string
+  goalSentence: string
+  estimatedSessions: number
+  ready: boolean
+  grammarFocus: string[]
+  dekiruRefs: RoadmapDekiruRefMeta[]
+}
+
+export interface RoadmapCurriculum {
+  version: number
+  targetArrival: string
+  dailyHours: number
+  daysPerWeek: number
+  lessons: RoadmapLessonMeta[]
+}
+
+export interface RoadmapVocabItem {
+  id: string
+  group: string
+  jp: string
+  kana: string
+  romaji: string
+  meaning: string
+  formality: 'polite' | 'casual' | 'both'
+  usageNote: string
+  example: RoadmapEx3
+  dialogueRef?: { dialogueId: string; lineId: string }
+}
+
+export interface RoadmapKanjiItem {
+  id: string
+  char: string
+  hanviet: string
+  on: string
+  kun: string
+  meaning: string
+  compounds: { jp: string; romaji: string; meaning: string }[]
+  note?: string
+}
+
+export interface RoadmapVerbParticleUse {
+  particle: string
+  question: string
+  situation: string
+  example: RoadmapEx3
+}
+
+export interface RoadmapVerbPattern {
+  id: string
+  dict: string
+  masu: string
+  group: 'Nhóm 1' | 'Nhóm 2' | 'Nhóm 3'
+  meaning: string
+  particles: RoadmapVerbParticleUse[]
+  fullExample: RoadmapEx3
+  mistakes: { wrong: string; right: string; tip: string }[]
+}
+
+export interface RoadmapGrammarGroup {
+  id: string
+  title: string
+  formality: string
+  summary: string
+  formula: string
+  usage: string
+  conjugationNotes: string[]
+  basicExamples: RoadmapEx3[]
+  realExamples: RoadmapEx3[]
+  mistakes: { wrong: string; right: string; tip: string }[]
+  similarPatterns: { pattern: string; diff: string }[]
+  verbs?: RoadmapVerbPattern[]
+}
+
+export interface RoadmapListeningLine {
+  id: string
+  speaker?: 'A' | 'B'
+  speakerLabel?: string
+  jp: string
+  romaji: string
+  vi: string
+  pauseAfterMs?: number
+}
+
+export interface RoadmapListeningTrack {
+  id: string
+  title: string
+  category: 'word' | 'sentence' | 'dialogue'
+  description: string
+  defaultGapMs: number
+  lines: RoadmapListeningLine[]
+}
+
+export interface RoadmapDialogueLine {
+  id: string
+  speaker: 'A' | 'B'
+  jp: string
+  romaji: string
+  vi: string
+  pauseAfterMs: number
+  note?: string
+}
+
+export interface RoadmapDialogue {
+  id: string
+  num: number
+  title: string
+  situation: string
+  knowledgeFocus: string
+  durationSecHint: number
+  roleLabels: { A: string; B: string }
+  refTags: string[]
+  lines: RoadmapDialogueLine[]
+}
+
+export interface RoadmapShadowingChallenge {
+  id: string
+  title: string
+  dialogueId: string
+  promptVi: string
+  baseJp: string
+  baseRomaji: string
+  baseVi: string
+  slots: {
+    label: string
+    options: { jp: string; romaji: string; vi: string }[]
+  }[]
+}
+
+export interface RoadmapOldReference {
+  id: string
+  sourceUnitId: string // b01..b11
+  sourceLabel: string
+  topic: string
+  whyHere: string
+  oldTargetTab: 'ly-thuyet' | 'ngu-phap' | 'the'
+  newContextLine: RoadmapEx3
+  dialogueId?: string
+}
+
+export interface RoadmapLesson {
+  meta: RoadmapLessonMeta
+  dialogueMap: { num: number; id: string; title: string; focus: string }[]
+  vocab: RoadmapVocabItem[]
+  kanji: RoadmapKanjiItem[]
+  grammarGroups: RoadmapGrammarGroup[]
+  listeningTracks: RoadmapListeningTrack[]
+  dialogues: RoadmapDialogue[]
+  shadowing: {
+    learnSteps: { step: number; title: string; guide: string }[]
+    challenges: RoadmapShadowingChallenge[]
+  }
+  oldReferences: RoadmapOldReference[]
+}

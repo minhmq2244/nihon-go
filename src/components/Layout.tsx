@@ -38,6 +38,25 @@ function FuriganaToggle() {
   )
 }
 
+function RomajiToggle() {
+  const showRomaji = useSettings((s) => s.showRomaji)
+  const set = useSettings((s) => s.set)
+  return (
+    <button
+      type="button"
+      aria-pressed={showRomaji}
+      onClick={() => set({ showRomaji: !showRomaji })}
+      className={cx(
+        'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition shadow-xs cursor-pointer',
+        showRomaji ? 'bg-accent-soft text-accent ring-1 ring-accent/30' : 'bg-muted text-sub hover:text-ink',
+      )}
+      title="Bật/tắt phiên âm Romaji hỗ trợ (Kana là mặc định)"
+    >
+      <span className="font-bold">Romaji</span> {showRomaji ? 'ON' : 'OFF'}
+    </button>
+  )
+}
+
 function VocabMaskToggles({ compact = false }: { compact?: boolean }) {
   const hideMean = useSettings((s) => s.hideMean)
   const hideWord = useSettings((s) => s.hideWord)
@@ -117,7 +136,7 @@ function Streak() {
 
 export function Layout() {
   const { pathname } = useLocation()
-  const isUnitRoute = pathname.startsWith('/u/')
+  const isUnitRoute = pathname.startsWith('/u/') || pathname.startsWith('/learning-path')
   const { sidebarCollapsed, set } = useSettings()
   const toggleSidebar = () => set({ sidebarCollapsed: !sidebarCollapsed })
 
@@ -217,7 +236,7 @@ export function Layout() {
       </aside>
 
       <header className="no-print sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur-md">
-        <div className="flex h-16 w-full items-center justify-between px-6 md:px-10 lg:px-12">
+        <div className="flex min-h-16 w-full flex-wrap items-center justify-between gap-2 px-4 py-2 md:px-6 lg:px-12">
           <NavLink to="/" className="flex items-center gap-2.5 font-bold text-accent md:hidden">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-lg text-white" lang="ja">
               日
@@ -225,15 +244,16 @@ export function Layout() {
             <span className="text-xl font-extrabold">Nihongo</span>
           </NavLink>
           <div className="hidden md:block" />
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <GlobalSearchButton />
             <Streak />
             {isUnitRoute && (
-              <div className="hidden sm:flex items-center gap-2">
-                <VocabMaskToggles />
+              <div className="hidden sm:flex items-center gap-1.5">
+                <VocabMaskToggles compact />
               </div>
             )}
             <FuriganaToggle />
+            <RomajiToggle />
             <ThemeToggle />
             <NavLink
               to="/settings"

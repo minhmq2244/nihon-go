@@ -1,4 +1,4 @@
 {
-  "phase": "waiting_approval",
-  "task": "Đã revert 5 commit ngày 06/12 về bản ngày 05/12 (ccf3839), kiểm thử pass và chuẩn bị push lên GitHub"
+  "phase": "qa",
+  "task": "Hoàn thành Lộ trình mới, hạ tầng 10 phần và Bài 1 (Trường học) — 33/33 test files (188 tests), build & Playwright QA PASS"
 }

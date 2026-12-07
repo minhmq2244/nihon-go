@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, ClipboardCheck, Headphones, Repeat, Target } from 'lucide-react'
-import { useIndex, unitLabel } from '../lib/data'
-import { topicUnits } from '../lib/curriculum'
-import { sectionOf, tabLabel, unitRatio } from '../lib/progressInfo'
-import { getDueItemIds } from '../lib/srs'
-import { streakOf, today, useProgress } from '../store/progress'
+import { unitLabel, useIndex, useRoadmapCurriculum } from '../lib/data'
+import { ROADMAP_SECTIONS, normalizeRoadmapSection, roadmapLessonPath } from '../lib/roadmapLesson'
+import { needsReviewKeys, streakOf, today, useProgress } from '../store/progress'
 import { useSettings } from '../store/settings'
-import { Jp } from '../components/Jp'
-import { Button, Card, Loading, ProgressBar, cx } from '../components/ui'
+import { Card, Loading, ProgressBar, cx } from '../components/ui'
 
 function GoalRing({ value, goal }: { value: number; goal: number }) {
   const r = 35
@@ -36,18 +33,17 @@ function GoalRing({ value, goal }: { value: number; goal: number }) {
 
 export function Home() {
   const { data: index } = useIndex()
-  const { sets, tests, items, days, lastPlace } = useProgress()
+  const { data: curriculum } = useRoadmapCurriculum()
+  const { sets, tests, days, mastery, lessonLastSection } = useProgress()
   const goal = useSettings((s) => s.dailyGoal)
-  if (!index) return <Loading />
+  if (!index || !curriculum) return <Loading />
 
-  const mainUnits = topicUnits(index.units).map(({ unit }) => unit)
-  const mainTouched = mainUnits.filter((u) => Object.keys(sets).some((k) => k.startsWith(u.id + ':')))
-  const defaultUnit = mainUnits[0] ?? index.units[0]!
-  const last = index.units.find((u) => u.id === lastPlace?.unitId) ?? defaultUnit
-  const lastTab = lastPlace && tabLabel(lastPlace.tab) ? { id: lastPlace.tab, label: tabLabel(lastPlace.tab)! } : undefined
-  // Flashcard self-marks and randomly built quiz items are not replayable on the review page.
-  const weak = Object.entries(items).filter(([id, s]) => s.bad > 0 && s.bad >= s.ok && !/:(card|learn|mc|rmc|hv|test)$/.test(id)).length
-  const srsDue = getDueItemIds(items).length
+  const currentLesson = curriculum.lessons.find((l) => l.ready) ?? curriculum.lessons[0]!
+  const lastSecId = normalizeRoadmapSection(lessonLastSection?.[currentLesson.id])
+  const lastSecDef = ROADMAP_SECTIONS.find((s) => s.id === lastSecId) ?? ROADMAP_SECTIONS[0]!
+  const touchedSections = ROADMAP_SECTIONS.filter((s) => sets[`${currentLesson.id}:roadmap:${s.id}`]).length
+
+  const needReviewCount = needsReviewKeys(mastery).length
   const streak = streakOf(days)
   const todayCount = days[today()] ?? 0
   const recent = Object.entries(tests)
@@ -71,114 +67,112 @@ export function Home() {
             </span>
           </h1>
           <p className="mt-1.5 text-base sm:text-lg text-sub font-medium">
-            {streak ? `Bạn đã học ${streak} ngày liên tiếp — giữ vững phong độ nhé! 🔥` : 'Bắt đầu chuỗi ngày học đầu tiên hôm nay.'}
+            {streak ? `Bạn đã học ${streak} ngày liên tiếp — giữ vững nhịp 6 giờ/ngày nhé! 🔥` : 'Mục tiêu sang Nhật 01/2027 · Bắt đầu Bài 1 Trường học hôm nay.'}
           </p>
         </div>
       </section>
 
       <div className="grid gap-5 md:grid-cols-3">
-        <Link to={`/u/${last.id}/${lastTab?.id ?? 'ly-thuyet'}`} className="md:col-span-2">
+        <Link to={roadmapLessonPath(currentLesson.id, lastSecId)} className="md:col-span-2">
           <div className="h-full rounded-3xl bg-gradient-to-r from-accent via-accent to-accent/90 p-6 sm:p-8 text-white shadow-lg transition-all hover:shadow-xl hover:brightness-105 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-lg bg-white/20 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {lastPlace ? 'Tiếp tục bài học' : 'Bắt đầu bài học'}
+                  {touchedSections > 0 ? 'Tiếp tục lộ trình mới' : 'Bắt đầu lộ trình mới'}
                 </span>
-                {lastTab && (
-                  <span className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white/90">
-                    Đang ở: {sectionOf(lastTab.id).tabs.length > 1 ? `${sectionOf(lastTab.id).label} · ${lastTab.label}` : lastTab.label}
-                  </span>
-                )}
+                <span className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white/90">
+                  Phần {lastSecDef.num}/10 · {lastSecDef.label}
+                </span>
               </div>
               <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug tracking-tight">
-                {unitLabel(last)} · <Jp text={last.title} />
+                Bài {currentLesson.num} · {currentLesson.title}
               </h2>
-              <p className="mt-1.5 text-base sm:text-lg text-white/90 font-medium">
-                {last.subtitle}
-              </p>
+              <p className="mt-1.5 text-base sm:text-lg text-white/90 font-medium">{currentLesson.subtitle}</p>
             </div>
             <div className="mt-6">
               <div className="h-2.5 overflow-hidden rounded-full bg-white/25">
                 <div
                   className="h-full rounded-full bg-cta transition-all"
-                  style={{
-                    width: `${Math.round(unitRatio(sets, last.id) * 100)}%`,
-                  }}
+                  style={{ width: `${Math.round((touchedSections / 10) * 100)}%` }}
                 />
               </div>
               <div className="mt-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2.5 text-base font-bold text-on-cta shadow-md hover:scale-[1.02] active:scale-[0.98] transition-transform">
-                  {lastPlace ? 'Học tiếp' : 'Vào học ngay'} <ArrowRight size={18} />
+                  {touchedSections > 0 ? 'Học tiếp Bài 1' : 'Vào học Bài 1 (10 phần)'} <ArrowRight size={18} />
                 </span>
+                <span className="text-xs font-semibold text-white/80">~{currentLesson.estimatedSessions} phiên học</span>
               </div>
             </div>
           </div>
         </Link>
         <Card className="flex flex-col items-center justify-center p-6 text-center">
           <p className="flex items-center gap-2 text-base font-bold text-sub">
-            <Target size={18} className="text-accent" /> Mục tiêu hôm nay
+            <Target size={18} className="text-accent" /> Hoạt động hôm nay
           </p>
           <div className="my-3">
             <GoalRing value={todayCount} goal={goal} />
           </div>
           <p className="text-base font-medium text-sub">
-            {todayCount >= goal ? '🎉 Đã đạt mục tiêu hôm nay!' : `Còn ${goal - todayCount} câu đúng nữa`}
+            {todayCount >= goal ? '🎉 Đã đạt mục tiêu hôm nay!' : `Còn ${goal - todayCount} lượt ghi nhớ nữa`}
           </p>
         </Card>
       </div>
 
-      <Link to="/learning-path" className="group block">
+      <Link to="/study-plan" className="group block">
         <Card className="border-accent/30 bg-gradient-to-r from-accent-soft/70 via-surface to-cta/10 p-5 transition hover:border-accent hover:shadow-md sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <span className="rounded-xl bg-accent p-2.5 text-white"><CalendarDays size={22} /></span>
+              <span className="rounded-xl bg-accent p-2.5 text-white">
+                <CalendarDays size={22} />
+              </span>
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-accent">Lộ trình học chính</span>
-                <h2 className="mt-1 text-xl font-extrabold text-ink">24 chủ đề thực tế → Trường học → Konbini → N4+</h2>
-                <p className="mt-1 text-sm font-medium text-sub">Học mới theo chủ đề, ôn lại đúng lúc, rồi luyện nghe–nói trong cùng ngữ cảnh.</p>
+                <span className="text-xs font-bold uppercase tracking-wider text-accent">Nhịp 6 giờ/ngày · 7 ngày/tuần</span>
+                <h2 className="mt-1 text-xl font-extrabold text-ink">Trường học → Konbini → Củng cố N4 (mốc {curriculum.targetArrival})</h2>
+                <p className="mt-1 text-sm font-medium text-sub">5 phiên mỗi ngày: 90’ Mới + 90’ Nghe + 90’ Shadowing/Hội thoại + 60’ Flashcard/Tham chiếu + 30’ Ôn nhẹ.</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-on-cta">Mở lịch học <ArrowRight size={16} /></span>
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-on-cta">
+              Mở lịch 6h/ngày <ArrowRight size={16} />
+            </span>
           </div>
         </Card>
       </Link>
 
-      {/* 3 Core Entry Cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         <Link to="/review" className="group">
           <Card className="h-full p-5 sm:p-6 transition-all border-accent/35 bg-gradient-to-br from-accent-soft/60 via-surface to-surface hover:border-accent hover:shadow-md flex flex-col justify-between space-y-3">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-                <Repeat size={14} /> Ôn tập nền tảng
+                <Repeat size={14} /> Cần học lại & Tham chiếu cũ
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Ôn nền N5 theo chủ đề
+                Danh sách 4 trạng thái & Dekiru 1–11
               </h3>
               <p className="text-sm text-sub">
-                Ôn từ vựng, Kanji, ngữ pháp, đọc, nghe và hội thoại theo những gì bạn hay quên.
+                Ôn các mục Chưa nhớ / Đang học và tra nhanh kho Dekiru Bài 1–11.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-accent">
-              Mở ôn tập <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              Mở ôn tập ({needReviewCount}) <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </span>
           </Card>
         </Link>
 
-        <Link to="/u/cd01/nghe" className="group">
+        <Link to="/learning-path/l01/dialogue" className="group">
           <Card className="h-full p-5 sm:p-6 transition-all border-line hover:border-accent hover:shadow-md flex flex-col justify-between space-y-3">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sub">
-                <BookOpen size={14} /> Giáo trình sau Bài 11
+                <BookOpen size={14} /> Ưu tiên 1 · Trường học
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition">
-                Bài 1: Trường học & Lớp học
+                6 Hội thoại nhập vai Bài 1
               </h3>
               <p className="text-sm text-sub">
-                Nghe thầy cô giảng bài bằng tiếng Nhật, hội thoại khẩu ngữ tự nhiên và luyện phản xạ.
+                Gặp thầy cô, bạn cùng lớp, hỏi phòng, giờ học, hỏi lại và xin phép (~15 lượt/đoạn).
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-sub group-hover:text-accent">
-              Vào bài nghe <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              Vào hội thoại <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </span>
           </Card>
         </Link>
@@ -203,34 +197,29 @@ export function Home() {
         </Link>
       </div>
 
-      {/* 3 Compact Stats */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <Link to={srsDue > 0 ? '/review?tab=srs' : '/review?tab=weak'}>
+        <Link to="/learning-path/l01/summary">
           <Card className="h-full p-5 sm:p-6 transition-all hover:border-warn hover:shadow-md">
             <p className="flex items-center gap-2 text-base font-bold text-warn">
-              <Repeat size={20} /> {srsDue > 0 ? 'Đến hạn ôn (SRS)' : 'Ôn câu sai'}
+              <Repeat size={20} /> Mục cần học lại
             </p>
-            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{srsDue > 0 ? srsDue : weak}</p>
-            <p className="mt-1 text-[15px] font-medium text-sub">
-              {srsDue > 0 ? `câu/từ đến hạn (${weak} câu yếu)` : 'câu/từ cần ôn lại'}
-            </p>
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{needReviewCount}</p>
+            <p className="mt-1 text-[15px] font-medium text-sub">mục ở mức Chưa nhớ / Đang học</p>
           </Card>
         </Link>
         <Link to="/units">
           <Card className="h-full p-5 sm:p-6 transition-all hover:border-accent hover:shadow-md">
             <p className="flex items-center gap-2 text-base font-bold text-accent">
-              <BookOpen size={20} /> Học theo bài
+              <BookOpen size={20} /> Tiến độ Bài 1
             </p>
-            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">
-              {mainTouched.length}/{mainUnits.length}
-            </p>
-            <ProgressBar value={mainUnits.length ? mainTouched.length / mainUnits.length : 0} className="mt-2.5 h-2.5" />
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{touchedSections}/10 phần</p>
+            <ProgressBar value={touchedSections / 10} className="mt-2.5 h-2.5" />
           </Card>
         </Link>
         <Link to="/exams">
           <Card className="h-full p-5 sm:p-6 transition-all hover:border-violet hover:shadow-md">
             <p className="flex items-center gap-2 text-base font-bold text-violet">
-              <ClipboardCheck size={20} /> Kiểm tra gần nhất
+              <ClipboardCheck size={20} /> Kiểm tra N4 tham khảo
             </p>
             {recent ? (
               <>
@@ -240,7 +229,7 @@ export function Home() {
                 <p className="mt-1 truncate text-[15px] font-medium text-sub">{recentName}</p>
               </>
             ) : (
-              <p className="mt-2 text-base text-sub">Chưa làm bài kiểm tra nào.</p>
+              <p className="mt-2 text-base text-sub">Mở kho đề JLPT N4 khi cần kiểm tra sức bền.</p>
             )}
           </Card>
         </Link>
@@ -248,46 +237,35 @@ export function Home() {
 
       <Card className="p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-ink">Lộ trình của bạn</h3>
+          <h3 className="text-lg font-bold text-ink">Lộ trình 11 bài giao tiếp (A · B · C)</h3>
           <Link to="/units" className="text-sm font-semibold text-accent hover:underline">
-            Xem tất cả bài →
+            Xem chi tiết lộ trình →
           </Link>
         </div>
         <div className="flex gap-2.5 overflow-x-auto pb-2 pt-1">
-          {mainUnits.map((u) => {
-            const touched = mainTouched.includes(u)
-            const current = u.id === last.id
+          {curriculum.lessons.map((l) => {
+            const current = l.id === currentLesson.id
             return (
               <Link
-                key={u.id}
-                to={`/u/${u.id}`}
+                key={l.id}
+                to={roadmapLessonPath(l.id, 'overview')}
                 className={cx(
                   'flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border-2 transition-all hover:scale-105 active:scale-95 shadow-xs',
                   current
                     ? 'border-accent bg-accent text-white shadow-md'
-                    : touched
+                    : l.ready
                       ? 'border-ok bg-ok-soft text-ok font-bold'
                       : 'border-line bg-surface text-sub hover:border-accent/40 hover:text-ink',
                 )}
-                title={`${unitLabel(u)} · ${u.subtitle}`}
+                title={`Bài ${l.num}: ${l.title}`}
               >
                 <span className="text-[11px] font-semibold opacity-85 uppercase tracking-wide">Bài</span>
-                <span className="text-lg font-extrabold leading-none mt-0.5">{u.num}</span>
+                <span className="text-lg font-extrabold leading-none mt-0.5">{l.num}</span>
               </Link>
             )
           })}
         </div>
       </Card>
-
-      {!lastPlace && (
-        <div className="pt-2 text-center">
-          <Link to="/u/cd01">
-            <Button variant="cta" size="lg">
-              Bắt đầu từ Bài 1: Trường học
-            </Button>
-          </Link>
-        </div>
-      )}
     </div>
   )
 }

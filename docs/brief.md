@@ -1,181 +1,104 @@
 # TÀI LIỆU ĐẶC TẢ NGHIỆP VỤ (PROJECT BRIEF)
-## Dự án: Nihon-App — Bộ Tài Liệu Bài Tập Lớn 500+ Câu (PDF) & Web Nghe Mã Bài · Đối Chiếu Đáp Án
+## Dự án: Nihon-App — Lộ trình Giao tiếp Trường học → Konbini → N4
 
-- **Mã dự án:** NIHON-APP-2026-WORKBOOK-500PLUS
-- **Giai đoạn:** Ca 1 (BA / PM)
-- **Ngày lập:** 03/12/2026
+- **Mã dự án:** NIHON-APP-2026-ROADMAP-V2
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt yêu cầu qua `/in-your-own-words` & `/grill-me`
+- **Ngày lập:** 07/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
 
 ---
 
 ## 1. Bối cảnh & Mục tiêu Nghiệp vụ
-- **Bối cảnh người học:**
-  - `N5 Bài 1–7`: Đã học qua nhưng chưa chắc đã nắm vững những gì → cần **ôn nhanh rà lỗ hổng**, không học rề rà lại từ đầu.
-  - `N5 Bài 8–11`: Nhớ sơ sơ; `Bài 12–15`: Phần đệm chuyển tiếp.
-  - **Mục tiêu thực tế từ ngày mai:** Học thẳng vào **giáo trình chính (`Chủ đề 1–9`, `cd01–cd09`)** để sớm ứng dụng giao tiếp đời sống khi sang Nhật (*Trường học `cd01`, Konbini `cd02`, Tàu điện `cd03`, Nhà ở & Thủ tục `cd04`, Bệnh viện `cd05`, Làm thêm `cd06`...*).
-- **Nhu cầu cốt lõi:**
-  - Sở hữu **1 tài liệu bài tập PDF khổ lớn (500+ câu)** chuẩn in ấn để luyện thực tế bằng giấy + bút, tránh cảm giác "chỉ bấm qua loa trên web".
-  - Bao phủ **100% toàn bộ 24 bài** nhưng **tập trung mạnh vào Luyện Nghe & Bài tập Viết**.
-  - **Web Companion đi kèm trên Nihon-App:** Chỉ cần nhập/bấm theo **Mã bài nghe** in trên PDF để nghe băng chuẩn xác, sau khi làm xong thì mở đúng Bộ đề trên web để đối chiếu **Đáp án, Giải thích chi tiết và Script Nhật–Việt** trực quan.
+
+- **Hồ sơ người học:**
+  - Đã học qua toàn bộ nội dung Dekiru Nihongo Bài 1–11 (`b01..b11` hiện có trong repo), nhưng phản xạ nói còn chậm và chủ yếu dùng được câu quen thuộc.
+  - Dự kiến sang Nhật vào **tháng 1/2027**.
+  - Quỹ thời gian học: **6 giờ tập trung mỗi ngày, 7 ngày/tuần** (`42 giờ/tuần`).
+  - Thiết bị sử dụng: **Máy tính & Tablet** (dữ liệu tĩnh Markdown/JSON, `localStorage`, Web Speech API).
+- **Mục tiêu kép:**
+  1. Đạt kiến thức tương đương **JLPT N4** và tạo nền vững để học tiếp lên N3.
+  2. Giao tiếp thực tế ngay khi sang Nhật, ưu tiên theo thứ tự: **Giai đoạn A (Trường tiếng Nhật) → Giai đoạn B (Konbini & mua sắm) → Giai đoạn C (Củng cố N4 & tình huống phát sinh)**.
+- **Nguyên tắc lộ trình độc lập:**
+  - Đây là **lộ trình mới độc lập**, đánh số lại từ **Bài 1**, không nối số tiếp từ Dekiru.
+  - Thay thế luồng học chính hiện tại trên `/units`, `/learning-path` và `/study-plan`.
+  - Dữ liệu Dekiru Bài 1–11 cũ (`b01..b11` trong `content/source/tap1..3.md` và `content/generated/`) lùi về làm **kho Tham chiếu học lại** (mở nhanh từ liên kết trong bài mới hoặc trang `/review`).
 
 ---
 
 ## 2. Phạm vi Sản phẩm (In-Scope & Out-of-Scope)
 
-### ✅ Trong phạm vi (In-Scope)
-1. **Kho Dữ liệu Bài Tập Lớn (`>= 540–580 câu`, chia 12 Bộ đề):**
-   - **Phần 1 · Tổng ôn nhanh N5 (3 Bộ đề · ~150 câu):**
-     - `WB-01`: N5 Bài 1–3 (48–50 câu) — Nền tảng danh từ, chỉ thị, thời gian, trợ từ & nghe viết cơ bản.
-     - `WB-02`: N5 Bài 4–7 (48–50 câu) — Động từ nền, tính từ `い/な`, thể `て・ない・た`, so sánh & nghe điền.
-     - `WB-03`: N5 Bài 8–15 (54–60 câu) — `〜たり`, `〜てみます`, `〜と思います`, định ngữ, quy tắc/nghĩa vụ & viết câu.
-   - **Phần 2 · Thực chiến Đời sống & N4 (`cd01–cd09` — 9 Bộ đề · ~405 câu, 45 câu/bộ đề):**
-     - `WB-CD01` đến `WB-CD09` (mỗi chủ đề 1 bộ đề chuyên sâu).
-     - **Tỷ trọng & Cấu trúc 2 Khu tách biệt trong từng bộ đề:**
-       - **Khu A — Thực chiến Nghe & Viết tay (~55%):**
-         - Nghe điền từ hội thoại (`Cloze`), Nghe chép chính tả (`Dictation` có dòng kẻ trống trên PDF). Mỗi bài nghe có **Mã bài duy nhất** (`WB-CD01-L01`, ...).
-         - Bài tập Viết: Chia thể động từ/Kính ngữ vào bảng, Dịch giao tiếp Việt → Nhật có dòng kẻ viết tay, Lưới ô vuông luyện viết Kanji trọng tâm.
-       - **Khu B — Chuẩn Đầy Đủ 100% Mọi Dạng JLPT Thật N5/N4 (~45%):** Đảm bảo không thiếu bất kỳ Mondai chính thức nào của kỳ thi JLPT:
-         - **文字・語彙 (Từ vựng – Kanji):** Đủ 5 Mondai (`問題1 漢字読み`, `問題2 表記`, `問題3 文脈規定`, `問題4 言い換え類義`, `問題5 用法`).
-         - **文法・読解 (Ngữ pháp – Đọc hiểu):** Đủ 6 phần (`問題1 文の文法1`, `問題2 文の文法2 (★)`, `問題3 文章の文法` điền đoạn văn liền mạch, `問題4 Đọc ngắn`, `問題5 Đọc trung bình`, `問題6 情報検索` tra bảng/tờ rơi/thông báo).
-         - **聴解 (Nghe hiểu):** Đủ cả **5 Mondai chuẩn JLPT N5/N4** (`問題1 課題理解`, `問題2 ポイント理解`, `問題3 概要理解`, `問題4 発話表現` nói câu mở lời theo tình huống mũi tên, `問題5 即時応答` phản xạ đáp lại).
-     - **Nguồn Audio:** Phát trực tiếp theo Mã bài trên Web Companion (`/exams/workbook`) thông qua Web Speech API 2 vai Nam/Nữ (`playLines`), hỗ trợ chỉnh tốc độ & lặp `Loop` (không phình repo bằng `.mp3` nặng).
-2. **Tài liệu PDF chuẩn in A4 (`public/downloads/nihon-app-workbook-500.pdf`):**
-   - Thiết kế chuẩn trang A4, mục lục rõ ràng, phân tách từng Bộ đề & lộ trình gợi ý, đánh số câu chuẩn (`1..560+`), có **dòng kẻ viết tay + lưới ô chữ Nhật** cho phần Nghe chép & Viết, **gắn huy hiệu Mã bài Nghe (`🔊 WB-...`)** ở đầu mỗi bài nghe.
-   - **Không in đáp án trực tiếp trong file đề** để người học tự làm trung thực trên giấy.
-3. **Web Companion (`/exams/workbook`, giữ nguyên 5 mục Sidebar):**
-   - Thẻ truy cập nổi bật đặt trong trang **`Kiểm tra (/exams)`** và liên kết gợi ý từ **`Ôn tập (/review)`**.
-   - **Bộ phát Nghe theo Mã bài (`Audio Player`):** Chọn Bộ đề hoặc gõ/bấm nhanh Mã bài (`WB-CD02-L01`), phát hội thoại/câu đơn nhiều vai A/B qua `playLines`, chỉnh tốc độ (`0.75x / 0.9x / 1.0x / 1.15x`), nút lặp 1 câu/cả bài, **mặc định ẩn Script** khi đang nghe.
-   - **Trình đối chiếu Đáp án – Giải thích – Script:** Chọn Bộ đề → xem toàn bộ đáp án theo từng phần (Nghe / Viết / Trắc nghiệm), bật/tắt **Script Nhật (kèm Furigana ON/OFF + bấm đọc từng dòng) + Dịch Tiếng Việt** và giải thích ngữ pháp chi tiết.
-   - Nút **Tải PDF Bộ Bài Tập 500+ Câu** trực tiếp trên trang.
+### Trong phạm vi (In-Scope)
 
-### ⛔ Ngoài phạm vi (Out-of-Scope)
-- **KHÔNG** thay đổi 5 mục Sidebar chính trong `src/components/Layout.tsx` hoặc đưa 5 trang đang ẩn ra menu.
-- **KHÔNG** khôi phục hay thực hiện setup Anki trong đợt này (đã tạm dừng theo yêu cầu User).
+1. **Khung Lộ trình Tổng thể (Giai đoạn A–B–C) & Timeline 6h/ngày:**
+   - Thiết kế đầy đủ danh sách bài học qua 3 giai đoạn A, B, C đảm bảo độ phủ N4, kèm **ước lượng số phiên** cho mỗi bài.
+   - Phân bổ trọn vẹn kiến thức **11 bài Dekiru cũ** vào khu `Tham chiếu học lại` của **3 bài mới đầu tiên (`Bài 1, Bài 2, Bài 3`)**, không dàn trải đến cuối lộ trình.
+   - Cập nhật `/study-plan` theo nhịp **5 phiên/ngày = 6 giờ/ngày, 7 ngày/tuần** (Chủ nhật là ngày củng cố nhẹ hơn, không gọi là ngày nghỉ), bám mốc nước rút trước tháng 1/2027 cho Giai đoạn A & B, tiếp nối Giai đoạn C.
+2. **Hạ tầng Bài học Chuẩn 10 Phần (hợp nhất luồng học bài mới):**
+   - Hợp nhất trải nghiệm học mỗi bài về đúng **10 phần theo Đặc tả**, giữ phong cách giao diện hiện có của ứng dụng:
+     1. **Tình huống & đích giao tiếp:** 1 câu mô tả việc người học làm được sau bài (không ép hiển thị như mục tiêu cứng).
+     2. **Từ vựng theo tình huống:** Từ Nhật, cách đọc, nghĩa, ví dụ, audio TTS, ghi chú dùng, liên kết mở nhanh trong câu.
+     3. **Kanji thực tiễn:** Chọn chữ xuất hiện tự nhiên trong bài/bảng hiệu; có âm On, âm Kun, nghĩa, từ ghép, audio (không chạy theo số lượng).
+     4. **Ngữ pháp theo cụm & Động từ kết hợp:** Trình bày trọn cụm theo nhóm sử dụng (công thức, ý nghĩa, cách dùng, ví dụ cơ bản & thực tế, cách chia, lỗi thường gặp, mức độ trang trọng/tự nhiên, mẫu gần giống). Động từ trình bày theo cụm `động từ + trợ từ + tình huống + câu mẫu`.
+     5. **Nghe đa lượt:** Từ/câu/hội thoại; nghe từng câu hoặc toàn đoạn; chỉnh tốc độ; lặp câu; điều chỉnh khoảng ngắt; ẩn/hiện transcript, furigana, romaji, bản dịch.
+     6. **Hội thoại ngắn theo tình huống:** Nhiều đoạn nhỏ theo cụm kiến thức; mỗi đoạn **2 nhân vật**, khoảng **15 lượt nói**, **30–60 giây**; dữ liệu có vai, câu và khoảng ngắt để phát tuần tự; có chế độ **chọn vai và phát lời nhân vật còn lại**.
+     7. **Shadowing không ghi âm:** Hai chế độ **Học** (nghe mẫu → xem transcript → đọc theo → giảm hỗ trợ) và **Thử thách** (shadowing toàn đoạn → tự thay thế thông tin bằng mẫu đã học).
+     8. **Flashcard kiểu Quizlet:** Bộ Từ vựng và bộ Kanji riêng; lật thẻ, tự đánh dấu **4 trạng thái**, lọc nội dung cần ôn.
+     9. **Tham chiếu học lại:** Nhúng kiến thức Bài 1–11 cũ vào câu nghe/hội thoại/ngữ cảnh mới + **nút mở nhanh về kiến thức cũ** tương ứng (không bắt làm bài kiểm tra lý thuyết độc lập).
+     10. **Kết thúc phiên:** Lưu tab/phần đã xem và trạng thái nội dung cục bộ vào `localStorage`; **không chấm điểm**.
+3. **Hệ thống 4 Trạng thái & Danh sách Cần học lại:**
+   - Áp dụng đồng bộ 4 trạng thái (`chưa nhớ` | `đang học` | `đã nhớ` | `có thể sử dụng`) cho: **Từ vựng**, **Kanji**, **Ngữ pháp / Động từ**, và **Tham chiếu học lại**.
+   - Tự động tổng hợp các mục ở trạng thái `chưa nhớ` và `đang học` vào **Danh sách nội dung cần học lại** (xem & lọc trực tiếp trong bài lẫn trên `/review`).
+4. **Kana mặc định & Công tắc Hỗ trợ (`Furigana` + `Romaji`):**
+   - Hiển thị mặc định: **Kanji/Kana (`Furigana ON`, `Romaji OFF`)**.
+   - Bổ sung công tắc **`Romaji ON/OFF`** đồng bộ trên Topbar (cạnh `ふりがな ON/OFF`, `Che nghĩa`, `Che từ`) và trong các màn hình Từ vựng, Ngữ pháp, Nghe, Hội thoại, Shadowing.
+5. **Nội dung Chi tiết Đợt 1 — Hoàn chỉnh 100% Bài 1 (Trường học):**
+   - Trong đợt triển khai này, viết hoàn chỉnh dữ liệu nội dung **Bài 1** (`l01`) đạt toàn bộ tiêu chí mục 8 của Đặc tả (6 hội thoại ngắn ~15 lượt/đoạn, từ vựng trường học, kanji thực tiễn, ngữ pháp & động từ trọn cụm, nghe, shadowing 2 chế độ, flashcard, tham chiếu trực tiếp đến `b01, b02, b03, b07, b10`) để kiểm chứng chất lượng trước khi biên soạn chi tiết Bài 2..11.
 
----
+### Ngoài phạm vi phiên bản đầu (Out-of-Scope)
 
-## 3. Tiêu chuẩn Nghiệm thu (Acceptance Criteria)
-- **AC-01 (Quy mô & Độ phủ):** Tổng số câu hỏi đạt **≥ 540 câu**, bao phủ đủ N5 Bài 1–15 (`WB-01..WB-03`) và N4 Chủ đề 1–9 (`WB-CD01..WB-CD09`), trong đó **Nghe + Viết chiếm ≥ 75%** tổng số câu.
-- **AC-02 (PDF Thực chiến):** Sinh thành công file PDF sắc nét tại `public/downloads/nihon-app-workbook-500.pdf`, đúng layout A4, hiển thị chuẩn tiếng Nhật (Kanji/Kana không lỗi font `□□`), có dòng kẻ viết & ô Kanji, có Mã bài nghe khớp 100% với Web.
-- **AC-03 (Web Companion):** Truy cập mượt tại `/exams/workbook` (qua `/exams`), phát được TTS theo từng Mã bài nghe với nút tốc độ & lặp, có chế độ Ẩn/Hiện đáp án, Script Nhật–Việt (tôn trọng công tắc Furigana) và giải thích chi tiết từng câu.
-- **AC-04 (Quality Gate):** `npx tsc -b`, `npm run lint`, `npm test` (bổ sung unit test kiểm tra cấu trúc ≥ 500 câu, mã bài nghe duy nhất và khớp giữa dữ liệu & bộ phát), `npm run build` đều PASS 100%.
+- Tài khoản, đồng bộ đa thiết bị, backend, cơ sở dữ liệu.
+- Micro, ghi âm, lưu file ghi âm, speech-to-text, chấm điểm phát âm tự động hay phân tích hiệu suất nâng cao.
+- Tích hợp bài tập workbook riêng hoặc bài kiểm tra chấm điểm vào trong luồng 10 phần của bài học mới.
+- Thiết kế lại toàn bộ UI/UX theo ảnh tham chiếu ngoài.
+- Hỗ trợ học offline hoàn toàn (Service Worker/PWA cache toàn bộ).
 
 ---
 
-# PHẦN BỔ SUNG (04/12/2026) — CẨM NANG WORD SỐ ĐẾM & LƯỢNG TỪ TIẾNG NHẬT
+## 3. Thiết kế Khung Lộ trình Toàn khóa (Giai đoạn A–B–C) & Phân bổ 11 Bài cũ
 
-- **Mã tác vụ:** NIHON-WORD-COUNTERS-2026
-- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/grill-me`
-- **Tệp đầu ra mục tiêu:** `D:\01_HocTap\Tieng_Nhat\Tong-hop-So-dem-va-Luong-tu-Tieng-Nhat.docx`
-
-## 1. Mục tiêu & Phạm vi
-- Bổ sung tài liệu tổng hợp **Số đếm & Lượng từ tiếng Nhật** (phần đang thiếu trong bộ PDF tổng hợp ở `D:\01_HocTap\Tieng_Nhat\`).
-- **Phạm vi nội dung (Đầy đủ thực chiến N5–N4 đi Nhật):**
-  1. Số đếm thuần (`0` đến `1 億`), số thứ tự (`〜番 / 〜番目`), số lần (`〜回`), quy tắc biến âm gốc **K–S–T–H** và cặp `4 / 7 / 9`.
-  2. Thời gian: Thứ (`〜曜日`), Tháng (`〜月`), Khoảng tháng (`〜か月`), Ngày trong tháng (`1日〜31日` + `〜日間`), Năm (`〜年`, niên hiệu Nhật), Tuần (`〜週間`), Giờ–Phút–Giây (`〜時・〜分・〜秒・〜時間`).
-  3. Không gian, Con người & Tiền tệ: Tầng (`〜階`, `地下〜階` B1/B2, `〜号室`), Người (`〜人`), Tuổi (`〜歳`), Tiền Yên (`〜円`, đồng xu & tiền giấy).
-  4. Bộ 11 lượng từ đời sống N5–N4 (`〜つ`, `〜個`, `〜本`, `〜枚`, `〜台`, `〜杯`, `〜匹`, `〜冊`, `〜着`, `〜足`, `〜軒` + lưu ý gọi món `〜人前 / 〜皿`) kèm câu hỏi nghi vấn (`何〜 / いくつ / いくら`).
-  5. Bảng đối chiếu 10 cặp bẫy hay nhầm, 4 hộp hội thoại thực chiến ở Nhật (Trường học, Konbini, Ga tàu, Bệnh viện/Shiyakusho), và **Phiếu tự kiểm tra điền tay 36 câu** + **Trang đáp án tách riêng ở cuối**.
-- **Quy tắc hiển thị chữ:** Chỉ dùng **Kanji + Hiragana** (không Romaji để luyện đọc mặt chữ thật), **tô màu đỏ + in đậm** các âm biến âm/bất quy tắc.
-- **Ràng buộc:** Không chỉnh sửa mã nguồn web app `Nihon-App` cho tác vụ này; xuất trực tiếp file Word (`.docx`) vào `D:\01_HocTap\Tieng_Nhat\`.
-
----
-
-# PHẦN BỔ SUNG #2 (04/12/2026) — THIẾT KẾ LẠI BẢNG TỪ VỰNG & ĐỘNG TỪ (THEORYTAB · 4 CỘT)
-
-- **Mã tác vụ:** NIHON-APP-2026-VOCAB-4COL
-- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/grill-me`
-- **Mục tiêu:** Thay thế hoàn toàn bảng từ vựng ghép đôi (`Từ | Nghĩa | Từ | Nghĩa`) bị rớt chữ xấu và các dòng `▸ 📘 Chi tiết ...` chen giữa từng hàng trong tab Lý thuyết bằng **bảng 4 cột thống nhất (`Từ đó | Nghĩa | Công thức sử dụng | Ví dụ cụ thể`)** kèm Popup/Drawer chi tiết động từ.
-
-## 1. Phạm vi & Yêu cầu Nghiệp vụ
-1. **Áp dụng đồng bộ cho toàn bộ 24 bài học (`b01–b15` & `cd01–cd09`):**
-   - Mọi bảng từ vựng ở Mục 2 (`Từ vựng`) của cả N5 và N4 chuẩn hóa về đúng **1 từ / 1 hàng** với 4 cột:
-     - **Cột 1 — `Từ đó`:** Với Động từ có `VerbDetail`, ưu tiên hiển thị đủ **Kanji + Furigana** (`出席する · 出席します`), chống rớt chữ giữa từ, kèm badge nhóm động từ + nút nhỏ **`📖 Sắc thái & Lỗi sai`**.
-     - **Cột 2 — `Nghĩa`:** Nghĩa tiếng Việt gọn sạch (tách các cụm ví dụ đóng mở ngoặc ra cột Công thức/Ví dụ).
-     - **Cột 3 — `Công thức sử dụng`:** Trợ từ đi kèm nổi màu (`に`, `を`, `で`...) + mẫu kết hợp (`[Buổi] に 出席します`, hoặc loại từ/cách ghép cho Danh/Tính từ).
-     - **Cột 4 — `Ví dụ cụ thể`:** Câu ví dụ tiếng Nhật hoàn chỉnh (click để nghe audio 🔊) + bản dịch tiếng Việt bên dưới.
-2. **Popup/Drawer Chi tiết Động từ (không chen hàng vào bảng):**
-   - Bấm **`📖 Sắc thái & Lỗi sai`** trên bất kỳ dòng động từ nào sẽ mở hộp Modal/Drawer thoáng rộng hiển thị trọn vẹn: *Trợ từ đầy đủ*, *Mẫu câu (`patterns`)*, *Sắc thái thực tế (`nuance`)*, *Phân biệt (`compare`)*, *Lỗi hay gặp (`mistakes`: ✗ vs ✓)*, *3 câu ví dụ nghe được*, *Đoạn văn ngữ cảnh (`story`)* và nút chuyển nhanh sang Tab Động từ.
-3. **Tương thích `Che từ / Che nghĩa` & `ふりがな ON/OFF`:**
-   - **Bật `Che từ`:** Che cột `Từ đó`, cột `Công thức sử dụng` và phần chữ Nhật của cột `Ví dụ cụ thể` (bấm từng ô để lật mở).
-   - **Bật `Che nghĩa`:** Che cột `Nghĩa` và phần dịch tiếng Việt ở cột `Ví dụ cụ thể` (bấm từng ô để lật mở).
-
+| Mã bài | Giai đoạn | Tên bài học | Tình huống giao tiếp chính | Trọng tâm N4 & Cụm ngữ pháp | Tham chiếu Dekiru 1–11 | Ước lượng phiên (6h/ngày = 5 phiên) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Bài 1** *(Đợt này)* | A · Trường học | Ngày đầu ở trường tiếng Nhật | Chào giáo viên, làm quen bạn cùng lớp, hỏi phòng học/vị trí, hỏi thời khóa biểu, hỏi lại khi chưa nghe rõ, xin phép ra ngoài/đến muộn/xin nghỉ | Cụm vị trí & tồn tại, hỏi/nói giờ & lịch, yêu cầu/xin phép lịch sự (`〜てもいいですか / 〜てください / 〜ていただけませんか`), lý do ngắn (`〜んです`), hỏi lại & xác nhận | **Nhóm 1/3:** `b01` (giới thiệu, `の/も`), `b02` (`ここ/これ/この`), `b03` (giờ, `ます`, `に`, `から〜まで`), `b07` (`います/あります`, `てください`), `b10` (xin phép) | **11 phiên** (~2,2 ngày) |
+| **Bài 2** | A · Trường học | Trao đổi bài vở, nộp bài & sinh hoạt lớp | Hỏi bài tập & hạn nộp, xin giảng lại, mượn/trả đồ, bàn lịch học nhóm, rủ đi ăn/thư viện, đi lại đến trường | Thể thường (`普通形`) nền tảng, nêu lý do/giải thích (`〜んです / 〜ので`), làm thử (`〜てみる`), chuẩn bị trước (`〜ておく`), nhờ vả lịch sự | **Nhóm 2/3:** `b04` (phương tiện, thời lượng, tính từ), `b05` (quá khứ, lý do `から`), `b06` (rủ rê, so sánh), `b07` (`てから`) | **12 phiên** (~2,4 ngày) |
+| **Bài 3** | A · Trường học | Thói quen lớp học & tư vấn giáo viên | Kể thói quen & thay đổi khi sang Nhật, hỏi năng lực/kinh nghiệm, xin tư vấn học lên/thi cử, nghe chỉ đường & nội quy trường | Thể khả năng (`可能形`), biến đổi thói quen (`〜ようになる / 〜ようにする`), lỡ/hoàn tất (`〜てしまう`), truyền đạt lời thầy (`〜と言っていました`) | **Nhóm 3/3 (Chốt hết 11 bài cũ):** `b08` (`ています`, mô tả người), `b09` (khả năng, tần suất), `b10` (`見えます/聞こえます`, chỉ đường, cấm đoán), `b11` (thói quen `たり`, `だんだん/それで`) | **12 phiên** (~2,4 ngày) |
+| **Bài 4** | B · Konbini | Vào Konbini: Tìm hàng, hỏi giá & chọn món | Hỏi kệ hàng, hỏi giá/khuyến mãi/hạn dùng, so sánh cỡ/loại, xử lý khi nghe nhân viên chưa kịp | Danh từ hóa tính từ (`〜さ`), quá mức (`〜すぎる`), dễ/khó (`〜やすい / 〜にくい`), chọn lựa (`〜かどうか`), hỏi lại trong dịch vụ | *(Đã hoàn tất 11 bài cũ ở Bài 1–3; ôn tự nhiên khi gặp)* | **10 phiên** (~2 ngày) |
+| **Bài 5** | B · Konbini | Quầy thu ngân: Túi, hâm nóng, đũa & thanh toán | Nghe hiểu và đáp nhanh chuỗi câu hỏi thu ngân (túi, hâm nóng, đũa/thìa, thẻ điểm, cách thanh toán, hóa đơn) | Kính ngữ dịch vụ hay nghe (`いらっしゃいませ / 〜ております / 〜でよろしいでしょうか`), giữ nguyên trạng thái (`〜まま`), `〜ようにする` | — | **10 phiên** (~2 ngày) |
+| **Bài 6** | B · Konbini | Dịch vụ Konbini & Mua sắm mở rộng | Gửi/nhận bưu kiện, mua vé/in tại máy đa năng, đổi/trả hàng lỗi hoặc nhầm cỡ | Cụm câu điều kiện (`〜たら / 〜ば / 〜と / 〜なら`), cho–nhận hành động (`〜てあげる・もらう・くれる`), mục đích (`〜ために / 〜ように`) | — | **10 phiên** (~2 ngày) |
+| **Bài 7** | C · Đời sống & N4 | Tàu điện, xe buýt & xử lý sự cố đi lại | Đổi tuyến, hỏi ga/cổng ra, nạp thẻ IC, báo trường khi tàu chậm | Thể bị động (`受身形`), kết quả trạng thái (`〜てある`), suy đoán (`〜かもしれない / 〜はずです`) | — | **10 phiên** (~2 ngày) |
+| **Bài 8** | C · Đời sống & N4 | Nhà ở, phân loại rác & nội quy sinh hoạt | Hỏi lịch đổ rác, báo hỏng đồ trong phòng, trao đổi với quản lý/hàng xóm | Sai khiến (`使役形`) & sai khiến bị động, nghĩa vụ/không cần thiết, tương phản (`〜のに`) | — | **10 phiên** (~2 ngày) |
+| **Bài 9** | C · Đời sống & N4 | Bệnh viện, hiệu thuốc & sức khỏe | Mô tả triệu chứng, nghe dặn uống thuốc, xin nghỉ ốm | Thời điểm (`〜たばかり / 〜ところ`), truyền đạt/phỏng đoán (`〜らしい / 〜ようだ / 〜みたいだ`), `〜てばかりいる` | — | **10 phiên** (~2 ngày) |
+| **Bài 10** | C · Đời sống & N4 | Làm thêm (Baito) & giao tiếp nơi làm việc | Xin việc, phỏng vấn ngắn, nhận/đổi ca, nghe hướng dẫn từ quản lý | Tôn kính ngữ & Khiêm nhường ngữ trọn cụm (`尊敬語・謙譲語`), `〜てくださる / 〜ていただく` | — | **11 phiên** (~2,2 ngày) |
+| **Bài 11** | C · Đời sống & N4 | Tổng hợp N4 & Phản xạ giao tiếp thực tế | Xử lý tình huống phát sinh (lạc đường, mất đồ, nhờ giúp gấp), chuyển tiếp lịch sự ↔ thân mật | Rà soát toàn bộ điểm ngữ pháp N4, liên kết câu dài, phó từ & liên từ N4 làm nền sang N3 | — | **12 phiên** (~2,4 ngày) |
 
 ---
 
-# PHẦN BỔ SUNG #3 (04/12/2026) — BỎ CHÉP KANJI, NÂNG CẤP & KÉO DÀI BÀI ĐỌC HIỂU WORKBOOK (12 BỘ ĐỀ)
+## 4. Chi tiết Nội dung & Tiêu chí Nghiệm thu Bài 1 (Trường học)
 
-- **Mã tác vụ:** NIHON-APP-2026-WORKBOOK-READING-UPGRADE
-- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User duyệt (Chốt chặn 1 & 2)
-- **Mục tiêu:**
-  1. **Loại bỏ hoàn toàn phần luyện viết/chép Kanji (`A5 · write-kanji` — 48 câu trên 12 bộ đề)** khỏi cả dữ liệu Workbook, PDF in A4 (bỏ lưới ô vuông tập viết Kanji) lẫn Web Companion `/exams/workbook`.
-  2. **Thay thế bằng Bài đọc hiểu nhiều hơn & dài hơn (nâng tổng số câu Đọc hiểu toàn Workbook từ `36` câu lên `84` câu, vẫn giữ tổng quy mô `564` câu = `50` câu/bộ N5 & `46` câu/bộ N4):**
-     - **Ở Khu A (`A5 mới · Đọc hiểu & Viết câu trả lời thực tế` — 2 câu/bộ = 24 câu):** Đọc email, tin nhắn, thông báo/nội quy đời sống tại Nhật (~180–260 ký tự chữ Nhật thật, không tính furigana) rồi tự viết tay câu trả lời ra dòng kẻ trên PDF.
-     - **Ở Khu B (`読解` mở rộng từ `3` → `5` câu/bộ = 60 câu):**
-       - `問題4 内容理解（短文）`: tăng lên **2 bài đọc ngắn/bộ**, mỗi bài kéo dài ~180–250 ký tự chữ Nhật thật (gấp ~2 lần trước đây).
-       - `問題5 内容理解（中文）`: kéo dài lên **~340–480 ký tự chữ Nhật thật (2–3 đoạn văn hoàn chỉnh)** kèm **2 câu hỏi** đọc sâu (chi tiết + lý do/ý chính tác giả).
-       - `問題6 情報検索`: bổ sung thông tin bảng biểu `5–6` dòng + điều kiện/chú ý ngoại lệ (`※`) chuẩn đề JLPT thực tế.
-
-
----
-
-# PHẦN BỔ SUNG #4 (04/12/2026) — ĐƯA NÚT `CHE NGHĨA` & `CHE TỪ` LÊN THANH TOPBAR CỐ ĐỊNH (`sticky header`)
-
-- **Mã tác vụ:** NIHON-APP-2026-TOPBAR-MASK-TOGGLES
-- **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX) — Chờ User duyệt (`DUYỆT`)
-- **Bối cảnh & Vấn đề:**
-  - Hiện tại hai nút `Che nghĩa` và `Che từ` đang đặt cố định trong tiêu đề Mục `2. Từ vựng` ở `src/features/TheoryTab.tsx` (dùng state cục bộ `useState`).
-  - Khi người học cuộn xuống xem các bảng từ vựng dài (dạng 4 cột nhiều nhóm), hai nút này trôi mất khỏi màn hình, buộc phải cuộn ngược lên đầu mục mới bật/tắt lại được chế độ che tự kiểm tra.
-- **Mục tiêu:**
-  1. Đưa bộ nút bật/tắt **`Che nghĩa`** và **`Che từ`** lên **thanh Topbar cố định phía trên** (`<header>` trong `src/components/Layout.tsx`), nằm cạnh pill `ふりがな ON/OFF` như ảnh chụp màn hình User cung cấp, để bấm bất kỳ lúc nào khi đang cuộn trang.
-  2. Chuyển trạng thái `hideMean` và `hideWord` lên store dùng chung (`useSettings` trong `src/store/settings.ts`) để nút trên Topbar và nút tại mục `2. Từ vựng` trong `TheoryTab.tsx` **đồng bộ hai chiều tức thì** (và giữ trạng thái khi chuyển giữa các bài `Bài 1 → Bài 2…`).
-  3. Đảm bảo giao diện Topbar gọn gàng trên cả Desktop lẫn Mobile (không tràn dòng ở màn hình nhỏ).
-- **Phạm vi file dự kiến:**
-  - `src/store/settings.ts`
-  - `src/components/Layout.tsx`
-  - `src/features/TheoryTab.tsx`
-  - Unit test mới hoặc bổ sung (kiểm chứng toggle `hideMean` / `hideWord` trên `useSettings` & render Topbar).
-
-
----
-
-# PHẦN BỔ SUNG #5 (04/12/2026) — VIẾT LẠI TOÀN BỘ GIẢI THÍCH 276 ĐỘNG TỪ THEO FORMAT MỚI (KANA + ROMAJI + GHÉP CÂU + SO SÁNH + HỘI THOẠI)
-
-- **Mã tác vụ:** NIHON-APP-2026-VERB-EXPLANATION-FORMAT
-- **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX) — Chờ User duyệt (`DUYỆT`)
-- **Mục tiêu & Vấn đề giải quyết:**
-  - Phần giải thích động từ hiện tại (`276` động từ qua `19` file từ `b03`–`b11` và `cd00`–`cd09`) còn nặng Kanji, chưa có phiên âm Romaji, chưa bóc tách câu hỏi của từng trợ từ, chưa dẫn người học đi từ từ đơn lên câu hoàn chỉnh, và phần so sánh / ví dụ chưa đủ trực quan cho người mới.
-  - Viết lại toàn bộ nội dung giải thích và nâng cấp UI theo bộ format sư phạm trực quan do User đề xuất, thống nhất qua `/grill-me`:
-    1. **Quy tắc viết chuẩn:** Tiếng Việt đơn giản, ngắn gọn; **tiêu đề động từ giữ Kanji + furigana** để tra cứu & khớp bảng/quiz, còn **toàn bộ ví dụ, công thức, bảng phân tích, bước ghép câu, lỗi sai, so sánh và hội thoại bên trong viết 100% hiragana/katakana (không dùng Kanji)**; mỗi ví dụ luôn có đủ **3 dòng/lớp: Tiếng Nhật (kana) · Romaji · Nghĩa tiếng Việt** với ngữ cảnh lớp học & đời sống đơn giản nhất.
-    2. **6 bước Phân tích cấu trúc & trợ từ:**
-       - (1) Công thức chung (`[ai] は [...] に/で/の [...] を + động từ`)
-       - (2) Một dòng giải nghĩa (`Ai, làm gì, cho ai, ở đâu, bằng cách nào`)
-       - (3) Bảng 3 cột: `Trợ từ | Trả lời câu hỏi | Ví dụ (kana + romaji + nghĩa)`
-       - (4) Một câu đầy đủ mẫu (kana + romaji + nghĩa)
-       - (5) Ghép từ ngắn đến dài (từng bước cộng thêm 1 thành phần)
-       - (6) Lưu ý lỗi hay gặp (`❌ sai / ✅ đúng` + mẹo nhớ, đều viết bằng kana + romaji + nghĩa)
-    3. **Khi so sánh hai từ:** Bảng rõ `Từ | Nghĩa | Khi nào dùng` + 1 ngữ cảnh thực tế cụ thể cho mỗi từ (kana + romaji + nghĩa).
-    4. **Khi người học chưa hiểu:** Không lặp lại giải thích cũ — có đoạn hội thoại ngắn A/B thực tế (kana + romaji + nghĩa + nút nghe audio), đặt trong nút bấm mở ở cuối Modal.
-    5. **Đồng bộ toàn ứng dụng:**
-       - Cột 4 bảng Từ vựng 4 cột dùng ví dụ mới (hiragana/katakana + romaji + nghĩa Việt).
-       - Modal chi tiết động từ dùng chung ở `TheoryTab`, `VerbTab`, `Flashcard (Study)`.
-       - Nâng cấp `identifyVerbForm` trong `src/lib/verbQuestions.ts` để Quiz Trợ từ & Chia thể nhận diện khớp hoàn hảo câu ví dụ 100% hiragana/katakana.
-
-
----
-
-# PHẦN BỔ SUNG #6 (07/12/2026) — ĐƯA CẢ LOCAL & GITHUB (`origin/main`) VỀ ĐÚNG BẢN NGÀY 05/12/2026 (`ccf3839`)
-
-- **Mã tác vụ:** NIHON-APP-2026-RESTORE-DEC05
-- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User duyệt (`DUYỆT`)
-- **Phân tích lịch sử Git (`git branch -a` / `git log --all`):**
-  - **Local `main` (`HEAD`):** đang đứng tại **`ccf3839` (`2026-12-05 23:50:54`)** — `feat: complete guided learning path and workbook`.
-  - **GitHub (`origin/main` + worktree `redesign-bai-1`):** đang đi trước **5 commit ngày 06/12/2026**:
-    1. `ca962c3` (`06/12 09:30`) — `feat: redesign Bai 1 communication lesson`
-    2. `7cff916` (`06/12 10:00`) — `fix: scope lesson sections per unit`
-    3. `05817e2` (`06/12 13:14`) — `feat: show only Bài 1 in learning path` (`Units.tsx`, `Units.test.ts`)
-    4. `a2ecf5c` (`06/12 14:02`) — `feat: complete Bai 1 learning modules` (`Home.tsx`, `B01LessonSections.tsx`, `b01Lesson.ts`)
-    5. `27dca4b` (`06/12 15:56`, `origin/main`) — `fix: align Bai 1 with school lesson scope`
-  - **Mục tiêu User xác nhận:** Quay về **ngày 5/12 (`ccf3839`)**, bỏ toàn bộ loạt thay đổi Bài 1 / lộ trình chỉ-hiện-Bài-1 ngày `06/12` đang nằm trên `origin/main`.
-- **Phương án thực thi đề xuất:**
-  - Kéo nhánh về đúng nội dung `ccf3839` (05/12/2026): hoặc tạo **1 commit `revert` trên đỉnh `origin/main`** (`git revert --no-commit ccf3839..27dca4b`, an toàn lịch sử không cần `--force`) hoặc **`git push --force-with-lease origin main`** từ `ccf3839` theo lựa chọn của User, sau đó chạy kiểm thử đầy đủ (`tsc -b`, `oxlint`, `vitest`, `npm run build`).
+1. **6 đoạn hội thoại ngắn (2 vai, ~15 lượt nói/đoạn, ~30–60 giây/đoạn):**
+   - **D1:** Gặp giáo viên lần đầu (chào buổi sáng, giới thiệu tên/quốc tịch, hỏi cách xưng hô, phản hồi lịch sự).
+   - **D2:** Làm quen bạn cùng lớp (tên, nước, lý do học tiếng Nhật, nơi ở/ký túc xá, tìm điểm chung với `も`).
+   - **D3:** Hỏi phòng học và vị trí trong trường (tìm phòng học, văn phòng, thư viện, nhà vệ sinh bằng `ここ・そこ・どこ`, `あります/います`, tầng/hướng).
+   - **D4:** Hỏi thời khóa biểu & giờ học (tiết 1 mấy giờ bắt đầu, giờ nghỉ trưa, lớp chiều kết thúc lúc nào, `から〜まで`, `何曜日`).
+   - **D5:** Hỏi lại khi chưa nghe rõ hoặc chưa hiểu (xin nói chậm lại, hỏi nghĩa từ/cách đọc kanji trên bảng, xác nhận lại thông tin).
+   - **D6:** Xin phép ra ngoài, đến muộn hoặc xin nghỉ (gõ cửa xin vào muộn, xin phép ra ngoài nghe điện thoại/đi vệ sinh, xin nghỉ buổi sau vì việc/ốm).
+2. **Động từ & Ngữ pháp trọn cụm:**
+   - Mọi động từ đều có cấu trúc `động từ + trợ từ + câu hỏi trả lời + tình huống + câu mẫu` (VD: `行きます`, `来ます`, `勉強します`, `質問します`, `聞きます`, `書きます`, `見ます`, `休みます`, `遅れます`, `出ます`, `入ります`...).
+   - Ngữ pháp đóng gói theo cụm sử dụng hoàn chỉnh: (1) Định vị & tồn tại trong trường, (2) Hỏi & báo giờ/lịch trình, (3) Hỏi lại & xác nhận, (4) Xin phép & nêu lý do ngắn gọn. Có nhãn lịch sự (với giáo viên) vs thân mật (với bạn cùng lớp) và lỗi hay gặp.
+3. **Nghe · Shadowing · Flashcard · Tham chiếu học lại:**
+   - Nghe từ/câu/hội thoại với điều khiển từng câu hoặc toàn đoạn, tốc độ (`0.7x–1.2x`), lặp 1 câu/toàn đoạn, chỉnh khoảng ngắt (`0ms–2000ms`), ẩn/hiện transcript, furigana, romaji, bản dịch.
+   - Shadowing tách rõ 2 chế độ: **Học** (từng bước giảm hỗ trợ) và **Thử thách** (shadowing toàn đoạn + bài tập tự thay thế thông tin người/giờ/phòng/lý do).
+   - Flashcard tách riêng bộ Từ vựng và bộ Kanji với 4 trạng thái đánh dấu.
+   - Tham chiếu học lại trỏ trực tiếp về `b01`, `b02`, `b03`, `b07`, `b10` kèm nút mở nhanh modal/trang chi tiết bài cũ.
+4. **Kiểm tra chất lượng (Quality Gate):**
+   - Tiếng Nhật tự nhiên, chính xác ngữ pháp, phù hợp trình độ N4 (mọi cách nói tự nhiên/nối âm đều có giải thích ngắn kèm nhãn lịch sự/thân mật).
+   - `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` PASS 100%, kèm unit test kiểm chứng cấu trúc dữ liệu Bài 1 (6 hội thoại ~15 lượt, đủ tham chiếu cũ, đủ trạng thái 4 mức).

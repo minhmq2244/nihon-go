@@ -194,6 +194,16 @@ export function buildContent(): { units: number; errors: string[]; gaps: string[
 
   write('search-index.json', searchItems)
   write('index.json', index)
+
+  const roadmapSrc = join(ROOT, 'content', 'roadmap')
+  if (existsSync(roadmapSrc)) {
+    mkdirSync(join(OUT, 'roadmap'), { recursive: true })
+    for (const file of readdirSync(roadmapSrc).filter((f) => f.endsWith('.json'))) {
+      const parsed = JSON.parse(readFileSync(join(roadmapSrc, file), 'utf8'))
+      write(`roadmap/${file}`, parsed)
+    }
+  }
+
   return { units: index.units.length, errors, gaps }
 }
 

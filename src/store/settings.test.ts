@@ -6,10 +6,11 @@ describe('useSettings vocab mask toggles', () => {
     useSettings.setState({ hideMean: false, hideWord: false })
   })
 
-  it('defaults hideMean and hideWord to false', () => {
+  it('defaults hideMean, hideWord and showRomaji to false (kana first)', () => {
     const state = useSettings.getState()
     expect(state.hideMean).toBe(false)
     expect(state.hideWord).toBe(false)
+    expect(state.showRomaji).toBe(false)
   })
 
   it('toggles hideMean and hideWord independently via set()', () => {
@@ -33,6 +34,7 @@ describe('useSettings vocab mask toggles', () => {
     expect(migrated.theme).toBe('dark')
     expect(migrated.furigana).toBe(false)
     expect(migrated.romaji).toBe(true)
+    expect(migrated.showRomaji).toBe(false)
     expect(migrated.hideMean).toBe(false)
     expect(migrated.hideWord).toBe(false)
   })

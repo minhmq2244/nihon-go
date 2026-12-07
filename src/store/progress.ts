@@ -1,5 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { MasteryStatus } from '../types'
+
+export const MASTERY_LABELS: Record<MasteryStatus, string> = {
+  unlearned: 'Chưa nhớ',
+  learning: 'Đang học',
+  remembered: 'Đã nhớ',
+  usable: 'Có thể sử dụng',
+}
 
 export interface Score {
   correct: number
@@ -35,6 +43,10 @@ export interface ProgressData {
   lastPlace?: { unitId: string; tab: string }
   /** Luyện nghe / Luyện nói cards the learner marked as mastered (self-assessed), keyed by card key. */
   marks?: Record<string, number>
+  /** 4-level self-assessment mastery state for roadmap items (chưa nhớ / đang học / đã nhớ / có thể sử dụng). */
+  mastery?: Record<string, MasteryStatus>
+  /** Last visited section per roadmap lesson (e.g. l01 -> vocab). */
+  lessonLastSection?: Record<string, string>
 }
 
 interface Progress extends ProgressData {
@@ -52,12 +64,27 @@ interface Progress extends ProgressData {
   unmark: (key: string) => void
   /** Forget the marks whose key starts with prefix (practise a level again). */
   clearMarks: (prefix: string) => void
+  setMastery: (key: string, status: MasteryStatus) => void
+  visitRoadmapSection: (lessonId: string, sectionId: string) => void
   visit: (unitId: string, tab?: string) => void
   importData: (d: ProgressData) => void
   reset: () => void
 }
 
-const empty: ProgressData = { items: {}, sets: {}, answers: {}, dialogues: {}, tests: {}, drafts: {}, visited: {}, times: {}, days: {}, marks: {} }
+const empty: ProgressData = {
+  items: {},
+  sets: {},
+  answers: {},
+  dialogues: {},
+  tests: {},
+  drafts: {},
+  visited: {},
+  times: {},
+  days: {},
+  marks: {},
+  mastery: {},
+  lessonLastSection: {},
+}
 
 export const today = () => {
   const d = new Date()
@@ -114,6 +141,21 @@ export const useProgress = create<Progress>()(
         }),
       clearMarks: (prefix) =>
         set((s) => ({ marks: Object.fromEntries(Object.entries(s.marks ?? {}).filter(([k]) => !k.startsWith(prefix))) })),
+      setMastery: (key, status) =>
+        set((s) => {
+          const d = today()
+          const bump = status === 'remembered' || status === 'usable'
+          return {
+            mastery: { ...(s.mastery ?? {}), [key]: status },
+            days: bump ? { ...s.days, [d]: (s.days[d] ?? 0) + 1 } : s.days,
+          }
+        }),
+      visitRoadmapSection: (lessonId, sectionId) =>
+        set((s) => ({
+          visited: { ...s.visited, [lessonId]: Date.now() },
+          lastPlace: { unitId: lessonId, tab: sectionId },
+          lessonLastSection: { ...(s.lessonLastSection ?? {}), [lessonId]: sectionId },
+        })),
       visit: (unitId, tab) => set((s) => ({ visited: { ...s.visited, [unitId]: Date.now() }, lastPlace: tab ? { unitId, tab } : s.lastPlace })),
       importData: (d) => set({ ...empty, ...d }),
       reset: () => set(empty),
@@ -123,8 +165,16 @@ export const useProgress = create<Progress>()(
 )
 
 export function exportProgress(): ProgressData {
-  const { items, sets, answers, dialogues, tests, drafts, visited, times, days, lastPlace, marks } = useProgress.getState()
-  return { items, sets, answers, dialogues, tests, drafts, visited, times, days, lastPlace, marks }
+  const { items, sets, answers, dialogues, tests, drafts, visited, times, days, lastPlace, marks, mastery, lessonLastSection } = useProgress.getState()
+  return { items, sets, answers, dialogues, tests, drafts, visited, times, days, lastPlace, marks, mastery, lessonLastSection }
+}
+
+/** Return keys marked as unlearned or learning for a given lesson prefix (or all lessons). */
+export function needsReviewKeys(mastery: Record<string, MasteryStatus> | undefined, lessonPrefix?: string): Array<{ key: string; status: MasteryStatus }> {
+  if (!mastery) return []
+  return Object.entries(mastery)
+    .filter(([key, status]) => (!lessonPrefix || key.startsWith(`${lessonPrefix}:`)) && (status === 'unlearned' || status === 'learning'))
+    .map(([key, status]) => ({ key, status }))
 }
 
 /** Items answered wrong more often than right, most recent first. */

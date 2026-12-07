@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ContentIndex, Exam, KaiwaTopic, Unit } from '../types'
+import type { ContentIndex, Exam, KaiwaTopic, RoadmapCurriculum, RoadmapLesson, Unit } from '../types'
 
 const cache = new Map<string, Promise<unknown>>()
 
@@ -36,6 +36,8 @@ export const useIndex = () => useData<ContentIndex>('index.json')
 export const useUnit = (id?: string) => useData<Unit>(id ? `unit/${id}.json` : null)
 export const useExam = (id?: string) => useData<Exam>(id ? `exam/${id}.json` : null)
 export const useKaiwa = (id?: string) => useData<KaiwaTopic>(id ? `kaiwa/${id}.json` : null)
+export const useRoadmapCurriculum = () => useData<RoadmapCurriculum>('roadmap/curriculum.json')
+export const useRoadmapLesson = (id?: string) => useData<RoadmapLesson>(id ? `roadmap/${id}.json` : null)
 
 export function shuffle<T>(arr: readonly T[]): T[] {
   const a = [...arr]

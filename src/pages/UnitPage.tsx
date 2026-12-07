@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
+import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
 import { Headphones } from 'lucide-react'
 import { useIndex, useUnit, unitLabel } from '../lib/data'
 import { getPlaylistById } from '../lib/passiveListeningData'
@@ -32,6 +32,13 @@ function hasTab(unit: Unit, tab: UnitTab): boolean {
 
 export function UnitPage() {
   const { id = '', tab = 'ly-thuyet' } = useParams()
+  if (/^l\d+$/i.test(id)) {
+    return <Navigate to={`/learning-path/${id.toLowerCase()}/overview`} replace />
+  }
+  return <LegacyUnitPage id={id} tab={tab} />
+}
+
+function LegacyUnitPage({ id, tab }: { id: string; tab: string }) {
   const { data: unit, error } = useUnit(id)
   const { data: index } = useIndex()
   const visit = useProgress((s) => s.visit)
