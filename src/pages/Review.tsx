@@ -1,34 +1,26 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, BookOpen, ClipboardCheck, Clock, Layers, Repeat } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Clock, Repeat } from 'lucide-react'
 import type { Unit } from '../types'
-import { VOL_NAMES, load, shuffle, unitLabel, useIndex, useRoadmapLesson } from '../lib/data'
+import { VOL_NAMES, load, shuffle, unitLabel, useIndex } from '../lib/data'
 import { allQuestions, unitOfItem } from '../lib/questions'
-import { collectLessonMastery, roadmapLessonPath } from '../lib/roadmapLesson'
 import { getDueItemIds, NON_SRS_KEY_RE } from '../lib/srs'
 import { useProgress } from '../store/progress'
 import { DrillRunner, type Question } from '../components/Drill'
-import { Jp } from '../components/Jp'
-import { MasteryBadge, MasteryPicker } from '../components/MasteryPicker'
 import { UnitCard } from '../components/UnitCard'
 import { Button, Card, Chip, Empty, Loading } from '../components/ui'
 
 const isWeak = (s: { ok: number; bad: number }) => s.bad > 0 && s.bad >= s.ok
 
-/** Review hub: (1) Danh sách cần học lại 4 mức, (2) Kho tham chiếu Dekiru Bài 1–11, (3) SRS, (4) Ôn câu sai. */
+/** Review hub: (1) Kho tham chiếu Dekiru Bài 1–11, (2) SRS due review, (3) Ôn câu sai. */
 export function Review() {
   const { data: index } = useIndex()
-  const { data: l01 } = useRoadmapLesson('l01')
   const [searchParams, setSearchParams] = useSearchParams()
   const rawTab = searchParams.get('tab')
-  const tab: 'need-review' | 'lessons' | 'weak' | 'srs' =
-    rawTab === 'lessons' ? 'lessons' : rawTab === 'weak' ? 'weak' : rawTab === 'srs' ? 'srs' : 'need-review'
+  const tab: 'lessons' | 'weak' | 'srs' = rawTab === 'weak' ? 'weak' : rawTab === 'srs' ? 'srs' : 'lessons'
 
   const lastId = useProgress((s) => s.lastPlace?.unitId)
   const items = useProgress((s) => s.items)
-  const mastery = useProgress((s) => s.mastery)
-  const [kindFilter, setKindFilter] = useState<'all' | 'vocab' | 'kanji' | 'grammar' | 'verb' | 'ref'>('all')
-
   const [weakIds] = useState(() =>
     Object.entries(items)
       .filter(([id, s]) => !NON_SRS_KEY_RE.test(id) && isWeak(s))
@@ -71,18 +63,12 @@ export function Review() {
     [byUnit, filter],
   )
 
-  const reviewData = useMemo(() => (l01 ? collectLessonMastery(l01, mastery) : null), [l01, mastery])
-  const filteredNeedReview = useMemo(
-    () => (reviewData ? reviewData.needsReview.filter((item) => kindFilter === 'all' || item.kind === kindFilter) : []),
-    [reviewData, kindFilter],
-  )
-
   const unitsLoading = (tab === 'weak' || tab === 'srs') && unitIds.some((id) => !unitsMap[id])
   if (!index || unitsLoading) return <Loading />
 
-  const setTab = (next: 'need-review' | 'lessons' | 'weak' | 'srs') => {
+  const setTab = (next: 'lessons' | 'weak' | 'srs') => {
     setFilter('all')
-    setSearchParams(next === 'need-review' ? {} : { tab: next }, { replace: true })
+    setSearchParams(next === 'lessons' ? {} : { tab: next }, { replace: true })
   }
 
   const b12To15 = index.units.filter((u) => u.vol === 3 && u.num >= 12)
@@ -91,19 +77,14 @@ export function Review() {
     <div className="space-y-8">
       <div>
         <h1 className="flex items-center gap-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-          <Repeat size={30} className="text-accent" /> Ôn tập & Tham chiếu học lại
+          <Repeat size={30} className="text-accent" /> Ôn tập &amp; Kho Tham chiếu Dekiru
         </h1>
-        <p className="mt-2 text-base sm:text-lg text-sub font-medium">
-          Theo dõi danh sách nội dung cần học lại (4 trạng thái) và tra nhanh Kho Tham chiếu Dekiru Bài 1–11 cũ khi cần.
+        <p className="mt-1.5 text-base text-sub">
+          Tra nhanh nội dung Dekiru Bài 1–11 cũ hoặc ôn lại câu sai và thẻ SRS.
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Chip active={tab === 'need-review'} onClick={() => setTab('need-review')}>
-          <span className="inline-flex items-center gap-1.5">
-            <Layers size={15} /> Cần học lại ({reviewData?.needsReview.length ?? 0})
-          </span>
-        </Chip>
         <Chip active={tab === 'lessons'} onClick={() => setTab('lessons')}>
           <span className="inline-flex items-center gap-1.5">
             <BookOpen size={15} /> Kho Tham chiếu Dekiru (Bài 1–11)
@@ -121,81 +102,8 @@ export function Review() {
         </Chip>
       </div>
 
-      {tab === 'need-review' ? (
-        <div className="space-y-4">
-          {!reviewData ? (
-            <Loading />
-          ) : (
-            <>
-              <Card className="p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-lg font-extrabold text-ink">Danh sách nội dung cần học lại — Bài 1</h2>
-                    <p className="text-sm text-sub">
-                      Gồm các mục đang ở trạng thái <strong>Chưa nhớ</strong> hoặc <strong>Đang học</strong>. Bấm cập nhật ngay tại đây hoặc quay lại bài học.
-                    </p>
-                  </div>
-                  <Link to={roadmapLessonPath('l01', 'flashcard')}>
-                    <Button size="sm" variant="primary">
-                      Mở Flashcard ôn lọc <ArrowRight size={14} />
-                    </Button>
-                  </Link>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {[
-                    ['all', `Tất cả (${reviewData.needsReview.length})`],
-                    ['vocab', 'Từ vựng'],
-                    ['kanji', 'Kanji'],
-                    ['grammar', 'Ngữ pháp'],
-                    ['verb', 'Động từ'],
-                    ['ref', 'Tham chiếu cũ'],
-                  ].map(([id, label]) => (
-                    <Chip key={id} active={kindFilter === id} onClick={() => setKindFilter(id as typeof kindFilter)} className="px-3 py-1 text-xs">
-                      {label}
-                    </Chip>
-                  ))}
-                </div>
-              </Card>
-
-              {filteredNeedReview.length === 0 ? (
-                <Empty title="Không có mục nào ở trạng thái Chưa nhớ / Đang học 🎉">
-                  Bạn có thể học tiếp ở{' '}
-                  <Link className="text-accent underline" to="/learning-path/l01/overview">
-                    Bài 1
-                  </Link>
-                  .
-                </Empty>
-              ) : (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {filteredNeedReview.map((item) => (
-                    <Card key={item.key} className="space-y-3 p-4">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-lg font-extrabold text-ink">
-                            <Jp text={item.title} />
-                          </p>
-                          <p className="text-sm text-sub">{item.sub}</p>
-                        </div>
-                        <MasteryBadge status={item.status} />
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-3">
-                        <MasteryPicker itemKey={item.key} compact />
-                        <Link to={roadmapLessonPath('l01', item.section)} className="text-xs font-bold text-accent hover:underline">
-                          Mở trong bài →
-                        </Link>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      ) : tab === 'lessons' ? (
+      {tab === 'lessons' ? (
         <div className="space-y-10">
-          <Card className="border-warn/30 bg-warn-soft/25 p-4 text-sm text-ink">
-            Đây là <strong>Kho Tham chiếu Dekiru cũ (Bài 1–11)</strong>. Lộ trình chính hiện tại đã chuyển sang <strong>Bài 1..11 (Trường học → Konbini → N4)</strong> tại mục <em>Học theo bài</em>; kiến thức Bài 1–11 cũ được nhúng trực tiếp vào 3 bài đầu mới.
-          </Card>
           {([1, 2, 3] as const).map((vol) => {
             const exam = index.exams.find((e) => e.vol === vol)
             const volUnits = index.units.filter((u) => u.vol === vol && u.num <= 11)

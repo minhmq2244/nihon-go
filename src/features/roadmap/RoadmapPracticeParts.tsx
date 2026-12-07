@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronLeft,
@@ -16,18 +15,12 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
-import type { MasteryStatus, RoadmapLesson } from '../../types'
+import type { RoadmapLesson } from '../../types'
 import { useUnit } from '../../lib/data'
-import {
-  ROADMAP_SECTIONS,
-  collectLessonMastery,
-  masteryKey,
-  roadmapLessonPath,
-} from '../../lib/roadmapLesson'
+import { ROADMAP_SECTIONS, roadmapLessonPath } from '../../lib/roadmapLesson'
 import { speak } from '../../lib/speech'
-import { MASTERY_LABELS, useProgress } from '../../store/progress'
+import { useProgress } from '../../store/progress'
 import { useSettings } from '../../store/settings'
-import { MasteryBadge, MasteryPicker } from '../../components/MasteryPicker'
 import { RoadmapPlayerBar, useRoadmapPlayer, type RolePlayMode } from '../../components/RoadmapAudioControls'
 import { Jp } from '../../components/Jp'
 import { Button, Card, Chip, Loading, ProgressBar, SpeakButton, cx } from '../../components/ui'
@@ -61,82 +54,64 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
     player.stop()
     setDialogueIdx(idx)
     const target = lesson.dialogues[idx]
-    if (target) {
-      setSearchParams({ d: target.id }, { replace: true })
-    }
+    if (target) setSearchParams({ d: target.id }, { replace: true })
   }
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {lesson.dialogues.map((d, idx) => (
           <button
             key={d.id}
             type="button"
             onClick={() => switchDialogue(idx)}
             className={cx(
-              'rounded-2xl border p-3.5 text-left transition cursor-pointer',
+              'rounded-xl border p-3 text-left transition cursor-pointer',
               dialogueIdx === idx
                 ? 'border-accent bg-accent-soft/55 shadow-xs'
                 : 'border-line bg-surface hover:border-accent/40 hover:bg-muted/40',
             )}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className={cx('rounded-lg px-2 py-0.5 text-xs font-black', dialogueIdx === idx ? 'bg-accent text-white' : 'bg-muted text-sub')}>
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className={cx('rounded-md px-2 py-0.5 font-black', dialogueIdx === idx ? 'bg-accent text-white' : 'bg-muted text-sub')}>
                 Hội thoại {d.num}
               </span>
-              <span className="text-xs font-medium text-sub">
-                {d.lines.length} lượt · ~{d.durationSecHint}s
-              </span>
+              <span className="text-sub">{d.lines.length} lượt · ~{d.durationSecHint}s</span>
             </div>
-            <p className="mt-2 font-bold text-ink">{d.title}</p>
+            <p className="mt-1.5 text-sm font-bold text-ink">{d.title}</p>
           </button>
         ))}
       </div>
 
-      <Card className="space-y-4 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
-          <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-white">
-                Đoạn {dialogue.num}/6 · ~{dialogue.durationSecHint} giây
-              </span>
-              {dialogue.refTags.map((tag) => (
-                <span key={tag} className="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-bold text-warn">
-                  Ôn {tag.toUpperCase()}
-                </span>
-              ))}
-            </div>
-            <h3 className="mt-2 text-xl font-extrabold text-ink sm:text-2xl">{dialogue.title}</h3>
-            <p className="mt-1 text-sm text-sub">{dialogue.situation}</p>
-            <p className="mt-1 text-xs font-semibold text-accent">Trọng tâm: {dialogue.knowledgeFocus}</p>
+      <Card className="space-y-4 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
+          <div>
+            <h3 className="text-lg font-extrabold text-ink sm:text-xl">{dialogue.title}</h3>
+            <p className="mt-0.5 text-xs text-sub">{dialogue.situation}</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Chip active={showVi} onClick={() => setShowVi((v) => !v)} className="px-3 py-1.5 text-xs">
-              {showVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}
-            </Chip>
-          </div>
+          <Chip active={showVi} onClick={() => setShowVi((v) => !v)} className="px-3 py-1 text-xs">
+            {showVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}
+          </Chip>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-3">
-          <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sub">
-            <UserCheck size={14} className="text-accent" /> Chế độ nhập vai:
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-2.5">
+          <span className="flex items-center gap-1 text-xs font-bold text-sub">
+            <UserCheck size={14} className="text-accent" /> Nhập vai:
           </span>
-          <Chip active={roleMode === 'all'} onClick={() => setRoleMode('all')} className="px-3 py-1 text-xs">
+          <Chip active={roleMode === 'all'} onClick={() => setRoleMode('all')} className="px-2.5 py-1 text-xs">
             Nghe cả 2 vai
           </Chip>
-          <Chip active={roleMode === 'A'} onClick={() => setRoleMode('A')} className="px-3 py-1 text-xs">
-            Tôi đóng vai: {dialogue.roleLabels.A}
+          <Chip active={roleMode === 'A'} onClick={() => setRoleMode('A')} className="px-2.5 py-1 text-xs">
+            Vai {dialogue.roleLabels.A}
           </Chip>
-          <Chip active={roleMode === 'B'} onClick={() => setRoleMode('B')} className="px-3 py-1 text-xs">
-            Tôi đóng vai: {dialogue.roleLabels.B}
+          <Chip active={roleMode === 'B'} onClick={() => setRoleMode('B')} className="px-2.5 py-1 text-xs">
+            Vai {dialogue.roleLabels.B}
           </Chip>
         </div>
 
-        <RoadmapPlayerBar p={player} gapMs={gapMs} onGapChange={setGapMs} startLabel={roleMode === 'all' ? 'Phát cả hội thoại' : 'Bắt đầu nhập vai'} />
+        <RoadmapPlayerBar p={player} gapMs={gapMs} onGapChange={setGapMs} startLabel={roleMode === 'all' ? 'Phát cả đoạn' : 'Bắt đầu nhập vai'} />
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {dialogue.lines.map((line, i) => {
             const active = player.cur === i
             const isUserTurn = roleMode !== 'all' && line.speaker === roleMode
@@ -147,7 +122,7 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
               <div
                 key={line.id}
                 className={cx(
-                  'rounded-2xl border p-3.5 transition',
+                  'rounded-xl border p-3 transition',
                   active
                     ? isUserTurn
                       ? 'border-ok bg-ok-soft/50 ring-2 ring-ok/30'
@@ -157,45 +132,37 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
                       : 'border-line bg-surface',
                 )}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2.5">
                   <button
                     type="button"
                     onClick={() => player.playFrom(i, true)}
                     className={cx(
-                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition cursor-pointer',
+                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition cursor-pointer',
                       active ? 'bg-accent text-white' : 'bg-muted text-sub hover:text-accent',
                     )}
                     title="Nghe lượt này"
                   >
-                    <Volume2 size={16} />
+                    <Volume2 size={15} />
                   </button>
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cx(
-                          'rounded-md px-2 py-0.5 text-xs font-bold',
+                          'rounded px-1.5 py-0.5 text-[11px] font-bold',
                           line.speaker === 'A' ? 'bg-accent-soft text-accent' : 'bg-violet-soft text-violet',
                         )}
                       >
                         {line.speaker} · {label}
                       </span>
                       {active && isUserTurn && (
-                        <span className="rounded-full bg-ok px-2.5 py-0.5 text-[11px] font-bold text-white">
-                          Lượt của bạn — hãy đọc to!
-                        </span>
-                      )}
-                      {isHighlighted && (
-                        <span className="rounded-full bg-warn px-2 py-0.5 text-[11px] font-bold text-white">
-                          Từ vựng vừa chọn
-                        </span>
+                        <span className="rounded-full bg-ok px-2 py-0.5 text-[10px] font-bold text-white">Lượt của bạn!</span>
                       )}
                     </div>
-                    <p className="text-base font-semibold leading-relaxed text-ink sm:text-lg">
+                    <p className="text-base font-semibold leading-relaxed text-ink">
                       <Jp text={line.jp} />
                     </p>
                     {showRomaji && <p className="font-mono text-xs text-sub">{line.romaji}</p>}
-                    {showVi && <p className="text-sm text-sub">{line.vi}</p>}
-                    {line.note && <p className="text-xs font-medium text-accent">Ghi chú: {line.note}</p>}
+                    {showVi && <p className="text-xs text-sub sm:text-sm">{line.vi}</p>}
                   </div>
                 </div>
               </div>
@@ -223,23 +190,29 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
 
   return (
     <div className="space-y-4">
-      <Card className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
           <Chip active={mode === 'learn'} onClick={() => setMode('learn')}>
-            Chế độ Học (4 bước giảm hỗ trợ)
+            Chế độ Học (4 bước)
           </Chip>
-          <Chip active={mode === 'challenge'} onClick={() => { player.stop(); setMode('challenge') }}>
-            Chế độ Thử thách (Tự thay thế thông tin)
+          <Chip
+            active={mode === 'challenge'}
+            onClick={() => {
+              player.stop()
+              setMode('challenge')
+            }}
+          >
+            Chế độ Thử thách (Thay thế thông tin)
           </Chip>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-sub">
-          <MicOff size={14} /> Không ghi âm · Tự nói đuổi theo mẫu
+          <MicOff size={13} /> Không ghi âm
         </span>
-      </Card>
+      </div>
 
       {mode === 'learn' ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {lesson.dialogues.map((d, idx) => (
               <Chip
                 key={d.id}
@@ -248,31 +221,31 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
                   player.stop()
                   setDialogueIdx(idx)
                 }}
-                className="px-3 py-1.5 text-xs"
+                className="px-3 py-1 text-xs"
               >
                 {d.num}. {d.title}
               </Chip>
             ))}
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {lesson.shadowing.learnSteps.map((s) => (
               <button
                 key={s.step}
                 type="button"
                 onClick={() => setStep(s.step)}
                 className={cx(
-                  'rounded-2xl border p-3.5 text-left transition cursor-pointer',
+                  'rounded-xl border p-3 text-left transition cursor-pointer',
                   step === s.step ? 'border-accent bg-accent-soft/50' : 'border-line bg-surface hover:bg-muted/40',
                 )}
               >
                 <p className="text-xs font-extrabold text-accent">{s.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-sub">{s.guide}</p>
+                <p className="mt-0.5 text-xs text-sub">{s.guide}</p>
               </button>
             ))}
           </div>
 
-          <Card className="space-y-4 p-5">
+          <Card className="space-y-3 p-4 sm:p-5">
             <RoadmapPlayerBar p={player} gapMs={gapMs} onGapChange={setGapMs} startLabel={`Shadowing · Bước ${step}`} />
 
             <div className="space-y-2">
@@ -282,7 +255,7 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
                   <div
                     key={line.id}
                     className={cx(
-                      'flex items-start gap-3 rounded-xl border p-3 transition',
+                      'flex items-start gap-3 rounded-xl border p-2.5 transition',
                       active ? 'border-accent bg-accent-soft/45' : 'border-line bg-surface',
                     )}
                   >
@@ -302,9 +275,7 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
                           <Jp text={step >= 3 ? line.jp.replace(/（[^（）]+）/g, '') : line.jp} />
                         </p>
                       ) : (
-                        <p className="text-sm font-medium italic text-sub">
-                          [Bước 4 — Đọc đuổi không nhìn chữ: nghe nhịp và bật câu theo trí nhớ]
-                        </p>
+                        <p className="text-xs italic text-sub">[Bước 4 — Đọc đuổi không nhìn chữ]</p>
                       )}
                       {showRomaji && !hideJpText && <p className="font-mono text-xs text-sub">{line.romaji}</p>}
                       {!hideVi && <p className="text-xs text-sub">{line.vi}</p>}
@@ -331,25 +302,24 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
             })
 
             return (
-              <Card key={ch.id} className="space-y-4 p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+              <Card key={ch.id} className="space-y-3 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-violet-soft px-2.5 py-0.5 text-xs font-bold text-violet">
-                      <Sparkles size={12} /> Tự thay thế thông tin
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-violet">
+                      <Sparkles size={12} /> {ch.title}
                     </span>
-                    <h3 className="mt-1.5 text-lg font-extrabold text-ink">{ch.title}</h3>
-                    <p className="text-sm text-sub">{ch.promptVi}</p>
+                    <p className="text-xs text-sub">{ch.promptVi}</p>
                   </div>
                   <Button size="sm" variant="primary" onClick={() => void speak(builtJp)}>
-                    <Volume2 size={15} /> Nghe câu bạn ghép
+                    <Volume2 size={14} /> Nghe câu ghép
                   </Button>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-3">
+                <div className="grid gap-2.5 md:grid-cols-3">
                   {ch.slots.map((slot, sIdx) => (
-                    <div key={slot.label} className="rounded-xl border border-line bg-muted/35 p-3">
-                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-sub">{slot.label}</p>
-                      <div className="flex flex-wrap gap-1.5">
+                    <div key={slot.label} className="rounded-xl border border-line bg-muted/35 p-2.5">
+                      <p className="mb-1.5 text-[11px] font-bold uppercase text-sub">{slot.label}</p>
+                      <div className="flex flex-wrap gap-1">
                         {slot.options.map((opt, oIdx) => (
                           <Chip
                             key={opt.jp}
@@ -361,7 +331,7 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
                                 return { ...prev, [ch.id]: next }
                               })
                             }
-                            className="px-2.5 py-1 text-xs"
+                            className="px-2.5 py-0.5 text-xs"
                           >
                             {opt.vi}
                           </Chip>
@@ -371,15 +341,15 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-accent/30 bg-accent-soft/35 p-4 space-y-1">
+                <div className="rounded-xl border border-accent/30 bg-accent-soft/35 p-3 space-y-0.5">
                   <div className="flex items-center gap-2">
                     <SpeakButton text={builtJp} />
-                    <p className="text-lg font-bold text-ink">
+                    <p className="text-base font-bold text-ink">
                       <Jp text={builtJp} />
                     </p>
                   </div>
                   {showRomaji && <p className="pl-10 font-mono text-xs text-sub">{builtRomaji}</p>}
-                  <p className="pl-10 text-sm text-sub">{builtVi}</p>
+                  <p className="pl-10 text-xs text-sub">{builtVi}</p>
                 </div>
               </Card>
             )
@@ -404,10 +374,7 @@ interface FlashItem {
 
 export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
-  const mastery = useProgress((s) => s.mastery ?? {})
-  const setMastery = useProgress((s) => s.setMastery)
   const [deckKind, setDeckKind] = useState<'vocab' | 'kanji'>('vocab')
-  const [onlyNeedsReview, setOnlyNeedsReview] = useState(false)
   const [flipped, setFlipped] = useState(false)
   const [index, setIndex] = useState(0)
   const [seed, setSeed] = useState(0)
@@ -416,7 +383,7 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
     const raw: FlashItem[] =
       deckKind === 'vocab'
         ? lesson.vocab.map((v) => ({
-            key: masteryKey(lesson.meta.id, 'vocab', v.id),
+            key: v.id,
             front: v.jp,
             subFront: showRomaji ? v.romaji : undefined,
             backTitle: v.meaning,
@@ -427,7 +394,7 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
             audioText: v.jp,
           }))
         : lesson.kanji.map((k) => ({
-            key: masteryKey(lesson.meta.id, 'kanji', k.id),
+            key: k.id,
             front: k.char,
             subFront: `${k.hanviet} · On: ${k.on} · Kun: ${k.kun}`,
             backTitle: k.meaning,
@@ -438,35 +405,21 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
             audioText: k.compounds[0]?.jp ?? k.char,
           }))
 
-    const filtered = onlyNeedsReview
-      ? raw.filter((c) => {
-          const st = mastery[c.key] ?? 'unlearned'
-          return st === 'unlearned' || st === 'learning'
-        })
-      : raw
-
-    if (seed === 0) return filtered
-    const arr = [...filtered]
+    if (seed === 0) return raw
+    const arr = [...raw]
     for (let i = arr.length - 1; i > 0; i--) {
       const j = (i * 7 + seed * 13) % (i + 1)
       ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
     }
     return arr
-  }, [deckKind, lesson, onlyNeedsReview, mastery, showRomaji, seed])
+  }, [deckKind, lesson, showRomaji, seed])
 
   const safeIdx = Math.min(index, Math.max(0, cards.length - 1))
-  const card = cards[safeIdx]
-
-  const rate = (status: MasteryStatus) => {
-    if (!card) return
-    setMastery(card.key, status)
-    setFlipped(false)
-    setIndex((i) => (cards.length <= 1 ? 0 : (i + 1) % cards.length))
-  }
+  const card = cards[safeIdx]!
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
           <Chip
             active={deckKind === 'vocab'}
@@ -490,120 +443,89 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
           </Chip>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <Chip
-            active={onlyNeedsReview}
+        <Button size="sm" onClick={() => setSeed((s) => s + 1)}>
+          <Shuffle size={14} /> Trộn thẻ
+        </Button>
+      </div>
+
+      <div className="mx-auto max-w-xl space-y-4">
+        <div className="flex items-center justify-between text-xs font-bold text-sub">
+          <span>
+            Thẻ {safeIdx + 1} / {cards.length}
+          </span>
+          <span>Bấm thẻ để lật</span>
+        </div>
+        <ProgressBar value={(safeIdx + 1) / cards.length} />
+
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => setFlipped((f) => !f)}
+          onKeyDown={(e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault()
+              setFlipped((f) => !f)
+            }
+          }}
+          className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-3xl border border-line bg-surface p-6 text-center shadow-md transition hover:border-accent/40 sm:p-8"
+        >
+          {!flipped ? (
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-sub">
+                <RotateCw size={12} /> Lật xem nghĩa
+              </span>
+              <p className={cx('font-black text-ink', deckKind === 'kanji' ? 'text-6xl' : 'text-3xl sm:text-4xl')}>
+                <Jp text={card.front} />
+              </p>
+              {card.subFront && <p className="font-mono text-sm text-sub">{card.subFront}</p>}
+              <div className="pt-1">
+                <SpeakButton text={card.audioText} className="h-10 w-10 bg-accent-soft text-accent" />
+              </div>
+            </div>
+          ) : (
+            <div className="w-full space-y-3">
+              <p className="text-2xl font-extrabold text-accent">{card.backTitle}</p>
+              <p className="text-xs text-sub sm:text-sm">{card.backSub}</p>
+              {card.exampleJp && (
+                <div className="mx-auto max-w-md rounded-2xl bg-muted/50 p-3 text-left">
+                  <div className="flex items-center gap-2">
+                    <SpeakButton text={card.exampleJp} />
+                    <p className="text-sm font-semibold text-ink">
+                      <Jp text={card.exampleJp} />
+                    </p>
+                  </div>
+                  {showRomaji && card.romaji && <p className="pl-10 font-mono text-xs text-sub">{card.romaji}</p>}
+                  {card.exampleVi && <p className="pl-10 text-xs text-sub">{card.exampleVi}</p>}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Button
+            size="sm"
             onClick={() => {
-              setOnlyNeedsReview((v) => !v)
-              setIndex(0)
               setFlipped(false)
+              setIndex((i) => (i - 1 + cards.length) % cards.length)
             }}
-            className="px-3 py-1.5 text-xs"
           >
-            Chỉ thẻ chưa vững
-          </Chip>
-          <Button size="sm" onClick={() => setSeed((s) => s + 1)}>
-            <Shuffle size={14} /> Trộn thẻ
+            <ChevronLeft size={16} /> Thẻ trước
+          </Button>
+          <Button size="sm" variant="primary" onClick={() => setFlipped((f) => !f)}>
+            <RotateCw size={15} /> Lật thẻ
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              setFlipped(false)
+              setIndex((i) => (i + 1) % cards.length)
+            }}
+          >
+            Thẻ sau <ChevronRight size={16} />
           </Button>
         </div>
       </div>
-
-      {!card ? (
-        <Card className="p-8 text-center">
-          <p className="text-lg font-bold text-ok">Tuyệt vời! Bạn không còn thẻ nào ở mức Chưa nhớ / Đang học trong bộ này.</p>
-          <Button className="mt-4" onClick={() => setOnlyNeedsReview(false)}>
-            Xem lại toàn bộ thẻ
-          </Button>
-        </Card>
-      ) : (
-        <div className="mx-auto max-w-2xl space-y-4">
-          <div className="flex items-center justify-between text-xs font-bold text-sub">
-            <span>
-              Thẻ {safeIdx + 1} / {cards.length}
-            </span>
-            <MasteryBadge status={mastery[card.key] ?? 'unlearned'} />
-          </div>
-          <ProgressBar value={(safeIdx + 1) / cards.length} />
-
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => setFlipped((f) => !f)}
-            onKeyDown={(e) => {
-              if (e.key === ' ' || e.key === 'Enter') {
-                e.preventDefault()
-                setFlipped((f) => !f)
-              }
-            }}
-            className="flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-3xl border border-line bg-surface p-6 text-center shadow-md transition hover:border-accent/40 sm:p-8"
-          >
-            {!flipped ? (
-              <div className="space-y-3">
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-sub">
-                  <RotateCw size={12} /> Bấm để lật xem nghĩa
-                </span>
-                <p className={cx('font-black text-ink', deckKind === 'kanji' ? 'text-6xl' : 'text-3xl sm:text-4xl')}>
-                  <Jp text={card.front} />
-                </p>
-                {card.subFront && <p className="font-mono text-sm text-sub">{card.subFront}</p>}
-                <div className="pt-2">
-                  <SpeakButton text={card.audioText} className="h-10 w-10 bg-accent-soft text-accent" />
-                </div>
-              </div>
-            ) : (
-              <div className="w-full space-y-3">
-                <p className="text-2xl font-extrabold text-accent">{card.backTitle}</p>
-                <p className="text-sm text-sub">{card.backSub}</p>
-                {card.exampleJp && (
-                  <div className="mx-auto max-w-lg rounded-2xl bg-muted/50 p-3.5 text-left">
-                    <div className="flex items-center gap-2">
-                      <SpeakButton text={card.exampleJp} />
-                      <p className="font-semibold text-ink">
-                        <Jp text={card.exampleJp} />
-                      </p>
-                    </div>
-                    {showRomaji && card.romaji && <p className="pl-10 font-mono text-xs text-sub">{card.romaji}</p>}
-                    {card.exampleVi && <p className="pl-10 text-sm text-sub">{card.exampleVi}</p>}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-2">
-            <Button
-              size="sm"
-              onClick={() => {
-                setFlipped(false)
-                setIndex((i) => (i - 1 + cards.length) % cards.length)
-              }}
-            >
-              <ChevronLeft size={16} /> Trước
-            </Button>
-            <div className="flex flex-wrap justify-center gap-1.5">
-              {(['unlearned', 'learning', 'remembered', 'usable'] as const).map((st) => (
-                <Button
-                  key={st}
-                  size="sm"
-                  variant={st === 'usable' ? 'ok' : st === 'unlearned' ? 'bad' : 'default'}
-                  onClick={() => rate(st)}
-                >
-                  {MASTERY_LABELS[st]}
-                </Button>
-              ))}
-            </div>
-            <Button
-              size="sm"
-              onClick={() => {
-                setFlipped(false)
-                setIndex((i) => (i + 1) % cards.length)
-              }}
-            >
-              Sau <ChevronRight size={16} />
-            </Button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
@@ -638,22 +560,20 @@ function OldUnitQuickModal({ unitId, targetTab, onClose }: { unitId: string; tar
         {!unit && !error && <Loading />}
 
         {unit && (
-          <div className="mt-4 space-y-5">
+          <div className="mt-4 space-y-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Điểm ngữ pháp trong bài cũ</p>
-              <div className="mt-2 space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Điểm ngữ pháp</p>
+              <div className="mt-2 space-y-1.5">
                 {unit.grammarPoints.map((gp) => (
-                  <div key={gp.id} className="rounded-xl border border-line bg-muted/35 p-3">
-                    <p className="font-bold text-ink">
-                      <Jp text={gp.title} />
-                    </p>
+                  <div key={gp.id} className="rounded-xl border border-line bg-muted/35 p-2.5 text-sm font-bold text-ink">
+                    <Jp text={gp.title} />
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Từ vựng tiêu biểu ({Math.min(12, unit.vocab.length)}/{unit.vocab.length})</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Từ vựng tiêu biểu</p>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {unit.vocab.slice(0, 12).map((v) => (
                   <div key={v.jp} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm">
@@ -684,60 +604,43 @@ function OldUnitQuickModal({ unitId, targetTab, onClose }: { unitId: string; tar
 
 export function PartReference({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
-  const mastery = useProgress((s) => s.mastery ?? {})
   const [openRef, setOpenRef] = useState<{ unitId: string; tab: string } | null>(null)
 
   return (
-    <div className="space-y-4">
-      <Card className="border-warn/30 bg-warn-soft/30 p-5">
-        <p className="text-xs font-bold uppercase tracking-wider text-warn">Nguyên tắc ôn trong ngữ cảnh</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink">
-          Toàn bộ 11 bài Dekiru cũ được gom trọng tâm vào 3 bài đầu tiên. Bạn không cần làm bài kiểm tra lý thuyết cũ; hãy dùng lại chúng ngay trong câu nghe/hội thoại mới dưới đây và bấm mở nhanh bài cũ khi cần tra.
-        </p>
-      </Card>
+    <div className="space-y-3">
+      <p className="text-sm text-sub">
+        Kiến thức Dekiru Bài 1–11 cũ được nhúng trực tiếp vào câu mới; bấm mở nhanh bài cũ khi cần tra lại.
+      </p>
 
-      {lesson.oldReferences.map((r) => {
-        const key = masteryKey(lesson.meta.id, 'ref', r.id)
-        const st = mastery[key] ?? 'unlearned'
-        return (
-          <Card key={r.id} className="space-y-3 p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-warn-soft px-3 py-0.5 text-xs font-bold text-warn">{r.sourceLabel}</span>
-                  <MasteryBadge status={st} />
-                </div>
-                <h3 className="mt-2 text-lg font-extrabold text-ink">{r.topic}</h3>
-                <p className="mt-1 text-sm text-sub">{r.whyHere}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {r.dialogueId && (
-                  <Link to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${r.dialogueId}`}>
-                    <Button size="sm">Nghe trong hội thoại</Button>
-                  </Link>
-                )}
-                <Button size="sm" variant="primary" onClick={() => setOpenRef({ unitId: r.sourceUnitId, tab: r.oldTargetTab })}>
-                  <BookOpen size={14} /> Mở nhanh {r.sourceLabel}
-                </Button>
-              </div>
+      {lesson.oldReferences.map((r) => (
+        <Card key={r.id} className="space-y-2.5 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-bold text-warn">{r.sourceLabel}</span>
+              <h3 className="mt-1 text-base font-extrabold text-ink">{r.topic}</h3>
             </div>
-
-            <div className="rounded-2xl bg-muted/45 p-3.5">
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">Xuất hiện trong ngữ cảnh mới Bài {lesson.meta.num}</p>
-              <div className="flex items-start gap-2.5">
-                <SpeakButton text={r.newContextLine.jp} />
-                <div className="space-y-0.5">
-                  <p className="font-semibold text-ink"><Jp text={r.newContextLine.jp} /></p>
-                  {showRomaji && <p className="font-mono text-xs text-sub">{r.newContextLine.romaji}</p>}
-                  <p className="text-sm text-sub">{r.newContextLine.vi}</p>
-                </div>
-              </div>
+            <div className="flex flex-wrap gap-2">
+              {r.dialogueId && (
+                <Link to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${r.dialogueId}`}>
+                  <Button size="sm">Nghe hội thoại</Button>
+                </Link>
+              )}
+              <Button size="sm" variant="primary" onClick={() => setOpenRef({ unitId: r.sourceUnitId, tab: r.oldTargetTab })}>
+                <BookOpen size={14} /> Mở nhanh {r.sourceLabel}
+              </Button>
             </div>
+          </div>
 
-            <MasteryPicker itemKey={key} compact />
-          </Card>
-        )
-      })}
+          <div className="flex items-start gap-2.5 rounded-xl bg-muted/45 p-3">
+            <SpeakButton text={r.newContextLine.jp} />
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold text-ink"><Jp text={r.newContextLine.jp} /></p>
+              {showRomaji && <p className="font-mono text-xs text-sub">{r.newContextLine.romaji}</p>}
+              <p className="text-xs text-sub">{r.newContextLine.vi}</p>
+            </div>
+          </div>
+        </Card>
+      ))}
 
       {openRef && <OldUnitQuickModal unitId={openRef.unitId} targetTab={openRef.tab} onClose={() => setOpenRef(null)} />}
     </div>
@@ -745,80 +648,51 @@ export function PartReference({ lesson }: { lesson: RoadmapLesson }) {
 }
 
 export function PartSummary({ lesson }: { lesson: RoadmapLesson }) {
-  const mastery = useProgress((s) => s.mastery)
   const sets = useProgress((s) => s.sets)
-  const { counts, needsReview } = useMemo(() => collectLessonMastery(lesson, mastery), [lesson, mastery])
-
   const visitedSections = ROADMAP_SECTIONS.filter((s) => sets[`${lesson.meta.id}:roadmap:${s.id}`])
 
   return (
-    <div className="space-y-5">
-      <Card className="border-ok/30 bg-ok-soft/30 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-4">
+      <Card className="border-ok/30 bg-ok-soft/30 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ok">
-              <CheckCircle2 size={15} /> Đã lưu cục bộ trên trình duyệt (localStorage)
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ok">
+              <CheckCircle2 size={14} /> Đã lưu cục bộ (không chấm điểm)
             </p>
-            <h3 className="mt-1.5 text-2xl font-extrabold text-ink">Kết thúc phiên · Bài {lesson.meta.num}</h3>
-            <p className="mt-1 text-sm text-sub">
-              Phiên bản đầu không chấm điểm. Toàn bộ phần đã xem ({visitedSections.length}/10) và trạng thái 4 mức của từng mục đã được lưu tự động.
-            </p>
+            <h3 className="mt-1 text-xl font-extrabold text-ink">
+              Kết thúc phiên · Bài {lesson.meta.num} ({visitedSections.length}/10 phần)
+            </h3>
           </div>
-          <Link to={roadmapLessonPath(lesson.meta.id, 'flashcard')}>
-            <Button variant="primary">
-              <Layers size={16} /> Ôn Flashcard mục chưa vững
-            </Button>
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to={roadmapLessonPath(lesson.meta.id, 'flashcard')}>
+              <Button size="sm" variant="primary">
+                <Layers size={15} /> Ôn Flashcard
+              </Button>
+            </Link>
+            <Link to="/review">
+              <Button size="sm">Kho Dekiru 1–11</Button>
+            </Link>
+          </div>
         </div>
       </Card>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { label: 'Chưa nhớ', count: counts.unlearned, cls: 'border-bad/30 bg-bad-soft/40 text-bad' },
-          { label: 'Đang học', count: counts.learning, cls: 'border-warn/30 bg-warn-soft/40 text-warn' },
-          { label: 'Đã nhớ', count: counts.remembered, cls: 'border-accent/30 bg-accent-soft/40 text-accent' },
-          { label: 'Có thể sử dụng', count: counts.usable, cls: 'border-ok/30 bg-ok-soft/40 text-ok' },
-        ].map((box) => (
-          <Card key={box.label} className={cx('p-4', box.cls)}>
-            <p className="text-xs font-bold uppercase tracking-wider">{box.label}</p>
-            <p className="mt-1 text-3xl font-black">{box.count}</p>
-            <p className="text-xs opacity-80">mục nội dung</p>
-          </Card>
-        ))}
-      </div>
-
-      <Card className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h4 className="text-lg font-extrabold text-ink">Danh sách nội dung cần học lại ({needsReview.length})</h4>
-            <p className="text-sm text-sub">Gồm các mục đang ở trạng thái “Chưa nhớ” hoặc “Đang học”.</p>
-          </div>
-          <Link to="/review" className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
-            Mở toàn bộ danh sách ở trang Ôn tập <ArrowRight size={14} />
-          </Link>
-        </div>
-
-        {needsReview.length === 0 ? (
-          <p className="mt-4 text-sm font-semibold text-ok">Bạn đã đánh dấu Đã nhớ / Có thể sử dụng hết toàn bộ mục của Bài {lesson.meta.num}!</p>
-        ) : (
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {needsReview.slice(0, 20).map((item) => (
+      <Card className="p-4 sm:p-5">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-sub">10 phần của bài học</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ROADMAP_SECTIONS.map((s) => {
+            const done = !!sets[`${lesson.meta.id}:roadmap:${s.id}`]
+            return (
               <Link
-                key={item.key}
-                to={roadmapLessonPath(lesson.meta.id, item.section)}
-                className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3 hover:border-accent/40"
+                key={s.id}
+                to={roadmapLessonPath(lesson.meta.id, s.id)}
+                className="flex items-center justify-between rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm hover:border-accent/50"
               >
-                <div className="min-w-0">
-                  <p className="truncate font-bold text-ink">
-                    <Jp text={item.title} />
-                  </p>
-                  <p className="truncate text-xs text-sub">{item.sub}</p>
-                </div>
-                <MasteryBadge status={item.status} />
+                <span className="font-semibold text-ink">{s.shortLabel}</span>
+                <span className={cx('text-xs font-bold', done ? 'text-ok' : 'text-sub')}>{done ? 'Đã mở ✓' : 'Chưa mở'}</span>
               </Link>
-            ))}
-          </div>
-        )}
+            )
+          })}
+        </div>
       </Card>
     </div>
   )

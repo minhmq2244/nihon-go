@@ -62,3 +62,20 @@
   - Dữ liệu Bài 1 (đủ 10 phần, 6 hội thoại ~15 lượt, 2 vai, khoảng ngắt, shadowing học & thử thách, động từ có trợ từ & ví dụ, tham chiếu cụ thể tới `b01, b02, b03, b07, b10`).
   - Store trạng thái 4 mức, danh sách cần học lại, `showRomaji`, lịch học 5 phiên = 360 phút.
 - Chạy đầy đủ: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và kiểm tra trực tiếp giao diện Desktop + Tablet trên trình duyệt.
+
+
+---
+
+# PHẦN BỔ SUNG — KẾ HOẠCH TINH GỌN GIAO DIỆN KANJI, NGỮ PHÁP & BỎ TRẠNG THÁI
+
+1. **Đợt 1 — Gỡ bỏ UI trạng thái rườm rà (`RoadmapLessonParts.tsx`, `RoadmapPracticeParts.tsx`, `LearningLesson.tsx`, `Review.tsx`, `Home.tsx`):**
+   - Gỡ bỏ `MasteryPicker` và `MasteryBadge` khỏi `PartVocab`, `PartKanji`, `PartGrammar`, `PartReference`, cũng như bộ đếm trạng thái ở Header bài học, `PartSummary`, `Home` và tab `Cần học lại` ở `Review`.
+   - Đưa `PartFlashcard` về trải nghiệm lật thẻ Quizlet gọn sạch (trước/sau, lật, nghe audio, trộn thẻ, chỉ giữ 1 nút đánh dấu ôn lại nhẹ nếu cần hoặc lật liên tiếp không áp lực).
+2. **Đợt 2 — Thiết kế lại `PartKanji` (Bảng 4 cột), `PartVocab` (Bảng 4 cột) & `PartGrammar` (Tab từng cụm + Bảng động từ + Modal):**
+   - `PartKanji`: Bảng 4 cột (`Chữ & Hán Việt | On / Kun | Nghĩa | Từ ghép 🔊`).
+   - `PartVocab`: Bảng 4 cột (`Từ vựng 🔊 | Nghĩa | Ví dụ 🔊 | Hội thoại`), ẩn `usageNote` sau nút nhỏ `Ghi chú`, giữ tương thích `Che từ` / `Che nghĩa` / `Romaji` / `Furigana`.
+   - `PartGrammar`: Thanh chọn 1 cụm ngữ pháp tại một thời điểm; hiển thị Công thức + 2 ví dụ cốt lõi + bảng gọn Động từ đi kèm + nút mở rộng `Xem giải thích chi tiết` và Modal chi tiết Động từ.
+3. **Đợt 3 — Rút gọn chữ mô tả tổng thể (`LearningLesson.tsx`, `RoadmapPracticeParts.tsx`, `Units.tsx`, `LearningPath.tsx`):**
+   - Cắt ngắn mọi đoạn dẫn dài nhiều câu xuống 1 dòng súc tích, giữ nguyên toàn bộ dữ liệu Bài 1 (`l01.json`) và chức năng.
+4. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Cập nhật test liên quan và chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` + kiểm tra trực tiếp trên Playwright (Desktop & Tablet 768px).

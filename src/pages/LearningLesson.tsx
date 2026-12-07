@@ -6,7 +6,6 @@ import { topicOfUnit } from '../lib/curriculum'
 import { lessonPath, lessonProgressKey, lessonSection, lessonSections, type LessonSectionId } from '../lib/learningLesson'
 import {
   ROADMAP_SECTIONS,
-  collectLessonMastery,
   normalizeRoadmapSection,
   roadmapLessonPath,
   type RoadmapSectionId,
@@ -92,7 +91,6 @@ function RoadmapLessonView({ unitId, rawSection }: { unitId: string; rawSection?
   const meta = curriculum?.lessons.find((l) => l.id === unitId)
   const { data: lesson, error: lessonError } = useRoadmapLesson(meta?.ready ? unitId : undefined)
   const sets = useProgress((s) => s.sets)
-  const mastery = useProgress((s) => s.mastery)
   const saveSet = useProgress((s) => s.saveSet)
   const visitRoadmapSection = useProgress((s) => s.visitRoadmapSection)
 
@@ -177,7 +175,6 @@ function RoadmapLessonView({ unitId, rawSection }: { unitId: string; rawSection?
   const next = ROADMAP_SECTIONS[currentIndex + 1]
   const visitedCount = ROADMAP_SECTIONS.filter((s) => sets[`${unitId}:roadmap:${s.id}`]).length
   const overall = visitedCount / ROADMAP_SECTIONS.length
-  const { needsReview } = collectLessonMastery(lesson, mastery)
 
   return (
     <div className="mx-auto max-w-[1260px] space-y-5">
@@ -213,13 +210,12 @@ function RoadmapLessonView({ unitId, rawSection }: { unitId: string; rawSection?
             </h1>
             <p className="mt-1.5 text-sm font-medium text-sub sm:text-base">{lesson.meta.subtitle}</p>
           </div>
-          <div className="min-w-52 rounded-2xl border border-accent/20 bg-accent-soft/55 p-4">
+          <div className="min-w-44 rounded-2xl border border-accent/20 bg-accent-soft/55 p-3.5">
             <div className="flex items-center justify-between gap-2 text-xs font-bold text-accent">
-              <span>Đã chạm qua</span>
+              <span>Tiến độ bài</span>
               <span>{visitedCount}/10 phần</span>
             </div>
-            <ProgressBar value={overall} className="mt-2.5 h-2.5" />
-            <p className="mt-2 text-xs text-sub">Còn {needsReview.length} mục ở mức Chưa nhớ / Đang học</p>
+            <ProgressBar value={overall} className="mt-2 h-2" />
           </div>
         </div>
       </header>

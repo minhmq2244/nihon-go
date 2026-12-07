@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn thành Lộ trình mới, hạ tầng 10 phần và Bài 1 (Trường học) — 33/33 test files (188 tests), build & Playwright QA PASS"
+  "task": "Hoàn thành tinh gọn UI (Kanji 4 cột, Từ vựng 4 cột, Ngữ pháp tab + Modal động từ, bỏ trạng thái) — Build, Test & Playwright PASS"
 }

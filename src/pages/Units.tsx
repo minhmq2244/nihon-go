@@ -28,8 +28,8 @@ export function Units() {
             Lộ trình độc lập · Mục tiêu sang Nhật {curriculum.targetArrival}
           </span>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-5xl">Trường học → Konbini → N4</h1>
-          <p className="mt-3 text-base leading-relaxed text-sub sm:text-lg">
-            Lộ trình mới bắt đầu lại từ Bài 1, tách biệt khỏi thứ tự Dekiru cũ. Toàn bộ kiến thức Dekiru Bài 1–11 được gom vào khu <strong>Tham chiếu học lại</strong> của 3 bài đầu tiên.
+          <p className="mt-2 text-base text-sub">
+            Lộ trình độc lập từ Bài 1, gom trọn kiến thức Dekiru Bài 1–11 cũ vào 3 bài đầu tiên.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-sub">
             <span className="rounded-lg bg-muted px-3 py-1.5">{curriculum.lessons.length} bài · 3 giai đoạn</span>

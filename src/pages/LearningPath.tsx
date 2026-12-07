@@ -46,8 +46,8 @@ export function LearningPath() {
             <Target size={14} /> Lộ trình giao tiếp mới · Mốc {curriculum.targetArrival}
           </span>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-5xl">Trường học → Konbini → N4</h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-sub sm:text-lg">
-            Mỗi bài là một vòng học hoàn chỉnh 10 phần: Tình huống, Từ vựng, Kanji, Ngữ pháp & Động từ trọn cụm, Nghe đa lượt, Hội thoại nhập vai, Shadowing, Flashcard 4 trạng thái và Tham chiếu học lại.
+          <p className="mt-2 max-w-2xl text-base text-sub">
+            Mỗi bài gồm 10 phần thực chiến: Từ vựng, Kanji, Ngữ pháp &amp; Động từ, Nghe, Hội thoại, Shadowing, Flashcard và Tham chiếu cũ.
           </p>
         </div>
       </section>

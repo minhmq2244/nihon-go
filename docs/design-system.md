@@ -112,3 +112,36 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
   - Kiểm tra `useSettings.showRomaji` (mặc định `false`), `useProgress` 4 trạng thái & `needsReviewItems`, `DAILY_BLOCKS` tổng đúng `360 phút` (`6 giờ`).
 - **Build & Static Gate:** `npm run build` (`build-content.ts && tsc -b && vite build`), `npm run lint`, `npm test` PASS 100%.
 - **Browser Check:** Kiểm tra thực tế luồng 10 phần của Bài 1, Topbar `Romaji ON/OFF`, trình phát Nghe/Hội thoại có khoảng ngắt + chọn vai, Shadowing Học/Thử thách, Flashcard 4 trạng thái, Drawer Tham chiếu `b01..b10`, trên cả Desktop và Tablet.
+
+
+---
+
+## 6. Tinh gọn Giao diện Bài học mới & Bỏ Trạng thái Rườm rà (`NIHON-APP-2026-ROADMAP-UI-COMPACT`)
+
+### 6.1. Gỡ bỏ UI Trạng thái khỏi Từ vựng, Kanji, Ngữ pháp, Động từ & Tham chiếu cũ
+- Bỏ `MasteryPicker` và `MasteryBadge` khỏi `PartVocab`, `PartKanji`, `PartGrammar`, `PartReference`.
+- `PartFlashcard`: Giữ trải nghiệm lật thẻ Quizlet tối giản (Chuyển bộ Từ vựng / Kanji, Trước / Sau, Lật thẻ, Nghe phát âm, Trộn thẻ), bỏ 4 nút đánh giá trạng thái dưới đáy thẻ.
+- `PartSummary`, `LearningLesson` header, `Home`, `Review`: Bỏ bộ đếm trạng thái & tab `Cần học lại` 4 mức; `PartSummary` chỉ hiển thị tiến độ các phần đã mở (`localStorage`, không chấm điểm) + link nhanh sang Flashcard và Tham chiếu Dekiru 1–11.
+
+### 6.2. Bảng Kanji 4 cột (`PartKanji`)
+- Chuyển từ lưới Card sang bảng 4 cột chuẩn (`overflow-x-auto` trên màn nhỏ):
+  - `Chữ & Hán Việt` (chữ Kanji lớn `text-2xl` + nhãn Hán Việt)
+  - `Âm On / Kun`
+  - `Nghĩa`
+  - `Từ ghép tiêu biểu` (mỗi từ ghép có nút nghe 🔊 + chữ Nhật + Romaji khi bật + nghĩa Việt gọn 1 dòng)
+
+### 6.3. Bảng Từ vựng 4 cột gọn (`PartVocab`)
+- Chuyển từ 32 Card dài sang bảng 4 cột:
+  - `Từ vựng` (nút nghe 🔊 + chữ Nhật + Romaji nếu bật + badge nhỏ `Ghi chú` bấm bung ngay dưới từ nếu muốn đọc)
+  - `Nghĩa` (tôn trọng `Che nghĩa`)
+  - `Ví dụ` (câu Nhật + nút nghe 🔊 + dịch Việt gọn)
+  - `Hội thoại` (nút nhỏ nhảy thẳng tới đoạn & câu hội thoại tương ứng)
+
+### 6.4. Ngữ pháp theo Tab từng cụm + Bảng Động từ + Modal (`PartGrammar`)
+- Thanh chọn **1 cụm ngữ pháp tại một thời điểm** (`Cụm 1..4`).
+- Mặc định chỉ hiển thị: **Công thức** + **2 ví dụ cốt lõi** + **Bảng gọn Động từ đi kèm** (`Động từ 🔊 | Trợ từ | Câu mẫu 🔊 | Chi tiết`).
+- Nút **`Xem giải thích chi tiết`** mở/đóng khối phụ (`Cách dùng · Lưu ý chia · Lỗi thường gặp · Mẫu gần giống`).
+- Nút **`Chi tiết`** trên từng động từ mở **Modal gọn** chứa đầy đủ tất cả trợ từ, câu ghép hoàn chỉnh và lỗi hay gặp.
+
+### 6.5. Rút gọn chữ mô tả toàn trang
+- Rút ngắn các đoạn giới thiệu nhiều dòng ở `LearningLesson`, `PartOverview`, `PartDialogue`, `PartShadowing`, `PartReference`, `Units`, `LearningPath` về **1 dòng ngắn gọn**.

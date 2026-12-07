@@ -102,3 +102,28 @@
 4. **Kiểm tra chất lượng (Quality Gate):**
    - Tiếng Nhật tự nhiên, chính xác ngữ pháp, phù hợp trình độ N4 (mọi cách nói tự nhiên/nối âm đều có giải thích ngắn kèm nhãn lịch sự/thân mật).
    - `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` PASS 100%, kèm unit test kiểm chứng cấu trúc dữ liệu Bài 1 (6 hội thoại ~15 lượt, đủ tham chiếu cũ, đủ trạng thái 4 mức).
+
+
+---
+
+# PHẦN BỔ SUNG — TINH GỌN GIAO DIỆN KANJI (BẢNG), NGỮ PHÁP & BỎ TRẠNG THÁI RƯỜM RÀ
+
+- **Mã tác vụ:** NIHON-APP-2026-ROADMAP-UI-COMPACT
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã cập nhật theo góp ý bỏ trạng thái của User
+- **Ngày lập:** 07/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
+
+## Mục tiêu Tinh gọn
+1. **Bỏ hoàn toàn các nút/pill trạng thái ở Từ vựng, Kanji, Ngữ pháp, Động từ & Tham chiếu học lại:**
+   - Không hiển thị 4 trạng thái (`Chưa nhớ / Đang học / Đã nhớ / Có thể sử dụng`) hay bộ lọc trạng thái trong các màn hình học nội dung, giúp bảng biểu và thẻ học thoáng, sạch tối đa.
+   - **Flashcard (Phần 8)** tối giản về dạng lật thẻ Quizlet thuần (Trước / Sau / Lật / Nghe / Trộn thẻ, giữ 2 nút lọc phiên đơn giản hoặc chỉ lật thẻ học liên tục).
+   - **Kết thúc phiên (Phần 10)** & **`/review`**: lưu các phần đã mở cục bộ (`localStorage`), tập trung vào Kho Tham chiếu Dekiru 1–11 + ôn tập SRS/câu sai hiện có, bỏ danh sách 4 trạng thái.
+2. **Kanji chuyển sang dạng bảng 4 cột sạch:** `Chữ & Hán Việt | Âm On / Kun | Nghĩa | Từ ghép tiêu biểu (🔊)`.
+3. **Ngữ pháp & Động từ tinh gọn theo tab 1 cụm/lần:**
+   - Chọn từng cụm ngữ pháp qua thanh tab trên cùng (không bung cùng lúc cả 4 cụm và 12 khung động từ).
+   - Bên trong cụm mặc định chỉ hiển thị: **Công thức ngắn + 2 ví dụ cốt lõi (cơ bản & thực tế) + Bảng gọn Động từ đi kèm** (`Động từ 🔊 | Trợ từ trọng tâm | Câu mẫu 🔊 | Chi tiết`).
+   - Toàn bộ phần **Cách dùng sâu, Lưu ý chia thể, Lỗi hay gặp, Mẫu gần giống** thu gọn vào nút toggle **`Xem giải thích chi tiết`**.
+   - Chi tiết đầy đủ từng động từ (tất cả trợ từ, câu ghép, lỗi sai) mở qua **Modal gọn** khi bấm nút `Chi tiết` trên dòng động từ.
+4. **Từ vựng chuyển sang bảng 4 cột gọn & giảm mật độ chữ toàn giao diện:**
+   - Từ vựng chuyển từ 32 thẻ Card lớn sang **bảng 4 cột gọn**: `Từ & Cách đọc (🔊) | Nghĩa | Ví dụ (🔊) | Hội thoại` (ghi chú dùng `usageNote` thu gọn vào nút/popover nhỏ xem khi cần).
+   - Rút gọn toàn bộ mô tả dài ở Header bài học, `PartOverview`, `PartShadowing`, `PartReference`, `PartSummary`, `/units`, `/learning-path` xuống còn **1 dòng súc tích**.
