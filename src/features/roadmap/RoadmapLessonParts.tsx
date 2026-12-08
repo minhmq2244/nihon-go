@@ -129,14 +129,30 @@ function inferPosLabel(v: RoadmapVocabItem): string {
 
 const stripFuri = (s: string) => s.replace(/（[^）]+）/g, '').trim()
 
+function PeekMaskButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex items-center gap-1 rounded-lg border border-dashed border-line bg-muted/45 px-2 py-0.5 text-xs font-semibold text-sub transition hover:border-accent hover:text-accent cursor-pointer"
+      title="Bấm để xem nhanh dòng này"
+    >
+      <Eye size={12} /> {label}
+    </button>
+  )
+}
+
 export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
   const hideWord = useSettings((s) => s.hideWord)
   const hideMean = useSettings((s) => s.hideMean)
+  const setSettings = useSettings((s) => s.set)
   const [posTab, setPosTab] = useState<RoadmapPosCategory>('noun')
   const [group, setGroup] = useState('all')
   const [query, setQuery] = useState('')
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
+  const [peekWord, setPeekWord] = useState<Record<string, boolean>>({})
+  const [peekMean, setPeekMean] = useState<Record<string, boolean>>({})
   const [activeVerb, setActiveVerb] = useState<RoadmapVerbPattern | null>(null)
 
   const nounItems = useMemo(() => lesson.vocab.filter((v) => inferPosCategory(v) === 'noun'), [lesson.vocab])
@@ -190,6 +206,14 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
   }, [verbItems, query])
 
   const toggleNote = (id: string) => setOpenNotes((prev) => ({ ...prev, [id]: !prev[id] }))
+  const toggleHideWord = () => {
+    setPeekWord({})
+    setSettings({ hideWord: !hideWord })
+  }
+  const toggleHideMean = () => {
+    setPeekMean({})
+    setSettings({ hideMean: !hideMean })
+  }
 
   const switchTab = (tab: RoadmapPosCategory) => {
     setPosTab(tab)
@@ -235,6 +259,37 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
         >
           Động từ ({verbItems.length})
         </button>
+
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={hideWord}
+            onClick={toggleHideWord}
+            className={cx(
+              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer',
+              hideWord
+                ? 'border-accent bg-accent-soft text-accent'
+                : 'border-line bg-surface text-sub hover:border-accent/40 hover:text-ink',
+            )}
+          >
+            {hideWord ? <EyeOff size={14} /> : <Eye size={14} />}
+            Che từ
+          </button>
+          <button
+            type="button"
+            aria-pressed={hideMean}
+            onClick={toggleHideMean}
+            className={cx(
+              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer',
+              hideMean
+                ? 'border-accent bg-accent-soft text-accent'
+                : 'border-line bg-surface text-sub hover:border-accent/40 hover:text-ink',
+            )}
+          >
+            {hideMean ? <EyeOff size={14} /> : <Eye size={14} />}
+            Che nghĩa
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -274,66 +329,76 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {filteredVerbs.map((vb) => (
-                  <tr key={vb.id} className="align-top transition hover:bg-accent-soft/15">
-                    <td className="px-4 py-3">
-                      <div className="flex items-start gap-2">
-                        <SpeakButton text={vb.masu} className="mt-0.5 shrink-0" />
-                        <div className="min-w-0">
-                          {!hideWord ? (
-                            <p className="text-base font-extrabold text-ink">
-                              <Jp text={vb.masu} />
-                            </p>
-                          ) : (
-                            <p className="text-xs italic text-sub">[Che từ]</p>
-                          )}
-                          {!hideWord && vb.dict !== vb.masu && (
-                            <p className="text-xs text-sub">
-                              Từ điển: <Jp text={vb.dict} />
-                            </p>
-                          )}
-                          <div className="mt-1 flex flex-wrap items-center gap-1">
-                            <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
-                              Động từ · {vb.group}
-                            </span>
+                {filteredVerbs.map((vb) => {
+                  const wordHidden = hideWord && !peekWord[vb.id]
+                  const meanHidden = hideMean && !peekMean[vb.id]
+                  return (
+                    <tr key={vb.id} className="align-top transition hover:bg-accent-soft/15">
+                      <td className="px-4 py-3">
+                        <div className="flex items-start gap-2">
+                          <SpeakButton text={vb.masu} className="mt-0.5 shrink-0" />
+                          <div className="min-w-0">
+                            {!wordHidden ? (
+                              <p className="text-base font-extrabold text-ink">
+                                <Jp text={vb.masu} />
+                              </p>
+                            ) : (
+                              <PeekMaskButton label="Che từ" onClick={() => setPeekWord((p) => ({ ...p, [vb.id]: true }))} />
+                            )}
+                            {!wordHidden && vb.dict !== vb.masu && (
+                              <p className="text-xs text-sub">
+                                Từ điển: <Jp text={vb.dict} />
+                              </p>
+                            )}
+                            <div className="mt-1 flex flex-wrap items-center gap-1">
+                              <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
+                                Động từ · {vb.group}
+                              </span>
+                            </div>
+                            {!meanHidden ? (
+                              <p className="mt-1 text-xs font-bold text-ink">{vb.meaning}</p>
+                            ) : (
+                              <div className="mt-1.5">
+                                <PeekMaskButton label="Che nghĩa" onClick={() => setPeekMean((p) => ({ ...p, [vb.id]: true }))} />
+                              </div>
+                            )}
                           </div>
-                          {!hideMean && <p className="mt-1 text-xs font-bold text-ink">{vb.meaning}</p>}
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        {vb.particles.map((pt, i) => (
-                          <span key={i} className="rounded bg-accent-soft px-1.5 py-0.5 text-[11px] font-bold text-accent">
-                            {pt.particle}
-                          </span>
-                        ))}
-                      </div>
-                      {vb.structureHint && <p className="mt-1.5 text-xs leading-relaxed text-sub">{vb.structureHint}</p>}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-start gap-2">
-                        <SpeakButton text={vb.fullExample.jp} className="mt-0.5 shrink-0" />
-                        <div className="min-w-0 space-y-0.5">
-                          {!hideWord ? (
-                            <p className="font-medium text-ink">
-                              <Jp text={vb.fullExample.jp} />
-                            </p>
-                          ) : (
-                            <p className="text-xs italic text-sub">[Che câu Nhật]</p>
-                          )}
-                          {showRomaji && !hideWord && <p className="font-mono text-[11px] text-sub">{vb.fullExample.romaji}</p>}
-                          {!hideMean && <p className="text-xs text-sub">{vb.fullExample.vi}</p>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-wrap gap-1">
+                          {vb.particles.map((pt, i) => (
+                            <span key={i} className="rounded bg-accent-soft px-1.5 py-0.5 text-[11px] font-bold text-accent">
+                              {pt.particle}
+                            </span>
+                          ))}
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <Button size="sm" onClick={() => setActiveVerb(vb)}>
-                        Cấu trúc
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
+                        {vb.structureHint && <p className="mt-1.5 text-xs leading-relaxed text-sub">{vb.structureHint}</p>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-start gap-2">
+                          <SpeakButton text={vb.fullExample.jp} className="mt-0.5 shrink-0" />
+                          <div className="min-w-0 space-y-0.5">
+                            {!wordHidden ? (
+                              <p className="font-medium text-ink">
+                                <Jp text={vb.fullExample.jp} />
+                              </p>
+                            ) : (
+                              <PeekMaskButton label="Che câu Nhật" onClick={() => setPeekWord((p) => ({ ...p, [vb.id]: true }))} />
+                            )}
+                            {showRomaji && !wordHidden && <p className="font-mono text-[11px] text-sub">{vb.fullExample.romaji}</p>}
+                            {!meanHidden && <p className="text-xs text-sub">{vb.fullExample.vi}</p>}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <Button size="sm" onClick={() => setActiveVerb(vb)}>
+                          Cấu trúc
+                        </Button>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
@@ -360,20 +425,22 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                 ) : (
                   filteredVocab.map((v) => {
                     const noteShown = !!openNotes[v.id]
+                    const wordHidden = hideWord && !peekWord[v.id]
+                    const meanHidden = hideMean && !peekMean[v.id]
                     return (
                       <tr key={v.id} className="align-top transition hover:bg-accent-soft/15">
                         <td className="px-4 py-3">
                           <div className="flex items-start gap-2">
                             <SpeakButton text={v.jp} className="mt-0.5 shrink-0" />
                             <div className="min-w-0">
-                              {!hideWord ? (
+                              {!wordHidden ? (
                                 <p className="text-base font-extrabold text-ink">
                                   <Jp text={v.jp} />
                                 </p>
                               ) : (
-                                <p className="text-xs italic text-sub">[Che từ]</p>
+                                <PeekMaskButton label="Che từ" onClick={() => setPeekWord((p) => ({ ...p, [v.id]: true }))} />
                               )}
-                              {showRomaji && !hideWord && <p className="font-mono text-xs text-sub">{v.romaji}</p>}
+                              {showRomaji && !wordHidden && <p className="font-mono text-xs text-sub">{v.romaji}</p>}
                               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                                 <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
                                   {inferPosLabel(v)}
@@ -394,25 +461,25 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          {!hideMean ? (
+                          {!meanHidden ? (
                             <p className="font-bold text-ink">{v.meaning}</p>
                           ) : (
-                            <p className="text-xs italic text-sub">[Che nghĩa]</p>
+                            <PeekMaskButton label="Che nghĩa" onClick={() => setPeekMean((p) => ({ ...p, [v.id]: true }))} />
                           )}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-start gap-2">
                             <SpeakButton text={v.example.jp} className="mt-0.5 shrink-0" />
                             <div className="min-w-0 space-y-0.5">
-                              {!hideWord ? (
+                              {!wordHidden ? (
                                 <p className="font-medium text-ink">
                                   <Jp text={v.example.jp} />
                                 </p>
                               ) : (
-                                <p className="text-xs italic text-sub">[Che câu Nhật]</p>
+                                <PeekMaskButton label="Che câu Nhật" onClick={() => setPeekWord((p) => ({ ...p, [v.id]: true }))} />
                               )}
-                              {showRomaji && !hideWord && <p className="font-mono text-[11px] text-sub">{v.example.romaji}</p>}
-                              {!hideMean && <p className="text-xs text-sub">{v.example.vi}</p>}
+                              {showRomaji && !wordHidden && <p className="font-mono text-[11px] text-sub">{v.example.romaji}</p>}
+                              {!meanHidden && <p className="text-xs text-sub">{v.example.vi}</p>}
                             </div>
                           </div>
                         </td>
