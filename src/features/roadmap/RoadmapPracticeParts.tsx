@@ -564,13 +564,44 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
 
   const safeIdx = cards.length > 0 ? Math.min(index, cards.length - 1) : 0
   const card = cards[safeIdx]
+  const cardCount = cards.length
 
   const goStep = (dir: 'prev' | 'next') => {
-    if (cards.length === 0) return
+    if (cardCount === 0) return
     setFlipped(false)
     setSlideAnim((s) => ({ dir, tick: s.tick + 1 }))
-    setIndex((i) => (dir === 'next' ? (i + 1) % cards.length : (i - 1 + cards.length) % cards.length))
+    setIndex((i) => (dir === 'next' ? (i + 1) % cardCount : (i - 1 + cardCount) % cardCount))
   }
+
+  useEffect(() => {
+    if (cardCount === 0) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)
+      ) {
+        return
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        setFlipped(false)
+        setSlideAnim((s) => ({ dir: 'prev', tick: s.tick + 1 }))
+        setIndex((i) => (i - 1 + cardCount) % cardCount)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        setFlipped(false)
+        setSlideAnim((s) => ({ dir: 'next', tick: s.tick + 1 }))
+        setIndex((i) => (i + 1) % cardCount)
+      } else if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault()
+        setFlipped((f) => !f)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [cardCount])
 
   return (
     <div className="space-y-4">
@@ -768,7 +799,7 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
               aria-pressed={flipped}
               onClick={() => setFlipped((f) => !f)}
               onKeyDown={(e) => {
-                if (e.key === ' ' || e.key === 'Enter') {
+                if (e.key === 'Enter') {
                   e.preventDefault()
                   setFlipped((f) => !f)
                 }

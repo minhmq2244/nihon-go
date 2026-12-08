@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất sửa triệt để lỗi rơi giọng đọc nữ robot (bỏ khóa skipVoice vĩnh viễn, hạ điểm desktop legacy voice, luôn đọc tươi danh sách giọng và chống va chạm cut)"
+  "task": "Hoàn tất phím tắt ngầm ArrowLeft / ArrowRight / Space cho Phần 8 Flashcard, kiểm thử Playwright & push lên GitHub"
 }
