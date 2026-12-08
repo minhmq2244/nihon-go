@@ -28,6 +28,8 @@
     {
       "id": "l05_v01",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "レジ",
       "kana": "れじ",
       "romaji": "reji",
@@ -44,6 +46,8 @@
     {
       "id": "l05_v02",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "レジ袋（ぶくろ）",
       "kana": "れじぶくろ",
       "romaji": "rejibukuro",
@@ -60,6 +64,8 @@
     {
       "id": "l05_v03",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "エコバッグ",
       "kana": "えこばっぐ",
       "romaji": "ekobaggu",
@@ -76,6 +82,8 @@
     {
       "id": "l05_v04",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Cụm động từ",
+      "posCategory": "noun",
       "jp": "袋（ふくろ）を 分（わ）ける",
       "kana": "ふくろを わける",
       "romaji": "fukuro o wakeru",
@@ -92,6 +100,8 @@
     {
       "id": "l05_v05",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Phó từ / Cụm từ",
+      "posCategory": "noun",
       "jp": "このまま",
       "kana": "このまま",
       "romaji": "kono mama",
@@ -108,6 +118,8 @@
     {
       "id": "l05_v06",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "テープ",
       "kana": "てーぷ",
       "romaji": "teepu",
@@ -124,6 +136,8 @@
     {
       "id": "l05_v07",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "袋詰（ふくろづ）め",
       "kana": "ふくろづめ",
       "romaji": "fukurozume",
@@ -140,6 +154,8 @@
     {
       "id": "l05_v08",
       "group": "Quầy thu ngân & Túi đựng",
+      "pos": "Danh từ / Phó từ",
+      "posCategory": "noun",
       "jp": "別々（べつべつ）",
       "kana": "べつべつ",
       "romaji": "betsubetsu",
@@ -156,6 +172,8 @@
     {
       "id": "l05_v09",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "温（あたた）める",
       "kana": "あたためる",
       "romaji": "atatameru",
@@ -172,6 +190,8 @@
     {
       "id": "l05_v10",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "電子（でんし）レンジ",
       "kana": "でんしれんじ",
       "romaji": "denshi renji",
@@ -188,6 +208,8 @@
     {
       "id": "l05_v11",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "お箸（はし）",
       "kana": "おはし",
       "romaji": "ohashi",
@@ -204,6 +226,8 @@
     {
       "id": "l05_v12",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "スプーン",
       "kana": "すぷーん",
       "romaji": "supuun",
@@ -220,6 +244,8 @@
     {
       "id": "l05_v13",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "フォーク",
       "kana": "ふぉーく",
       "romaji": "fooku",
@@ -236,6 +262,8 @@
     {
       "id": "l05_v14",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ストロー",
       "kana": "すとろー",
       "romaji": "sutoroo",
@@ -252,6 +280,8 @@
     {
       "id": "l05_v15",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "おしぼり",
       "kana": "おしぼり",
       "romaji": "oshibori",
@@ -268,6 +298,8 @@
     {
       "id": "l05_v16",
       "group": "Hâm nóng & Đồ dùng ăn kèm",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "蓋（ふた）",
       "kana": "ふた",
       "romaji": "futa",
@@ -284,6 +316,8 @@
     {
       "id": "l05_v17",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ポイントカード",
       "kana": "ぽいんとかーど",
       "romaji": "pointo kaado",
@@ -300,6 +334,8 @@
     {
       "id": "l05_v18",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "アプリ",
       "kana": "あぷり",
       "romaji": "apuri",
@@ -316,6 +352,8 @@
     {
       "id": "l05_v19",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "バーコード",
       "kana": "ばーこーど",
       "romaji": "baakoodo",
@@ -332,6 +370,8 @@
     {
       "id": "l05_v20",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "レシート",
       "kana": "れしーと",
       "romaji": "reshiito",
@@ -348,6 +388,8 @@
     {
       "id": "l05_v21",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "領収書（りょうしゅうしょ）",
       "kana": "りょうしゅうしょ",
       "romaji": "ryoushuusho",
@@ -364,6 +406,8 @@
     {
       "id": "l05_v22",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "宛名（あてな）",
       "kana": "あてな",
       "romaji": "atena",
@@ -380,6 +424,8 @@
     {
       "id": "l05_v23",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "貯（た）める",
       "kana": "ためる",
       "romaji": "tameru",
@@ -396,6 +442,8 @@
     {
       "id": "l05_v24",
       "group": "Thẻ điểm & Hóa đơn",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "忘（わす）れる",
       "kana": "わすれる",
       "romaji": "wasureru",
@@ -412,6 +460,8 @@
     {
       "id": "l05_v25",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "お会計（かいけい）",
       "kana": "おかいけい",
       "romaji": "okaikei",
@@ -428,6 +478,8 @@
     {
       "id": "l05_v26",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "現金（げんきん）",
       "kana": "げんきん",
       "romaji": "genkin",
@@ -444,6 +496,8 @@
     {
       "id": "l05_v27",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "小銭（こぜに）",
       "kana": "こぜに",
       "romaji": "kozeni",
@@ -460,6 +514,8 @@
     {
       "id": "l05_v28",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "お釣（つ）り",
       "kana": "おつり",
       "romaji": "otsuri",
@@ -476,6 +532,8 @@
     {
       "id": "l05_v29",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "IC（あいしー）カード",
       "kana": "あいしーかーど",
       "romaji": "aishii kaado",
@@ -492,6 +550,8 @@
     {
       "id": "l05_v30",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "クレジットカード",
       "kana": "くれじっとかーど",
       "romaji": "kurejitto kaado",
@@ -508,6 +568,8 @@
     {
       "id": "l05_v31",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "タッチ決済（けっさい）",
       "kana": "たっちけっさい",
       "romaji": "tatchi kessai",
@@ -524,6 +586,8 @@
     {
       "id": "l05_v32",
       "group": "Thanh toán & Tiền nong",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "一括払（いっかつば）い",
       "kana": "いっかつばらい",
       "romaji": "ikkatsubarai",
@@ -540,6 +604,8 @@
     {
       "id": "l05_v33",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ホットスナック",
       "kana": "ほっとすなっく",
       "romaji": "hotto sunakku",
@@ -556,6 +622,8 @@
     {
       "id": "l05_v34",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "肉（にく）まん",
       "kana": "にくまん",
       "romaji": "nikuman",
@@ -572,6 +640,8 @@
     {
       "id": "l05_v35",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "セルフ",
       "kana": "せるふ",
       "romaji": "serufu",
@@ -588,6 +658,8 @@
     {
       "id": "l05_v36",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "セルフレジ",
       "kana": "せるふれじ",
       "romaji": "serufu reji",
@@ -604,6 +676,8 @@
     {
       "id": "l05_v37",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "画面（がめん）",
       "kana": "がめん",
       "romaji": "gamen",
@@ -620,6 +694,8 @@
     {
       "id": "l05_v38",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "年齢（ねんれい）確認（かくにん）",
       "kana": "ねんれいかくにん",
       "romaji": "nenrei kakunin",
@@ -636,6 +712,8 @@
     {
       "id": "l05_v39",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "レギュラーサイズ",
       "kana": "れぎゅらーさいず",
       "romaji": "regyuraa saizu",
@@ -652,6 +730,8 @@
     {
       "id": "l05_v40",
       "group": "Đồ nóng quầy & Tự thanh toán",
+      "pos": "Động từ Nhóm 1",
+      "posCategory": "verb",
       "jp": "かざす",
       "kana": "かざす",
       "romaji": "kazasu",
@@ -668,6 +748,8 @@
     {
       "id": "l05_v41",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "いらっしゃいませ",
       "kana": "いらっしゃいませ",
       "romaji": "irasshaimase",
@@ -684,6 +766,8 @@
     {
       "id": "l05_v42",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "かしこまりました",
       "kana": "かしこまりました",
       "romaji": "kashikomarimashita",
@@ -700,6 +784,8 @@
     {
       "id": "l05_v43",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "お預（あず）かりします",
       "kana": "おあずかりします",
       "romaji": "oazukari shimasu",
@@ -716,6 +802,8 @@
     {
       "id": "l05_v44",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "よろしいでしょうか",
       "kana": "よろしいでしょうか",
       "romaji": "yoroshii deshou ka",
@@ -732,6 +820,8 @@
     {
       "id": "l05_v45",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "お待（ま）たせいたしました",
       "kana": "おまたせいたしました",
       "romaji": "omatase itashimashita",
@@ -748,6 +838,8 @@
     {
       "id": "l05_v46",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "いりません",
       "kana": "いりません",
       "romaji": "irimasen",
@@ -764,6 +856,8 @@
     {
       "id": "l05_v47",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "お願（ねが）いします",
       "kana": "おねがいします",
       "romaji": "onegaishimasu",
@@ -780,6 +874,8 @@
     {
       "id": "l05_v48",
       "group": "Câu cửa miệng của nhân viên & khách",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "結構（けっこう）です",
       "kana": "けっこうです",
       "romaji": "kekkou desu",
@@ -792,6 +888,193 @@
         "vi": "Quý khách có dùng đũa không ạ? — Dạ không, đủ rồi ạ."
       },
       "dialogueRef": { "dialogueId": "d02", "lineId": "d02-11" }
+    },
+    {
+      "id": "l05_v49",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "熱（あつ）い",
+      "kana": "あつい",
+      "romaji": "atsui",
+      "meaning": "Nóng (nhiệt độ đồ ăn, nước uống, ly cà phê)",
+      "formality": "both",
+      "usageNote": "Dùng cho đồ ăn mới hâm nóng, bánh bao tủ hấp hoặc ly cà phê nóng. Chú ý phân biệt chữ Hán với 暑（あつ）い (thời tiết nóng).",
+      "example": {
+        "jp": "温（あたた）めた お弁当（べんとう）は とても 熱（あつ）いので、気（き）をつけて 持（も）って ください。",
+        "romaji": "Atatameta obentou wa totemo atsui node, ki o tsukete motte kudasai.",
+        "vi": "Hộp cơm vừa hâm nóng rất nóng nên hãy cầm cẩn thận nhé."
+      }
+    },
+    {
+      "id": "l05_v50",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "重（おも）い",
+      "kana": "おもい",
+      "romaji": "omoi",
+      "meaning": "Nặng (túi đồ nhiều chai nước, bưu kiện)",
+      "formality": "both",
+      "usageNote": "Dùng khi túi mua hàng có nhiều chai nước hoặc hộp nặng cần xếp dưới đáy hay xin túi chắc chắn. Trái nghĩa với 軽（かる）い (nhẹ).",
+      "example": {
+        "jp": "飲（の）み物（もの）を たくさん 買（か）ったので、袋（ふくろ）が かなり 重（おも）いです。",
+        "romaji": "Nomimono o takusan katta node, fukuro ga kanari omoi desu.",
+        "vi": "Vì mua nhiều đồ uống nên túi khá nặng."
+      }
+    },
+    {
+      "id": "l05_v51",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "軽（かる）い",
+      "kana": "かるい",
+      "romaji": "karui",
+      "meaning": "Nhẹ (túi đồ ít món, đồ ăn vặt)",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 重（おも）い. Khi nói cái gì nhẹ và dễ cầm mang đi luôn không cần túi, dùng 軽（かる）くて 持（も）ちやすい.",
+      "example": {
+        "jp": "パンと お菓子（かし）だけ なので、軽（かる）くて このまま 持（も）てます。",
+        "romaji": "Pan to okashi dake na node, karukute kono mama motemasu.",
+        "vi": "Chỉ có bánh mì và bánh kẹo nên nhẹ, tôi cầm nguyên thế này được."
+      }
+    },
+    {
+      "id": "l05_v52",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "大（おお）きい",
+      "kana": "おおきい",
+      "romaji": "ookii",
+      "meaning": "Lớn / To (túi ni-lông cỡ lớn, hộp cơm, cốc cỡ L)",
+      "formality": "both",
+      "usageNote": "Ở quầy thu ngân thường chọn túi cỡ lớn (大（おお）きい 袋（ふくろ）) khi mua nhiều hộp cơm hoặc đồ cồng kềnh.",
+      "example": {
+        "jp": "弁当（べんとう）が 2（ふた）つ 入（はい）る 大（おお）きい レジ袋（ぶくろ）を お願（ねが）いします。",
+        "romaji": "Bentou ga futatsu hairu ookii rejibukuro o onegaishimasu.",
+        "vi": "Cho tôi xin túi ni-lông lớn đựng vừa 2 hộp cơm ạ."
+      }
+    },
+    {
+      "id": "l05_v53",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "小（ちい）さい",
+      "kana": "ちいさい",
+      "romaji": "chiisai",
+      "meaning": "Nhỏ / Bé (túi nhỏ đựng kem, đồ ăn nhẹ)",
+      "formality": "both",
+      "usageNote": "Dùng khi xin túi nhỏ tách riêng đồ lạnh hoặc đồ nóng. Bổ nghĩa cho danh từ giữ nguyên 小（ちい）さい 袋（ふくろ）.",
+      "example": {
+        "jp": "アイスだけ 別（べつ）の 小（ちい）さい 袋（ふくろ）に 入（い）れて いただけますか。",
+        "romaji": "Aisu dake betsu no chiisai fukuro ni irete itadakemasu ka.",
+        "vi": "Riêng kem bạn bỏ vào một cái túi nhỏ khác giúp tôi được không ạ?"
+      }
+    },
+    {
+      "id": "l05_v54",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "細（こま）かい",
+      "kana": "こまかい",
+      "romaji": "komakai",
+      "meaning": "Lẻ / Nhỏ nhặt (tiền lẻ, chi tiết)",
+      "formality": "both",
+      "usageNote": "Cụm rất hay nghe ở quầy thu ngân: 「細（こま）かい お金（かね）は ありますか」 (Quý khách có tiền lẻ không ạ?).",
+      "example": {
+        "jp": "すみません、細（こま）かい お金（かね）が ないので、1万（いちまん）円（えん）札（さつ）でも いいですか。",
+        "romaji": "Sumimasen, komakai okane ga nai node, ichiman-en satsu demo ii desu ka.",
+        "vi": "Xin lỗi, tôi không có tiền lẻ nên trả bằng tờ 1 man (10.000 yên) được không ạ?"
+      }
+    },
+    {
+      "id": "l05_v55",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "早（はや）い",
+      "kana": "はやい",
+      "romaji": "hayai",
+      "meaning": "Nhanh / Sớm (thanh toán chạm, quầy tự thanh toán)",
+      "formality": "both",
+      "usageNote": "Dùng khi mô tả thao tác thanh toán nhanh bằng Suica hoặc quầy tự thanh toán vào giờ cao điểm sáng.",
+      "example": {
+        "jp": "セルフレジと スイカを 使（つか）えば、お会計（かいけい）が とても 早（はや）いです。",
+        "romaji": "Serufu reji to Suika o tsukaeba, okaikei ga totemo hayai desu.",
+        "vi": "Nếu dùng quầy tự thanh toán với thẻ Suica thì tính tiền rất nhanh."
+      }
+    },
+    {
+      "id": "l05_v56",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "丁寧（ていねい）",
+      "kana": "ていねい",
+      "romaji": "teinei",
+      "meaning": "Lịch sự / Cẩn thận (cách phục vụ, gói đồ)",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi な: bổ nghĩa cho danh từ thêm な (丁寧（ていねい）な 接客（せっきゃく）), bổ nghĩa cho động từ thêm に (丁寧（ていねい）に 包（つつ）む - gói cẩn thận).",
+      "example": {
+        "jp": "この コンビニの 店員（てんいん）さんは いつも 丁寧（ていねい）に 袋詰（ふくろづ）めして くれます。",
+        "romaji": "Kono konbini no tenin-san wa itsumo teinei ni fukurozume shite kuremasu.",
+        "vi": "Nhân viên konbini này lúc nào cũng xếp đồ vào túi rất cẩn thận cho mình."
+      }
+    },
+    {
+      "id": "l05_v57",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "安全（あんぜん）",
+      "kana": "あんぜん",
+      "romaji": "anzen",
+      "meaning": "An toàn (thanh toán không chạm, giữ biên lai, đóng gói)",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi な: 安全（あんぜん）な 方法（ほうほう） (cách an toàn). Hay dùng khi nói về thanh toán không tiền mặt hoặc gói đồ dễ vỡ.",
+      "example": {
+        "jp": "現金（げんきん）を 持（も）ち歩（ある）かないので、タッチ決済（けっさい）の ほうが 安全（あんぜん）です。",
+        "romaji": "Genkin o mochiarukanai node, tatchi kessai no hou ga anzen desu.",
+        "vi": "Vì không phải mang theo tiền mặt nên thanh toán chạm an toàn hơn."
+      }
+    },
+    {
+      "id": "l05_v58",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "必要（ひつよう）",
+      "kana": "ひつよう",
+      "romaji": "hitsuyou",
+      "meaning": "Cần thiết (xác nhận độ tuổi, hóa đơn, túi)",
+      "formality": "both",
+      "usageNote": "Cụm hay hiện trên màn hình tự thanh toán: 「年齢（ねんれい）確認（かくにん）が 必要（ひつよう）です」 (Cần xác nhận độ tuổi).",
+      "example": {
+        "jp": "お酒（さけ）を 買（か）うときは、画面（がめん）で 年齢（ねんれい）確認（かくにん）が 必要（ひつよう）です。",
+        "romaji": "Osake o kau toki wa, gamen de nenrei kakunin ga hitsuyou desu.",
+        "vi": "Khi mua rượu bia thì cần xác nhận độ tuổi trên màn hình."
+      }
+    },
+    {
+      "id": "l05_v59",
+      "group": "Mô tả Đồ ăn, Túi & Thanh toán",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "便利（べんり）",
+      "kana": "べんり",
+      "romaji": "benri",
+      "meaning": "Tiện lợi (thẻ IC, app tích điểm, máy tự thanh toán)",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi な: 便利（べんり）な アプリ (ứng dụng tiện lợi). Konbini Nhật mở 24/24 và có đủ dịch vụ nên rất hay dùng từ này.",
+      "example": {
+        "jp": "バーコードを 見（み）せるだけで ポイントが 貯（た）まるので、アプリは とても 便利（べんり）です。",
+        "romaji": "Baakoodo o miseru dake de pointo ga tamaru node, apuri wa totemo benri desu.",
+        "vi": "Chỉ cần đưa mã vạch là tích được điểm nên ứng dụng rất tiện lợi."
+      }
     }
   ],
   "kanji": [
@@ -1090,10 +1373,64 @@
           "masu": "預（あず）かります",
           "group": "Nhóm 1",
           "meaning": "Nhận giữ (tiền / thẻ / đồ của khách)",
+          "structure": "[Nhân viên] は [Khách] から [Tiền / Thẻ / Đồ] を 預（あず）かります",
+          "structureHint": "Nhân viên nhận giữ tạm thời tiền mặt, thẻ hoặc đồ từ khách.",
           "particles": [
-            { "particle": "を", "question": "Nhận cái gì?", "situation": "Nhân viên nhận tiền mặt hoặc thẻ từ tay khách", "example": { "jp": "1,000円（えん） お預（あず）かりします。", "romaji": "Sen-en oazukari shimasu.", "vi": "Tôi xin nhận 1.000 yên ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai nhận giữ?",
+              "snippetJp": "店員（てんいん）は",
+              "snippetHint": "nhân viên",
+              "situation": "Nhân viên thu ngân tiếp nhận tiền hoặc thẻ của khách",
+              "example": {
+                "jp": "店員（てんいん）は お客様（きゃくさま）の カードを お預（あず）かりします。",
+                "romaji": "Tenin wa okyakusama no kaado o oazukari shimasu.",
+                "vi": "Nhân viên xin nhận giữ thẻ của quý khách ạ."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Nhận từ ai?",
+              "snippetJp": "お客様（きゃくさま）から",
+              "snippetHint": "từ quý khách",
+              "situation": "Xác nhận nhận tiền hoặc bưu kiện từ tay khách",
+              "example": {
+                "jp": "お客様（きゃくさま）から お荷物（にもつ）を お預（あず）かりいたしました。",
+                "romaji": "Okyakusama kara onimotsu o oazukari itashimashita.",
+                "vi": "Tôi xin phép nhận giữ bưu kiện từ quý khách ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Nhận cái gì?",
+              "snippetJp": "1,000円（えん）を",
+              "snippetHint": "số tiền khách đưa",
+              "situation": "Nhân viên nhận tiền mặt hoặc thẻ từ tay khách",
+              "example": {
+                "jp": "1,000円（えん） お預（あず）かりします。",
+                "romaji": "Sen-en oazukari shimasu.",
+                "vi": "Tôi xin nhận 1.000 yên ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "お会計（かいけい） 650円（えん）に 対（たい）して、1,000円（えん） お預（あず）かりいたします。", "romaji": "Okaikei roppyakugojuuen ni taishite, sen-en oazukari itashimasu.", "vi": "Tổng tiền là 650 yên, tôi xin nhận 1.000 yên ạ." },
+          "fullExample": {
+            "jp": "お会計（かいけい） 650円（えん）に 対（たい）して、1,000円（えん） お預（あず）かりいたします。",
+            "romaji": "Okaikei roppyakugojuuen ni taishite, sen-en oazukari itashimasu.",
+            "vi": "Tổng tiền là 650 yên, tôi xin nhận 1.000 yên ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "1,000円（えん） お預（あず）かりいたします。",
+              "romaji": "Sen-en oazukari itashimasu.",
+              "vi": "Tôi xin nhận 1.000 yên ạ."
+            },
+            {
+              "jp": "お会計（かいけい） 650円（えん）に 対（たい）して、1,000円（えん） お預（あず）かりいたします。",
+              "romaji": "Okaikei roppyakugojuuen ni taishite, sen-en oazukari itashimasu.",
+              "vi": "Tổng tiền là 650 yên, tôi xin nhận 1.000 yên ạ."
+            }
+          ],
+          "structureNote": "預（あず）かる (Nhóm 1, thể て là 預（あず）かって) là nhận giữ tạm thời; tại quầy thu ngân nhân viên dùng dạng khiêm nhường お預（あず）かりします／いたします và hay lược trợ từ を sau số tiền.",
           "mistakes": [
             { "wrong": "✗ 1,000円（えん）を 預（あず）けます (khi mình là nhân viên nhận tiền)", "right": "✓ 1,000円（えん） お預（あず）かりします", "tip": "預（あず）かる là nhận giữ; 預（あず）ける là giao gửi cho người khác giữ." }
           ]
@@ -1104,10 +1441,69 @@
           "masu": "温（あたた）めます",
           "group": "Nhóm 2",
           "meaning": "Hâm nóng",
+          "structure": "[Ai] は [Món ăn] を [Thiết bị] で 温（あたた）めます",
+          "structureHint": "Ai hâm nóng món ăn gì bằng lò vi sóng hoặc thiết bị nào.",
           "particles": [
-            { "particle": "を", "question": "Hâm nóng món gì?", "situation": "Hâm nóng cơm hộp, bánh bao hoặc đồ ăn sẵn", "example": { "jp": "こちらのお弁当（べんとう）を 温（あたた）めますか。", "romaji": "Kochira no obentou o atatamemasu ka.", "vi": "Hộp cơm này có hâm nóng không ạ?" } }
+            {
+              "particle": "は",
+              "question": "Ai hâm nóng?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tự mình hâm",
+              "situation": "Khách tự dùng lò vi sóng tự phục vụ ngoài cửa",
+              "example": {
+                "jp": "私（わたし）は セルフの レンジで 温（あたた）めます。",
+                "romaji": "Watashi wa serufu no renji de atatamemasu.",
+                "vi": "Tôi tự hâm nóng bằng lò vi sóng tự phục vụ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Hâm bằng thiết bị gì?",
+              "snippetJp": "電子（でんし）レンジで",
+              "snippetHint": "bằng lò vi sóng",
+              "situation": "Dùng lò vi sóng tại cửa hàng hoặc ở nhà",
+              "example": {
+                "jp": "電子（でんし）レンジで 50秒（ごじゅうびょう） 温（あたた）めて ください。",
+                "romaji": "Denshi renji de gojuubyou atatamete kudasai.",
+                "vi": "Hãy hâm nóng bằng lò vi sóng trong 50 giây nhé."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Hâm nóng món gì?",
+              "snippetJp": "お弁当（べんとう）を",
+              "snippetHint": "hộp cơm",
+              "situation": "Hâm nóng cơm hộp, bánh bao hoặc đồ ăn sẵn",
+              "example": {
+                "jp": "こちらのお弁当（べんとう）を 温（あたた）めますか。",
+                "romaji": "Kochira no obentou o atatamemasu ka.",
+                "vi": "Hộp cơm này có hâm nóng không ạ?"
+              }
+            }
           ],
-          "fullExample": { "jp": "すみません、こちらの スパゲッティだけ 温（あたた）めて いただけますか。", "romaji": "Sumimasen, kochira no supagetti dake atatamete itadakemasu ka.", "vi": "Xin lỗi, bạn hâm nóng riêng hộp mì Ý này giúp tôi được không ạ?" },
+          "fullExample": {
+            "jp": "すみません、こちらの スパゲッティだけ 温（あたた）めて いただけますか。",
+            "romaji": "Sumimasen, kochira no supagetti dake atatamete itadakemasu ka.",
+            "vi": "Xin lỗi, bạn hâm nóng riêng hộp mì Ý này giúp tôi được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "温（あたた）めて いただけますか。",
+              "romaji": "Atatamete itadakemasu ka.",
+              "vi": "Bạn hâm nóng giúp tôi được không ạ?"
+            },
+            {
+              "jp": "こちらの スパゲッティだけ 温（あたた）めて いただけますか。",
+              "romaji": "Kochira no supagetti dake atatamete itadakemasu ka.",
+              "vi": "Bạn hâm nóng riêng hộp mì Ý này giúp tôi được không ạ?"
+            },
+            {
+              "jp": "すみません、こちらの スパゲッティだけ 温（あたた）めて いただけますか。",
+              "romaji": "Sumimasen, kochira no supagetti dake atatamete itadakemasu ka.",
+              "vi": "Xin lỗi, bạn hâm nóng riêng hộp mì Ý này giúp tôi được không ạ?"
+            }
+          ],
+          "structureNote": "温（あたた）める (Nhóm 2, bỏ る thêm て thành 温（あたた）めて) là tha động từ đi với を. Muốn nhờ thu ngân hâm hộ lịch sự thì nói 温（あたた）めて いただけますか hoặc 温（あたた）めを お願（ねが）いします.",
           "mistakes": [
             { "wrong": "✗ 弁当（べんとう）を 温（あたた）まります", "right": "✓ 弁当（べんとう）を 温（あたた）めます", "tip": "温（あたた）める là tha động từ (làm nóng cái gì)." }
           ]
@@ -1118,10 +1514,57 @@
           "masu": "包（つつ）みます",
           "group": "Nhóm 1",
           "meaning": "Gói / Bọc lại",
+          "structure": "[Ai] は [Đồ vật] を [Giấy / Túi] で 包（つつ）みます",
+          "structureHint": "Ai dùng vật liệu gì để gói bọc sản phẩm nào.",
           "particles": [
-            { "particle": "を", "question": "Gói cái gì?", "situation": "Nhân viên gói đồ nóng hoặc đồ dễ vỡ", "example": { "jp": "肉（にく）まんを 紙（かみ）で 包（つつ）みます。", "romaji": "Nikuman o kami de tsutsumimasu.", "vi": "Gói bánh bao thịt bằng giấy." } }
+            {
+              "particle": "を",
+              "question": "Gói cái gì?",
+              "snippetJp": "肉（にく）まんを",
+              "snippetHint": "bánh bao thịt",
+              "situation": "Nhân viên gói đồ nóng hoặc đồ dễ vỡ",
+              "example": {
+                "jp": "肉（にく）まんを 紙（かみ）で 包（つつ）みます。",
+                "romaji": "Nikuman o kami de tsutsumimasu.",
+                "vi": "Gói bánh bao thịt bằng giấy."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Gói bằng vật liệu gì?",
+              "snippetJp": "新聞紙（しんぶんし）で",
+              "snippetHint": "bằng giấy báo",
+              "situation": "Bọc đồ thủy tinh hoặc đồ dễ vỡ bằng giấy",
+              "example": {
+                "jp": "壊（こわ）れやすい びんを 紙（かみ）で 丁寧（ていねい）に 包（つつ）みました。",
+                "romaji": "Kowareyasui bin o kami de teinei ni tsutsumimashita.",
+                "vi": "Tôi đã bọc cẩn thận chai dễ vỡ bằng giấy."
+              }
+            }
           ],
-          "fullExample": { "jp": "壊（こわ）れやすい ので、新聞紙（しんぶんし）で 包（つつ）んで おきました。", "romaji": "Kowareyasui node, shinbunshi de tsutsunde okimashita.", "vi": "Vì dễ vỡ nên tôi đã bọc sẵn bằng giấy báo rồi ạ." },
+          "fullExample": {
+            "jp": "壊（こわ）れやすい ので、新聞紙（しんぶんし）で 包（つつ）んで おきました。",
+            "romaji": "Kowareyasui node, shinbunshi de tsutsunde okimashita.",
+            "vi": "Vì dễ vỡ nên tôi đã bọc sẵn bằng giấy báo rồi ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "包（つつ）んで おきました。",
+              "romaji": "Tsutsunde okimashita.",
+              "vi": "Tôi đã bọc sẵn rồi ạ."
+            },
+            {
+              "jp": "新聞紙（しんぶんし）で 包（つつ）んで おきました。",
+              "romaji": "Shinbunshi de tsutsunde okimashita.",
+              "vi": "Tôi đã bọc sẵn bằng giấy báo rồi ạ."
+            },
+            {
+              "jp": "壊（こわ）れやすい ので、新聞紙（しんぶんし）で 包（つつ）んで おきました。",
+              "romaji": "Kowareyasui node, shinbunshi de tsutsunde okimashita.",
+              "vi": "Vì dễ vỡ nên tôi đã bọc sẵn bằng giấy báo rồi ạ."
+            }
+          ],
+          "structureNote": "包（つつ）む là động từ Nhóm 1 đuôi む nên chia thể て là 包（つつ）んで. Vật liệu dùng để gói (giấy, túi, khăn) luôn đi với trợ từ で; đồ được gói đi với を.",
           "mistakes": [
             { "wrong": "✗ 紙（かみ）に 包（つつ）みます", "right": "✓ 紙（かみ）で 包（つつ）みます", "tip": "Chất liệu dùng để bọc gói đi với で." }
           ]
@@ -1132,10 +1575,69 @@
           "masu": "渡（わた）します",
           "group": "Nhóm 1",
           "meaning": "Trao / Đưa tận tay",
+          "structure": "[Người đưa] は [Người nhận] に [Vật] を 渡（わた）します",
+          "structureHint": "Ai trao tận tay tiền thừa, hóa đơn hoặc túi đồ cho ai.",
           "particles": [
-            { "particle": "に / を", "question": "Đưa cái gì cho ai?", "situation": "Đưa túi đồ hoặc tiền thừa cho khách", "example": { "jp": "お客様（きゃくさま）に レシートを お渡（わた）しします。", "romaji": "Okyakusama ni reshiito o owatashi shimasu.", "vi": "Tôi xin gửi lại biên lai cho quý khách ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai đưa?",
+              "snippetJp": "店員（てんいん）は",
+              "snippetHint": "nhân viên",
+              "situation": "Nhân viên giao lại túi đồ hoặc cốc cà phê rỗng cho khách",
+              "example": {
+                "jp": "店員（てんいん）は 空（から）の カップを 渡（わた）しました。",
+                "romaji": "Tenin wa kara no kappu o watashimashita.",
+                "vi": "Nhân viên đã đưa chiếc cốc rỗng cho khách."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Đưa cho ai?",
+              "snippetJp": "お客様（きゃくさま）に",
+              "snippetHint": "cho quý khách",
+              "situation": "Đưa tận tay biên lai hoặc túi đồ cho khách hàng",
+              "example": {
+                "jp": "お客様（きゃくさま）に レシートを お渡（わた）しします。",
+                "romaji": "Okyakusama ni reshiito o owatashi shimasu.",
+                "vi": "Tôi xin gửi lại biên lai cho quý khách ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Đưa cái gì?",
+              "snippetJp": "お釣（つ）りを",
+              "snippetHint": "tiền thừa",
+              "situation": "Đưa tiền thừa, hóa đơn hoặc thẻ tích điểm trả lại",
+              "example": {
+                "jp": "お釣（つ）りと カードを お渡（わた）しします。",
+                "romaji": "Otsuri to kaado o owatashi shimasu.",
+                "vi": "Tôi xin gửi lại tiền thừa và thẻ ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "お釣（つ）りと 領収書（りょうしゅうしょ）を いっしょに お渡（わた）しいたします。", "romaji": "Otsuri to ryoushuusho o issho ni owatashi itashimasu.", "vi": "Tôi xin gửi lại tiền thừa và hóa đơn cùng lúc ạ." },
+          "fullExample": {
+            "jp": "お釣（つ）りと 領収書（りょうしゅうしょ）を いっしょに お渡（わた）しいたします。",
+            "romaji": "Otsuri to ryoushuusho o issho ni owatashi itashimasu.",
+            "vi": "Tôi xin gửi lại tiền thừa và hóa đơn cùng lúc ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "お渡（わた）しいたします。",
+              "romaji": "Owatashi itashimasu.",
+              "vi": "Tôi xin gửi lại ạ."
+            },
+            {
+              "jp": "お釣（つ）りと 領収書（りょうしゅうしょ）を お渡（わた）しいたします。",
+              "romaji": "Otsuri to ryoushuusho o owatashi itashimasu.",
+              "vi": "Tôi xin gửi lại tiền thừa và hóa đơn ạ."
+            },
+            {
+              "jp": "お釣（つ）りと 領収書（りょうしゅうしょ）を いっしょに お渡（わた）しいたします。",
+              "romaji": "Otsuri to ryoushuusho o issho ni owatashi itashimasu.",
+              "vi": "Tôi xin gửi lại tiền thừa và hóa đơn cùng lúc ạ."
+            }
+          ],
+          "structureNote": "渡（わた）す (Nhóm 1 đuôi す, thể て là 渡（わた）して) ở quầy thu ngân thường được nói thành dạng khiêm nhường お渡（わた）しします／いたします. Người nhận dùng に, vật đưa dùng を.",
           "mistakes": [
             { "wrong": "✗ お客（きゃく）さんを 渡（わた）します", "right": "✓ お客（きゃく）さんに 渡（わた）します", "tip": "Người nhận đồ đưa sang dùng に." }
           ]
@@ -1173,10 +1675,57 @@
           "masu": "入（い）れます",
           "group": "Nhóm 2",
           "meaning": "Bỏ vào / Cho vào (túi / giỏ)",
+          "structure": "[Ai] は [Đồ vật] を [Túi / Vật chứa] に 入（い）れます",
+          "structureHint": "Ai cho món đồ gì vào trong túi hoặc hộp nào.",
           "particles": [
-            { "particle": "に / を", "question": "Cho cái gì vào đâu?", "situation": "Xếp đồ vào túi vải hoặc bỏ đũa vào túi", "example": { "jp": "この エコバッグに 入（い）れて ください。", "romaji": "Kono ekobaggu ni irete kudasai.", "vi": "Nhờ bạn bỏ vào túi vải này giúp tôi ạ." } }
+            {
+              "particle": "を",
+              "question": "Bỏ cái gì vào?",
+              "snippetJp": "お箸（はし）を",
+              "snippetHint": "đũa ăn",
+              "situation": "Nhân viên bỏ kèm đũa thìa vào túi đồ",
+              "example": {
+                "jp": "袋（ふくろ）に お箸（はし）を 入（い）れて ください。",
+                "romaji": "Fukuro ni ohashi o irete kudasai.",
+                "vi": "Nhờ bạn bỏ đũa vào túi giúp tôi nhé."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Cho vào đâu?",
+              "snippetJp": "エコバッグに",
+              "snippetHint": "vào túi vải",
+              "situation": "Xếp đồ mua vào túi vải cá nhân",
+              "example": {
+                "jp": "この エコバッグに 入（い）れて ください。",
+                "romaji": "Kono ekobaggu ni irete kudasai.",
+                "vi": "Nhờ bạn bỏ vào túi vải này giúp tôi ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "お弁当（べんとう）と スプーンを いっしょの 袋（ふくろ）に 入（い）れて おきました。", "romaji": "Obentou to supuun o issho no fukuro ni irete okimashita.", "vi": "Tôi đã bỏ sẵn hộp cơm và thìa vào chung một túi rồi ạ." },
+          "fullExample": {
+            "jp": "お弁当（べんとう）と スプーンを いっしょの 袋（ふくろ）に 入（い）れて おきました。",
+            "romaji": "Obentou to supuun o issho no fukuro ni irete okimashita.",
+            "vi": "Tôi đã bỏ sẵn hộp cơm và thìa vào chung một túi rồi ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "袋（ふくろ）に 入（い）れて おきました。",
+              "romaji": "Fukuro ni irete okimashita.",
+              "vi": "Tôi đã bỏ sẵn vào túi rồi ạ."
+            },
+            {
+              "jp": "いっしょの 袋（ふくろ）に 入（い）れて おきました。",
+              "romaji": "Issho no fukuro ni irete okimashita.",
+              "vi": "Tôi đã bỏ sẵn vào chung một túi rồi ạ."
+            },
+            {
+              "jp": "お弁当（べんとう）と スプーンを いっしょの 袋（ふくろ）に 入（い）れて おきました。",
+              "romaji": "Obentou to supuun o issho no fukuro ni irete okimashita.",
+              "vi": "Tôi đã bỏ sẵn hộp cơm và thìa vào chung một túi rồi ạ."
+            }
+          ],
+          "structureNote": "入（い）れる là tha động từ Nhóm 2 (thể て là 入（い）れて): đồ vật bỏ vào dùng を, túi hoặc nơi chứa dùng に. Phân biệt với tự động từ 入（はい）る (cái gì tự nằm lọt vào trong).",
           "mistakes": [
             { "wrong": "✗ 袋（ふくろ）で 入（い）れます", "right": "✓ 袋（ふくろ）に 入（い）れます", "tip": "Vật chứa đựng mà đồ chui vào dùng に." }
           ]
@@ -1187,10 +1736,57 @@
           "masu": "分（わ）けます",
           "group": "Nhóm 2",
           "meaning": "Chia ra / Tách riêng",
+          "structure": "[Ai] は [Đồ vật / Túi] を [Số phần / Nhóm] に 分（わ）けます",
+          "structureHint": "Ai tách đồ vật hoặc túi thành mấy phần riêng.",
           "particles": [
-            { "particle": "を / に", "question": "Chia cái gì ra làm sao?", "situation": "Tách đồ nóng và đồ lạnh thành 2 túi", "example": { "jp": "温（あたた）かい ものと 冷（つめ）たい ものを 分（わ）けます。", "romaji": "Atatakai mono to tsumetai mono o wakemasu.", "vi": "Tách riêng đồ nóng và đồ lạnh." } }
+            {
+              "particle": "を",
+              "question": "Tách cái gì?",
+              "snippetJp": "袋（ふくろ）を",
+              "snippetHint": "túi đựng",
+              "situation": "Tách đồ nóng và đồ lạnh thành các túi riêng",
+              "example": {
+                "jp": "温（あたた）かい ものと 冷（つめ）たい ものを 分（わ）けます。",
+                "romaji": "Atatakai mono to tsumetai mono o wakemasu.",
+                "vi": "Tách riêng đồ nóng và đồ lạnh."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Chia ra thành gì?",
+              "snippetJp": "2つ（ふたつ）に",
+              "snippetHint": "thành 2 phần",
+              "situation": "Chia thành 2 túi riêng hoặc chia tách theo loại hàng",
+              "example": {
+                "jp": "荷物（にもつ）を 2つ（ふたつ）に 分（わ）けて 持（も）ちます。",
+                "romaji": "Nimotsu o futatsu ni wakete mochimasu.",
+                "vi": "Tôi chia đồ ra làm 2 túi để xách."
+              }
+            }
           ],
-          "fullExample": { "jp": "アイスが 溶（と）けやすい ので、袋（ふくろ）を 2つ（ふたつ）に 分（わ）けて いただけますか。", "romaji": "Aisu ga tokeyasui node, fukuro o futatsu ni wakete itadakemasu ka.", "vi": "Vì kem dễ tan chảy nên bạn tách ra thành 2 túi giúp tôi được không ạ?" },
+          "fullExample": {
+            "jp": "アイスが 溶（と）けやすい ので、袋（ふくろ）を 2つ（ふたつ）に 分（わ）けて いただけますか。",
+            "romaji": "Aisu ga tokeyasui node, fukuro o futatsu ni wakete itadakemasu ka.",
+            "vi": "Vì kem dễ tan chảy nên bạn tách ra thành 2 túi giúp tôi được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "袋（ふくろ）を 分（わ）けて いただけますか。",
+              "romaji": "Fukuro o wakete itadakemasu ka.",
+              "vi": "Bạn tách túi giúp tôi được không ạ?"
+            },
+            {
+              "jp": "袋（ふくろ）を 2つ（ふたつ）に 分（わ）けて いただけますか。",
+              "romaji": "Fukuro o futatsu ni wakete itadakemasu ka.",
+              "vi": "Bạn tách ra thành 2 túi giúp tôi được không ạ?"
+            },
+            {
+              "jp": "アイスが 溶（と）けやすい ので、袋（ふくろ）を 2つ（ふたつ）に 分（わ）けて いただけますか。",
+              "romaji": "Aisu ga tokeyasui node, fukuro o futatsu ni wakete itadakemasu ka.",
+              "vi": "Vì kem dễ tan chảy nên bạn tách ra thành 2 túi giúp tôi được không ạ?"
+            }
+          ],
+          "structureNote": "分（わ）ける (Nhóm 2, thể て là 分（わ）けて) là tha động từ: món cần tách dùng を, số lượng hoặc nhóm sau khi chia (2 túi, riêng biệt) dùng に.",
           "mistakes": [
             { "wrong": "✗ 袋（ふくろ）が 分（わ）けます", "right": "✓ 袋（ふくろ）を 分（わ）けます", "tip": "Hành động chủ động tách túi dùng を." }
           ]
@@ -1201,10 +1797,57 @@
           "masu": "付（つ）けます",
           "group": "Nhóm 2",
           "meaning": "Đính kèm / Bỏ kèm (đũa, thìa, khăn ướt)",
+          "structure": "[Ai] は [Món ăn] に [Đũa / Thìa / Sốt] を 付（つ）けます",
+          "structureHint": "Ai bỏ kèm đũa, thìa hoặc nước sốt vào món ăn nào.",
           "particles": [
-            { "particle": "を / に", "question": "Kèm cái gì cho món nào?", "situation": "Nhân viên hỏi bỏ kèm đũa thìa", "example": { "jp": "お箸（はし）は いくつ お付（つ）けしますか。", "romaji": "Ohashi wa ikutsu otsuke shimasu ka.", "vi": "Tôi lấy kèm mấy đôi đũa ạ?" } }
+            {
+              "particle": "に",
+              "question": "Kèm cho món nào?",
+              "snippetJp": "パスタに",
+              "snippetHint": "vào món mì Ý",
+              "situation": "Hỏi xem món ăn có cần đính kèm nĩa/thìa không",
+              "example": {
+                "jp": "パスタには フォークを お付（つ）けしますか。",
+                "romaji": "Pasuta ni wa fooku o otsuke shimasu ka.",
+                "vi": "Mì Ý này tôi gửi kèm nĩa cho quý khách nhé?"
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Kèm cái gì?",
+              "snippetJp": "お箸（はし）を",
+              "snippetHint": "đôi đũa",
+              "situation": "Nhân viên hỏi bỏ kèm mấy đôi đũa hoặc khăn ướt",
+              "example": {
+                "jp": "お箸（はし）は いくつ お付（つ）けしますか。",
+                "romaji": "Ohashi wa ikutsu otsuke shimasu ka.",
+                "vi": "Tôi lấy kèm mấy đôi đũa ạ?"
+              }
+            }
           ],
-          "fullExample": { "jp": "サラダに ドレッシングと フォークを 付（つ）けて ください。", "romaji": "Sarada ni doresshingu to fooku o tsukete kudasai.", "vi": "Nhờ bạn cho kèm nước sốt và nĩa vào món salad giúp tôi ạ." },
+          "fullExample": {
+            "jp": "サラダに ドレッシングと フォークを 付（つ）けて ください。",
+            "romaji": "Sarada ni doresshingu to fooku o tsukete kudasai.",
+            "vi": "Nhờ bạn cho kèm nước sốt và nĩa vào món salad giúp tôi ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "フォークを 付（つ）けて ください。",
+              "romaji": "Fooku o tsukete kudasai.",
+              "vi": "Nhờ bạn cho kèm nĩa ạ."
+            },
+            {
+              "jp": "ドレッシングと フォークを 付（つ）けて ください。",
+              "romaji": "Doresshingu to fooku o tsukete kudasai.",
+              "vi": "Nhờ bạn cho kèm nước sốt và nĩa ạ."
+            },
+            {
+              "jp": "サラダに ドレッシングと フォークを 付（つ）けて ください。",
+              "romaji": "Sarada ni doresshingu to fooku o tsukete kudasai.",
+              "vi": "Nhờ bạn cho kèm nước sốt và nĩa vào món salad giúp tôi ạ."
+            }
+          ],
+          "structureNote": "付（つ）ける (Nhóm 2, thể て là 付（つ）けて) dùng cả khi cho kèm dụng cụ ăn lẫn khi tích điểm vào thẻ (ポイントを 付（つ）ける). Món chính đi với に, vật kèm theo đi với を.",
           "mistakes": [
             { "wrong": "✗ お箸（はし）を 付（つ）きます", "right": "✓ お箸（はし）を 付（つ）けます", "tip": "Hành động gắn/đính kèm đồ cho khách là 付ける (Nhóm 2)." }
           ]
@@ -1215,10 +1858,52 @@
           "masu": "貼（は）ります",
           "group": "Nhóm 1",
           "meaning": "Dán (băng dính / tem thanh toán)",
+          "structure": "[Ai] は [Sản phẩm] に [Băng dính / Tem] を 貼（は）ります",
+          "structureHint": "Ai dán băng dính hoặc tem xác nhận lên sản phẩm nào.",
           "particles": [
-            { "particle": "に / を", "question": "Dán cái gì lên đâu?", "situation": "Dán tem xác nhận đã thanh toán khi không lấy túi", "example": { "jp": "商品（しょうひん）に テープを 貼（は）ります。", "romaji": "Shouhin ni teepu o harimasu.", "vi": "Dán băng dính lên sản phẩm." } }
+            {
+              "particle": "に",
+              "question": "Dán lên đâu?",
+              "snippetJp": "商品（しょうひん）に",
+              "snippetHint": "lên sản phẩm",
+              "situation": "Dán tem xác nhận đã trả tiền lên chai nước hoặc hộp bánh",
+              "example": {
+                "jp": "商品（しょうひん）に テープを 貼（は）ります。",
+                "romaji": "Shouhin ni teepu o harimasu.",
+                "vi": "Dán băng dính lên sản phẩm."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Dán cái gì?",
+              "snippetJp": "シールを",
+              "snippetHint": "tem dán",
+              "situation": "Dán tem thanh toán hoặc tem giảm giá",
+              "example": {
+                "jp": "お買（か）い上（あ）げ済（ず）みの シールを 貼（は）らせて いただきます。",
+                "romaji": "Okaiagezumi no shiiru o harasete itadakimasu.",
+                "vi": "Tôi xin phép dán tem xác nhận đã thanh toán ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "この まま 持（も）って 帰（かえ）るので、テープを 貼（は）って もらえますか。", "romaji": "Kono mama motte kaeru node, teepu o hatte moraemasu ka.", "vi": "Vì tôi cầm nguyên thế này mang về nên bạn dán băng dính giúp tôi được không ạ?" },
+          "fullExample": {
+            "jp": "この まま 持（も）って 帰（かえ）るので、テープを 貼（は）って もらえますか。",
+            "romaji": "Kono mama motte kaeru node, teepu o hatte moraemasu ka.",
+            "vi": "Vì tôi cầm nguyên thế này mang về nên bạn dán băng dính giúp tôi được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "テープを 貼（は）って もらえますか。",
+              "romaji": "Teepu o hatte moraemasu ka.",
+              "vi": "Bạn dán băng dính giúp tôi được không ạ?"
+            },
+            {
+              "jp": "この まま 持（も）って 帰（かえ）るので、テープを 貼（は）って もらえますか。",
+              "romaji": "Kono mama motte kaeru node, teepu o hatte moraemasu ka.",
+              "vi": "Vì tôi cầm nguyên thế này mang về nên bạn dán băng dính giúp tôi được không ạ?"
+            }
+          ],
+          "structureNote": "貼（は）る là động từ Nhóm 1 (chia thể て là 貼（は）って). Bề mặt dán lên dùng に, miếng băng dính/tem dùng を.",
           "mistakes": [
             { "wrong": "✗ シールで 貼（は）ります", "right": "✓ シールを 貼（は）ります", "tip": "Vật được dán lên bề mặt dùng を; bề mặt được dán lên dùng に." }
           ]
@@ -1256,11 +1941,69 @@
           "masu": "払（はら）います",
           "group": "Nhóm 1",
           "meaning": "Thanh toán / Trả tiền",
+          "structure": "[Ai] は [Quầy] で [Phương tiện] で [Số tiền] を 払（はら）います",
+          "structureHint": "Ai thanh toán số tiền nào, bằng phương tiện gì tại quầy nào.",
           "particles": [
-            { "particle": "を", "question": "Trả số tiền nào?", "situation": "Trả tiền hóa đơn mua đồ", "example": { "jp": "レジで お金（かね）を 払（はら）います。", "romaji": "Reji de okane o haraimasu.", "vi": "Tôi trả tiền ở quầy thu ngân." } },
-            { "particle": "で", "question": "Trả bằng hình thức nào?", "situation": "Chọn trả bằng Suica, tiền mặt hay thẻ", "example": { "jp": "IC（あいしー）カードで 払（はら）いました。", "romaji": "Aishii kaado de haraimashita.", "vi": "Tôi đã trả bằng thẻ IC." } }
+            {
+              "particle": "は",
+              "question": "Ai trả tiền?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người thanh toán",
+              "situation": "Khách tự thanh toán phần của mình",
+              "example": {
+                "jp": "私（わたし）は 別々（べつべつ）に 払（はら）います。",
+                "romaji": "Watashi wa betsubetsu ni haraimasu.",
+                "vi": "Tôi trả tiền tách riêng ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Trả số tiền nào?",
+              "snippetJp": "お金（かね）を",
+              "snippetHint": "tiền mua đồ",
+              "situation": "Trả tiền hóa đơn mua đồ tại quầy",
+              "example": {
+                "jp": "レジで お金（かね）を 払（はら）います。",
+                "romaji": "Reji de okane o haraimasu.",
+                "vi": "Tôi trả tiền ở quầy thu ngân."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Trả bằng hình thức nào?",
+              "snippetJp": "IC（あいしー）カードで",
+              "snippetHint": "bằng thẻ IC",
+              "situation": "Chọn trả bằng Suica, tiền mặt, điểm hoặc thẻ tín dụng",
+              "example": {
+                "jp": "IC（あいしー）カードで 払（はら）いました。",
+                "romaji": "Aishii kaado de haraimashita.",
+                "vi": "Tôi đã trả bằng thẻ IC."
+              }
+            }
           ],
-          "fullExample": { "jp": "ポイントが 貯（た）まって いたので、全部（ぜんぶ） ポイントで 払（はら）って しまいました。", "romaji": "Pointo ga tamatte ita node, zenbu pointo de haratte shimaimashita.", "vi": "Vì tích được nhiều điểm nên tôi đã dùng điểm trả hết toàn bộ luôn." },
+          "fullExample": {
+            "jp": "ポイントが 貯（た）まって いたので、全部（ぜんぶ） ポイントで 払（はら）って しまいました。",
+            "romaji": "Pointo ga tamatte ita node, zenbu pointo de haratte shimaimashita.",
+            "vi": "Vì tích được nhiều điểm nên tôi đã dùng điểm trả hết toàn bộ luôn."
+          },
+          "buildSteps": [
+            {
+              "jp": "ポイントで 払（はら）って しまいました。",
+              "romaji": "Pointo de haratte shimaimashita.",
+              "vi": "Tôi đã trả hết bằng điểm luôn."
+            },
+            {
+              "jp": "全部（ぜんぶ） ポイントで 払（はら）って しまいました。",
+              "romaji": "Zenbu pointo de haratte shimaimashita.",
+              "vi": "Tôi đã dùng điểm trả hết toàn bộ luôn."
+            },
+            {
+              "jp": "ポイントが 貯（た）まって いたので、全部（ぜんぶ） ポイントで 払（はら）って しまいました。",
+              "romaji": "Pointo ga tamatte ita node, zenbu pointo de haratte shimaimashita.",
+              "vi": "Vì tích được nhiều điểm nên tôi đã dùng điểm trả hết toàn bộ luôn."
+            }
+          ],
+          "structureNote": "払（はら）う (Nhóm 1 đuôi う, thể て là 払（はら）って). Chú ý phân biệt: số tiền trả đi với を, còn phương tiện thanh toán (tiền mặt, thẻ IC, điểm) đi với で.",
           "mistakes": [
             { "wrong": "✗ 現金（げんきん）を 払（はら）います", "right": "✓ 現金（げんきん）で 払（はら）います", "tip": "Phương tiện thanh toán (tiền mặt, thẻ, QR) đi với で; số tiền trả đi với を." }
           ]
@@ -1271,10 +2014,57 @@
           "masu": "出（だ）します",
           "group": "Nhóm 1",
           "meaning": "Lấy ra / Rút ra (ví / thẻ / túi)",
+          "structure": "[Ai] は [Túi / Ví] から [Thẻ / Tiền / Túi] を 出（だ）します",
+          "structureHint": "Ai rút lấy ví, thẻ hoặc túi vải ra từ trong túi xách nào.",
           "particles": [
-            { "particle": "を", "question": "Lấy cái gì ra?", "situation": "Chuẩn bị sẵn túi vải hoặc thẻ tích điểm", "example": { "jp": "順番（じゅんばん）が 来（く）る 前（まえ）に 財布（さいふ）を 出（だ）して おきます。", "romaji": "Junban ga kuru mae ni saifu o dashite okimasu.", "vi": "Trước khi tới lượt, tôi lấy sẵn ví ra." } }
+            {
+              "particle": "から",
+              "question": "Lấy ra từ đâu?",
+              "snippetJp": "カバンから",
+              "snippetHint": "từ trong cặp",
+              "situation": "Rút sẵn túi vải hoặc ví từ trong cặp trước khi tới quầy",
+              "example": {
+                "jp": "カバンから 小銭（こぜに）を 出（だ）して おきます。",
+                "romaji": "Kaban kara kozeni o dashite okimasu.",
+                "vi": "Tôi lấy sẵn tiền lẻ ra từ trong cặp."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Lấy cái gì ra?",
+              "snippetJp": "財布（さいふ）を",
+              "snippetHint": "chiếc ví",
+              "situation": "Chuẩn bị sẵn ví tiền hoặc thẻ tích điểm",
+              "example": {
+                "jp": "順番（じゅんばん）が 来（く）る 前（まえ）に 財布（さいふ）を 出（だ）して おきます。",
+                "romaji": "Junban ga kuru mae ni saifu o dashite okimasu.",
+                "vi": "Trước khi tới lượt, tôi lấy sẵn ví ra."
+              }
+            }
           ],
-          "fullExample": { "jp": "レジが 混（こ）んで いるので、エコバッグを カバンから 出（だ）して おきました。", "romaji": "Reji ga konde iru node, ekobaggu o kaban kara dashite okimashita.", "vi": "Vì quầy đông nên tôi đã lấy sẵn túi vải ra khỏi cặp trước." },
+          "fullExample": {
+            "jp": "レジが 混（こ）んで いるので、エコバッグを カバンから 出（だ）して おきました。",
+            "romaji": "Reji ga konde iru node, ekobaggu o kaban kara dashite okimashita.",
+            "vi": "Vì quầy đông nên tôi đã lấy sẵn túi vải ra khỏi cặp trước."
+          },
+          "buildSteps": [
+            {
+              "jp": "エコバッグを 出（だ）して おきました。",
+              "romaji": "Ekobaggu o dashite okimashita.",
+              "vi": "Tôi đã lấy sẵn túi vải ra rồi."
+            },
+            {
+              "jp": "エコバッグを カバンから 出（だ）して おきました。",
+              "romaji": "Ekobaggu o kaban kara dashite okimashita.",
+              "vi": "Tôi đã lấy sẵn túi vải ra khỏi cặp rồi."
+            },
+            {
+              "jp": "レジが 混（こ）んで いるので、エコバッグを カバンから 出（だ）して おきました。",
+              "romaji": "Reji ga konde iru node, ekobaggu o kaban kara dashite okimashita.",
+              "vi": "Vì quầy đông nên tôi đã lấy sẵn túi vải ra khỏi cặp trước."
+            }
+          ],
+          "structureNote": "出（だ）す (Nhóm 1 đuôi す, thể て là 出（だ）して). Nơi chứa mà đồ được rút ra dùng から, vật lấy ra dùng を. Rất hay ghép với 〜て おく để nói chuẩn bị sẵn trước lúc tính tiền.",
           "mistakes": [
             { "wrong": "✗ カードに 出（だ）します", "right": "✓ カードを 出（だ）します", "tip": "Đồ vật rút ra khỏi ví/túi đi với を." }
           ]
@@ -1285,10 +2075,57 @@
           "masu": "しまいます",
           "group": "Nhóm 1",
           "meaning": "Cất vào (ví / túi)",
+          "structure": "[Ai] は [Đồ vật] を [Ví / Túi] に しまいます",
+          "structureHint": "Ai cất gọn biên lai, tiền thừa hoặc thẻ vào đâu.",
           "particles": [
-            { "particle": "を / に", "question": "Cất cái gì vào đâu?", "situation": "Cất biên lai và tiền thừa vào ví sau khi trả tiền", "example": { "jp": "レシートを 財布（さいふ）に しまいます。", "romaji": "Reshiito o saifu ni shimaimasu.", "vi": "Tôi cất biên lai vào ví." } }
+            {
+              "particle": "を",
+              "question": "Cất cái gì?",
+              "snippetJp": "レシートを",
+              "snippetHint": "biên lai",
+              "situation": "Cất biên lai hoặc tiền xu thừa sau khi thanh toán",
+              "example": {
+                "jp": "レシートと お釣（つ）りを しまいます。",
+                "romaji": "Reshiito to otsuri o shimaimasu.",
+                "vi": "Tôi cất biên lai và tiền thừa."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Cất vào đâu?",
+              "snippetJp": "財布（さいふ）に",
+              "snippetHint": "vào ví",
+              "situation": "Cất thẻ hoặc biên lai gọn gàng vào ví hoặc túi xách",
+              "example": {
+                "jp": "レシートを 財布（さいふ）に しまいます。",
+                "romaji": "Reshiito o saifu ni shimaimasu.",
+                "vi": "Tôi cất biên lai vào ví."
+              }
+            }
           ],
-          "fullExample": { "jp": "お釣（つ）りと カードを きちんと 財布（さいふ）に しまって おきます。", "romaji": "Otsuri to kaado o kichinto saifu ni shimatte okimasu.", "vi": "Tôi cất tiền thừa và thẻ cẩn thận vào ví." },
+          "fullExample": {
+            "jp": "お釣（つ）りと カードを きちんと 財布（さいふ）に しまって おきます。",
+            "romaji": "Otsuri to kaado o kichinto saifu ni shimatte okimasu.",
+            "vi": "Tôi cất tiền thừa và thẻ cẩn thận vào ví."
+          },
+          "buildSteps": [
+            {
+              "jp": "財布（さいふ）に しまって おきます。",
+              "romaji": "Saifu ni shimatte okimasu.",
+              "vi": "Tôi cất sẵn vào ví."
+            },
+            {
+              "jp": "お釣（つ）りと カードを 財布（さいふ）に しまって おきます。",
+              "romaji": "Otsuri to kaado o saifu ni shimatte okimasu.",
+              "vi": "Tôi cất tiền thừa và thẻ vào ví."
+            },
+            {
+              "jp": "お釣（つ）りと カードを きちんと 財布（さいふ）に しまって おきます。",
+              "romaji": "Otsuri to kaado o kichinto saifu ni shimatte okimasu.",
+              "vi": "Tôi cất tiền thừa và thẻ cẩn thận vào ví."
+            }
+          ],
+          "structureNote": "しまう (Nhóm 1 đuôi う, thể て là しまって) khi đứng làm động từ chính mang nghĩa \"cất đồ vào chỗ cũ\" (vật dùng を, nơi cất dùng に); khác với ngữ pháp 〜て しまう (lỡ làm / hoàn tất).",
           "mistakes": [
             { "wrong": "✗ 財布（さいふ）で しまいます", "right": "✓ 財布（さいふ）に しまいます", "tip": "Cất đồ vào bên trong nơi chứa dùng に." }
           ]
@@ -1299,10 +2136,57 @@
           "masu": "忘（わす）れます",
           "group": "Nhóm 2",
           "meaning": "Quên (lấy đồ / mang thẻ)",
+          "structure": "[Ai] は [Địa điểm] に [Đồ vật] を 忘（わす）れます",
+          "structureHint": "Ai để quên đồ vật gì tại địa điểm nào.",
           "particles": [
-            { "particle": "を", "question": "Quên cái gì?", "situation": "Quên mang túi riêng hoặc để quên đồ trên quầy", "example": { "jp": "カウンターに 傘（かさ）を 忘（わす）れて しまいました。", "romaji": "Kauntaa ni kasa o wasurete shimaimashita.", "vi": "Tôi lỡ để quên ô ở quầy thu ngân mất rồi." } }
+            {
+              "particle": "に",
+              "question": "Quên ở đâu?",
+              "snippetJp": "カウンターに",
+              "snippetHint": "ở quầy thu ngân",
+              "situation": "Để quên ô, thẻ hoặc biên lai lại trên quầy",
+              "example": {
+                "jp": "カウンターに 傘（かさ）を 忘（わす）れて しまいました。",
+                "romaji": "Kauntaa ni kasa o wasurete shimaimashita.",
+                "vi": "Tôi lỡ để quên ô ở quầy thu ngân mất rồi."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Quên cái gì?",
+              "snippetJp": "ポイントカードを",
+              "snippetHint": "thẻ tích điểm",
+              "situation": "Quên mang thẻ tích điểm hoặc túi vải đi mua hàng",
+              "example": {
+                "jp": "ポイントカードを 忘（わす）れて しまいました。",
+                "romaji": "Pointo kaado o wasurete shimaimashita.",
+                "vi": "Tôi lỡ quên thẻ tích điểm mất rồi."
+              }
+            }
           ],
-          "fullExample": { "jp": "急（いそ）いで いた ので、買（か）った コーヒーを レジに 忘（わす）れて しまいました。", "romaji": "Isoide ita node, katta koohii o reji ni wasurete shimaimashita.", "vi": "Vì vội quá nên tôi lỡ quên luôn ly cà phê vừa mua ở quầy." },
+          "fullExample": {
+            "jp": "急（いそ）いで いた ので、買（か）った コーヒーを レジに 忘（わす）れて しまいました。",
+            "romaji": "Isoide ita node, katta koohii o reji ni wasurete shimaimashita.",
+            "vi": "Vì vội quá nên tôi lỡ quên luôn ly cà phê vừa mua ở quầy."
+          },
+          "buildSteps": [
+            {
+              "jp": "レジに 忘（わす）れて しまいました。",
+              "romaji": "Reji ni wasurete shimaimashita.",
+              "vi": "Tôi lỡ quên ở quầy mất rồi."
+            },
+            {
+              "jp": "買（か）った コーヒーを レジに 忘（わす）れて しまいました。",
+              "romaji": "Katta koohii o reji ni wasurete shimaimashita.",
+              "vi": "Tôi lỡ quên ly cà phê vừa mua ở quầy mất rồi."
+            },
+            {
+              "jp": "急（いそ）いで いた ので、買（か）った コーヒーを レジに 忘（わす）れて しまいました。",
+              "romaji": "Isoide ita node, katta koohii o reji ni wasurete shimaimashita.",
+              "vi": "Vì vội quá nên tôi lỡ quên luôn ly cà phê vừa mua ở quầy."
+            }
+          ],
+          "structureNote": "忘（わす）れる (Nhóm 2, thể て là 忘（わす）れて) thường đi kèm 〜て しまう để tỏ ý tiếc nuối. Nơi đồ vật bị bỏ quên lại luôn dùng trợ từ に (không dùng で).",
           "mistakes": [
             { "wrong": "✗ レジで 忘（わす）れました", "right": "✓ レジに 忘（わす）れました", "tip": "Để quên vật đọng lại tại một chỗ dùng に." }
           ]
@@ -1340,10 +2224,57 @@
           "masu": "かざします",
           "group": "Nhóm 1",
           "meaning": "Đưa sát vào máy đọc (thẻ IC / điện thoại)",
+          "structure": "[Ai] は [Thẻ / Điện thoại] を [Đầu đọc] に かざします",
+          "structureHint": "Ai đưa thẻ hoặc điện thoại lại gần đầu đọc để quét.",
           "particles": [
-            { "particle": "を / に", "question": "Đưa cái gì vào chỗ nào?", "situation": "Chạm thẻ Suica hoặc mã QR vào đầu đọc", "example": { "jp": "スマホを 読（よ）み取（と）り機（き）に かざします。", "romaji": "Sumaho o yomitoriki ni kazashimasu.", "vi": "Đưa điện thoại sát vào máy quét." } }
+            {
+              "particle": "を",
+              "question": "Đưa cái gì sát vào?",
+              "snippetJp": "スマホを",
+              "snippetHint": "điện thoại",
+              "situation": "Đưa điện thoại hoặc thẻ Suica vào gần máy quét",
+              "example": {
+                "jp": "スマホを 読（よ）み取（と）り機（き）に かざします。",
+                "romaji": "Sumaho o yomitoriki ni kazashimasu.",
+                "vi": "Đưa điện thoại sát vào máy quét."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Đưa vào chỗ nào?",
+              "snippetJp": "読（よ）み取（と）り機（き）に",
+              "snippetHint": "vào đầu đọc thẻ",
+              "situation": "Chạm thẻ IC vào khu vực đèn sáng trên máy đọc",
+              "example": {
+                "jp": "こちらに カードを かざして ください。",
+                "romaji": "Kochira ni kaado o kazashite kudasai.",
+                "vi": "Quý khách vui lòng đưa thẻ lại gần chỗ này ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "画面（がめん）を 見（み）ながら、読（よ）み取（と）り機（き）に スイカを かざして ください。", "romaji": "Gamen o minagara, yomitoriki ni Suika o kazashite kudasai.", "vi": "Vừa nhìn màn hình vừa đưa thẻ Suica chạm vào đầu đọc nhé." },
+          "fullExample": {
+            "jp": "画面（がめん）を 見（み）ながら、読（よ）み取（と）り機（き）に スイカを かざして ください。",
+            "romaji": "Gamen o minagara, yomitoriki ni Suika o kazashite kudasai.",
+            "vi": "Vừa nhìn màn hình vừa đưa thẻ Suica chạm vào đầu đọc nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "スイカを かざして ください。",
+              "romaji": "Suika o kazashite kudasai.",
+              "vi": "Hãy chạm thẻ Suica nhé."
+            },
+            {
+              "jp": "読（よ）み取（と）り機（き）に スイカを かざして ください。",
+              "romaji": "Yomitoriki ni Suika o kazashite kudasai.",
+              "vi": "Hãy đưa thẻ Suica chạm vào đầu đọc nhé."
+            },
+            {
+              "jp": "画面（がめん）を 見（み）ながら、読（よ）み取（と）り機（き）に スイカを かざして ください。",
+              "romaji": "Gamen o minagara, yomitoriki ni Suika o kazashite kudasai.",
+              "vi": "Vừa nhìn màn hình vừa đưa thẻ Suica chạm vào đầu đọc nhé."
+            }
+          ],
+          "structureNote": "かざす (Nhóm 1 đuôi す, thể て là かざして) nghĩa là giơ sát phía trên bề mặt cảm ứng mà không cần cắm thẻ. Vật giơ lên dùng を, vị trí đầu đọc dùng に.",
           "mistakes": [
             { "wrong": "✗ カードで かざします", "right": "✓ カードを かざします", "tip": "Vật được đưa lên chạm dùng を; bề mặt đầu đọc dùng に." }
           ]
@@ -1354,10 +2285,69 @@
           "masu": "押（お）します",
           "group": "Nhóm 1",
           "meaning": "Nhấn / Bấm nút (trên máy cà phê / màn hình)",
+          "structure": "[Ai] は [Màn hình / Máy] で [Nút] を 押（お）します",
+          "structureHint": "Ai bấm nút nào trên màn hình tự thanh toán hoặc máy pha cà phê.",
           "particles": [
-            { "particle": "を", "question": "Bấm nút nào?", "situation": "Bấm nút pha cà phê hoặc nút xác nhận trên màn hình", "example": { "jp": "「Rサイズ」の ボタンを 押（お）して ください。", "romaji": "\"R-saizu\" no botan o oshite kudasai.", "vi": "Hãy bấm nút \"Cỡ R\" nhé." } }
+            {
+              "particle": "は",
+              "question": "Ai bấm nút?",
+              "snippetJp": "お客（きゃく）さんは",
+              "snippetHint": "khách hàng",
+              "situation": "Khách hàng tự thao tác trên màn hình tự thanh toán",
+              "example": {
+                "jp": "お客（きゃく）さんは 「お会計（かいけい）」を 押（お）します。",
+                "romaji": "Okyakusan wa \"Okaikei\" o oshimasu.",
+                "vi": "Khách hàng bấm nút \"Thanh toán\"."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Bấm ở đâu?",
+              "snippetJp": "画面（がめん）で",
+              "snippetHint": "trên màn hình",
+              "situation": "Bấm chọn phương thức trả tiền trên màn hình cảm ứng",
+              "example": {
+                "jp": "画面（がめん）で 支払（しはら）い方法（ほうほう）の ボタンを 押（お）します。",
+                "romaji": "Gamen de shiharai houhou no botan o oshimasu.",
+                "vi": "Bấm nút chọn phương thức thanh toán trên màn hình."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Bấm nút nào?",
+              "snippetJp": "ボタンを",
+              "snippetHint": "nút bấm",
+              "situation": "Bấm nút pha cà phê hoặc nút xác nhận trên màn hình",
+              "example": {
+                "jp": "「Rサイズ」の ボタンを 押（お）して ください。",
+                "romaji": "\"R-saizu\" no botan o oshite kudasai.",
+                "vi": "Hãy bấm nút \"Cỡ R\" nhé."
+              }
+            }
           ],
-          "fullExample": { "jp": "「アイス」の ボタンを 押（お）そうとしたら、まちがえて 「ホット」を 押（お）して しまいました。", "romaji": "\"Aisu\" no botan o osou to shitara, machigaete \"hotto\" o oshite shimaimashita.", "vi": "Lúc định bấm nút \"Đá\" thì tôi lỡ bấm nhầm sang nút \"Nóng\" mất rồi." },
+          "fullExample": {
+            "jp": "「アイス」の ボタンを 押（お）そうとしたら、まちがえて 「ホット」を 押（お）して しまいました。",
+            "romaji": "\"Aisu\" no botan o osou to shitara, machigaete \"hotto\" o oshite shimaimashita.",
+            "vi": "Lúc định bấm nút \"Đá\" thì tôi lỡ bấm nhầm sang nút \"Nóng\" mất rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "「ホット」を 押（お）して しまいました。",
+              "romaji": "\"Hotto\" o oshite shimaimashita.",
+              "vi": "Tôi lỡ bấm nút \"Nóng\" mất rồi."
+            },
+            {
+              "jp": "まちがえて 「ホット」を 押（お）して しまいました。",
+              "romaji": "Machigaete \"hotto\" o oshite shimaimashita.",
+              "vi": "Tôi lỡ bấm nhầm sang nút \"Nóng\" mất rồi."
+            },
+            {
+              "jp": "「アイス」の ボタンを 押（お）そうとしたら、まちがえて 「ホット」を 押（お）して しまいました。",
+              "romaji": "\"Aisu\" no botan o osou to shitara, machigaete \"hotto\" o oshite shimaimashita.",
+              "vi": "Lúc định bấm nút \"Đá\" thì tôi lỡ bấm nhầm sang nút \"Nóng\" mất rồi."
+            }
+          ],
+          "structureNote": "押（お）す (Nhóm 1 đuôi す, thể て là 押（お）して). Nút bấm luôn dùng を; nơi thao tác (trên màn hình, trên máy) dùng で.",
           "mistakes": [
             { "wrong": "✗ ボタンに 押（お）します", "right": "✓ ボタンを 押（お）します", "tip": "Nút bấm là đối tượng chịu tác động trực tiếp nên dùng を." }
           ]
@@ -1368,10 +2358,69 @@
           "masu": "読（よ）み取（と）ります",
           "group": "Nhóm 1",
           "meaning": "Quét / Đọc dữ liệu (mã vạch / QR)",
+          "structure": "[Ai / Máy] は [Đầu đọc] で [Mã vạch / QR] を 読（よ）み取（と）ります",
+          "structureHint": "Ai hoặc máy dùng đầu đọc để quét mã vạch sản phẩm hay mã QR.",
           "particles": [
-            { "particle": "を", "question": "Quét cái gì?", "situation": "Quét mã vạch sản phẩm trên quầy tự thanh toán", "example": { "jp": "商品（しょうひん）の バーコードを 読（よ）み取（と）ります。", "romaji": "Shouhin no baakoodo o yomitorimasu.", "vi": "Quét mã vạch của sản phẩm." } }
+            {
+              "particle": "は",
+              "question": "Ai / Máy nào quét?",
+              "snippetJp": "機械（きかい）は",
+              "snippetHint": "máy đọc",
+              "situation": "Máy tự thanh toán đọc mã trên màn hình điện thoại",
+              "example": {
+                "jp": "機械（きかい）は アプリの バーコードを 読（よ）み取（と）ります。",
+                "romaji": "Kikai wa apuri no baakoodo o yomitorimasu.",
+                "vi": "Máy sẽ quét mã vạch của ứng dụng."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Quét bằng thiết bị gì?",
+              "snippetJp": "スキャナーで",
+              "snippetHint": "bằng máy quét",
+              "situation": "Dùng máy quét cầm tay hoặc máy quét tại quầy tự thanh toán",
+              "example": {
+                "jp": "スキャナーで バーコードを 読（よ）み取（と）って ください。",
+                "romaji": "Sukyanaa de baakoodo o yomitoritte kudasai.",
+                "vi": "Hãy dùng máy quét để quét mã vạch nhé."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Quét cái gì?",
+              "snippetJp": "バーコードを",
+              "snippetHint": "mã vạch",
+              "situation": "Quét mã vạch sản phẩm trên quầy tự thanh toán",
+              "example": {
+                "jp": "商品（しょうひん）の バーコードを 読（よ）み取（と）ります。",
+                "romaji": "Shouhin no baakoodo o yomitorimasu.",
+                "vi": "Quét mã vạch của sản phẩm."
+              }
+            }
           ],
-          "fullExample": { "jp": "スマホで 話（はな）しながら セルフレジを 使（つか）った ので、1つ（ひとつ） 読（よ）み取（と）り 忘（わす）れました。", "romaji": "Sumaho de hanashinagara serufu reji o tsukatta node, hitotsu yomitori wasuremashita.", "vi": "Vì vừa nói chuyện điện thoại vừa quét tự thanh toán nên tôi quên quét mất 1 món." },
+          "fullExample": {
+            "jp": "スマホで 話（はな）しながら セルフレジを 使（つか）った ので、1つ（ひとつ） 読（よ）み取（と）り 忘（わす）れました。",
+            "romaji": "Sumaho de hanashinagara serufu reji o tsukatta node, hitotsu yomitori wasuremashita.",
+            "vi": "Vì vừa nói chuyện điện thoại vừa quét tự thanh toán nên tôi quên quét mất 1 món."
+          },
+          "buildSteps": [
+            {
+              "jp": "1つ（ひとつ） 読（よ）み取（と）り 忘（わす）れました。",
+              "romaji": "Hitotsu yomitori wasuremashita.",
+              "vi": "Tôi quên quét mất 1 món."
+            },
+            {
+              "jp": "セルフレジを 使（つか）った ので、1つ（ひとつ） 読（よ）み取（と）り 忘（わす）れました。",
+              "romaji": "Serufu reji o tsukatta node, hitotsu yomitori wasuremashita.",
+              "vi": "Vì dùng quầy tự thanh toán nên tôi quên quét mất 1 món."
+            },
+            {
+              "jp": "スマホで 話（はな）しながら セルフレジを 使（つか）った ので、1つ（ひとつ） 読（よ）み取（と）り 忘（わす）れました。",
+              "romaji": "Sumaho de hanashinagara serufu reji o tsukatta node, hitotsu yomitori wasuremashita.",
+              "vi": "Vì vừa nói chuyện điện thoại vừa quét tự thanh toán nên tôi quên quét mất 1 món."
+            }
+          ],
+          "structureNote": "読（よ）み取（と）る (Nhóm 1, thể て là 読（よ）み取（と）って) là động từ ghép từ 読（よ）む + 取（と）る. Khi bỏ ます ghép thêm 忘（わす）れる thành 読（よ）み取（と）り忘（わす）れる nghĩa là \"quên quét\".",
           "mistakes": [
             { "wrong": "✗ バーコードに 読（よ）み取（と）ります", "right": "✓ バーコードを 読（よ）み取（と）ります", "tip": "Dữ liệu/mã vạch được quét đi với を." }
           ]
@@ -1382,10 +2431,69 @@
           "masu": "受（う）け取（と）ります",
           "group": "Nhóm 1",
           "meaning": "Nhận lấy (tiền thừa / biên lai / hàng)",
+          "structure": "[Ai] は [Người / Quầy] から [Tiền thừa / Biên lai / Túi] を 受（う）け取（と）ります",
+          "structureHint": "Ai nhận lấy tiền thừa, biên lai hoặc túi hàng từ tay nhân viên nào.",
           "particles": [
-            { "particle": "を / から", "question": "Nhận cái gì từ ai?", "situation": "Nhận lại hóa đơn và tiền thừa ở quầy", "example": { "jp": "お釣（つ）りと レシートを 受（う）け取（と）ります。", "romaji": "Otsuri to reshiito o uketorimasu.", "vi": "Tôi nhận tiền thừa và biên lai." } }
+            {
+              "particle": "は",
+              "question": "Ai nhận lấy?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người nhận",
+              "situation": "Khách hàng nhận lại đồ và hóa đơn sau khi thanh toán",
+              "example": {
+                "jp": "私（わたし）は カウンターで コーヒーを 受（う）け取（と）りました。",
+                "romaji": "Watashi wa kauntaa de koohii o uketorimashita.",
+                "vi": "Tôi đã nhận ly cà phê tại quầy."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Nhận từ ai?",
+              "snippetJp": "店員（てんいん）さんから",
+              "snippetHint": "từ nhân viên",
+              "situation": "Nhận lại hóa đơn hoặc túi đồ từ tay nhân viên thu ngân",
+              "example": {
+                "jp": "店員（てんいん）さんから 袋（ふくろ）を 受（う）け取（と）ります。",
+                "romaji": "Tenin-san kara fukuro o uketorimasu.",
+                "vi": "Tôi nhận túi đồ từ nhân viên."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Nhận cái gì?",
+              "snippetJp": "お釣（つ）りと レシートを",
+              "snippetHint": "tiền thừa và biên lai",
+              "situation": "Nhận lại hóa đơn và tiền thừa ở quầy",
+              "example": {
+                "jp": "お釣（つ）りと レシートを 受（う）け取（と）ります。",
+                "romaji": "Otsuri to reshiito o uketorimasu.",
+                "vi": "Tôi nhận tiền thừa và biên lai."
+              }
+            }
           ],
-          "fullExample": { "jp": "店員（てんいん）さんから 袋（ふくろ）を 受（う）け取（と）ろうとした とき、スプーンに 気（き）づきました。", "romaji": "Tenin-san kara fukuro o uketorou to shita toki, supuun ni kizukimashita.", "vi": "Lúc định nhận túi từ tay nhân viên, tôi mới chợt nhớ tới cái thìa." },
+          "fullExample": {
+            "jp": "店員（てんいん）さんから 袋（ふくろ）を 受（う）け取（と）ろうとした とき、スプーンに 気（き）づきました。",
+            "romaji": "Tenin-san kara fukuro o uketorou to shita toki, supuun ni kizukimashita.",
+            "vi": "Lúc định nhận túi từ tay nhân viên, tôi mới chợt nhớ tới cái thìa."
+          },
+          "buildSteps": [
+            {
+              "jp": "袋（ふくろ）を 受（う）け取（と）ろうと しました。",
+              "romaji": "Fukuro o uketorou to shimashita.",
+              "vi": "Tôi vừa định nhận túi đồ."
+            },
+            {
+              "jp": "店員（てんいん）さんから 袋（ふくろ）を 受（う）け取（と）ろうと しました。",
+              "romaji": "Tenin-san kara fukuro o uketorou to shimashita.",
+              "vi": "Tôi vừa định nhận túi đồ từ tay nhân viên."
+            },
+            {
+              "jp": "店員（てんいん）さんから 袋（ふくろ）を 受（う）け取（と）ろうとした とき、スプーンに 気（き）づきました。",
+              "romaji": "Tenin-san kara fukuro o uketorou to shita toki, supuun ni kizukimashita.",
+              "vi": "Lúc định nhận túi từ tay nhân viên, tôi mới chợt nhớ tới cái thìa."
+            }
+          ],
+          "structureNote": "受（う）け取（と）る (Nhóm 1, thể て là 受（う）け取（と）って) dùng khi nhận tận tay đồ vật, tiền thừa hoặc hóa đơn. Vật nhận dùng を, người đưa cho mình dùng から.",
           "mistakes": [
             { "wrong": "✗ レシートに 受（う）け取（と）ります", "right": "✓ レシートを 受（う）け取（と）ります", "tip": "Đồ nhận lấy dùng を; người đưa cho mình dùng から." }
           ]

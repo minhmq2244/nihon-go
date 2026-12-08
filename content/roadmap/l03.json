@@ -15,24 +15,72 @@
       "Hoàn tất / lỡ làm (〜てしまう) & truyền đạt lời (〜と言っていました / 〜そうです)"
     ],
     "dekiruRefs": [
-      { "unitId": "b08", "label": "Dekiru Bài 8", "summary": "V-ています, nơi sống/làm việc, mô tả người" },
-      { "unitId": "b09", "label": "Dekiru Bài 9", "summary": "Khả năng, sở thích, tần suất" },
-      { "unitId": "b10", "label": "Dekiru Bài 10", "summary": "見えます／聞こえます, chỉ đường trong khuôn viên" },
-      { "unitId": "b11", "label": "Dekiru Bài 11", "summary": "Thói quen V-たり, なかなか, だんだん, それで" }
+      {
+        "unitId": "b08",
+        "label": "Dekiru Bài 8",
+        "summary": "V-ています, nơi sống/làm việc, mô tả người"
+      },
+      {
+        "unitId": "b09",
+        "label": "Dekiru Bài 9",
+        "summary": "Khả năng, sở thích, tần suất"
+      },
+      {
+        "unitId": "b10",
+        "label": "Dekiru Bài 10",
+        "summary": "見えます／聞こえます, chỉ đường trong khuôn viên"
+      },
+      {
+        "unitId": "b11",
+        "label": "Dekiru Bài 11",
+        "summary": "Thói quen V-たり, なかなか, だんだん, それで"
+      }
     ]
   },
   "dialogueMap": [
-    { "num": 1, "id": "d01", "title": "Buổi tư vấn 1-1 với giáo viên chủ nhiệm", "focus": "Thể khả năng, sự thay đổi 〜ようになる, なかなか〜ない và hỏi định hướng học lên" },
-    { "num": 2, "id": "d02", "title": "Thói quen tự học & duy trì luyện nghe nói", "focus": "Cố gắng duy trì 〜ようにする, liệt kê thói quen 〜たり〜たりする và それで" },
-    { "num": 3, "id": "d03", "title": "Hỏi năng lực, sở thích & chọn câu lạc bộ", "focus": "Sở thích Vること, năng lực できます, tần suất 週に何回 và nối chuỗi 〜て〜て" },
-    { "num": 4, "id": "d04", "title": "Mô tả thầy cô, bạn mới & cuộc sống hiện tại", "focus": "Nơi sống/làm việc 〜に住んでいます／働いています, tả người N1はN2がAdj" },
-    { "num": 5, "id": "d05", "title": "Chỉ đường trong khuôn viên & phòng thi", "focus": "Chỉ đường 〜を渡る・曲がる, 見えます／聞こえます, biến đổi 〜く／になります" },
-    { "num": 6, "id": "d06", "title": "Lỡ làm nhầm & truyền đạt lại lời giáo viên", "focus": "Lỡ làm 〜てしまう (〜ちゃう), truyền đạt 〜と言っていました và nghe nói 〜そうです" }
+    {
+      "num": 1,
+      "id": "d01",
+      "title": "Buổi tư vấn 1-1 với giáo viên chủ nhiệm",
+      "focus": "Thể khả năng, sự thay đổi 〜ようになる, なかなか〜ない và hỏi định hướng học lên"
+    },
+    {
+      "num": 2,
+      "id": "d02",
+      "title": "Thói quen tự học & duy trì luyện nghe nói",
+      "focus": "Cố gắng duy trì 〜ようにする, liệt kê thói quen 〜たり〜たりする và それで"
+    },
+    {
+      "num": 3,
+      "id": "d03",
+      "title": "Hỏi năng lực, sở thích & chọn câu lạc bộ",
+      "focus": "Sở thích Vること, năng lực できます, tần suất 週に何回 và nối chuỗi 〜て〜て"
+    },
+    {
+      "num": 4,
+      "id": "d04",
+      "title": "Mô tả thầy cô, bạn mới & cuộc sống hiện tại",
+      "focus": "Nơi sống/làm việc 〜に住んでいます／働いています, tả người N1はN2がAdj"
+    },
+    {
+      "num": 5,
+      "id": "d05",
+      "title": "Chỉ đường trong khuôn viên & phòng thi",
+      "focus": "Chỉ đường 〜を渡る・曲がる, 見えます／聞こえます, biến đổi 〜く／になります"
+    },
+    {
+      "num": 6,
+      "id": "d06",
+      "title": "Lỡ làm nhầm & truyền đạt lại lời giáo viên",
+      "focus": "Lỡ làm 〜てしまう (〜ちゃう), truyền đạt 〜と言っていました và nghe nói 〜そうです"
+    }
   ],
   "vocab": [
     {
       "id": "l03_v01",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "相談（そうだん）",
       "kana": "そうだん",
       "romaji": "soudan",
@@ -44,11 +92,16 @@
         "romaji": "Shinro ni tsuite sensei ni soudan shitai desu.",
         "vi": "Em muốn xin tư vấn thầy/cô về định hướng học lên ạ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_10" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_10"
+      }
     },
     {
       "id": "l03_v02",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "進路（しんろ）",
       "kana": "しんろ",
       "romaji": "shinro",
@@ -60,11 +113,16 @@
         "romaji": "Raigetsu, shinro no setsumeikai ga arimasu yo.",
         "vi": "Tháng sau trường có buổi hướng dẫn định hướng học lên đấy."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_11" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_11"
+      }
     },
     {
       "id": "l03_v03",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Thể khả năng (N1)",
+      "posCategory": "noun",
       "jp": "聞（き）き取（と）れる",
       "kana": "ききとれる",
       "romaji": "kikitoreu",
@@ -76,11 +134,16 @@
         "romaji": "Saikin, sensei no hanashi ga dandan kikitoreru you ni narimashita.",
         "vi": "Gần đây em dần dần nghe hiểu được lời cô giảng rồi ạ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_02" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_02"
+      }
     },
     {
       "id": "l03_v04",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "発音（はつおん）",
       "kana": "はつおん",
       "romaji": "hatsuon",
@@ -92,11 +155,16 @@
         "romaji": "Saikin, nihongo no hatsuon ga sugoku jouzu ni natta ne.",
         "vi": "Dạo này phát âm tiếng Nhật của cậu hay lên hẳn đấy nhé."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_01" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_01"
+      }
     },
     {
       "id": "l03_v05",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "自信（じしん）",
       "kana": "じしん",
       "romaji": "jishin",
@@ -108,11 +176,16 @@
         "romaji": "Kaiwa no jugyou no okage de, sukoshi jishin ga tsukimashita.",
         "vi": "Nhờ giờ hội thoại mà em đã có thêm chút tự tin ạ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_12" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_12"
+      }
     },
     {
       "id": "l03_v06",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Phó từ",
+      "posCategory": "noun",
       "jp": "なかなか",
       "kana": "なかなか",
       "romaji": "nakanaka",
@@ -124,11 +197,16 @@
         "romaji": "Atarashii kanji ga nakanaka oboeraremasen.",
         "vi": "Chữ Kanji mới em mãi mà không nhớ hết được ạ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_04" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_04"
+      }
     },
     {
       "id": "l03_v07",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Động từ N3",
+      "posCategory": "verb",
       "jp": "参加（さんか）する",
       "kana": "さんかする",
       "romaji": "sanka suru",
@@ -140,11 +218,16 @@
         "romaji": "Mokuyoubi no kaiwa kurabu ni sanka dekimasu yo.",
         "vi": "Em có thể tham gia câu lạc bộ hội thoại vào thứ Năm đấy."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_09" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_09"
+      }
     },
     {
       "id": "l03_v08",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "申（もう）し込（こ）む",
       "kana": "もうしこむ",
       "romaji": "moushikomu",
@@ -156,11 +239,16 @@
         "romaji": "Dou yatte kurabu ni moushikomimasu ka.",
         "vi": "Đăng ký tham gia câu lạc bộ bằng cách nào vậy ạ?"
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_12" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_12"
+      }
     },
     {
       "id": "l03_v09",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "進学（しんがく）",
       "kana": "しんがく",
       "romaji": "shingaku",
@@ -172,11 +260,16 @@
         "romaji": "Shourai wa dezain no senmongakkou ni shingaku shitai desu.",
         "vi": "Sau này mình muốn học lên trường chuyên môn thiết kế."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_13" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_13"
+      }
     },
     {
       "id": "l03_v10",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "区別（くべつ）",
       "kana": "くべつ",
       "romaji": "kubetsu",
@@ -188,11 +281,16 @@
         "romaji": "Koe ni dasu to, nagai on ga kubetsu shiyasuku narimasu.",
         "vi": "Khi đọc thành tiếng thì sẽ dễ phân biệt âm dài hơn đấy."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_07" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_07"
+      }
     },
     {
       "id": "l03_v11",
       "group": "Tư vấn học tập & Năng lực",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "試験（しけん）",
       "kana": "しけん",
       "romaji": "shiken",
@@ -204,11 +302,16 @@
         "romaji": "Konshuu no shiken no kaijou wa doko desu ka.",
         "vi": "Địa điểm thi tuần này ở đâu vậy ạ?"
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_01" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_01"
+      }
     },
     {
       "id": "l03_v12",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "慣（な）れる",
       "kana": "なれる",
       "romaji": "nareru",
@@ -220,11 +323,16 @@
         "romaji": "Mou nihon no seikatsu ni naremashita ka.",
         "vi": "Em đã quen với cuộc sống ở Nhật chưa?"
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_14" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_14"
+      }
     },
     {
       "id": "l03_v13",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Phó từ",
+      "posCategory": "noun",
       "jp": "だんだん",
       "kana": "だんだん",
       "romaji": "dandan",
@@ -236,11 +344,16 @@
         "romaji": "Mainichi hanashite iru uchi ni, dandan narete kimashita.",
         "vi": "Trong lúc nói chuyện mỗi ngày, mình đã dần dần quen rồi."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_02" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_02"
+      }
     },
     {
       "id": "l03_v14",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "続（つづ）ける",
       "kana": "つづける",
       "romaji": "tsuzukeru",
@@ -252,11 +365,16 @@
         "romaji": "Isogashii hi mo, juugofun dake tsuzukeru you ni shite imasu.",
         "vi": "Ngay cả những ngày bận, mình cũng cố gắng duy trì chỉ 15 phút."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_13" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_13"
+      }
     },
     {
       "id": "l03_v15",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "習慣（しゅうかん）",
       "kana": "しゅうかん",
       "romaji": "shuukan",
@@ -268,11 +386,16 @@
         "romaji": "Neru mae ni nikki o kaku shuukan o tsuketai desu.",
         "vi": "Mình muốn tạo thói quen viết nhật ký trước khi đi ngủ."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_11" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_11"
+      }
     },
     {
       "id": "l03_v16",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "日記（にっき）",
       "kana": "にっき",
       "romaji": "nikki",
@@ -284,11 +407,16 @@
         "romaji": "Neru mae ni nihongo de sangyou nikki o kaku you ni shiterun da.",
         "vi": "Trước khi ngủ mình cố gắng viết 3 dòng nhật ký bằng tiếng Nhật đấy."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_06" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_06"
+      }
     },
     {
       "id": "l03_v17",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "字幕（じまく）",
       "kana": "じまく",
       "romaji": "jimaku",
@@ -300,11 +428,16 @@
         "romaji": "Anime o jimaku nashi de mirareru you ni narimashita.",
         "vi": "Mình đã có thể xem anime không cần phụ đề rồi đấy."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_09" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_09"
+      }
     },
     {
       "id": "l03_v18",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Liên từ",
+      "posCategory": "noun",
       "jp": "それで",
       "kana": "それで",
       "romaji": "sore de",
@@ -316,11 +449,16 @@
         "romaji": "Yoru hayaku neru you ni shimashita. Sore de, asa raku ni okiraremasu.",
         "vi": "Mình đã cố ngủ sớm vào buổi tối. Thế nên sáng dậy thoải mái hẳn."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_14" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_14"
+      }
     },
     {
       "id": "l03_v19",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Phó từ / Thời gian",
+      "posCategory": "noun",
       "jp": "前（まえ）は",
       "kana": "まえは",
       "romaji": "mae wa",
@@ -332,11 +470,16 @@
         "romaji": "Mae wa hon o miru dake deshita ga, ima wa nando mo kaite imasu.",
         "vi": "Trước đây em chỉ nhìn sách thôi, nhưng bây giờ em viết đi viết lại nhiều lần ạ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_06" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_06"
+      }
     },
     {
       "id": "l03_v20",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "夜更（よふ）かし",
       "kana": "よふかし",
       "romaji": "yofukashi",
@@ -348,11 +491,16 @@
         "romaji": "Mae wa yoku yofukashi o shite imashita ga, ima wa juuichiji made ni nemasu.",
         "vi": "Trước đây mình hay thức khuya lắm, nhưng giờ trước 11 giờ là đi ngủ rồi."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "l03_d02_07" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "l03_d02_07"
+      }
     },
     {
       "id": "l03_v21",
       "group": "Thói quen & Sự thay đổi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "健康（けんこう）",
       "kana": "けんこう",
       "romaji": "kenkou",
@@ -364,11 +512,16 @@
         "romaji": "Kenkou no tame ni, maiasa yasai o taberu you ni shite imasu.",
         "vi": "Vì sức khỏe nên mỗi sáng mình cố gắng ăn rau."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "l03_d01_13" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "l03_d01_13"
+      }
     },
     {
       "id": "l03_v22",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "趣味（しゅみ）",
       "kana": "しゅみ",
       "romaji": "shumi",
@@ -380,11 +533,16 @@
         "romaji": "Watashi no shumi wa ryouri to shashin o toru koto desu.",
         "vi": "Sở thích của mình là nấu ăn và chụp ảnh."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_02" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_02"
+      }
     },
     {
       "id": "l03_v23",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "交流（こうりゅう）",
       "kana": "こうりゅう",
       "romaji": "kouryuu",
@@ -396,11 +554,16 @@
         "romaji": "Nihonjin no gakusei to kouryuu dekiru saakuru ga arimasu yo.",
         "vi": "Có câu lạc bộ giao lưu được với sinh viên Nhật đấy."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_05" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_05"
+      }
     },
     {
       "id": "l03_v24",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Hậu tố / Lượng từ",
+      "posCategory": "noun",
       "jp": "週（しゅう）に〜回（かい）",
       "kana": "しゅうに〜かい",
       "romaji": "shuu ni ~kai",
@@ -412,11 +575,16 @@
         "romaji": "Shuu ni nikai badominton o shite imasu.",
         "vi": "Mình chơi cầu lông một tuần 2 lần."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_04" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_04"
+      }
     },
     {
       "id": "l03_v25",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "住（す）む",
       "kana": "すむ",
       "romaji": "sumu",
@@ -428,11 +596,16 @@
         "romaji": "Atarashii sensei wa Kichijouji no chikaku ni sunde iru sou desu.",
         "vi": "Nghe nói thầy giáo mới đang sống ở gần Kichijoji đấy."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_05" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_05"
+      }
     },
     {
       "id": "l03_v26",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "働（はたら）く",
       "kana": "はたらく",
       "romaji": "hataraku",
@@ -444,11 +617,16 @@
         "romaji": "Shuumatsu wa ekimae no pan'ya de hataraite irun da yo.",
         "vi": "Cuối tuần bạn ấy làm thêm ở tiệm bánh trước ga đấy."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_09" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_09"
+      }
     },
     {
       "id": "l03_v27",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Cụm tính từ い",
+      "posCategory": "adj",
       "jp": "背（せ）が高（たか）い",
       "kana": "せがたかい",
       "romaji": "se ga takai",
@@ -460,11 +638,16 @@
         "romaji": "Tanaka-sensei wa se ga takakute, egao ga yasashii hito desu yo.",
         "vi": "Thầy Tanaka là người cao ráo và có nụ cười rất hiền đấy."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_03" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_03"
+      }
     },
     {
       "id": "l03_v28",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "髪（かみ）",
       "kana": "かみ",
       "romaji": "kami",
@@ -476,11 +659,16 @@
         "romaji": "Sara-san wa kami ga nagakute, nihongo ga totemo jouzu desu.",
         "vi": "Sara tóc dài và nói tiếng Nhật rất giỏi."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_07" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_07"
+      }
     },
     {
       "id": "l03_v29",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
       "jp": "優（やさ）しい",
       "kana": "やさしい",
       "romaji": "yasashii",
@@ -492,11 +680,16 @@
         "romaji": "Shitsumon suru to itsumo yasashiku oshiete kuremasu.",
         "vi": "Hễ hỏi là thầy lúc nào cũng chỉ bảo rất nhẹ nhàng."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "l03_d04_03" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "l03_d04_03"
+      }
     },
     {
       "id": "l03_v30",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
       "jp": "親切（しんせつ）",
       "kana": "しんせつ",
       "romaji": "shinsetsu",
@@ -508,11 +701,16 @@
         "romaji": "Senpai wa dare ni demo shinsetsu de tayori ni narimasu.",
         "vi": "Anh khóa trên rất nhiệt tình với tất cả mọi người và rất đáng tin cậy."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_14" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_14"
+      }
     },
     {
       "id": "l03_v31",
       "group": "Sở thích, Hoạt động & Tả người",
+      "pos": "Trợ từ / Phó từ",
+      "posCategory": "noun",
       "jp": "だけ",
       "kana": "だけ",
       "romaji": "dake",
@@ -524,11 +722,16 @@
         "romaji": "Shuu ni ikkai dake no sanka demo daijoubu desu yo.",
         "vi": "Chỉ tham gia mỗi tuần một lần thôi cũng được nhé."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "l03_d03_07" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "l03_d03_07"
+      }
     },
     {
       "id": "l03_v32",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "渡（わた）る",
       "kana": "わたる",
       "romaji": "wataru",
@@ -540,11 +743,16 @@
         "romaji": "Nikai no renrakukyou o watatte, migi e itte kudasai.",
         "vi": "Em đi qua cầu nối ở tầng 2 rồi rẽ sang phải nhé."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_02" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_02"
+      }
     },
     {
       "id": "l03_v33",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "曲（ま）がる",
       "kana": "まがる",
       "romaji": "magaru",
@@ -556,11 +764,16 @@
         "romaji": "Rouka no kado o migi ni magaru to, sugu hidarigawa desu.",
         "vi": "Rẽ phải ở góc hành lang là thấy ngay bên tay trái đấy."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_03" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_03"
+      }
     },
     {
       "id": "l03_v34",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "角（かど）",
       "kana": "かど",
       "romaji": "kado",
@@ -572,11 +785,16 @@
         "romaji": "Tsugi no kado o hidari e magatte kudasai.",
         "vi": "Hãy rẽ trái ở góc tiếp theo nhé."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_03" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_03"
+      }
     },
     {
       "id": "l03_v35",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "橋（はし）",
       "kana": "はし",
       "romaji": "hashi",
@@ -588,11 +806,16 @@
         "romaji": "Kono hashi o wataru to, taiikukan ga miemasu.",
         "vi": "Qua cây cầu này là nhìn thấy nhà thể chất ngay."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_02" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_02"
+      }
     },
     {
       "id": "l03_v36",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Phó từ",
+      "posCategory": "noun",
       "jp": "まっすぐ",
       "kana": "まっすぐ",
       "romaji": "massugu",
@@ -604,11 +827,16 @@
         "romaji": "Rouka o massugu itte kudasai.",
         "vi": "Em cứ đi thẳng dọc hành lang này nhé."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_02" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_02"
+      }
     },
     {
       "id": "l03_v37",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "見（み）える",
       "kana": "みえる",
       "romaji": "mieru",
@@ -620,11 +848,16 @@
         "romaji": "Kaidan no tokoro kara ookii mado ga miemasu yo.",
         "vi": "Từ chỗ cầu thang có thể nhìn thấy khung cửa sổ lớn đấy."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_06" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_06"
+      }
     },
     {
       "id": "l03_v38",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "聞（き）こえる",
       "kana": "きこえる",
       "romaji": "kikoeru",
@@ -636,11 +869,16 @@
         "romaji": "Ushiro no seki da to, anaunsu ga sukoshi kikoenikui n desu.",
         "vi": "Ngồi bàn cuối thì hơi khó nghe rõ tiếng loa thông báo ạ."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_09" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_09"
+      }
     },
     {
       "id": "l03_v39",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "案内（あんない）",
       "kana": "あんない",
       "romaji": "annai",
@@ -652,11 +890,16 @@
         "romaji": "Hokenshitsu o toorisugiru to, annai ga miemasu.",
         "vi": "Đi qua phòng y tế một chút là thấy biển chỉ dẫn ngay."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_04" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_04"
+      }
     },
     {
       "id": "l03_v40",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "会場（かいじょう）",
       "kana": "かいじょう",
       "romaji": "kaijou",
@@ -668,11 +911,16 @@
         "romaji": "Honkan kara shiken no kaijou made dou ikimasu ka.",
         "vi": "Từ tòa nhà chính đi sang hội trường thi như thế nào ạ?"
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_01" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_01"
+      }
     },
     {
       "id": "l03_v41",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "届（とど）く",
       "kana": "とどく",
       "romaji": "todoku",
@@ -684,11 +932,16 @@
         "romaji": "Jukenhyou wa mada todoite imasen ka.",
         "vi": "Phiếu dự thi vẫn chưa gửi tới đúng không ạ?"
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_13" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_13"
+      }
     },
     {
       "id": "l03_v42",
       "group": "Chỉ đường khuôn viên & Quan sát",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "掲示板（けいじばん）",
       "kana": "けいじばん",
       "romaji": "keijiban",
@@ -700,11 +953,16 @@
         "romaji": "Iriguchi no keijiban ni yotei ga hatte arimasu yo.",
         "vi": "Trên bảng thông báo ở cửa ra vào có dán lịch trình đấy."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_10" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_10"
+      }
     },
     {
       "id": "l03_v43",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "〜てしまう",
       "kana": "〜てしまう",
       "romaji": "~te shimau",
@@ -716,11 +974,16 @@
         "romaji": "Machigaete shitagaki no kami o dashite shimaimashita.",
         "vi": "Mình lỡ nộp nhầm tờ giấy nháp mất rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_01" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_01"
+      }
     },
     {
       "id": "l03_v44",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Động từ N1",
+      "posCategory": "verb",
       "jp": "壊（こわ）す",
       "kana": "こわす",
       "romaji": "kowasu",
@@ -732,11 +995,16 @@
         "romaji": "Senshuu, ukkari iyahon o kowashite shimattan da.",
         "vi": "Tuần trước mình lỡ tay làm hỏng mất cái tai nghe rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_11" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_11"
+      }
     },
     {
       "id": "l03_v45",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "壊（こわ）れる",
       "kana": "こわれる",
       "romaji": "kowareru",
@@ -748,11 +1016,16 @@
         "romaji": "Mae no kyoushitsu no eakon ga kowarete shimatta sou desu.",
         "vi": "Nghe nói điều hòa ở phòng học cũ bị hỏng mất rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_08" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_08"
+      }
     },
     {
       "id": "l03_v46",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "忘（わす）れる",
       "kana": "わすれる",
       "romaji": "wasureru",
@@ -764,11 +1037,16 @@
         "romaji": "Sensei ni kaeshite morau no o wasurete shimatta no.",
         "vi": "Mình lỡ quên xin cô trả lại mất tiêu rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_03" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_03"
+      }
     },
     {
       "id": "l03_v47",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Phó từ",
+      "posCategory": "noun",
       "jp": "うっかり",
       "kana": "うっかり",
       "romaji": "ukkari",
@@ -780,11 +1058,16 @@
         "romaji": "Isoide ita node, ukkari chigau kami o irechatta.",
         "vi": "Vì vội quá nên mình vô ý bỏ nhầm tờ giấy khác vào mất."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_03" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_03"
+      }
     },
     {
       "id": "l03_v48",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Động từ N2",
+      "posCategory": "verb",
       "jp": "伝（つた）える",
       "kana": "つたえる",
       "romaji": "tsutaeru",
@@ -796,11 +1079,16 @@
         "romaji": "Yasumi no Rin-san ni mo sensei no kotoba o tsutaemashita.",
         "vi": "Mình cũng đã truyền đạt lại lời cô dặn cho Linh đang nghỉ học rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_06" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_06"
+      }
     },
     {
       "id": "l03_v49",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "〜と言（い）っていました",
       "kana": "〜といっていました",
       "romaji": "~to itte imashita",
@@ -812,11 +1100,16 @@
         "romaji": "Satou-sensei ga ashita wa 402-kyoushitsu ni kawaru to itte imashita yo.",
         "vi": "Cô Sato nói là ngày mai lớp mình sẽ đổi sang phòng 402 đấy."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_06" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_06"
+      }
     },
     {
       "id": "l03_v50",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Cụm giao tiếp",
+      "posCategory": "noun",
       "jp": "〜そうです（Nghe nói）",
       "kana": "〜そうです",
       "romaji": "~sou desu",
@@ -828,11 +1121,16 @@
         "romaji": "Raishuu kara asa no reihai ga gofun hayaku naru sou desu.",
         "vi": "Nghe nói từ tuần sau giờ sinh hoạt sáng sẽ bắt đầu sớm hơn 5 phút đấy."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_14" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_14"
+      }
     },
     {
       "id": "l03_v51",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "個人（こじん）",
       "kana": "こじん",
       "romaji": "kojin",
@@ -844,11 +1142,16 @@
         "romaji": "Kojin no iyahon o motte kite kudasai to itte imashita.",
         "vi": "Cô bảo hãy mang theo tai nghe cá nhân nhé."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "l03_d06_10" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "l03_d06_10"
+      }
     },
     {
       "id": "l03_v52",
       "group": "Truyền đạt lời & Cảm xúc (〜てしまう)",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "安心（あんしん）",
       "kana": "あんしん",
       "romaji": "anshin",
@@ -860,11 +1163,16 @@
         "romaji": "Yuugata kurasu de kubarimasu kara, anshin shite kudasai.",
         "vi": "Chiều tối nay sẽ phát ở lớp nên em cứ yên tâm nhé."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "l03_d05_14" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "l03_d05_14"
+      }
     },
     {
       "id": "l03_v53",
       "group": "Thời điểm & Cách xử lý (〜時)",
+      "pos": "Liên từ / Thời điểm",
+      "posCategory": "noun",
       "jp": "〜時（とき）",
       "kana": "〜とき",
       "romaji": "~toki",
@@ -875,6 +1183,176 @@
         "jp": "日本語（にほんご）が 分（わ）からない 時（とき）、先生（せんせい）に 聞（き）きます。",
         "romaji": "Nihongo ga wakaranai toki, sensei ni kikimasu.",
         "vi": "Lúc không hiểu tiếng Nhật thì mình hỏi thầy cô."
+      }
+    },
+    {
+      "id": "l03_v54",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "得意（とくい）",
+      "kana": "とくい",
+      "romaji": "tokui",
+      "meaning": "Giỏi / Sở trường (môn học, kỹ năng mình tự tin)",
+      "formality": "both",
+      "usageNote": "Đối tượng đi với が: 会話（かいわ）が 得意（とくい）です. Tự nhận mình giỏi thì dùng 得意 hơn 上手（じょうず）.",
+      "example": {
+        "jp": "前（まえ）は 苦手（にがて）でしたが、最近（さいきん） 漢字（かんじ）が 得意（とくい）に なりました。",
+        "romaji": "Mae wa nigate deshita ga, saikin kanji ga tokui ni narimashita.",
+        "vi": "Trước đây mình yếu nhưng gần đây chữ Kanji đã trở thành sở trường rồi."
+      }
+    },
+    {
+      "id": "l03_v55",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "苦手（にがて）",
+      "kana": "にがて",
+      "romaji": "nigate",
+      "meaning": "Kém / Yếu / Không hợp (môn học, kỹ năng, món ăn)",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 得意（とくい）. Cũng đi với trợ từ が: 聞（き）き取（と）りが 苦手（にがて）です.",
+      "example": {
+        "jp": "私（わたし）は まだ 早（はや）い 日本語（にほんご）の 聞（き）き取（と）りが 苦手（にがて）です。",
+        "romaji": "Watashi wa mada hayai nihongo no kikitori ga nigate desu.",
+        "vi": "Em vẫn còn yếu phần nghe tiếng Nhật nói nhanh ạ."
+      }
+    },
+    {
+      "id": "l03_v56",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "上手（じょうず）",
+      "kana": "じょうず",
+      "romaji": "jouzu",
+      "meaning": "Giỏi / Khéo (dùng khen người khác)",
+      "formality": "both",
+      "usageNote": "Dùng để khen người khác (〜さんは 日本語が 上手ですね), tránh dùng tự khen bản thân.",
+      "example": {
+        "jp": "リンさんは 発音（はつおん）が とても 上手（じょうず）に なりましたね。",
+        "romaji": "Rin-san wa hatsuon ga totemo jouzu ni narimashita ne.",
+        "vi": "Phát âm của Linh dạo này tiến bộ giỏi hẳn lên rồi đấy nhỉ."
+      }
+    },
+    {
+      "id": "l03_v57",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "下手（へた）",
+      "kana": "へた",
+      "romaji": "heta",
+      "meaning": "Dở / Vụng về / Chưa khéo",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 上手（じょうず）. Tránh nói thẳng người khác 下手 để khỏi mất lịch sự; có thể tự khiêm tốn về mình.",
+      "example": {
+        "jp": "まだ 説明（せつめい）が 下手（へた）なので、毎日（まいにち） 練習（れんしゅう）して います。",
+        "romaji": "Mada setsumei ga heta na node, mainichi renshuu shite imasu.",
+        "vi": "Vì mình diễn đạt vẫn còn vụng nên ngày nào cũng luyện tập."
+      }
+    },
+    {
+      "id": "l03_v58",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "明（あか）るい",
+      "kana": "あかるい",
+      "romaji": "akarui",
+      "meaning": "Vui vẻ, cởi mở (tính cách) / Sáng sủa (phòng)",
+      "formality": "both",
+      "usageNote": "Dùng rất nhiều khi tả người trong bài: 明（あか）るい 人（ひと） (người cởi mở, hòa đồng).",
+      "example": {
+        "jp": "新（あたら）しい クラスメートは みんな 明（あか）るくて 親切（しんせつ）です。",
+        "romaji": "Atarashii kurasumeeto wa minna akarukute shinsetsu desu.",
+        "vi": "Các bạn cùng lớp mới ai cũng vui vẻ và tốt bụng."
+      }
+    },
+    {
+      "id": "l03_v59",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "元気（げんき）",
+      "kana": "げんき",
+      "romaji": "genki",
+      "meaning": "Khỏe mạnh / Năng nổ, tràn đầy năng lượng",
+      "formality": "both",
+      "usageNote": "Vừa hỏi thăm sức khỏe (お元気ですか) vừa tả tính cách hoạt bát, nhiệt huyết.",
+      "example": {
+        "jp": "サークルに 入（はい）ってから、毎日（まいにち） 元気（げんき）に 過（す）ごして います。",
+        "romaji": "Saakuru ni haitte kara, mainichi genki ni sugoshite imasu.",
+        "vi": "Từ khi vào câu lạc bộ, ngày nào mình cũng sinh hoạt rất phấn khởi."
+      }
+    },
+    {
+      "id": "l03_v60",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "まじめ",
+      "kana": "まじめ",
+      "romaji": "majime",
+      "meaning": "Nghiêm túc / Chăm chỉ, đứng đắn",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi な (thường viết bằng hiragana ở N4/N5). Khen thái độ học tập: まじめな 学生（がくせい）.",
+      "example": {
+        "jp": "ナムさんは いつも まじめに 授業（じゅぎょう）を 受（う）けて います。",
+        "romaji": "Namu-san wa itsumo majime ni jugyou o ukete imasu.",
+        "vi": "Nam lúc nào cũng học trên lớp rất nghiêm túc."
+      }
+    },
+    {
+      "id": "l03_v61",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "熱心（ねっしん）",
+      "kana": "ねっしん",
+      "romaji": "nesshin",
+      "meaning": "Nhiệt tình / Chăm chú, say mê",
+      "formality": "both",
+      "usageNote": "Đi với に để bổ nghĩa cho động từ: 熱心（ねっしん）に 勉強（べんきょう）する / 教（おし）えて くれる.",
+      "example": {
+        "jp": "田中（たなか）先生（せんせい）は いつも 熱心（ねっしん）に 進路（しんろ）の 相談（そうだん）に 乗（の）って くれます。",
+        "romaji": "Tanaka-sensei wa itsumo nesshin ni shinro no soudan ni notte kuremasu.",
+        "vi": "Thầy Tanaka lúc nào cũng nhiệt tình lắng nghe và tư vấn định hướng cho chúng em."
+      }
+    },
+    {
+      "id": "l03_v62",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "不安（ふあん）",
+      "kana": "ふあん",
+      "romaji": "fuan",
+      "meaning": "Lo lắng / Bất an",
+      "formality": "both",
+      "usageNote": "Trái với 安心（あんしん） (yên tâm). Thường dùng trong buổi tư vấn: 進学（しんがく）が 不安（ふあん）です.",
+      "example": {
+        "jp": "最初（さいしょ）は 日本（にほん）の 生活（せいかつ）が 不安（ふあん）でしたが、もう 慣（な）れました。",
+        "romaji": "Saisho wa nihon no seikatsu ga fuan deshita ga, mou naremashita.",
+        "vi": "Ban đầu em hơi lo về cuộc sống ở Nhật, nhưng giờ quen rồi ạ."
+      }
+    },
+    {
+      "id": "l03_v63",
+      "group": "Năng lực, Tính cách & Cảm xúc",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "楽（たの）しい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "meaning": "Vui vẻ / Thú vị (giờ học, hoạt động CLB)",
+      "formality": "both",
+      "usageNote": "Bỏ い thêm く + なりました: 授業（じゅぎょう）が 楽（たの）しく なりました (giờ học trở nên vui hơn).",
+      "example": {
+        "jp": "日本語（にほんご）で 話（はな）せるように なって、毎日（まいにち）の 交流（こうりゅう）が 楽（たの）しいです。",
+        "romaji": "Nihongo de hanaseru you ni natte, mainichi no kouryuu ga tanoshii desu.",
+        "vi": "Từ khi nói được bằng tiếng Nhật, việc giao lưu hằng ngày thấy vui hẳn lên."
       }
     }
   ],
@@ -887,9 +1365,21 @@
       "kun": "あい",
       "meaning": "Cùng nhau / Đối diện",
       "compounds": [
-        { "jp": "相談（そうだん）", "romaji": "soudan", "meaning": "Tư vấn / Bàn bạc" },
-        { "jp": "相手（あいて）", "romaji": "aite", "meaning": "Đối phương" },
-        { "jp": "首相（しゅしょう）", "romaji": "shushou", "meaning": "Thủ tướng" }
+        {
+          "jp": "相談（そうだん）",
+          "romaji": "soudan",
+          "meaning": "Tư vấn / Bàn bạc"
+        },
+        {
+          "jp": "相手（あいて）",
+          "romaji": "aite",
+          "meaning": "Đối phương"
+        },
+        {
+          "jp": "首相（しゅしょう）",
+          "romaji": "shushou",
+          "meaning": "Thủ tướng"
+        }
       ]
     },
     {
@@ -900,9 +1390,21 @@
       "kun": "—",
       "meaning": "Trao đổi / Nói chuyện",
       "compounds": [
-        { "jp": "相談（そうだん）", "romaji": "soudan", "meaning": "Tư vấn" },
-        { "jp": "面談（めんだん）", "romaji": "mendan", "meaning": "Gặp trao đổi trực tiếp" },
-        { "jp": "冗談（じょうだん）", "romaji": "joudan", "meaning": "Nói đùa" }
+        {
+          "jp": "相談（そうだん）",
+          "romaji": "soudan",
+          "meaning": "Tư vấn"
+        },
+        {
+          "jp": "面談（めんだん）",
+          "romaji": "mendan",
+          "meaning": "Gặp trao đổi trực tiếp"
+        },
+        {
+          "jp": "冗談（じょうだん）",
+          "romaji": "joudan",
+          "meaning": "Nói đùa"
+        }
       ]
     },
     {
@@ -913,9 +1415,21 @@
       "kun": "な-れる・な-らす",
       "meaning": "Quen thuộc / Tập quán",
       "compounds": [
-        { "jp": "慣（な）れる", "romaji": "nareru", "meaning": "Quen với" },
-        { "jp": "習慣（しゅうかん）", "romaji": "shuukan", "meaning": "Thói quen" },
-        { "jp": "見慣（みな）れる", "romaji": "minareru", "meaning": "Nhìn quen mắt" }
+        {
+          "jp": "慣（な）れる",
+          "romaji": "nareru",
+          "meaning": "Quen với"
+        },
+        {
+          "jp": "習慣（しゅうかん）",
+          "romaji": "shuukan",
+          "meaning": "Thói quen"
+        },
+        {
+          "jp": "見慣（みな）れる",
+          "romaji": "minareru",
+          "meaning": "Nhìn quen mắt"
+        }
       ]
     },
     {
@@ -926,9 +1440,21 @@
       "kun": "か-わる・か-える",
       "meaning": "Thay đổi / Lạ",
       "compounds": [
-        { "jp": "変（か）わる", "romaji": "kawaru", "meaning": "Thay đổi (tự động)" },
-        { "jp": "変（か）える", "romaji": "kaeru", "meaning": "Đổi (tha động)" },
-        { "jp": "大変（たいへん）", "romaji": "taihen", "meaning": "Vất vả / Rất" }
+        {
+          "jp": "変（か）わる",
+          "romaji": "kawaru",
+          "meaning": "Thay đổi (tự động)"
+        },
+        {
+          "jp": "変（か）える",
+          "romaji": "kaeru",
+          "meaning": "Đổi (tha động)"
+        },
+        {
+          "jp": "大変（たいへん）",
+          "romaji": "taihen",
+          "meaning": "Vất vả / Rất"
+        }
       ]
     },
     {
@@ -939,9 +1465,21 @@
       "kun": "つづ-く・つづ-ける",
       "meaning": "Tiếp tục",
       "compounds": [
-        { "jp": "続（つづ）ける", "romaji": "tsuzukeru", "meaning": "Tiếp tục (duy trì)" },
-        { "jp": "続（つづ）く", "romaji": "tsuzuku", "meaning": "Tiếp diễn" },
-        { "jp": "手続（てつづ）き", "romaji": "tetsuzuki", "meaning": "Thủ tục" }
+        {
+          "jp": "続（つづ）ける",
+          "romaji": "tsuzukeru",
+          "meaning": "Tiếp tục (duy trì)"
+        },
+        {
+          "jp": "続（つづ）く",
+          "romaji": "tsuzuku",
+          "meaning": "Tiếp diễn"
+        },
+        {
+          "jp": "手続（てつづ）き",
+          "romaji": "tetsuzuki",
+          "meaning": "Thủ tục"
+        }
       ]
     },
     {
@@ -952,9 +1490,21 @@
       "kun": "—",
       "meaning": "Khả năng / Năng lực",
       "compounds": [
-        { "jp": "能力（のうりょく）", "romaji": "nouryoku", "meaning": "Năng lực" },
-        { "jp": "可能（かのう）", "romaji": "kanou", "meaning": "Có thể / Khả năng" },
-        { "jp": "機能（きのう）", "romaji": "kinou", "meaning": "Chức năng" }
+        {
+          "jp": "能力（のうりょく）",
+          "romaji": "nouryoku",
+          "meaning": "Năng lực"
+        },
+        {
+          "jp": "可能（かのう）",
+          "romaji": "kanou",
+          "meaning": "Có thể / Khả năng"
+        },
+        {
+          "jp": "機能（きのう）",
+          "romaji": "kinou",
+          "meaning": "Chức năng"
+        }
       ]
     },
     {
@@ -965,9 +1515,21 @@
       "kun": "ちから",
       "meaning": "Sức mạnh / Năng lực",
       "compounds": [
-        { "jp": "能力（のうりょく）", "romaji": "nouryoku", "meaning": "Năng lực" },
-        { "jp": "努力（どりょく）", "romaji": "doryoku", "meaning": "Nỗ lực" },
-        { "jp": "力（ちから）", "romaji": "chikara", "meaning": "Sức lực" }
+        {
+          "jp": "能力（のうりょく）",
+          "romaji": "nouryoku",
+          "meaning": "Năng lực"
+        },
+        {
+          "jp": "努力（どりょく）",
+          "romaji": "doryoku",
+          "meaning": "Nỗ lực"
+        },
+        {
+          "jp": "力（ちから）",
+          "romaji": "chikara",
+          "meaning": "Sức lực"
+        }
       ]
     },
     {
@@ -978,9 +1540,21 @@
       "kun": "おもむき",
       "meaning": "Sở thích / Hứng thú",
       "compounds": [
-        { "jp": "趣味（しゅみ）", "romaji": "shumi", "meaning": "Sở thích" },
-        { "jp": "趣旨（しゅし）", "romaji": "shushi", "meaning": "Mục đích / Ý chính" },
-        { "jp": "趣味（しゅみ）がいい", "romaji": "shumi ga ii", "meaning": "Có gu thẩm mỹ tốt" }
+        {
+          "jp": "趣味（しゅみ）",
+          "romaji": "shumi",
+          "meaning": "Sở thích"
+        },
+        {
+          "jp": "趣旨（しゅし）",
+          "romaji": "shushi",
+          "meaning": "Mục đích / Ý chính"
+        },
+        {
+          "jp": "趣味（しゅみ）がいい",
+          "romaji": "shumi ga ii",
+          "meaning": "Có gu thẩm mỹ tốt"
+        }
       ]
     },
     {
@@ -991,9 +1565,21 @@
       "kun": "あじ",
       "meaning": "Hương vị / Ý vị",
       "compounds": [
-        { "jp": "趣味（しゅみ）", "romaji": "shumi", "meaning": "Sở thích" },
-        { "jp": "意味（いみ）", "romaji": "imi", "meaning": "Ý nghĩa" },
-        { "jp": "味（あじ）", "romaji": "aji", "meaning": "Mùi vị" }
+        {
+          "jp": "趣味（しゅみ）",
+          "romaji": "shumi",
+          "meaning": "Sở thích"
+        },
+        {
+          "jp": "意味（いみ）",
+          "romaji": "imi",
+          "meaning": "Ý nghĩa"
+        },
+        {
+          "jp": "味（あじ）",
+          "romaji": "aji",
+          "meaning": "Mùi vị"
+        }
       ]
     },
     {
@@ -1004,9 +1590,21 @@
       "kun": "—",
       "meaning": "Tuần lễ",
       "compounds": [
-        { "jp": "毎週（まいしゅう）", "romaji": "maishuu", "meaning": "Hằng tuần" },
-        { "jp": "週末（しゅうまつ）", "romaji": "shuumatsu", "meaning": "Cuối tuần" },
-        { "jp": "一週間（いっしゅうかん）", "romaji": "isshuukan", "meaning": "Một tuần" }
+        {
+          "jp": "毎週（まいしゅう）",
+          "romaji": "maishuu",
+          "meaning": "Hằng tuần"
+        },
+        {
+          "jp": "週末（しゅうまつ）",
+          "romaji": "shuumatsu",
+          "meaning": "Cuối tuần"
+        },
+        {
+          "jp": "一週間（いっしゅうかん）",
+          "romaji": "isshuukan",
+          "meaning": "Một tuần"
+        }
       ]
     },
     {
@@ -1017,9 +1615,21 @@
       "kun": "す-む",
       "meaning": "Sống / Cư trú",
       "compounds": [
-        { "jp": "住（す）む", "romaji": "sumu", "meaning": "Sống / Ở" },
-        { "jp": "住所（じゅうしょ）", "romaji": "juusho", "meaning": "Địa chỉ" },
-        { "jp": "住民票（じゅうみんひょう）", "romaji": "juuminhyou", "meaning": "Giấy cư trú" }
+        {
+          "jp": "住（す）む",
+          "romaji": "sumu",
+          "meaning": "Sống / Ở"
+        },
+        {
+          "jp": "住所（じゅうしょ）",
+          "romaji": "juusho",
+          "meaning": "Địa chỉ"
+        },
+        {
+          "jp": "住民票（じゅうみんひょう）",
+          "romaji": "juuminhyou",
+          "meaning": "Giấy cư trú"
+        }
       ]
     },
     {
@@ -1030,9 +1640,21 @@
       "kun": "はたら-く",
       "meaning": "Làm việc / Lao động",
       "compounds": [
-        { "jp": "働（はたら）く", "romaji": "hataraku", "meaning": "Làm việc" },
-        { "jp": "労働（ろうどう）", "romaji": "roudou", "meaning": "Lao động" },
-        { "jp": "共働（ともばたら）き", "romaji": "tomobataraki", "meaning": "Cả hai vợ chồng cùng đi làm" }
+        {
+          "jp": "働（はたら）く",
+          "romaji": "hataraku",
+          "meaning": "Làm việc"
+        },
+        {
+          "jp": "労働（ろうどう）",
+          "romaji": "roudou",
+          "meaning": "Lao động"
+        },
+        {
+          "jp": "共働（ともばたら）き",
+          "romaji": "tomobataraki",
+          "meaning": "Cả hai vợ chồng cùng đi làm"
+        }
       ]
     },
     {
@@ -1043,9 +1665,21 @@
       "kun": "わた-る・わた-す",
       "meaning": "Băng qua / Trao tay",
       "compounds": [
-        { "jp": "渡（わた）る", "romaji": "wataru", "meaning": "Qua (cầu / đường)" },
-        { "jp": "渡（わた）す", "romaji": "watasu", "meaning": "Đưa tận tay" },
-        { "jp": "見渡（みわた）す", "romaji": "miwatasu", "meaning": "Nhìn bao quát" }
+        {
+          "jp": "渡（わた）る",
+          "romaji": "wataru",
+          "meaning": "Qua (cầu / đường)"
+        },
+        {
+          "jp": "渡（わた）す",
+          "romaji": "watasu",
+          "meaning": "Đưa tận tay"
+        },
+        {
+          "jp": "見渡（みわた）す",
+          "romaji": "miwatasu",
+          "meaning": "Nhìn bao quát"
+        }
       ]
     },
     {
@@ -1056,9 +1690,21 @@
       "kun": "ま-がる・ま-げる",
       "meaning": "Rẽ / Khúc nhạc",
       "compounds": [
-        { "jp": "曲（ま）がる", "romaji": "magaru", "meaning": "Rẽ / Quẹo" },
-        { "jp": "曲（きょく）", "romaji": "kyoku", "meaning": "Bản nhạc" },
-        { "jp": "作曲（さっきょく）", "romaji": "sakkyoku", "meaning": "Sáng tác nhạc" }
+        {
+          "jp": "曲（ま）がる",
+          "romaji": "magaru",
+          "meaning": "Rẽ / Quẹo"
+        },
+        {
+          "jp": "曲（きょく）",
+          "romaji": "kyoku",
+          "meaning": "Bản nhạc"
+        },
+        {
+          "jp": "作曲（さっきょく）",
+          "romaji": "sakkyoku",
+          "meaning": "Sáng tác nhạc"
+        }
       ]
     },
     {
@@ -1069,9 +1715,21 @@
       "kun": "かど・つの",
       "meaning": "Góc",
       "compounds": [
-        { "jp": "角（かど）", "romaji": "kado", "meaning": "Góc đường / Góc hành lang" },
-        { "jp": "四角（しかく）", "romaji": "shikaku", "meaning": "Hình vuông / Tứ giác" },
-        { "jp": "角度（かくど）", "romaji": "kakudo", "meaning": "Góc độ" }
+        {
+          "jp": "角（かど）",
+          "romaji": "kado",
+          "meaning": "Góc đường / Góc hành lang"
+        },
+        {
+          "jp": "四角（しかく）",
+          "romaji": "shikaku",
+          "meaning": "Hình vuông / Tứ giác"
+        },
+        {
+          "jp": "角度（かくど）",
+          "romaji": "kakudo",
+          "meaning": "Góc độ"
+        }
       ]
     },
     {
@@ -1082,9 +1740,21 @@
       "kun": "とお-る・かよ-う",
       "meaning": "Đi qua / Đi lại hằng ngày",
       "compounds": [
-        { "jp": "通（とお）る", "romaji": "tooru", "meaning": "Đi ngang qua" },
-        { "jp": "通（かよ）う", "romaji": "kayou", "meaning": "Đi học / đi làm đều đặn" },
-        { "jp": "交通（こうつう）", "romaji": "koutsuu", "meaning": "Giao thông" }
+        {
+          "jp": "通（とお）る",
+          "romaji": "tooru",
+          "meaning": "Đi ngang qua"
+        },
+        {
+          "jp": "通（かよ）う",
+          "romaji": "kayou",
+          "meaning": "Đi học / đi làm đều đặn"
+        },
+        {
+          "jp": "交通（こうつう）",
+          "romaji": "koutsuu",
+          "meaning": "Giao thông"
+        }
       ]
     },
     {
@@ -1095,9 +1765,21 @@
       "kun": "はし",
       "meaning": "Cây cầu",
       "compounds": [
-        { "jp": "橋（はし）", "romaji": "hashi", "meaning": "Cây cầu" },
-        { "jp": "連絡橋（れんらくきょう）", "romaji": "renrakukyou", "meaning": "Cầu nối giữa hai tòa" },
-        { "jp": "歩道橋（ほどうきょう）", "romaji": "hodoukyou", "meaning": "Cầu vượt đi bộ" }
+        {
+          "jp": "橋（はし）",
+          "romaji": "hashi",
+          "meaning": "Cây cầu"
+        },
+        {
+          "jp": "連絡橋（れんらくきょう）",
+          "romaji": "renrakukyou",
+          "meaning": "Cầu nối giữa hai tòa"
+        },
+        {
+          "jp": "歩道橋（ほどうきょう）",
+          "romaji": "hodoukyou",
+          "meaning": "Cầu vượt đi bộ"
+        }
       ]
     },
     {
@@ -1108,9 +1790,21 @@
       "kun": "こえ",
       "meaning": "Giọng nói / Tiếng người",
       "compounds": [
-        { "jp": "声（こえ）", "romaji": "koe", "meaning": "Giọng nói" },
-        { "jp": "音声（おんせい）", "romaji": "onsei", "meaning": "Âm thanh / Giọng đọc" },
-        { "jp": "大声（おおごえ）", "romaji": "oogoe", "meaning": "Tiếng lớn" }
+        {
+          "jp": "声（こえ）",
+          "romaji": "koe",
+          "meaning": "Giọng nói"
+        },
+        {
+          "jp": "音声（おんせい）",
+          "romaji": "onsei",
+          "meaning": "Âm thanh / Giọng đọc"
+        },
+        {
+          "jp": "大声（おおごえ）",
+          "romaji": "oogoe",
+          "meaning": "Tiếng lớn"
+        }
       ]
     },
     {
@@ -1121,9 +1815,21 @@
       "kun": "おと・ね",
       "meaning": "Âm thanh / Tiếng động",
       "compounds": [
-        { "jp": "音（おと）", "romaji": "oto", "meaning": "Tiếng động / Âm thanh" },
-        { "jp": "発音（はつおん）", "romaji": "hatsuon", "meaning": "Phát âm" },
-        { "jp": "音楽（おんがく）", "romaji": "ongaku", "meaning": "Âm nhạc" }
+        {
+          "jp": "音（おと）",
+          "romaji": "oto",
+          "meaning": "Tiếng động / Âm thanh"
+        },
+        {
+          "jp": "発音（はつおん）",
+          "romaji": "hatsuon",
+          "meaning": "Phát âm"
+        },
+        {
+          "jp": "音楽（おんがく）",
+          "romaji": "ongaku",
+          "meaning": "Âm nhạc"
+        }
       ]
     },
     {
@@ -1134,9 +1840,21 @@
       "kun": "つた-える・つた-わる",
       "meaning": "Truyền đạt / Nhắn lại",
       "compounds": [
-        { "jp": "伝（つた）える", "romaji": "tsutaeru", "meaning": "Truyền đạt lại" },
-        { "jp": "手伝（てつだ）う", "romaji": "tetsudau", "meaning": "Giúp đỡ" },
-        { "jp": "伝統（でんとう）", "romaji": "dentou", "meaning": "Truyền thống" }
+        {
+          "jp": "伝（つた）える",
+          "romaji": "tsutaeru",
+          "meaning": "Truyền đạt lại"
+        },
+        {
+          "jp": "手伝（てつだ）う",
+          "romaji": "tetsudau",
+          "meaning": "Giúp đỡ"
+        },
+        {
+          "jp": "伝統（でんとう）",
+          "romaji": "dentou",
+          "meaning": "Truyền thống"
+        }
       ]
     },
     {
@@ -1147,9 +1865,21 @@
       "kun": "とど-く・とど-ける",
       "meaning": "Tới nơi / Nộp đơn",
       "compounds": [
-        { "jp": "届（とど）く", "romaji": "todoku", "meaning": "Được gửi tới" },
-        { "jp": "届（とど）ける", "romaji": "todokeru", "meaning": "Giao tới / Nộp giấy báo" },
-        { "jp": "欠席届（けっせきとどけ）", "romaji": "kessekitodoke", "meaning": "Đơn xin nghỉ học" }
+        {
+          "jp": "届（とど）く",
+          "romaji": "todoku",
+          "meaning": "Được gửi tới"
+        },
+        {
+          "jp": "届（とど）ける",
+          "romaji": "todokeru",
+          "meaning": "Giao tới / Nộp giấy báo"
+        },
+        {
+          "jp": "欠席届（けっせきとどけ）",
+          "romaji": "kessekitodoke",
+          "meaning": "Đơn xin nghỉ học"
+        }
       ]
     },
     {
@@ -1160,9 +1890,21 @@
       "kun": "わす-れる",
       "meaning": "Quên",
       "compounds": [
-        { "jp": "忘（わす）れる", "romaji": "wasureru", "meaning": "Quên" },
-        { "jp": "忘（わす）れ物（もの）", "romaji": "wasuremono", "meaning": "Đồ bỏ quên" },
-        { "jp": "忘年会（ぼうねんかい）", "romaji": "bounenkai", "meaning": "Tiệc tất niên" }
+        {
+          "jp": "忘（わす）れる",
+          "romaji": "wasureru",
+          "meaning": "Quên"
+        },
+        {
+          "jp": "忘（わす）れ物（もの）",
+          "romaji": "wasuremono",
+          "meaning": "Đồ bỏ quên"
+        },
+        {
+          "jp": "忘年会（ぼうねんかい）",
+          "romaji": "bounenkai",
+          "meaning": "Tiệc tất niên"
+        }
       ]
     }
   ],
@@ -1222,12 +1964,75 @@
           "masu": "聞（き）き取（と）れます（khả năng）",
           "group": "Nhóm 1",
           "meaning": "Nghe hiểu / Bắt kịp âm thanh",
+          "structure": "[Người] は [Nguồn âm thanh] で [Nội dung] が 聞（き）き取（と）れます",
+          "structureHint": "Ai nghe hiểu được nội dung gì, qua nguồn nào.",
           "particles": [
-            { "particle": "が", "question": "Nghe hiểu được gì?", "situation": "Báo cáo tiến bộ nghe hiểu lời giảng trong buổi tư vấn", "example": { "jp": "先生（せんせい）の 話（はなし）が だんだん 聞（き）き取（と）れるように なりました。", "romaji": "Sensei no hanashi ga dandan kikitoreru you ni narimashita.", "vi": "Em dần dần nghe bắt kịp được lời cô giảng rồi ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai nghe hiểu / Chủ đề đối chiếu?",
+              "snippetJp": "早（はや）い 日本語（にほんご）は",
+              "snippetHint": "tiếng Nhật nhanh thì",
+              "situation": "Nêu chủ thể hoặc nhấn mạnh phần còn khó nghe",
+              "example": {
+                "jp": "早（はや）い 日本語（にほんご）は まだ 聞（き）き取（と）れません。",
+                "romaji": "Hayai nihongo wa mada kikitoremasen.",
+                "vi": "Tiếng Nhật tốc độ nhanh em vẫn chưa bắt kịp ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Nghe qua kênh / thiết bị nào?",
+              "snippetJp": "ニュースで",
+              "snippetHint": "qua bản tin",
+              "situation": "Nghe tin tức, băng đĩa hay qua tai nghe",
+              "example": {
+                "jp": "ラジオの ニュースで よく 聞（き）き取（と）れるように なりました。",
+                "romaji": "Rajio no nyuusu de yoku kikitoreru you ni narimashita.",
+                "vi": "Tôi đã nghe bắt kịp khá tốt qua bản tin radio."
+              }
+            },
+            {
+              "particle": "が",
+              "question": "Nghe hiểu được gì?",
+              "snippetJp": "先生（せんせい）の 話（はなし）が",
+              "snippetHint": "lời thầy/cô nói",
+              "situation": "Báo cáo tiến bộ nghe hiểu lời giảng trong buổi tư vấn",
+              "example": {
+                "jp": "先生（せんせい）の 話（はなし）が だんだん 聞（き）き取（と）れるように なりました。",
+                "romaji": "Sensei no hanashi ga dandan kikitoreru you ni narimashita.",
+                "vi": "Em dần dần nghe bắt kịp được lời cô giảng rồi ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "早（はや）い 日本語（にほんご）は まだ 全部（ぜんぶ） 聞（き）き取（と）れませんが、大切（たいせつ）な 言葉（ことば）は わかります。", "romaji": "Hayai nihongo wa mada zenbu kikitoremasen ga, taisetsu na kotoba wa wakarimasu.", "vi": "Tiếng Nhật tốc độ nhanh em vẫn chưa bắt kịp hết, nhưng những từ quan trọng thì hiểu được ạ." },
+          "fullExample": {
+            "jp": "最近（さいきん）、ニュースで 先生（せんせい）の 話（はなし）が だんだん 聞（き）き取（と）れるように なりました。",
+            "romaji": "Saikin, nyuusu de sensei no hanashi ga dandan kikitoreru you ni narimashita.",
+            "vi": "Gần đây nhờ nghe tin tức nên lời cô giảng em cũng dần nghe hiểu bắt kịp rồi ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "聞（き）き取（と）れるように なりました。",
+              "romaji": "Kikitoreru you ni narimashita.",
+              "vi": "Đã trở nên nghe hiểu được."
+            },
+            {
+              "jp": "先生（せんせい）の 話（はなし）が 聞（き）き取（と）れるように なりました。",
+              "romaji": "Sensei no hanashi ga kikitoreru you ni narimashita.",
+              "vi": "Đã nghe hiểu được lời thầy/cô nói."
+            },
+            {
+              "jp": "先生（せんせい）の 話（はなし）が だんだん 聞（き）き取（と）れるように なりました。",
+              "romaji": "Sensei no hanashi ga dandan kikitoreru you ni narimashita.",
+              "vi": "Đã dần dần nghe bắt kịp lời thầy/cô giảng."
+            }
+          ],
+          "structureNote": "聞（き）き取（と）れる là thể khả năng của 聞（き）き取（と）る nên đối tượng nghe được đi với trợ từ が (hoặc は khi phủ định / đối chiếu).",
           "mistakes": [
-            { "wrong": "✗ ニュースを 聞（き）き取（と）れます", "right": "✓ ニュースが 聞（き）き取（と）れます", "tip": "Thể khả năng đi với が." }
+            {
+              "wrong": "✗ ニュースを 聞（き）き取（と）れます",
+              "right": "✓ ニュースが 聞（き）き取（と）れます",
+              "tip": "Thể khả năng đi với が."
+            }
           ]
         },
         {
@@ -1236,13 +2041,75 @@
           "masu": "覚（おぼ）えられます（khả năng）",
           "group": "Nhóm 2",
           "meaning": "Ghi nhớ / Nhớ thuộc",
+          "structure": "[Người] は [Từ / Kanji] を 覚（おぼ）えます ／ が 覚（おぼ）えられます",
+          "structureHint": "Ai chủ động ghi nhớ cái gì (を), hoặc có thể nhớ được cái gì (が).",
           "particles": [
-            { "particle": "が", "question": "Có thể nhớ được cái gì?", "situation": "Nói khó khăn khi mãi không thuộc chữ Kanji", "example": { "jp": "漢字（かんじ）の 読（よ）み方（かた）が なかなか 覚（おぼ）えられません。", "romaji": "Kanji no yomikata ga nakanaka oboeraremasen.", "vi": "Cách đọc chữ Kanji em mãi không nhớ nổi ạ." } },
-            { "particle": "を", "question": "Ghi nhớ điều gì (dạng chủ động)?", "situation": "Cố gắng nhớ từ mới mỗi ngày", "example": { "jp": "毎日（まいにち） 十個（じゅっこ）ずつ 言葉（ことば）を 覚（おぼ）えるように して います。", "romaji": "Mainichi jukko zutsu kotoba o oboeru you ni shite imasu.", "vi": "Mỗi ngày mình cố gắng nhớ 10 từ mới." } }
+            {
+              "particle": "は",
+              "question": "Ai ghi nhớ?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Chủ thể học thuộc",
+              "example": {
+                "jp": "私（わたし）は 朝（あさ） 単語（たんご）を 覚（おぼ）えます。",
+                "romaji": "Watashi wa asa tango o oboemasu.",
+                "vi": "Tôi học thuộc từ vựng vào buổi sáng."
+              }
+            },
+            {
+              "particle": "が",
+              "question": "Có thể nhớ được cái gì (khả năng)?",
+              "snippetJp": "漢字（かんじ）の 読（よ）み方（かた）が",
+              "snippetHint": "cách đọc Kanji",
+              "situation": "Nói khó khăn khi mãi không thuộc chữ Kanji",
+              "example": {
+                "jp": "漢字（かんじ）の 読（よ）み方（かた）が なかなか 覚（おぼ）えられません。",
+                "romaji": "Kanji no yomikata ga nakanaka oboeraremasen.",
+                "vi": "Cách đọc chữ Kanji em mãi không nhớ nổi ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Ghi nhớ điều gì (chủ động)?",
+              "snippetJp": "言葉（ことば）を",
+              "snippetHint": "từ vựng mới",
+              "situation": "Cố gắng nhớ từ mới mỗi ngày",
+              "example": {
+                "jp": "毎日（まいにち） 十個（じゅっこ）ずつ 言葉（ことば）を 覚（おぼ）えるように して います。",
+                "romaji": "Mainichi jukko zutsu kotoba o oboeru you ni shite imasu.",
+                "vi": "Mỗi ngày mình cố gắng nhớ 10 từ mới."
+              }
+            }
           ],
-          "fullExample": { "jp": "ノートに 何回（なんかい）も 書（か）いたら、難（むずか）しい 漢字（かんじ）も 覚（おぼ）えられるように なりました。", "romaji": "Nooto ni nankai mo kaitara, muzukashii kanji mo oboerareru you ni narimashita.", "vi": "Sau khi viết ra vở nhiều lần thì chữ Kanji khó em cũng đã nhớ được rồi." },
+          "fullExample": {
+            "jp": "ノートに 何回（なんかい）も 書（か）いたら、難（むずか）しい 漢字（かんじ）も 覚（おぼ）えられるように なりました。",
+            "romaji": "Nooto ni nankai mo kaitara, muzukashii kanji mo oboerareru you ni narimashita.",
+            "vi": "Sau khi viết ra vở nhiều lần thì chữ Kanji khó em cũng đã nhớ được rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "漢字（かんじ）が 覚（おぼ）えられます。",
+              "romaji": "Kanji ga oboeraremasu.",
+              "vi": "Có thể nhớ được chữ Kanji."
+            },
+            {
+              "jp": "難（むずか）しい 漢字（かんじ）も 覚（おぼ）えられるように なりました。",
+              "romaji": "Muzukashii kanji mo oboerareru you ni narimashita.",
+              "vi": "Chữ Kanji khó cũng đã nhớ được rồi."
+            },
+            {
+              "jp": "ノートに 書（か）いたら、難（むずか）しい 漢字（かんじ）も 覚（おぼ）えられるように なりました。",
+              "romaji": "Nooto ni kaitara, muzukashii kanji mo oboerareru you ni narimashita.",
+              "vi": "Viết ra vở xong thì chữ Kanji khó cũng nhớ được rồi."
+            }
+          ],
+          "structureNote": "Dạng chủ động 覚（おぼ）える đi với を (từ vựng を覚える); dạng khả năng 覚（おぼ）えられる đi với が (chữ Kanji が覚えられる).",
           "mistakes": [
-            { "wrong": "✗ 漢字（かんじ）が 覚（おぼ）えます", "right": "✓ 漢字（かんじ）を 覚（おぼ）えます／漢字（かんじ）が 覚（おぼ）えられます", "tip": "覚（おぼ）える (tha động từ) đi với を; dạng khả năng 覚（おぼ）えられる mới đi với が." }
+            {
+              "wrong": "✗ 漢字（かんじ）が 覚（おぼ）えます",
+              "right": "✓ 漢字（かんじ）を 覚（おぼ）えます／漢字（かんじ）が 覚（おぼ）えられます",
+              "tip": "覚（おぼ）える (tha động từ) đi với を; dạng khả năng 覚（おぼ）えられる mới đi với が."
+            }
           ]
         },
         {
@@ -1251,12 +2118,75 @@
           "masu": "参加（さんか）できます（khả năng）",
           "group": "Nhóm 3",
           "meaning": "Tham gia",
+          "structure": "[Người] は [Bạn bè] と [CLB / Sự kiện] に 参加（さんか）します／できます",
+          "structureHint": "Ai tham gia hoạt động nào, cùng với ai.",
           "particles": [
-            { "particle": "に", "question": "Tham gia vào hoạt động nào?", "situation": "Hỏi/trả lời khả năng tham gia câu lạc bộ", "example": { "jp": "会話（かいわ）クラブに 参加（さんか）できますよ。", "romaji": "Kaiwa kurabu ni sanka dekimasu yo.", "vi": "Em có thể tham gia câu lạc bộ hội thoại đấy." } }
+            {
+              "particle": "は",
+              "question": "Ai tham gia?",
+              "snippetJp": "私（わたし）も",
+              "snippetHint": "tôi cũng",
+              "situation": "Chủ thể tham dự hoạt động",
+              "example": {
+                "jp": "私（わたし）も 交流会（こうりゅうかい）に 参加（さんか）したいです。",
+                "romaji": "Watashi mo kouryuukai ni sanka shitai desu.",
+                "vi": "Mình cũng muốn tham gia buổi giao lưu."
+              }
+            },
+            {
+              "particle": "と",
+              "question": "Tham gia cùng ai?",
+              "snippetJp": "クラスメートと",
+              "snippetHint": "cùng bạn cùng lớp",
+              "situation": "Đi tham gia cùng bạn bè",
+              "example": {
+                "jp": "クラスメートと 運動会（うんどうかい）に 参加（さんか）しました。",
+                "romaji": "Kurasumeeto to undoukai ni sanka shimashita.",
+                "vi": "Tôi đã tham gia hội thao cùng bạn cùng lớp."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Tham gia vào hoạt động nào?",
+              "snippetJp": "会話（かいわ）クラブに",
+              "snippetHint": "vào CLB hội thoại",
+              "situation": "Hỏi/trả lời khả năng tham gia câu lạc bộ",
+              "example": {
+                "jp": "会話（かいわ）クラブに 参加（さんか）できますよ。",
+                "romaji": "Kaiwa kurabu ni sanka dekimasu yo.",
+                "vi": "Em có thể tham gia câu lạc bộ hội thoại đấy."
+              }
+            }
           ],
-          "fullExample": { "jp": "週（しゅう）に 一回（いっかい）だけでも、交流（こうりゅう）サークルに 参加（さんか）したいです。", "romaji": "Shuu ni ikkai dake demo, kouryuu saakuru ni sanka shitai desu.", "vi": "Dù chỉ mỗi tuần một lần thôi, mình cũng muốn tham gia câu lạc bộ giao lưu." },
+          "fullExample": {
+            "jp": "週（しゅう）に 一回（いっかい）だけでも、クラスメートと 交流（こうりゅう）サークルに 参加（さんか）したいです。",
+            "romaji": "Shuu ni ikkai dake demo, kurasumeeto to kouryuu saakuru ni sanka shitai desu.",
+            "vi": "Dù chỉ mỗi tuần một lần thôi, mình cũng muốn tham gia câu lạc bộ giao lưu cùng bạn lớp."
+          },
+          "buildSteps": [
+            {
+              "jp": "サークルに 参加（さんか）します。",
+              "romaji": "Saakuru ni sanka shimasu.",
+              "vi": "Tham gia câu lạc bộ."
+            },
+            {
+              "jp": "クラスメートと サークルに 参加（さんか）したいです。",
+              "romaji": "Kurasumeeto to saakuru ni sanka shitai desu.",
+              "vi": "Muốn tham gia câu lạc bộ cùng bạn cùng lớp."
+            },
+            {
+              "jp": "週（しゅう）に 一回（いっかい） クラスメートと 交流（こうりゅう）サークルに 参加（さんか）したいです。",
+              "romaji": "Shuu ni ikkai kurasumeeto to kouryuu saakuru ni sanka shitai desu.",
+              "vi": "Mỗi tuần một lần muốn tham gia CLB giao lưu cùng bạn cùng lớp."
+            }
+          ],
+          "structureNote": "Sự kiện/CLB tham gia vào luôn đi với に (KHÔNG dùng を). Thể khả năng của 参加する là 参加できます.",
           "mistakes": [
-            { "wrong": "✗ クラブを 参加（さんか）します", "right": "✓ クラブに 参加（さんか）します", "tip": "Tham gia vào sự kiện/nhóm luôn dùng trợ từ に." }
+            {
+              "wrong": "✗ クラブを 参加（さんか）します",
+              "right": "✓ クラブに 参加（さんか）します",
+              "tip": "Tham gia vào sự kiện/nhóm luôn dùng trợ từ に."
+            }
           ]
         },
         {
@@ -1265,13 +2195,75 @@
           "masu": "申（もう）し込（こ）みます",
           "group": "Nhóm 1",
           "meaning": "Đăng ký / Nộp đơn",
+          "structure": "[Người] は [Cách thức] で [CLB / Kỳ thi] に 申（もう）し込（こ）みます",
+          "structureHint": "Ai đăng ký vào đâu, bằng phương thức nào.",
           "particles": [
-            { "particle": "に", "question": "Đăng ký vào cái gì?", "situation": "Đăng ký CLB hoặc kỳ thi năng lực Nhật ngữ", "example": { "jp": "どうやって 交流（こうりゅう）クラブに 申（もう）し込（こ）みますか。", "romaji": "Dou yatte kouryuu kurabu ni moushikomimasu ka.", "vi": "Đăng ký tham gia câu lạc bộ giao lưu bằng cách nào ạ?" } },
-            { "particle": "で", "question": "Đăng ký bằng cách nào / ở đâu?", "situation": "Quét mã QR hoặc đăng ký trực tiếp", "example": { "jp": "掲示板（けいじばん）の QR（キューアール）コードで 申（もう）し込（こ）めます。", "romaji": "Keijiban no kyuu aaru koodo de moushikomemasu.", "vi": "Có thể đăng ký bằng mã QR trên bảng thông báo đấy." } }
+            {
+              "particle": "は",
+              "question": "Ai đăng ký?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Người nộp đơn",
+              "example": {
+                "jp": "私（わたし）は もう 試験（しけん）に 申（もう）し込（こ）みました。",
+                "romaji": "Watashi wa mou shiken ni moushikomimashita.",
+                "vi": "Em đã đăng ký kỳ thi rồi ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đăng ký bằng cách nào / ở đâu?",
+              "snippetJp": "インターネットで",
+              "snippetHint": "qua mạng Internet",
+              "situation": "Quét mã QR, đăng ký online hay tại văn phòng",
+              "example": {
+                "jp": "掲示板（けいじばん）の QR（キューアール）コードで 申（もう）し込（こ）めます。",
+                "romaji": "Keijiban no kyuu aaru koodo de moushikomemasu.",
+                "vi": "Có thể đăng ký bằng mã QR trên bảng thông báo đấy."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Đăng ký vào cái gì?",
+              "snippetJp": "交流（こうりゅう）クラブに",
+              "snippetHint": "vào CLB giao lưu",
+              "situation": "Đăng ký CLB hoặc kỳ thi năng lực Nhật ngữ",
+              "example": {
+                "jp": "どうやって 交流（こうりゅう）クラブに 申（もう）し込（こ）みますか。",
+                "romaji": "Dou yatte kouryuu kurabu ni moushikomimasu ka.",
+                "vi": "Đăng ký tham gia câu lạc bộ giao lưu bằng cách nào ạ?"
+              }
+            }
           ],
-          "fullExample": { "jp": "締（し）め切（き）りの 前（まえ）に、インターネットで JLPT（ジェイエルピーティー）に 申（もう）し込（こ）みました。", "romaji": "Shimekiri no mae ni, intaanetto de Jeierupiitii ni moushikomimashita.", "vi": "Trước hạn chót, tôi đã đăng ký thi JLPT qua mạng." },
+          "fullExample": {
+            "jp": "締（し）め切（き）りの 前（まえ）に、インターネットで JLPT（ジェイエルピーティー）に 申（もう）し込（こ）みました。",
+            "romaji": "Shimekiri no mae ni, intaanetto de Jeierupiitii ni moushikomimashita.",
+            "vi": "Trước hạn chót, tôi đã đăng ký thi JLPT qua mạng."
+          },
+          "buildSteps": [
+            {
+              "jp": "JLPT（ジェイエルピーティー）に 申（もう）し込（こ）みました。",
+              "romaji": "Jeierupiitii ni moushikomimashita.",
+              "vi": "Đã đăng ký thi JLPT."
+            },
+            {
+              "jp": "インターネットで JLPT（ジェイエルピーティー）に 申（もう）し込（こ）みました。",
+              "romaji": "Intaanetto de Jeierupiitii ni moushikomimashita.",
+              "vi": "Đã đăng ký thi JLPT qua mạng."
+            },
+            {
+              "jp": "締（し）め切（き）りの 前（まえ）に インターネットで JLPT（ジェイエルピーティー）に 申（もう）し込（こ）みました。",
+              "romaji": "Shimekiri no mae ni intaanetto de Jeierupiitii ni moushikomimashita.",
+              "vi": "Trước hạn chót đã đăng ký thi JLPT qua mạng."
+            }
+          ],
+          "structureNote": "Đích đăng ký (kỳ thi, CLB, khóa học) đi với に, còn kênh thực hiện (QR code, Internet, quầy văn phòng) đi với で.",
           "mistakes": [
-            { "wrong": "✗ テストを 申（もう）し込（こ）みます", "right": "✓ テストに 申（もう）し込（こ）みます", "tip": "Đích đăng ký dùng に." }
+            {
+              "wrong": "✗ テストを 申（もう）し込（こ）みます",
+              "right": "✓ テストに 申（もう）し込（こ）みます",
+              "tip": "Đích đăng ký dùng に."
+            }
           ]
         }
       ]
@@ -1331,12 +2323,75 @@
           "masu": "慣（な）れます",
           "group": "Nhóm 2",
           "meaning": "Quen với (môi trường / nhịp sống)",
+          "structure": "[Người] は [Khoảng thời gian] で [Môi trường / Đồ ăn] に 慣（な）れます",
+          "structureHint": "Ai quen với môi trường gì, sau bao lâu thì quen.",
           "particles": [
-            { "particle": "に", "question": "Quen với cái gì?", "situation": "Trả lời cô giáo trong buổi tư vấn về việc thích nghi ở Nhật", "example": { "jp": "日本（にほん）の 食（た）べ物（もの）にも すっかり 慣（な）れました。", "romaji": "Nihon no tabemono ni mo sukkari naremashita.", "vi": "Em cũng đã hoàn toàn quen với đồ ăn Nhật rồi ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai thích nghi?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Chủ thể làm quen",
+              "example": {
+                "jp": "私（わたし）は もう クラスに 慣（な）れました。",
+                "romaji": "Watashi wa mou kurasu ni naremashita.",
+                "vi": "Em đã quen với lớp học rồi ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Sau khoảng thời gian bao lâu?",
+              "snippetJp": "1か月（いっかげつ）で",
+              "snippetHint": "trong 1 tháng",
+              "situation": "Mốc thời gian để quen nhịp sống mới",
+              "example": {
+                "jp": "1か月（いっかげつ）で 日本（にほん）の 生活（せいかつ）に 慣（な）れました。",
+                "romaji": "Ikkagetsu de nihon no seikatsu ni naremashita.",
+                "vi": "Sau 1 tháng em đã quen với cuộc sống ở Nhật."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Quen với cái gì?",
+              "snippetJp": "日本（にほん）の 食（た）べ物（もの）に",
+              "snippetHint": "với đồ ăn Nhật",
+              "situation": "Trả lời cô giáo trong buổi tư vấn về việc thích nghi ở Nhật",
+              "example": {
+                "jp": "日本（にほん）の 食（た）べ物（もの）にも すっかり 慣（な）れました。",
+                "romaji": "Nihon no tabemono ni mo sukkari naremashita.",
+                "vi": "Em cũng đã hoàn toàn quen với đồ ăn Nhật rồi ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "最初（さいしょ）は 寮（りょう）の 規則（きそく）が 大変（たいへん）でしたが、一ヶ月（いっかげつ）で 慣（な）れるように なりました。", "romaji": "Saisho wa ryou no kisoku ga taihen deshita ga, ikkagetsu de nareru you ni narimashita.", "vi": "Ban đầu nội quy ký túc xá hơi khó với em, nhưng sau một tháng thì em đã quen được rồi." },
+          "fullExample": {
+            "jp": "最初（さいしょ）は 寮（りょう）の 規則（きそく）が 大変（たいへん）でしたが、1か月（いっかげつ）で 慣（な）れるように なりました。",
+            "romaji": "Saisho wa ryou no kisoku ga taihen deshita ga, ikkagetsu de nareru you ni narimashita.",
+            "vi": "Ban đầu nội quy ký túc xá hơi khó với em, nhưng sau 1 tháng thì em đã quen được rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "規則（きそく）に 慣（な）れました。",
+              "romaji": "Kisoku ni naremashita.",
+              "vi": "Đã quen với nội quy."
+            },
+            {
+              "jp": "1か月（いっかげつ）で 寮（りょう）の 規則（きそく）に 慣（な）れました。",
+              "romaji": "Ikkagetsu de ryou no kisoku ni naremashita.",
+              "vi": "Sau 1 tháng đã quen với nội quy ký túc xá."
+            },
+            {
+              "jp": "1か月（いっかげつ）で 寮（りょう）の 規則（きそく）に 慣（な）れるように なりました。",
+              "romaji": "Ikkagetsu de ryou no kisoku ni nareru you ni narimashita.",
+              "vi": "Sau 1 tháng đã trở nên quen với nội quy ký túc xá."
+            }
+          ],
+          "structureNote": "Đồ vật/môi trường mình quen với nó luôn dùng に (生活に慣れる), không dùng を. Khoảng thời gian hoàn tất việc làm quen dùng で (1か月で).",
           "mistakes": [
-            { "wrong": "✗ 日本（にほん）の 生活（せいかつ）を 慣（な）れました", "right": "✓ 日本（にほん）の 生活（せいかつ）に 慣（な）れました", "tip": "Quen với môi trường/việc gì dùng に." }
+            {
+              "wrong": "✗ 日本（にほん）の 生活（せいかつ）を 慣（な）れました",
+              "right": "✓ 日本（にほん）の 生活（せいかつ）に 慣（な）れました",
+              "tip": "Quen với môi trường/việc gì dùng に."
+            }
           ]
         },
         {
@@ -1345,12 +2400,75 @@
           "masu": "続（つづ）けます",
           "group": "Nhóm 2",
           "meaning": "Tiếp tục / Duy trì",
+          "structure": "[Người] は [Thời điểm bắt đầu] から [Thói quen / Việc] を 続（つづ）けます",
+          "structureHint": "Ai tiếp tục duy trì việc gì, từ bao giờ hoặc được bao lâu.",
           "particles": [
-            { "particle": "を", "question": "Duy trì việc gì?", "situation": "Duy trì việc viết nhật ký hoặc tập nói", "example": { "jp": "三行（さんぎょう） 日記（にっき）を 一ヶ月（いっかげつ） 続（つづ）けて います。", "romaji": "Sangyou nikki o ikkagetsu tsuzukete imasu.", "vi": "Tôi đang duy trì viết nhật ký 3 dòng được một tháng rồi." } }
+            {
+              "particle": "は",
+              "question": "Ai duy trì?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/mình",
+              "situation": "Chủ thể duy trì thói quen",
+              "example": {
+                "jp": "私（わたし）は 毎朝（まいあさ） 音読（おんどく）を 続（つづ）けて います。",
+                "romaji": "Watashi wa maiasa ondoku o tsuzukete imasu.",
+                "vi": "Mình đang duy trì đọc thành tiếng mỗi sáng."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Duy trì từ lúc nào?",
+              "snippetJp": "先月（せんげつ）から",
+              "snippetHint": "từ tháng trước",
+              "situation": "Mốc bắt đầu thói quen tốt",
+              "example": {
+                "jp": "先月（せんげつ）から 三行（さんぎょう） 日記（にっき）を 続（つづ）けて います。",
+                "romaji": "Sengetsu kara sangyou nikki o tsuzukete imasu.",
+                "vi": "Mình đã duy trì viết nhật ký 3 dòng từ tháng trước."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Duy trì việc gì?",
+              "snippetJp": "日記（にっき）を",
+              "snippetHint": "viết nhật ký",
+              "situation": "Duy trì việc viết nhật ký hoặc tập nói",
+              "example": {
+                "jp": "三行（さんぎょう） 日記（にっき）を 1か月（いっかげつ） 続（つづ）けて います。",
+                "romaji": "Sangyou nikki o ikkagetsu tsuzukete imasu.",
+                "vi": "Tôi đang duy trì viết nhật ký 3 dòng được 1 tháng rồi."
+              }
+            }
           ],
-          "fullExample": { "jp": "無理（むり）を しないで、毎日（まいにち） 少（すこ）しずつ 続（つづ）けるように して います。", "romaji": "Muri o shinaide, mainichi sukoshizutsu tsuzukeru you ni shite imasu.", "vi": "Tôi cố gắng không gồng quá sức mà duy trì mỗi ngày một chút." },
+          "fullExample": {
+            "jp": "私（わたし）は 先月（せんげつ）から 毎日（まいにち） 少（すこ）しずつ 日本語（にほんご）の 日記（にっき）を 続（つづ）けるように して います。",
+            "romaji": "Watashi wa sengetsu kara mainichi sukoshizutsu nihongo no nikki o tsuzukeru you ni shite imasu.",
+            "vi": "Từ tháng trước mình cố gắng mỗi ngày duy trì viết nhật ký tiếng Nhật một chút."
+          },
+          "buildSteps": [
+            {
+              "jp": "日記（にっき）を 続（つづ）けて います。",
+              "romaji": "Nikki o tsuzukete imasu.",
+              "vi": "Đang duy trì viết nhật ký."
+            },
+            {
+              "jp": "先月（せんげつ）から 日記（にっき）を 続（つづ）けて います。",
+              "romaji": "Sengetsu kara nikki o tsuzukete imasu.",
+              "vi": "Đang duy trì viết nhật ký từ tháng trước."
+            },
+            {
+              "jp": "先月（せんげつ）から 毎日（まいにち） 日記（にっき）を 続（つづ）けるように して います。",
+              "romaji": "Sengetsu kara mainichi nikki o tsuzukeru you ni shite imasu.",
+              "vi": "Từ tháng trước cố gắng duy trì viết nhật ký mỗi ngày."
+            }
+          ],
+          "structureNote": "Phân biệt: 続（つづ）ける (tha động từ, đi với を = con người chủ động duy trì) và 続（つづ）く (tự động từ, đi với が = cơn mưa/tiết học tự kéo dài).",
           "mistakes": [
-            { "wrong": "✗ 練習（れんしゅう）が 続（つづ）けます", "right": "✓ 練習（れんしゅう）を 続（つづ）けます", "tip": "Chủ động tiếp tục dùng 続（つづ）ける đi với を." }
+            {
+              "wrong": "✗ 練習（れんしゅう）が 続（つづ）けます",
+              "right": "✓ 練習（れんしゅう）を 続（つづ）けます",
+              "tip": "Chủ động tiếp tục dùng 続（つづ）ける đi với を."
+            }
           ]
         },
         {
@@ -1359,13 +2477,75 @@
           "masu": "相談（そうだん）します",
           "group": "Nhóm 3",
           "meaning": "Tư vấn / Hỏi ý kiến",
+          "structure": "[Người] は [Vấn đề] について [Người tư vấn] に／と 相談（そうだん）します",
+          "structureHint": "Ai xin tư vấn / bàn bạc với ai về chuyện gì.",
           "particles": [
-            { "particle": "に", "question": "Hỏi ý kiến ai?", "situation": "Xin gặp giáo viên chủ nhiệm để tư vấn", "example": { "jp": "進学（しんがく）について 先生（せんせい）に 相談（そうだん）しました。", "romaji": "Shingaku ni tsuite sensei ni soudan shimashita.", "vi": "Em đã xin tư vấn cô về việc học lên ạ." } },
-            { "particle": "と", "question": "Bàn bạc cùng ai?", "situation": "Bàn bạc với gia đình hoặc bạn thân", "example": { "jp": "家族（かぞく）と よく 相談（そうだん）して 決（き）めます。", "romaji": "Kazoku to yoku soudan shite kimemasu.", "vi": "Em sẽ bàn kỹ với gia đình rồi quyết định ạ." } }
+            {
+              "particle": "について",
+              "question": "Tư vấn về vấn đề gì?",
+              "snippetJp": "進路（しんろ）について",
+              "snippetHint": "về định hướng tương lai",
+              "situation": "Chủ đề cần hỏi ý kiến",
+              "example": {
+                "jp": "進路（しんろ）について 相談（そうだん）が あります。",
+                "romaji": "Shinro ni tsuite soudan ga arimasu.",
+                "vi": "Em có chuyện muốn nhờ tư vấn về định hướng tương lai ạ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Hỏi ý kiến ai (bề trên / chuyên môn)?",
+              "snippetJp": "先生（せんせい）に",
+              "snippetHint": "với thầy/cô",
+              "situation": "Xin gặp giáo viên chủ nhiệm để tư vấn",
+              "example": {
+                "jp": "進路（しんろ）について 先生（せんせい）に 相談（そうだん）しました。",
+                "romaji": "Shinro ni tsuite sensei ni soudan shimashita.",
+                "vi": "Em đã xin tư vấn cô về việc học lên ạ."
+              }
+            },
+            {
+              "particle": "と",
+              "question": "Bàn bạc cùng ai (ngang hàng / gia đình)?",
+              "snippetJp": "家族（かぞく）と",
+              "snippetHint": "cùng gia đình",
+              "situation": "Bàn bạc với gia đình hoặc bạn thân",
+              "example": {
+                "jp": "家族（かぞく）と よく 相談（そうだん）して 決（き）めます。",
+                "romaji": "Kazoku to yoku soudan shite kimemasu.",
+                "vi": "Em sẽ bàn kỹ với gia đình rồi quyết định ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "悩（なや）んでいる ことが あれば、ひとりで 抱（かか）えずに 先生（せんせい）に 相談（そうだん）するように して ください。", "romaji": "Nayande iru koto ga areba, hitori de kakaezu ni sensei ni soudan suru you ni shite kudasai.", "vi": "Nếu có chuyện gì băn khoăn, đừng giữ một mình mà hãy cố gắng trao đổi với cô nhé." },
+          "fullExample": {
+            "jp": "進学（しんがく）について 家族（かぞく）と 話（はな）してから、担当（たんとう）の 先生（せんせい）に 相談（そうだん）するつもりです。",
+            "romaji": "Shingaku ni tsuite kazoku to hanashite kara, tantou no sensei ni soudan suru tsumori desu.",
+            "vi": "Sau khi nói chuyện với gia đình về việc học lên, em định sẽ nhờ thầy/cô chủ nhiệm tư vấn ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "先生（せんせい）に 相談（そうだん）します。",
+              "romaji": "Sensei ni soudan shimasu.",
+              "vi": "Xin tư vấn thầy/cô."
+            },
+            {
+              "jp": "進路（しんろ）について 先生（せんせい）に 相談（そうだん）します。",
+              "romaji": "Shinro ni tsuite sensei ni soudan shimasu.",
+              "vi": "Xin thầy/cô tư vấn về định hướng."
+            },
+            {
+              "jp": "明日（あした） 進路（しんろ）について 先生（せんせい）に 相談（そうだん）しようと 思（おも）います。",
+              "romaji": "Ashita shinro ni tsuite sensei ni soudan shiyou to omoimasu.",
+              "vi": "Ngày mai em định nhờ thầy/cô tư vấn về định hướng ạ."
+            }
+          ],
+          "structureNote": "Xin lời khuyên từ người trên (thầy cô, tiền bối) dùng に; cùng thảo luận ngang hàng (gia đình, bạn bè) dùng と.",
           "mistakes": [
-            { "wrong": "✗ 先生（せんせい）を 相談（そうだん）します", "right": "✓ 先生（せんせい）に 相談（そうだん）します", "tip": "Xin tư vấn từ người trên dùng に." }
+            {
+              "wrong": "✗ 先生（せんせい）を 相談（そうだん）します",
+              "right": "✓ 先生（せんせい）に 相談（そうだん）します",
+              "tip": "Xin tư vấn từ người trên dùng に."
+            }
           ]
         },
         {
@@ -1374,13 +2554,75 @@
           "masu": "変（か）わります",
           "group": "Nhóm 1",
           "meaning": "Thay đổi / Chuyển sang",
+          "structure": "[Mốc thời gian] から [Sự vật] が [Trạng thái mới] に 変（か）わります",
+          "structureHint": "Cái gì tự thay đổi, từ khi nào, chuyển sang cái mới nào.",
           "particles": [
-            { "particle": "が", "question": "Cái gì thay đổi?", "situation": "Thời khóa biểu hoặc phòng học thay đổi", "example": { "jp": "来週（らいしゅう）から 時間割（じかんわり）が 少（すこ）し 変（か）わります。", "romaji": "Raishuu kara jikanwari ga sukoshi kawarimasu.", "vi": "Từ tuần sau thời khóa biểu sẽ thay đổi một chút." } },
-            { "particle": "に", "question": "Chuyển sang cái mới nào?", "situation": "Đổi sang phòng học khác", "example": { "jp": "明日（あした）は 402教室（きょうしつ）に 変（か）わるそうです。", "romaji": "Ashita wa 402-kyoushitsu ni kawaru sou desu.", "vi": "Nghe nói ngày mai lớp chuyển sang phòng 402 đấy." } }
+            {
+              "particle": "から",
+              "question": "Thay đổi từ lúc nào?",
+              "snippetJp": "来週（らいしゅう）から",
+              "snippetHint": "từ tuần sau",
+              "situation": "Mốc áp dụng lịch hoặc quy định mới",
+              "example": {
+                "jp": "来週（らいしゅう）から 時間割（じかんわり）が 少（すこ）し 変（か）わります。",
+                "romaji": "Raishuu kara jikanwari ga sukoshi kawarimasu.",
+                "vi": "Từ tuần sau thời khóa biểu sẽ thay đổi một chút."
+              }
+            },
+            {
+              "particle": "が",
+              "question": "Cái gì thay đổi?",
+              "snippetJp": "教室（きょうしつ）が",
+              "snippetHint": "phòng học",
+              "situation": "Thời khóa biểu hoặc phòng học thay đổi",
+              "example": {
+                "jp": "明日（あした） 授業（じゅぎょう）の 教室（きょうしつ）が 変（か）わります。",
+                "romaji": "Ashita jugyou no kyoushitsu ga kawarimasu.",
+                "vi": "Ngày mai phòng học của tiết học sẽ thay đổi."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Chuyển sang cái mới nào?",
+              "snippetJp": "402教室（きょうしつ）に",
+              "snippetHint": "sang phòng 402",
+              "situation": "Đổi sang phòng học khác",
+              "example": {
+                "jp": "明日（あした）は 402教室（きょうしつ）に 変（か）わるそうです。",
+                "romaji": "Ashita wa 402-kyoushitsu ni kawaru sou desu.",
+                "vi": "Nghe nói ngày mai lớp chuyển sang phòng 402 đấy."
+              }
+            }
           ],
-          "fullExample": { "jp": "勉強（べんきょう）の やり方（かた）を 変（か）えてから、発音（はつおん）が かなり 変（か）わりました。", "romaji": "Benkyou no yarikata o kaete kara, hatsuon ga kanari kawarimashita.", "vi": "Từ sau khi đổi cách học, phát âm của mình thay đổi hẳn luôn." },
+          "fullExample": {
+            "jp": "来週（らいしゅう）から 時間割（じかんわり）が 変（か）わって、教室（きょうしつ）も 402教室（きょうしつ）に 変（か）わります。",
+            "romaji": "Raishuu kara jikanwari ga kawatte, kyoushitsu mo 402-kyoushitsu ni kawarimasu.",
+            "vi": "Từ tuần sau thời khóa biểu thay đổi, và phòng học cũng chuyển sang phòng 402."
+          },
+          "buildSteps": [
+            {
+              "jp": "教室（きょうしつ）が 変（か）わります。",
+              "romaji": "Kyoushitsu ga kawarimasu.",
+              "vi": "Phòng học thay đổi."
+            },
+            {
+              "jp": "教室（きょうしつ）が 402教室（きょうしつ）に 変（か）わります。",
+              "romaji": "Kyoushitsu ga 402-kyoushitsu ni kawarimasu.",
+              "vi": "Phòng học đổi sang phòng 402."
+            },
+            {
+              "jp": "来週（らいしゅう）から 教室（きょうしつ）が 402教室（きょうしつ）に 変（か）わります。",
+              "romaji": "Raishuu kara kyoushitsu ga 402-kyoushitsu ni kawarimasu.",
+              "vi": "Từ tuần sau phòng học đổi sang phòng 402."
+            }
+          ],
+          "structureNote": "変（か）わる là tự động từ (cái gì tự đổi dùng が, đổi thành cái gì dùng に); tha động từ 'chủ động thay đổi cái gì' là 変（か）える đi với を.",
           "mistakes": [
-            { "wrong": "✗ 教室（きょうしつ）を 変（か）わります", "right": "✓ 教室（きょうしつ）が 変（か）わります／402に 変（か）わります", "tip": "変（か）わる là tự động từ (cái gì tự thay đổi dùng が, đổi sang cái mới dùng に)." }
+            {
+              "wrong": "✗ 教室（きょうしつ）を 変（か）わります",
+              "right": "✓ 教室（きょうしつ）が 変（か）わります／402に 変（か）わります",
+              "tip": "変（か）わる là tự động từ (cái gì tự thay đổi dùng が, đổi sang cái mới dùng に)."
+            }
           ]
         }
       ]
@@ -1440,12 +2682,75 @@
           "masu": "忘（わす）れます",
           "group": "Nhóm 2",
           "meaning": "Quên / Lỡ quên mất",
+          "structure": "[Người] は [Nơi chốn] に [Đồ vật / Việc] を 忘（わす）れます",
+          "structureHint": "Ai bỏ quên cái gì, ở lại nơi nào.",
           "particles": [
-            { "particle": "を", "question": "Quên cái gì / việc gì?", "situation": "Lỡ quên đồ ở lớp hoặc quên mang tai nghe", "example": { "jp": "教室（きょうしつ）に 辞書（じしょ）を 忘（わす）れて しまいました。", "romaji": "Kyoushitsu ni jisho o wasurete shimaimashita.", "vi": "Em lỡ quên từ điển ở lớp học mất rồi ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai quên?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Chủ thể lỡ quên",
+              "example": {
+                "jp": "私（わたし）は よく 傘（かさ）を 忘（わす）れて しまいます。",
+                "romaji": "Watashi wa yoku kasa o wasurete shimaimasu.",
+                "vi": "Mình rất hay lỡ quên ô."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Quên để lại ở đâu?",
+              "snippetJp": "教室（きょうしつ）に",
+              "snippetHint": "ở phòng học",
+              "situation": "Vị trí bỏ quên đồ",
+              "example": {
+                "jp": "教室（きょうしつ）に 辞書（じしょ）を 忘（わす）れて しまいました。",
+                "romaji": "Kyoushitsu ni jisho o wasurete shimaimashita.",
+                "vi": "Em lỡ quên từ điển ở lớp học mất rồi ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Quên cái gì / việc gì?",
+              "snippetJp": "辞書（じしょ）を",
+              "snippetHint": "quyển từ điển",
+              "situation": "Lỡ quên đồ ở lớp hoặc quên mang tai nghe",
+              "example": {
+                "jp": "宿題（しゅくだい）を 忘（わす）れないように メモして おきます。",
+                "romaji": "Shukudai o wasurenai you ni memo shite okimasu.",
+                "vi": "Để khỏi quên bài tập về nhà, mình ghi chú sẵn lại."
+              }
+            }
           ],
-          "fullExample": { "jp": "せっかく メモしたのに、ノートを 寮（りょう）に 忘（わす）れちゃった。", "romaji": "Sekkaku memo shita noni, nooto o ryou ni wasurechatta.", "vi": "Mất công ghi chú lắm mà lại quên vở ở ký túc xá mất tiêu." },
+          "fullExample": {
+            "jp": "うっかり 教室（きょうしつ）に ノートを 忘（わす）れて しまったので、取（と）りに 戻（もど）ります。",
+            "romaji": "Ukkari kyoushitsu ni nooto o wasurete shimatta node, tori ni modorimasu.",
+            "vi": "Tôi vô ý để quên vở ở lớp học mất rồi nên quay lại lấy."
+          },
+          "buildSteps": [
+            {
+              "jp": "ノートを 忘（わす）れて しまいました。",
+              "romaji": "Nooto o wasurete shimaimashita.",
+              "vi": "Lỡ quên vở mất rồi."
+            },
+            {
+              "jp": "教室（きょうしつ）に ノートを 忘（わす）れて しまいました。",
+              "romaji": "Kyoushitsu ni nooto o wasurete shimaimashita.",
+              "vi": "Lỡ quên vở ở phòng học mất rồi."
+            },
+            {
+              "jp": "うっかり 教室（きょうしつ）に ノートを 忘（わす）れて しまいました。",
+              "romaji": "Ukkari kyoushitsu ni nooto o wasurete shimaimashita.",
+              "vi": "Vô ý lỡ để quên vở ở phòng học mất rồi."
+            }
+          ],
+          "structureNote": "Nơi món đồ bị bỏ quên nằm lại dùng に (教室に忘れる), KHÔNG dùng で. Đi với 〜て しまう diễn tả sự tiếc nuối vì lỡ quên.",
           "mistakes": [
-            { "wrong": "✗ 宿題（しゅくだい）が 忘（わす）れました", "right": "✓ 宿題（しゅくだい）を 忘（わす）れました", "tip": "Quên vật/việc dùng trợ từ を." }
+            {
+              "wrong": "✗ 宿題（しゅくだい）が 忘（わす）れました",
+              "right": "✓ 宿題（しゅくだい）を 忘（わす）れました",
+              "tip": "Quên vật/việc dùng trợ từ を."
+            }
           ]
         },
         {
@@ -1454,12 +2759,75 @@
           "masu": "壊（こわ）します",
           "group": "Nhóm 1",
           "meaning": "Làm hỏng / Làm vỡ",
+          "structure": "[Người] は [Nguyên nhân / Nơi] で [Đồ vật] を 壊（こわ）します",
+          "structureHint": "Ai làm hỏng đồ gì, trong tình huống nào.",
           "particles": [
-            { "particle": "を", "question": "Làm hỏng đồ gì?", "situation": "Báo lỡ làm hỏng tai nghe hoặc đồ dùng", "example": { "jp": "うっかり イヤホンを 壊（こわ）して しまいました。", "romaji": "Ukkari iyahon o kowashite shimaimashita.", "vi": "Mình vô ý làm hỏng mất cái tai nghe rồi." } }
+            {
+              "particle": "は",
+              "question": "Ai làm hỏng?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/mình",
+              "situation": "Chủ thể gây ra việc hỏng hóc",
+              "example": {
+                "jp": "私（わたし）は うっかり カップを 壊（こわ）しました。",
+                "romaji": "Watashi wa ukkari kappu o kowashimashita.",
+                "vi": "Mình lỡ tay làm vỡ cái cốc."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Làm hỏng đồ gì?",
+              "snippetJp": "イヤホンを",
+              "snippetHint": "cái tai nghe",
+              "situation": "Báo lỡ làm hỏng tai nghe hoặc đồ dùng",
+              "example": {
+                "jp": "うっかり イヤホンを 壊（こわ）して しまいました。",
+                "romaji": "Ukkari iyahon o kowashite shimaimashita.",
+                "vi": "Mình vô ý làm hỏng mất cái tai nghe rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Làm hỏng ở đâu / do va chạm gì?",
+              "snippetJp": "寮（りょう）の 階段（かいだん）で",
+              "snippetHint": "ở cầu thang ký túc xá",
+              "situation": "Nêu chỗ lỡ làm rơi vỡ đồ",
+              "example": {
+                "jp": "寮（りょう）の 階段（かいだん）で 携帯（けいたい）を 落（お）として 壊（こわ）しました。",
+                "romaji": "Ryou no kaidan de keitai o otoshite kowashimashita.",
+                "vi": "Tôi làm rơi vỡ điện thoại ở cầu thang ký túc xá."
+              }
+            }
           ],
-          "fullExample": { "jp": "先週（せんしゅう） イヤホンを 壊（こわ）してしまったので、明日（あした） 新（あたら）しいのを 買（か）います。", "romaji": "Senshuu iyahon o kowashite shimatta node, ashita atarashii no o kaimasu.", "vi": "Tuần trước lỡ làm hỏng tai nghe nên ngày mai mình sẽ mua cái mới." },
+          "fullExample": {
+            "jp": "先週（せんしゅう） 部屋（へや）で うっかり イヤホンを 壊（こわ）してしまったので、新（あたら）しいのを 買（か）います。",
+            "romaji": "Senshuu heya de ukkari iyahon o kowashite shimatta node, atarashii no o kaimasu.",
+            "vi": "Tuần trước ở phòng mình vô ý làm hỏng mất tai nghe nên ngày mai sẽ mua cái mới."
+          },
+          "buildSteps": [
+            {
+              "jp": "イヤホンを 壊（こわ）して しまいました。",
+              "romaji": "Iyahon o kowashite shimaimashita.",
+              "vi": "Lỡ làm hỏng tai nghe mất rồi."
+            },
+            {
+              "jp": "うっかり イヤホンを 壊（こわ）して しまいました。",
+              "romaji": "Ukkari iyahon o kowashite shimaimashita.",
+              "vi": "Vô ý làm hỏng mất tai nghe rồi."
+            },
+            {
+              "jp": "部屋（へや）で うっかり イヤホンを 壊（こわ）して しまいました。",
+              "romaji": "Heya de ukkari iyahon o kowashite shimaimashita.",
+              "vi": "Ở phòng vô ý làm hỏng mất tai nghe rồi."
+            }
+          ],
+          "structureNote": "壊（こわ）す là tha động từ (có người tác động, đi với を). Đừng nhầm với tự động từ 壊（こわ）れる (thiết bị tự hư, đi với が).",
           "mistakes": [
-            { "wrong": "✗ エアコンを 壊（こわ）れました", "right": "✓ エアコンが 壊（こわ）れました（tự hỏng）", "tip": "壊（こわ）す (tha động từ, đi với を) ↔ 壊（こわ）れる (tự động từ, đi với が)." }
+            {
+              "wrong": "✗ エアコンを 壊（こわ）れました",
+              "right": "✓ エアコンが 壊（こわ）れました（tự hỏng）",
+              "tip": "壊（こわ）す (tha động từ, đi với を) ↔ 壊（こわ）れる (tự động từ, đi với が)."
+            }
           ]
         },
         {
@@ -1468,12 +2836,75 @@
           "masu": "壊（こわ）れます",
           "group": "Nhóm 2",
           "meaning": "Bị hỏng / Hư (máy móc)",
+          "structure": "[Địa điểm] の [Thiết bị] が（[Lý do] で）壊（こわ）れます",
+          "structureHint": "Thiết bị nào bị hỏng, ở đâu hoặc vì sự cố gì.",
           "particles": [
-            { "particle": "が", "question": "Thiết bị nào bị hỏng?", "situation": "Nói lý do đổi phòng học vì điều hòa hỏng", "example": { "jp": "301教室（きょうしつ）の エアコンが 壊（こわ）れて しまったそうです。", "romaji": "301-kyoushitsu no eakon ga kowarete shimatta sou desu.", "vi": "Nghe nói điều hòa phòng 301 bị hỏng mất rồi." } }
+            {
+              "particle": "は",
+              "question": "Phòng nào / Chỗ nào có sự cố?",
+              "snippetJp": "301教室（きょうしつ）は",
+              "snippetHint": "phòng 301 thì",
+              "situation": "Nêu địa điểm có máy móc hỏng",
+              "example": {
+                "jp": "301教室（きょうしつ）は エアコンが 壊（こわ）れて います。",
+                "romaji": "301-kyoushitsu wa eakon ga kowarete imasu.",
+                "vi": "Phòng 301 đang bị hỏng điều hòa."
+              }
+            },
+            {
+              "particle": "が",
+              "question": "Thiết bị nào bị hỏng?",
+              "snippetJp": "エアコンが",
+              "snippetHint": "máy điều hòa",
+              "situation": "Nói lý do đổi phòng học vì điều hòa hỏng",
+              "example": {
+                "jp": "301教室（きょうしつ）の エアコンが 壊（こわ）れて しまったそうです。",
+                "romaji": "301-kyoushitsu no eakon ga kowarete shimatta sou desu.",
+                "vi": "Nghe nói điều hòa phòng 301 bị hỏng mất rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Hỏng vì nguyên nhân gì?",
+              "snippetJp": "台風（たいふう）で",
+              "snippetHint": "vì bão",
+              "situation": "Nêu lý do tự nhiên khiến đồ vật hư",
+              "example": {
+                "jp": "昨日（きのう）の 台風（たいふう）で ドアが 壊（こわ）れました。",
+                "romaji": "Kinou no taifuu de doa ga kowaremashita.",
+                "vi": "Cửa bị hỏng vì cơn bão hôm qua."
+              }
+            }
           ],
-          "fullExample": { "jp": "エアコンが 壊（こわ）れたので、明日（あした）は 4階（よんかい）の 教室（きょうしつ）で 授業（じゅぎょう）を します。", "romaji": "Eakon ga kowareta node, ashita wa yonkai no kyoushitsu de jugyou o shimasu.", "vi": "Vì điều hòa hỏng nên ngày mai lớp mình học ở phòng tầng 4." },
+          "fullExample": {
+            "jp": "301教室（きょうしつ）の エアコンが 壊（こわ）れて しまったので、明日（あした）は 4階（よんかい）の 教室（きょうしつ）を 使（つか）います。",
+            "romaji": "301-kyoushitsu no eakon ga kowarete shimatta node, ashita wa yonkai no kyoushitsu o tsukaimasu.",
+            "vi": "Vì điều hòa phòng 301 bị hỏng mất rồi nên ngày mai mình sẽ dùng phòng tầng 4."
+          },
+          "buildSteps": [
+            {
+              "jp": "エアコンが 壊（こわ）れました。",
+              "romaji": "Eakon ga kowaremashita.",
+              "vi": "Điều hòa bị hỏng."
+            },
+            {
+              "jp": "301教室（きょうしつ）の エアコンが 壊（こわ）れて しまいました。",
+              "romaji": "301-kyoushitsu no eakon ga kowarete shimaimashita.",
+              "vi": "Điều hòa phòng 301 bị hỏng mất rồi."
+            },
+            {
+              "jp": "301教室（きょうしつ）の エアコンが 壊（こわ）れて しまったそうです。",
+              "romaji": "301-kyoushitsu no eakon ga kowarete shimatta sou desu.",
+              "vi": "Nghe nói điều hòa phòng 301 bị hỏng mất rồi."
+            }
+          ],
+          "structureNote": "壊（こわ）れる là tự động từ, chủ thể hư hỏng luôn đi với が. Khi tả tình trạng hiện tại đang hỏng sẵn dùng 壊（こわ）れて います.",
           "mistakes": [
-            { "wrong": "✗ 部屋（へや）の 鍵（かぎ）を 壊（こわ）れました", "right": "✓ 部屋（へや）の 鍵（かぎ）が 壊（こわ）れました", "tip": "Thiết bị tự hỏng đi với trợ từ が." }
+            {
+              "wrong": "✗ 部屋（へや）の 鍵（かぎ）を 壊（こわ）れました",
+              "right": "✓ 部屋（へや）の 鍵（かぎ）が 壊（こわ）れました",
+              "tip": "Thiết bị tự hỏng đi với trợ từ が."
+            }
           ]
         },
         {
@@ -1482,13 +2913,63 @@
           "masu": "届（とど）きます",
           "group": "Nhóm 1",
           "meaning": "Được gửi tới / Đến nơi",
+          "structure": "[Thư / Bưu phẩm] が [Nơi nhận / Người nhận] に 届（とど）きます",
+          "structureHint": "Cái gì được gửi tới, đến địa điểm hoặc người nào.",
           "particles": [
-            { "particle": "が", "question": "Cái gì gửi tới?", "situation": "Hỏi giấy báo thi hoặc bưu phẩm đã tới chưa", "example": { "jp": "受験票（じゅけんひょう）が まだ 届（とど）いて いません。", "romaji": "Jukenhyou ga mada todoite imasen.", "vi": "Phiếu dự thi vẫn chưa gửi tới ạ." } },
-            { "particle": "に", "question": "Gửi tới đâu / tới ai?", "situation": "Thư gửi tới trường hoặc ký túc xá", "example": { "jp": "学校（がっこう）に 書類（しょるい）が 届（とど）きました。", "romaji": "Gakkou ni shorui ga todokimashita.", "vi": "Giấy tờ đã gửi tới trường rồi." } }
+            {
+              "particle": "が",
+              "question": "Cái gì gửi tới?",
+              "snippetJp": "受験票（じゅけんひょう）が",
+              "snippetHint": "phiếu dự thi",
+              "situation": "Hỏi giấy báo thi hoặc bưu phẩm đã tới chưa",
+              "example": {
+                "jp": "受験票（じゅけんひょう）が まだ 届（とど）いて いません。",
+                "romaji": "Jukenhyou ga mada todoite imasen.",
+                "vi": "Phiếu dự thi vẫn chưa gửi tới ạ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Gửi tới đâu / tới ai?",
+              "snippetJp": "事務室（じむしつ）に",
+              "snippetHint": "tới văn phòng",
+              "situation": "Thư gửi tới trường hoặc ký túc xá",
+              "example": {
+                "jp": "学校（がっこう）に 書類（しょるい）が 届（とど）きました。",
+                "romaji": "Gakkou ni shorui ga todokimashita.",
+                "vi": "Giấy tờ đã gửi tới trường rồi."
+              }
+            }
           ],
-          "fullExample": { "jp": "事務室（じむしつ）に もう 届（とど）いて いるので、放課後（ほうかご） 取りに 行（い）きましょう。", "romaji": "Jimushitsu ni mou todoite iru node, houkago tori ni ikimashou.", "vi": "Đã gửi tới văn phòng rồi nên tan học chúng mình xuống lấy nhé." },
+          "fullExample": {
+            "jp": "試験（しけん）の 受験票（じゅけんひょう）が もう 事務室（じむしつ）に 届（とど）いて いるので、放課後（ほうかご） 取（と）りに 行（い）きましょう。",
+            "romaji": "Shiken no jukenhyou ga mou jimushitsu ni todoite iru node, houkago tori ni ikimashou.",
+            "vi": "Phiếu dự thi đã gửi tới văn phòng rồi nên tan học chúng mình xuống lấy nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "受験票（じゅけんひょう）が 届（とど）いて います。",
+              "romaji": "Jukenhyou ga todoite imasu.",
+              "vi": "Phiếu dự thi đã gửi tới rồi."
+            },
+            {
+              "jp": "事務室（じむしつ）に 受験票（じゅけんひょう）が 届（とど）いて います。",
+              "romaji": "Jimushitsu ni jukenhyou ga todoite imasu.",
+              "vi": "Phiếu dự thi đã gửi tới văn phòng rồi."
+            },
+            {
+              "jp": "受験票（じゅけんひょう）が もう 事務室（じむしつ）に 届（とど）いて いるそうです。",
+              "romaji": "Jukenhyou ga mou jimushitsu ni todoite iru sou desu.",
+              "vi": "Nghe nói phiếu dự thi đã gửi tới văn phòng rồi."
+            }
+          ],
+          "structureNote": "届（とど）く là tự động từ (bưu phẩm tự tới nơi -> đi với が và đích đến に). Muốn nói 'ai đó gửi giao hàng tới' thì dùng tha động từ 届（とど）ける với を.",
           "mistakes": [
-            { "wrong": "✗ 荷物（にもつ）を 届（とど）きました", "right": "✓ 荷物（にもつ）が 届（とど）きました", "tip": "届（とど）く là tự động từ, đi với が (người gửi tới mới dùng 届（とど）ける với を)." }
+            {
+              "wrong": "✗ 荷物（にもつ）を 届（とど）きました",
+              "right": "✓ 荷物（にもつ）が 届（とど）きました",
+              "tip": "届（とど）く là tự động từ, đi với が (người gửi tới mới dùng 届（とど）ける với を)."
+            }
           ]
         }
       ]
@@ -1548,13 +3029,75 @@
           "masu": "伝（つた）えます",
           "group": "Nhóm 2",
           "meaning": "Truyền đạt / Nhắn lại",
+          "structure": "[Người nhắn] は [Người nhận] に [Lời nhắn / Nội dung] を 伝（つた）えます",
+          "structureHint": "Ai truyền đạt lại thông tin gì, cho ai.",
           "particles": [
-            { "particle": "に", "question": "Nhắn lại cho ai?", "situation": "Nhắn lại lời cô dặn cho bạn nghỉ học", "example": { "jp": "休（やす）んだ リンさんに 変更（へんこう）を 伝（つた）えました。", "romaji": "Yasunda Rin-san ni henkou o tsutaemashita.", "vi": "Mình đã nhắn lại lịch thay đổi cho Linh hôm nay nghỉ học rồi." } },
-            { "particle": "を", "question": "Truyền đạt nội dung gì?", "situation": "Chuyển lời dặn dò của văn phòng", "example": { "jp": "先生（せんせい）の お願（ねが）いを みんなに 伝（つた）えて おきます。", "romaji": "Sensei no onegai o minna ni tsutaete okimasu.", "vi": "Em sẽ nhắn lại lời dặn của cô cho mọi người ạ." } }
+            {
+              "particle": "は",
+              "question": "Ai chuyển lời?",
+              "snippetJp": "私（わたし）が",
+              "snippetHint": "để tôi/mình",
+              "situation": "Nhận trách nhiệm chuyển lời giúp",
+              "example": {
+                "jp": "私（わたし）が みんなに 伝（つた）えて おきます。",
+                "romaji": "Watashi ga minna ni tsutaete okimasu.",
+                "vi": "Để mình nhắn lại cho mọi người trước nhé."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Nhắn lại cho ai?",
+              "snippetJp": "リンさんに",
+              "snippetHint": "cho Linh",
+              "situation": "Nhắn lại lời cô dặn cho bạn nghỉ học",
+              "example": {
+                "jp": "休（やす）んだ リンさんに 変更（へんこう）を 伝（つた）えました。",
+                "romaji": "Yasunda Rin-san ni henkou o tsutaemashita.",
+                "vi": "Mình đã nhắn lại lịch thay đổi cho Linh hôm nay nghỉ học rồi."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Truyền đạt nội dung gì?",
+              "snippetJp": "先生（せんせい）の お願（ねが）いを",
+              "snippetHint": "lời dặn của thầy/cô",
+              "situation": "Chuyển lời dặn dò của văn phòng",
+              "example": {
+                "jp": "先生（せんせい）の お願（ねが）いを みんなに 伝（つた）えて おきます。",
+                "romaji": "Sensei no onegai o minna ni tsutaete okimasu.",
+                "vi": "Em sẽ nhắn lại lời dặn của cô cho mọi người ạ."
+              }
+            }
           ],
-          "fullExample": { "jp": "今日（きょう） 欠席（けっせき）した クラスメートにも、明日（あした） 教室（きょうしつ）が 変（か）わることを 伝（つた）えて おきました。", "romaji": "Kyou kesseki shita kurasumeeto ni mo, ashita kyoushitsu ga kawaru koto o tsutaete okimashita.", "vi": "Tôi cũng đã nhắn trước cho bạn cùng lớp hôm nay nghỉ về việc ngày mai đổi phòng học." },
+          "fullExample": {
+            "jp": "今日（きょう） 欠席（けっせき）した リンさんにも、明日（あした） 教室（きょうしつ）が 変（か）わることを 伝（つた）えて おきました。",
+            "romaji": "Kyou kesseki shita Rin-san ni mo, ashita kyoushitsu ga kawaru koto o tsutaete okimashita.",
+            "vi": "Tôi cũng đã nhắn trước cho Linh hôm nay nghỉ học về việc ngày mai đổi phòng học."
+          },
+          "buildSteps": [
+            {
+              "jp": "変更（へんこう）を 伝（つた）えました。",
+              "romaji": "Henkou o tsutaemashita.",
+              "vi": "Đã nhắn lại sự thay đổi."
+            },
+            {
+              "jp": "リンさんに 変更（へんこう）を 伝（つた）えました。",
+              "romaji": "Rin-san ni henkou o tsutaemashita.",
+              "vi": "Đã nhắn lại sự thay đổi cho Linh."
+            },
+            {
+              "jp": "リンさんに 教室（きょうしつ）が 変（か）わることを 伝（つた）えて おきました。",
+              "romaji": "Rin-san ni kyoushitsu ga kawaru koto o tsutaete okimashita.",
+              "vi": "Đã nhắn trước cho Linh việc phòng học thay đổi."
+            }
+          ],
+          "structureNote": "Người nhận lời nhắn đi với に; nội dung có thể là danh từ (変更を) hoặc mệnh đề thể thường + こと (変わることを). Rất hay ghép 〜て おく (nhắn sẵn).",
           "mistakes": [
-            { "wrong": "✗ 友達（ともだち）を 伝（つた）えます", "right": "✓ 友達（ともだち）に 伝（つた）えます", "tip": "Người nhận lời nhắn đi với に." }
+            {
+              "wrong": "✗ 友達（ともだち）を 伝（つた）えます",
+              "right": "✓ 友達（ともだち）に 伝（つた）えます",
+              "tip": "Người nhận lời nhắn đi với に."
+            }
           ]
         },
         {
@@ -1563,12 +3106,75 @@
           "masu": "言（い）います",
           "group": "Nhóm 1",
           "meaning": "Nói / Bảo (trích dẫn gián tiếp)",
+          "structure": "[Người nói] は／が [Người nghe] に [Nội dung trích dẫn（普通形）] と 言（い）います",
+          "structureHint": "Ai đã nói với ai điều gì (trích dẫn gián tiếp).",
           "particles": [
-            { "particle": "と", "question": "Nói nội dung gì?", "situation": "Thuật lại lời giáo viên hoặc nhân viên văn phòng", "example": { "jp": "事務室（じむしつ）の 人（ひと）は 夕方（ゆうがた） 配（くば）ると 言（い）って いました。", "romaji": "Jimushitsu no hito wa yuugata kubaru to itte imashita.", "vi": "Nhân viên văn phòng nói là chiều tối nay sẽ phát đấy." } }
+            {
+              "particle": "は / が",
+              "question": "Ai đã nói?",
+              "snippetJp": "田中（たなか）先生（せんせい）が",
+              "snippetHint": "thầy Tanaka",
+              "situation": "Chủ thể phát ngôn trong lời thuật lại",
+              "example": {
+                "jp": "田中（たなか）先生（せんせい）は 会議（かいぎ）室（しつ）に いると 言（い）って いました。",
+                "romaji": "Tanaka-sensei wa kaigishitsu ni iru to itte imashita.",
+                "vi": "Thầy Tanaka bảo là thầy đang ở phòng họp."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Nói với ai?",
+              "snippetJp": "学生（がくせい）に",
+              "snippetHint": "với học sinh",
+              "situation": "Đối tượng nghe lời dặn",
+              "example": {
+                "jp": "先生（せんせい）は 学生（がくせい）に 早（はや）く 来（く）るように 言（い）いました。",
+                "romaji": "Sensei wa gakusei ni hayaku kuru you ni iimashita.",
+                "vi": "Thầy đã dặn học sinh hãy đến sớm."
+              }
+            },
+            {
+              "particle": "と",
+              "question": "Nói nội dung gì?",
+              "snippetJp": "夕方（ゆうがた） 配（くば）ると",
+              "snippetHint": "rằng chiều sẽ phát",
+              "situation": "Thuật lại lời giáo viên hoặc nhân viên văn phòng",
+              "example": {
+                "jp": "事務室（じむしつ）の 人（ひと）は 夕方（ゆうがた） 配（くば）ると 言（い）って いました。",
+                "romaji": "Jimushitsu no hito wa yuugata kubaru to itte imashita.",
+                "vi": "Nhân viên văn phòng nói là chiều tối nay sẽ phát đấy."
+              }
+            }
           ],
-          "fullExample": { "jp": "田中（たなか）先生（せんせい）が 試験（しけん）の 日（ひ）は 15分（じゅうごふん） 前（まえ）に 集（あつ）まって くださいと 言（い）って いました。", "romaji": "Tanaka-sensei ga shiken no hi wa juugofun mae ni atsumatte kudasai to itte imashita.", "vi": "Thầy Tanaka dặn là ngày thi mọi người hãy tập trung trước 15 phút ạ." },
+          "fullExample": {
+            "jp": "田中（たなか）先生（せんせい）が 試験（しけん）の 日（ひ）は 15分（じゅうごふん） 前（まえ）に 集（あつ）まって くださいと 言（い）って いました。",
+            "romaji": "Tanaka-sensei ga shiken no hi wa juugofun mae ni atsumatte kudasai to itte imashita.",
+            "vi": "Thầy Tanaka dặn là ngày thi mọi người hãy tập trung trước 15 phút ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "夕方（ゆうがた） 配（くば）ると 言（い）って いました。",
+              "romaji": "Yuugata kubaru to itte imashita.",
+              "vi": "Bảo là chiều tối sẽ phát."
+            },
+            {
+              "jp": "事務室（じむしつ）の 人（ひと）は 夕方（ゆうがた） 配（くば）ると 言（い）って いました。",
+              "romaji": "Jimushitsu no hito wa yuugata kubaru to itte imashita.",
+              "vi": "Người văn phòng bảo là chiều tối sẽ phát."
+            },
+            {
+              "jp": "先生（せんせい）が 15分（じゅうごふん） 前（まえ）に 集（あつ）まって くださいと 言（い）って いました。",
+              "romaji": "Sensei ga juugofun mae ni atsumatte kudasai to itte imashita.",
+              "vi": "Thầy dặn là hãy tập trung trước 15 phút."
+            }
+          ],
+          "structureNote": "Khi thuật lại lời người khác đã nói với mình/lớp, luôn chia thể tiếp diễn quá khứ 言（い）って いました và đưa câu trước と về thể thường (danh từ/tính từ な thêm だ trước と).",
           "mistakes": [
-            { "wrong": "✗ 先生（せんせい）は 402教室（きょうしつ）を 言（い）いました", "right": "✓ 先生（せんせい）は 402教室（きょうしつ）だ と 言（い）って いました", "tip": "Nội dung câu nói trích dẫn luôn gắn với と." }
+            {
+              "wrong": "✗ 先生（せんせい）は 402教室（きょうしつ）を 言（い）いました",
+              "right": "✓ 先生（せんせい）は 402教室（きょうしつ）だ と 言（い）って いました",
+              "tip": "Nội dung câu nói trích dẫn luôn gắn với と."
+            }
           ]
         },
         {
@@ -1577,13 +3183,75 @@
           "masu": "配（くば）ります",
           "group": "Nhóm 1",
           "meaning": "Phát (tài liệu / phiếu dự thi)",
+          "structure": "[Người] は [Nơi / Lúc] で [Người nhận] に [Tài liệu] を 配（くば）ります",
+          "structureHint": "Ai phát cái gì, cho ai, ở đâu hoặc trong buổi nào.",
           "particles": [
-            { "particle": "を", "question": "Phát cái gì?", "situation": "Phát tài liệu hoặc phiếu dự thi cho học viên", "example": { "jp": "クラスで 受験票（じゅけんひょう）を 配（くば）ります。", "romaji": "Kurasu de jukenhyou o kubarimasu.", "vi": "Sẽ phát phiếu dự thi ở trên lớp." } },
-            { "particle": "に", "question": "Phát cho ai?", "situation": "Phát cho từng học viên trong lớp", "example": { "jp": "みんなに プリントを 配（くば）りました。", "romaji": "Minna ni purinto o kubarimashita.", "vi": "Đã phát tờ tài liệu cho mọi người rồi." } }
+            {
+              "particle": "で",
+              "question": "Phát ở đâu / trong tiết nào?",
+              "snippetJp": "クラスで",
+              "snippetHint": "ở trên lớp",
+              "situation": "Phát tại lớp học hoặc hội trường",
+              "example": {
+                "jp": "クラスで 受験票（じゅけんひょう）を 配（くば）ります。",
+                "romaji": "Kurasu de jukenhyou o kubarimasu.",
+                "vi": "Sẽ phát phiếu dự thi ở trên lớp."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Phát cho ai?",
+              "snippetJp": "みんなに",
+              "snippetHint": "cho mọi người",
+              "situation": "Phát cho từng học viên trong lớp",
+              "example": {
+                "jp": "みんなに プリントを 配（くば）りました。",
+                "romaji": "Minna ni purinto o kubarimashita.",
+                "vi": "Đã phát tờ tài liệu cho mọi người rồi."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Phát cái gì?",
+              "snippetJp": "プリントを",
+              "snippetHint": "tờ bài tập",
+              "situation": "Phát tài liệu hoặc phiếu dự thi cho học viên",
+              "example": {
+                "jp": "午後（ごご）の 授業（じゅぎょう）で 新（あたら）しい 時間割（じかんわり）を 配（くば）ります。",
+                "romaji": "Gogo no jugyou de atarashii jikanwari o kubarimasu.",
+                "vi": "Trong tiết buổi chiều sẽ phát thời khóa biểu mới."
+              }
+            }
           ],
-          "fullExample": { "jp": "午後（ごご）の 授業（じゅぎょう）で 新（あたら）しい 時間割（じかんわり）を 配（くば）ると 先生（せんせい）が 言（い）って いました。", "romaji": "Gogo no jugyou de atarashii jikanwari o kubaru to sensei ga itte imashita.", "vi": "Cô nói là trong tiết buổi chiều sẽ phát thời khóa biểu mới đấy." },
+          "fullExample": {
+            "jp": "午後（ごご）の 授業（じゅぎょう）で 先生（せんせい）が みんなに 新（あたら）しい 時間割（じかんわり）を 配（くば）りました。",
+            "romaji": "Gogo no jugyou de sensei ga minna ni atarashii jikanwari o kubarimashita.",
+            "vi": "Trong tiết buổi chiều thầy/cô đã phát thời khóa biểu mới cho mọi người."
+          },
+          "buildSteps": [
+            {
+              "jp": "時間割（じかんわり）を 配（くば）ります。",
+              "romaji": "Jikanwari o kubarimasu.",
+              "vi": "Phát thời khóa biểu."
+            },
+            {
+              "jp": "みんなに 時間割（じかんわり）を 配（くば）ります。",
+              "romaji": "Minna ni jikanwari o kubarimasu.",
+              "vi": "Phát thời khóa biểu cho mọi người."
+            },
+            {
+              "jp": "午後（ごご）の 授業（じゅぎょう）で みんなに 新（あたら）しい 時間割（じかんわり）を 配（くば）ります。",
+              "romaji": "Gogo no jugyou de minna ni atarashii jikanwari o kubarimasu.",
+              "vi": "Trong tiết buổi chiều phát thời khóa biểu mới cho mọi người."
+            }
+          ],
+          "structureNote": "Tương tự nhóm động từ trao tặng: người nhận tài liệu gắn に, vật được phát gắn を, không gian diễn ra việc phát gắn で.",
           "mistakes": [
-            { "wrong": "✗ プリントが 配（くば）ります", "right": "✓ プリントを 配（くば）ります", "tip": "Phát vật gì cho người khác dùng を." }
+            {
+              "wrong": "✗ プリントが 配（くば）ります",
+              "right": "✓ プリントを 配（くば）ります",
+              "tip": "Phát vật gì cho người khác dùng を."
+            }
           ]
         }
       ]
@@ -1643,13 +3311,75 @@
           "masu": "住（す）みます（dùng: 住（す）んでいます）",
           "group": "Nhóm 1",
           "meaning": "Sống / Cư trú",
+          "structure": "[Người] は [Người ở cùng] と [Địa điểm] に 住（す）んで います",
+          "structureHint": "Ai đang sinh sống ở đâu, cùng với ai.",
           "particles": [
-            { "particle": "に", "question": "Sống ở đâu?", "situation": "Hỏi nơi ở của thầy cô hoặc bạn mới", "example": { "jp": "吉祥寺（きちじょうじ）の 近（ちか）くに 住（す）んで います。", "romaji": "Kichijouji no chikaku ni sunde imasu.", "vi": "Thầy đang sống ở gần ga Kichijoji." } },
-            { "particle": "と", "question": "Sống cùng ai?", "situation": "Sống cùng chị gái hay bạn cùng phòng", "example": { "jp": "お姉（ねえ）さんと アパートに 住（す）んで いるそうです。", "romaji": "Oneesan to apaato ni sunde iru sou desu.", "vi": "Nghe nói bạn ấy đang sống ở chung cư cùng chị gái." } }
+            {
+              "particle": "は",
+              "question": "Ai cư trú?",
+              "snippetJp": "先生（せんせい）は",
+              "snippetHint": "thầy/cô thì",
+              "situation": "Hỏi hoặc kể nơi ở của ai đó",
+              "example": {
+                "jp": "先生（せんせい）は どこに 住（す）んで いますか。",
+                "romaji": "Sensei wa doko ni sunde imasu ka.",
+                "vi": "Thầy/cô đang sống ở đâu ạ?"
+              }
+            },
+            {
+              "particle": "と",
+              "question": "Sống cùng ai?",
+              "snippetJp": "お姉（ねえ）さんと",
+              "snippetHint": "cùng chị gái",
+              "situation": "Sống cùng chị gái hay bạn cùng phòng",
+              "example": {
+                "jp": "お姉（ねえ）さんと アパートに 住（す）んで いるそうです。",
+                "romaji": "Oneesan to apaato ni sunde iru sou desu.",
+                "vi": "Nghe nói bạn ấy đang sống ở chung cư cùng chị gái."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Sống ở đâu?",
+              "snippetJp": "吉祥寺（きちじょうじ）の 近（ちか）くに",
+              "snippetHint": "ở gần Kichijoji",
+              "situation": "Hỏi nơi ở của thầy cô hoặc bạn mới",
+              "example": {
+                "jp": "吉祥寺（きちじょうじ）の 近（ちか）くに 住（す）んで います。",
+                "romaji": "Kichijouji no chikaku ni sunde imasu.",
+                "vi": "Thầy đang sống ở gần ga Kichijoji."
+              }
+            }
           ],
-          "fullExample": { "jp": "前（まえ）は 学校（がっこう）の 寮（りょう）に 住（す）んで いましたが、来月（らいげつ） 駅（えき）の 近（ちか）くに 引（ひ）っ越（こ）します。", "romaji": "Mae wa gakkou no ryou ni sunde imashita ga, raigetsu eki no chikaku ni hikkoshimasu.", "vi": "Trước đây mình sống ở ký túc xá trường, nhưng tháng sau mình sẽ chuyển ra gần ga." },
+          "fullExample": {
+            "jp": "兄（あに）と 一緒（いっしょ）に 駅（えき）の 近（ちか）くの アパートに 住（す）んで います。",
+            "romaji": "Ani to issho ni eki no chikaku no apaato ni sunde imasu.",
+            "vi": "Tôi đang sống cùng anh trai ở căn hộ gần nhà ga."
+          },
+          "buildSteps": [
+            {
+              "jp": "住（す）んで います。",
+              "romaji": "Sunde imasu.",
+              "vi": "Đang sống."
+            },
+            {
+              "jp": "アパートに 住（す）んで います。",
+              "romaji": "Apaato ni sunde imasu.",
+              "vi": "Đang sống ở chung cư."
+            },
+            {
+              "jp": "兄（あに）と 駅（えき）の 近（ちか）くの アパートに 住（す）んで います。",
+              "romaji": "Ani to eki no chikaku no apaato ni sunde imasu.",
+              "vi": "Đang sống ở chung cư gần ga cùng anh trai."
+            }
+          ],
+          "structureNote": "Để nói 'đang sinh sống tại đâu', luôn dùng thể 住（す）んで います (trạng thái kéo dài) và nơi ở bắt buộc đi với に, KHÔNG dùng で.",
           "mistakes": [
-            { "wrong": "✗ 東京（とうきょう）で 住（す）んで います", "right": "✓ 東京（とうきょう）に 住（す）んで います", "tip": "Động từ 住（す）む luôn đi với に." }
+            {
+              "wrong": "✗ 東京（とうきょう）で 住（す）んで います",
+              "right": "✓ 東京（とうきょう）に 住（す）んで います",
+              "tip": "Động từ 住（す）む luôn đi với に."
+            }
           ]
         },
         {
@@ -1658,12 +3388,63 @@
           "masu": "渡（わた）ります",
           "group": "Nhóm 1",
           "meaning": "Băng qua (cầu / đường)",
+          "structure": "[Người] は [Cầu / Đường] を [Hướng / Đích] へ／に 渡（わた）ります",
+          "structureHint": "Ai băng qua cây cầu/con đường nào, sang phía nào.",
           "particles": [
-            { "particle": "を", "question": "Băng qua cái gì?", "situation": "Chỉ đường qua cầu nối giữa hai tòa nhà", "example": { "jp": "2階（にかい）の 連絡橋（れんらくきょう）を 渡（わた）ります。", "romaji": "Nikai no renrakukyou o watarimasu.", "vi": "Đi qua cầu nối tầng 2." } }
+            {
+              "particle": "を",
+              "question": "Băng qua cái gì?",
+              "snippetJp": "連絡橋（れんらくきょう）を",
+              "snippetHint": "qua cầu nối",
+              "situation": "Chỉ đường qua cầu nối giữa hai tòa nhà hoặc vạch sang đường",
+              "example": {
+                "jp": "2階（にかい）の 連絡橋（れんらくきょう）を 渡（わた）ります。",
+                "romaji": "Nikai no renrakukyou o watarimasu.",
+                "vi": "Đi qua cầu nối tầng 2."
+              }
+            },
+            {
+              "particle": "へ / に",
+              "question": "Sang phía nào / bên nào?",
+              "snippetJp": "向（む）こう側（がわ）へ",
+              "snippetHint": "sang phía bên kia",
+              "situation": "Qua bên kia đường hoặc sang tòa nhà đối diện",
+              "example": {
+                "jp": "信号（しんごう）で 向（む）こう側（がわ）へ 渡（わた）って ください。",
+                "romaji": "Shingou de mukougawa e watatte kudasai.",
+                "vi": "Hãy sang phía bên kia đường ở chỗ đèn giao thông nhé."
+              }
+            }
           ],
-          "fullExample": { "jp": "本館（ほんかん）を 出（で）て、この 橋（はし）を 渡（わた）ると、すぐ 体育館（たいいくかん）が 見（み）えます。", "romaji": "Honkan o dete, kono hashi o wataru to, sugu taiikukan ga miemasu.", "vi": "Ra khỏi tòa nhà chính, qua cây cầu này là nhìn thấy ngay nhà thể chất." },
+          "fullExample": {
+            "jp": "本館（ほんかん）を 出（で）て、2階（にかい）の 連絡橋（れんらくきょう）を 向（む）こう側（がわ）へ 渡（わた）ると 体育館（たいいくかん）が 見（み）えます。",
+            "romaji": "Honkan o dete, nikai no renrakukyou o mukougawa e wataru to taiikukan ga miemasu.",
+            "vi": "Ra khỏi tòa chính, đi qua cầu nối tầng 2 sang phía bên kia là thấy nhà thể chất."
+          },
+          "buildSteps": [
+            {
+              "jp": "橋（はし）を 渡（わた）ります。",
+              "romaji": "Hashi o watarimasu.",
+              "vi": "Đi qua cầu."
+            },
+            {
+              "jp": "2階（にかい）の 連絡橋（れんらくきょう）を 渡（わた）ります。",
+              "romaji": "Nikai no renrakukyou o watarimasu.",
+              "vi": "Đi qua cầu nối tầng 2."
+            },
+            {
+              "jp": "この 橋（はし）を 渡（わた）ると、体育館（たいいくかん）が 見（み）えます。",
+              "romaji": "Kono hashi o wataru to, taiikukan ga miemasu.",
+              "vi": "Đi qua cây cầu này là nhìn thấy nhà thể chất."
+            }
+          ],
+          "structureNote": "Động từ di chuyển xuyên qua một vật/không gian (cầu, đường, ngã tư) dùng を (橋を渡る), rất hay nối với 〜と để chỉ đường.",
           "mistakes": [
-            { "wrong": "✗ 橋（はし）で 渡（わた）ります", "right": "✓ 橋（はし）を 渡（わた）ります", "tip": "Đi xuyên/băng qua một không gian dùng を." }
+            {
+              "wrong": "✗ 橋（はし）で 渡（わた）ります",
+              "right": "✓ 橋（はし）を 渡（わた）ります",
+              "tip": "Đi xuyên/băng qua một không gian dùng を."
+            }
           ]
         },
         {
@@ -1672,13 +3453,63 @@
           "masu": "曲（ま）がります",
           "group": "Nhóm 1",
           "meaning": "Rẽ / Quẹo",
+          "structure": "[Người] は [Góc đường / Điểm mốc] を [Hướng trái/phải] に／へ 曲（ま）がります",
+          "structureHint": "Ai rẽ ở góc nào, về hướng trái hay phải.",
           "particles": [
-            { "particle": "を", "question": "Rẽ tại góc nào?", "situation": "Chỉ đường rẽ ở góc hành lang hoặc ngã tư", "example": { "jp": "次（つぎ）の 角（かど）を 右（みぎ）へ 曲（ま）がって ください。", "romaji": "Tsugi no kado o migi e magatte kudasai.", "vi": "Hãy rẽ phải ở góc tiếp theo nhé." } },
-            { "particle": "へ / に", "question": "Rẽ về hướng nào?", "situation": "Rẽ trái hoặc rẽ phải", "example": { "jp": "信号（しんごう）を 左（ひだり）に 曲（ま）がります。", "romaji": "Shingou o hidari ni magarimasu.", "vi": "Rẽ trái ở đèn giao thông." } }
+            {
+              "particle": "を",
+              "question": "Rẽ tại góc nào?",
+              "snippetJp": "次（つぎ）の 角（かど）を",
+              "snippetHint": "tại góc tiếp theo",
+              "situation": "Chỉ đường rẽ ở góc hành lang hoặc ngã tư",
+              "example": {
+                "jp": "次（つぎ）の 角（かど）を 右（みぎ）へ 曲（ま）がって ください。",
+                "romaji": "Tsugi no kado o migi e magatte kudasai.",
+                "vi": "Hãy rẽ phải ở góc tiếp theo nhé."
+              }
+            },
+            {
+              "particle": "へ / に",
+              "question": "Rẽ về hướng nào?",
+              "snippetJp": "右（みぎ）に",
+              "snippetHint": "sang bên phải",
+              "situation": "Rẽ trái hoặc rẽ phải",
+              "example": {
+                "jp": "信号（しんごう）を 左（ひだり）に 曲（ま）がります。",
+                "romaji": "Shingou o hidari ni magarimasu.",
+                "vi": "Rẽ trái ở đèn giao thông."
+              }
+            }
           ],
-          "fullExample": { "jp": "保健室（ほけんしつ）の 角（かど）を 右（みぎ）に 曲（ま）がると、壁（かべ）に 大きな（おおきな） 案内板（あんないばん）が 見（み）えます。", "romaji": "Hokenshitsu no kado o migi ni magaru to, kabe ni ookina annaiban ga miemasu.", "vi": "Rẽ phải ở góc phòng y tế là sẽ nhìn thấy bảng chỉ dẫn lớn trên tường." },
+          "fullExample": {
+            "jp": "保健室（ほけんしつ）の 角（かど）を 右（みぎ）に 曲（ま）がると、壁（かべ）に 大（おお）きな 案内板（あんないばん）が 見（み）えます。",
+            "romaji": "Hokenshitsu no kado o migi ni magaru to, kabe ni ookina annaiban ga miemasu.",
+            "vi": "Rẽ phải ở góc phòng y tế là sẽ nhìn thấy bảng chỉ dẫn lớn trên tường."
+          },
+          "buildSteps": [
+            {
+              "jp": "右（みぎ）に 曲（ま）がります。",
+              "romaji": "Migi ni magarimasu.",
+              "vi": "Rẽ phải."
+            },
+            {
+              "jp": "角（かど）を 右（みぎ）に 曲（ま）がります。",
+              "romaji": "Kado o migi ni magarimasu.",
+              "vi": "Rẽ phải ở góc đường."
+            },
+            {
+              "jp": "保健室（ほけんしつ）の 角（かど）を 右（みぎ）に 曲（ま）がると、案内板（あんないばん）が 見（み）えます。",
+              "romaji": "Hokenshitsu no kado o migi ni magaru to, annaiban ga miemasu.",
+              "vi": "Rẽ phải ở góc phòng y tế là thấy bảng chỉ dẫn."
+            }
+          ],
+          "structureNote": "Điểm rẽ (góc đường 角, đèn tín hiệu 信号) đi với を, còn hướng rẽ (右, 左) đi với に hoặc へ: [Góc] を [Hướng] に 曲（ま）がります.",
           "mistakes": [
-            { "wrong": "✗ 右（みぎ）を 曲（ま）がります", "right": "✓ 右（みぎ）に／へ 曲（ま）がります（角（かど）を 右（みぎ）に 曲（ま）がる）", "tip": "Góc đường đi với を, hướng rẽ (trái/phải) đi với に hoặc へ." }
+            {
+              "wrong": "✗ 右（みぎ）を 曲（ま）がります",
+              "right": "✓ 右（みぎ）に／へ 曲（ま）がります（角（かど）を 右（みぎ）に 曲（ま）がる）",
+              "tip": "Góc đường đi với を, hướng rẽ (trái/phải) đi với に hoặc へ."
+            }
           ]
         }
       ]
@@ -1767,11 +3598,51 @@
       "description": "Nghe quen các mẫu diễn đạt thay đổi bản thân, khó khăn mãi chưa làm được và cố gắng duy trì thói quen.",
       "defaultGapMs": 700,
       "lines": [
-        { "id": "l03_lt01_01", "speaker": "A", "speakerLabel": "Mẫu", "jp": "だんだん 先生（せんせい）の 話（はなし）が 聞（き）き取（と）れるように なりました。", "romaji": "Dandan sensei no hanashi ga kikitoreru you ni narimashita.", "vi": "Em dần dần nghe hiểu được lời cô giảng rồi ạ.", "pauseAfterMs": 600 },
-        { "id": "l03_lt01_02", "speaker": "A", "speakerLabel": "Mẫu", "jp": "漢字（かんじ）が なかなか 覚（おぼ）えられなくて 困（こま）っています。", "romaji": "Kanji ga nakanaka oboerarenakute komatte imasu.", "vi": "Em đang bối rối vì chữ Kanji mãi mà không nhớ hết được ạ.", "pauseAfterMs": 600 },
-        { "id": "l03_lt01_03", "speaker": "A", "speakerLabel": "Mẫu", "jp": "毎日（まいにち） 15分（じゅうごふん） 日本語（にほんご）を 聴（き）くように して います。", "romaji": "Mainichi juugofun nihongo o kiku you ni shite imasu.", "vi": "Mỗi ngày mình cố gắng nghe tiếng Nhật 15 phút.", "pauseAfterMs": 600 },
-        { "id": "l03_lt01_04", "speaker": "A", "speakerLabel": "Mẫu", "jp": "うっかり 下書（したが）きの 紙（かみ）を 出（だ）して しまいました。", "romaji": "Ukkari shitagaki no kami o dashite shimaimashita.", "vi": "Mình vô ý lỡ nộp nhầm tờ giấy nháp mất rồi.", "pauseAfterMs": 600 },
-        { "id": "l03_lt01_05", "speaker": "A", "speakerLabel": "Mẫu", "jp": "明日（あした）は 402教室（きょうしつ）に 変（か）わると 言（い）って いましたよ。", "romaji": "Ashita wa 402-kyoushitsu ni kawaru to itte imashita yo.", "vi": "Cô nói là ngày mai lớp mình sẽ đổi sang phòng 402 đấy.", "pauseAfterMs": 600 }
+        {
+          "id": "l03_lt01_01",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "だんだん 先生（せんせい）の 話（はなし）が 聞（き）き取（と）れるように なりました。",
+          "romaji": "Dandan sensei no hanashi ga kikitoreru you ni narimashita.",
+          "vi": "Em dần dần nghe hiểu được lời cô giảng rồi ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt01_02",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "漢字（かんじ）が なかなか 覚（おぼ）えられなくて 困（こま）っています。",
+          "romaji": "Kanji ga nakanaka oboerarenakute komatte imasu.",
+          "vi": "Em đang bối rối vì chữ Kanji mãi mà không nhớ hết được ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt01_03",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "毎日（まいにち） 15分（じゅうごふん） 日本語（にほんご）を 聴（き）くように して います。",
+          "romaji": "Mainichi juugofun nihongo o kiku you ni shite imasu.",
+          "vi": "Mỗi ngày mình cố gắng nghe tiếng Nhật 15 phút.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt01_04",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "うっかり 下書（したが）きの 紙（かみ）を 出（だ）して しまいました。",
+          "romaji": "Ukkari shitagaki no kami o dashite shimaimashita.",
+          "vi": "Mình vô ý lỡ nộp nhầm tờ giấy nháp mất rồi.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt01_05",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "明日（あした）は 402教室（きょうしつ）に 変（か）わると 言（い）って いましたよ。",
+          "romaji": "Ashita wa 402-kyoushitsu ni kawaru to itte imashita yo.",
+          "vi": "Cô nói là ngày mai lớp mình sẽ đổi sang phòng 402 đấy.",
+          "pauseAfterMs": 600
+        }
       ]
     },
     {
@@ -1781,11 +3652,51 @@
       "description": "Nghe lời khuyên và câu hỏi của cô giáo chủ nhiệm về cách học, sức khỏe và lịch tư vấn học lên.",
       "defaultGapMs": 800,
       "lines": [
-        { "id": "l03_lt02_01", "speaker": "B", "speakerLabel": "Cô Takahashi", "jp": "日本（にほん）の 生活（せいかつ）や 食事（しょくじ）には もう 慣（な）れましたか。", "romaji": "Nihon no seikatsu ya shokuji ni wa mou naremashita ka.", "vi": "Em đã quen với cuộc sống và đồ ăn ở Nhật chưa?", "pauseAfterMs": 700 },
-        { "id": "l03_lt02_02", "speaker": "B", "speakerLabel": "Cô Takahashi", "jp": "発音（はつおん）を よく したいなら、声（こえ）に 出（だ）して 読（よ）むように して ください。", "romaji": "Hatsuon o yoku shitai nara, koe ni dashite yomu you ni shite kudasai.", "vi": "Nếu muốn phát âm tốt hơn thì hãy cố gắng đọc thành tiếng nhé.", "pauseAfterMs": 700 },
-        { "id": "l03_lt02_03", "speaker": "B", "speakerLabel": "Cô Takahashi", "jp": "毎週（まいしゅう） 木曜日（もくようび）の 放課後（ほうかご）に、会話（かいわ）クラブに 参加（さんか）できますよ。", "romaji": "Maishuu mokuyoubi no houkago ni, kaiwa kurabu ni sanka dekimasu yo.", "vi": "Sau giờ học thứ Năm hằng tuần, em có thể tham gia câu lạc bộ hội thoại đấy.", "pauseAfterMs": 700 },
-        { "id": "l03_lt02_04", "speaker": "B", "speakerLabel": "Cô Takahashi", "jp": "来月（らいげつ）の 進路（しんろ） 説明会（せつめいかい）にも ぜひ 出席（しゅっせき）して くださいね。", "romaji": "Raigetsu no shinro setsumeikai ni mo zehi shusseki shite kudasai ne.", "vi": "Buổi hướng dẫn định hướng học lên tháng sau em nhớ nhất định tham dự nhé.", "pauseAfterMs": 700 },
-        { "id": "l03_lt02_05", "speaker": "B", "speakerLabel": "Cô Takahashi", "jp": "試験中（しけんちゅう）は 水（みず）を 飲（の）まないで ください。机（つくえ）の 上（うえ）は 鉛筆（えんぴつ）と 消しゴム（けしごむ）だけです。", "romaji": "Shikenchuu wa mizu o nomanaide kudasai. Tsukue no ue wa enpitsu to keshigomu dake desu.", "vi": "Trong lúc thi vui lòng không uống nước nhé. Trên bàn chỉ để bút chì và tẩy thôi.", "pauseAfterMs": 700 }
+        {
+          "id": "l03_lt02_01",
+          "speaker": "B",
+          "speakerLabel": "Cô Takahashi",
+          "jp": "日本（にほん）の 生活（せいかつ）や 食事（しょくじ）には もう 慣（な）れましたか。",
+          "romaji": "Nihon no seikatsu ya shokuji ni wa mou naremashita ka.",
+          "vi": "Em đã quen với cuộc sống và đồ ăn ở Nhật chưa?",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l03_lt02_02",
+          "speaker": "B",
+          "speakerLabel": "Cô Takahashi",
+          "jp": "発音（はつおん）を よく したいなら、声（こえ）に 出（だ）して 読（よ）むように して ください。",
+          "romaji": "Hatsuon o yoku shitai nara, koe ni dashite yomu you ni shite kudasai.",
+          "vi": "Nếu muốn phát âm tốt hơn thì hãy cố gắng đọc thành tiếng nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l03_lt02_03",
+          "speaker": "B",
+          "speakerLabel": "Cô Takahashi",
+          "jp": "毎週（まいしゅう） 木曜日（もくようび）の 放課後（ほうかご）に、会話（かいわ）クラブに 参加（さんか）できますよ。",
+          "romaji": "Maishuu mokuyoubi no houkago ni, kaiwa kurabu ni sanka dekimasu yo.",
+          "vi": "Sau giờ học thứ Năm hằng tuần, em có thể tham gia câu lạc bộ hội thoại đấy.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l03_lt02_04",
+          "speaker": "B",
+          "speakerLabel": "Cô Takahashi",
+          "jp": "来月（らいげつ）の 進路（しんろ） 説明会（せつめいかい）にも ぜひ 出席（しゅっせき）して くださいね。",
+          "romaji": "Raigetsu no shinro setsumeikai ni mo zehi shusseki shite kudasai ne.",
+          "vi": "Buổi hướng dẫn định hướng học lên tháng sau em nhớ nhất định tham dự nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l03_lt02_05",
+          "speaker": "B",
+          "speakerLabel": "Cô Takahashi",
+          "jp": "試験中（しけんちゅう）は 水（みず）を 飲（の）まないで ください。机（つくえ）の 上（うえ）は 鉛筆（えんぴつ）と 消しゴム（けしごむ）だけです。",
+          "romaji": "Shikenchuu wa mizu o nomanaide kudasai. Tsukue no ue wa enpitsu to keshigomu dake desu.",
+          "vi": "Trong lúc thi vui lòng không uống nước nhé. Trên bàn chỉ để bút chì và tẩy thôi.",
+          "pauseAfterMs": 700
+        }
       ]
     },
     {
@@ -1795,10 +3706,42 @@
       "description": "Minh và Linh trao đổi về thói quen ôn bài, ngủ sớm và xem phim không phụ đề.",
       "defaultGapMs": 550,
       "lines": [
-        { "id": "l03_lt03_01", "speaker": "A", "speakerLabel": "Linh", "jp": "ミンさん、週末（しゅうまつ）は いつも どんな 勉強（べんきょう）を してるの？", "romaji": "Min-san, shuumatsu wa itsumo donna benkyou o shiteru no?", "vi": "Minh ơi, cuối tuần cậu thường học kiểu gì thế?", "pauseAfterMs": 500 },
-        { "id": "l03_lt03_02", "speaker": "B", "speakerLabel": "Minh", "jp": "午前中（ごぜんちゅう）は 漢字（かんじ）を 復習（ふくしゅう）したり、午後（ごご）は 図書館（としょかん）で 本（ほん）を 読（よ）んだり してるよ。", "romaji": "Gozenchuu wa kanji o fukushuu shitari, gogo wa toshokan de hon o yondari shiteru yo.", "vi": "Buổi sáng thì mình ôn Kanji, buổi chiều thì đọc sách ở thư viện.", "pauseAfterMs": 500 },
-        { "id": "l03_lt03_03", "speaker": "A", "speakerLabel": "Linh", "jp": "えらいね！ 前（まえ）は 夜更（よふ）かししてたけど、最近（さいきん） 僕（ぼく）も 11時（じゅういちじ）までに 寝（ね）るように してるんだ。", "romaji": "Erai ne! Mae wa yofukashi shiteta kedo, saikin boku mo juuichiji made ni neru you ni shiterun da.", "vi": "Siêng thế! Trước đây mình hay thức khuya lắm nhưng dạo này cũng cố đi ngủ trước 11 giờ rồi.", "pauseAfterMs": 500 },
-        { "id": "l03_lt03_04", "speaker": "B", "speakerLabel": "Minh", "jp": "それ いいよ！ それで 今日（きょう）は 朝（あさ） 早（はや）く 起（お）きられたんだね。", "romaji": "Sore ii yo! Sore de kyou wa asa hayaku okiraretan da ne.", "vi": "Thế tốt đấy! Thảo nào hôm nay cậu dậy sớm được hẳn nhỉ.", "pauseAfterMs": 500 }
+        {
+          "id": "l03_lt03_01",
+          "speaker": "A",
+          "speakerLabel": "Linh",
+          "jp": "ミンさん、週末（しゅうまつ）は いつも どんな 勉強（べんきょう）を してるの？",
+          "romaji": "Min-san, shuumatsu wa itsumo donna benkyou o shiteru no?",
+          "vi": "Minh ơi, cuối tuần cậu thường học kiểu gì thế?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt03_02",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "午前中（ごぜんちゅう）は 漢字（かんじ）を 復習（ふくしゅう）したり、午後（ごご）は 図書館（としょかん）で 本（ほん）を 読（よ）んだり してるよ。",
+          "romaji": "Gozenchuu wa kanji o fukushuu shitari, gogo wa toshokan de hon o yondari shiteru yo.",
+          "vi": "Buổi sáng thì mình ôn Kanji, buổi chiều thì đọc sách ở thư viện.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt03_03",
+          "speaker": "A",
+          "speakerLabel": "Linh",
+          "jp": "えらいね！ 前（まえ）は 夜更（よふ）かししてたけど、最近（さいきん） 僕（ぼく）も 11時（じゅういちじ）までに 寝（ね）るように してるんだ。",
+          "romaji": "Erai ne! Mae wa yofukashi shiteta kedo, saikin boku mo juuichiji made ni neru you ni shiterun da.",
+          "vi": "Siêng thế! Trước đây mình hay thức khuya lắm nhưng dạo này cũng cố đi ngủ trước 11 giờ rồi.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt03_04",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "それ いいよ！ それで 今日（きょう）は 朝（あさ） 早（はや）く 起（お）きられたんだね。",
+          "romaji": "Sore ii yo! Sore de kyou wa asa hayaku okiraretan da ne.",
+          "vi": "Thế tốt đấy! Thảo nào hôm nay cậu dậy sớm được hẳn nhỉ.",
+          "pauseAfterMs": 500
+        }
       ]
     },
     {
@@ -1808,11 +3751,51 @@
       "description": "Nghe quen cách người Nhật rút gọn 〜てしまう thành 〜ちゃう và truyền đạt lời dặn ngắn gọn.",
       "defaultGapMs": 700,
       "lines": [
-        { "id": "l03_lt04_01", "speaker": "A", "speakerLabel": "Linh", "jp": "あ、やっちゃった！ 間違（まちが）えて 下書（したが）きの 紙（かみ）を 出（だ）しちゃった。", "romaji": "A, yatchatta! Machigaete shitagaki no kami o dashichatta.", "vi": "Ối toang rồi! Mình lỡ nộp nhầm tờ giấy nháp mất tiêu!", "pauseAfterMs": 600 },
-        { "id": "l03_lt04_02", "speaker": "B", "speakerLabel": "Minh", "jp": "えっ、本当（ほんとう）？ 今（いま）すぐ 職員室（しょくいんしつ）へ 行（い）けば まだ 間（ま）に合（あ）うよ。", "romaji": "E, hontou? Ima sugu shokuinshitsu e ikeba mada ma ni au yo.", "vi": "Ơ thật á? Xuống phòng giáo viên ngay bây giờ thì vẫn kịp đấy.", "pauseAfterMs": 600 },
-        { "id": "l03_lt04_03", "speaker": "A", "speakerLabel": "Linh", "jp": "それと、さっき 先生（せんせい）が 明日（あした）は 402教室（きょうしつ）に 変（か）わるって 言（い）ってたよ。", "romaji": "Sore to, sakki sensei ga ashita wa 402-kyoushitsu ni kawaru tte itteta yo.", "vi": "Với lại lúc nãy cô bảo ngày mai đổi sang phòng 402 đấy.", "pauseAfterMs": 600 },
-        { "id": "l03_lt04_04", "speaker": "B", "speakerLabel": "Minh", "jp": "え、そうなんだ。301の エアコンが 壊（こわ）れちゃったんだってね。", "romaji": "E, sou nan da. 301 no eakon ga kowarechattan datte ne.", "vi": "Ồ thế à. Nghe bảo điều hòa phòng 301 bị hỏng mất rồi đúng không.", "pauseAfterMs": 600 },
-        { "id": "l03_lt04_05", "speaker": "A", "speakerLabel": "Linh", "jp": "うん。あと 個人（こじん）の イヤホンも 忘（わす）れないでねって 先生（せんせい）が 言（い）ってたよ。", "romaji": "Un. Ato kojin no iyahon mo wasurenaide ne tte sensei ga itteta yo.", "vi": "Ừ. Cô còn dặn đừng quên mang tai nghe cá nhân nữa đấy.", "pauseAfterMs": 600 }
+        {
+          "id": "l03_lt04_01",
+          "speaker": "A",
+          "speakerLabel": "Linh",
+          "jp": "あ、やっちゃった！ 間違（まちが）えて 下書（したが）きの 紙（かみ）を 出（だ）しちゃった。",
+          "romaji": "A, yatchatta! Machigaete shitagaki no kami o dashichatta.",
+          "vi": "Ối toang rồi! Mình lỡ nộp nhầm tờ giấy nháp mất tiêu!",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt04_02",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "えっ、本当（ほんとう）？ 今（いま）すぐ 職員室（しょくいんしつ）へ 行（い）けば まだ 間（ま）に合（あ）うよ。",
+          "romaji": "E, hontou? Ima sugu shokuinshitsu e ikeba mada ma ni au yo.",
+          "vi": "Ơ thật á? Xuống phòng giáo viên ngay bây giờ thì vẫn kịp đấy.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt04_03",
+          "speaker": "A",
+          "speakerLabel": "Linh",
+          "jp": "それと、さっき 先生（せんせい）が 明日（あした）は 402教室（きょうしつ）に 変（か）わるって 言（い）ってたよ。",
+          "romaji": "Sore to, sakki sensei ga ashita wa 402-kyoushitsu ni kawaru tte itteta yo.",
+          "vi": "Với lại lúc nãy cô bảo ngày mai đổi sang phòng 402 đấy.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt04_04",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "え、そうなんだ。301の エアコンが 壊（こわ）れちゃったんだってね。",
+          "romaji": "E, sou nan da. 301 no eakon ga kowarechattan datte ne.",
+          "vi": "Ồ thế à. Nghe bảo điều hòa phòng 301 bị hỏng mất rồi đúng không.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt04_05",
+          "speaker": "A",
+          "speakerLabel": "Linh",
+          "jp": "うん。あと 個人（こじん）の イヤホンも 忘（わす）れないでねって 先生（せんせい）が 言（い）ってたよ。",
+          "romaji": "Un. Ato kojin no iyahon mo wasurenaide ne tte sensei ga itteta yo.",
+          "vi": "Ừ. Cô còn dặn đừng quên mang tai nghe cá nhân nữa đấy.",
+          "pauseAfterMs": 600
+        }
       ]
     },
     {
@@ -1822,11 +3805,51 @@
       "description": "Trò chuyện về thầy giáo mới, bạn chuyển lớp và câu lạc bộ giao lưu.",
       "defaultGapMs": 550,
       "lines": [
-        { "id": "l03_lt05_01", "speaker": "A", "speakerLabel": "Kim", "jp": "新（あたら）しい 田中（たなか）先生（せんせい）は 背（せ）が 高（たか）くて、とても 優（やさ）しい 人（ひと）だよ。", "romaji": "Atarashii Tanaka-sensei wa se ga takakute, totemo yasashii hito da yo.", "vi": "Thầy Tanaka mới vừa cao ráo vừa rất hiền đấy.", "pauseAfterMs": 500 },
-        { "id": "l03_lt05_02", "speaker": "B", "speakerLabel": "Minh", "jp": "へえ、今（いま） どこに 住（す）んで いるか 知（し）ってる？", "romaji": "Hee, ima doko ni sunde iru ka shitteru?", "vi": "Ồ, cậu có biết thầy đang sống ở đâu không?", "pauseAfterMs": 500 },
-        { "id": "l03_lt05_03", "speaker": "A", "speakerLabel": "Kim", "jp": "吉祥寺（きちじょうじ）に 住（す）んで いて、前（まえ）は ハノイの 学校（がっこう）で 働（はたら）いて いたんだって。", "romaji": "Kichijouji ni sunde ite, mae wa Hanoi no gakkou de hataraite itan datte.", "vi": "Nghe bảo thầy sống ở Kichijoji, trước đây từng làm việc ở trường tại Hà Nội đấy.", "pauseAfterMs": 500 },
-        { "id": "l03_lt05_04", "speaker": "B", "speakerLabel": "Minh", "jp": "本当（ほんとう）？ じゃあ ベトナムの 料理（りょうり）も 作（つく）ることが できるかもね。", "romaji": "Hontou? Jaa Betonamu no ryouri mo tsukuru koto ga dekiru kamo ne.", "vi": "Thật á? Vậy có khi thầy nấu được cả món Việt Nam nữa nhỉ.", "pauseAfterMs": 500 },
-        { "id": "l03_lt05_05", "speaker": "A", "speakerLabel": "Kim", "jp": "うん、趣味（しゅみ）は 料理（りょうり）と 登山（とざん）だって 言（い）って いたよ。", "romaji": "Un, shumi wa ryouri to tozan datte itte ita yo.", "vi": "Ừ, thầy nói sở thích là nấu ăn và leo núi đấy.", "pauseAfterMs": 500 }
+        {
+          "id": "l03_lt05_01",
+          "speaker": "A",
+          "speakerLabel": "Kim",
+          "jp": "新（あたら）しい 田中（たなか）先生（せんせい）は 背（せ）が 高（たか）くて、とても 優（やさ）しい 人（ひと）だよ。",
+          "romaji": "Atarashii Tanaka-sensei wa se ga takakute, totemo yasashii hito da yo.",
+          "vi": "Thầy Tanaka mới vừa cao ráo vừa rất hiền đấy.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt05_02",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "へえ、今（いま） どこに 住（す）んで いるか 知（し）ってる？",
+          "romaji": "Hee, ima doko ni sunde iru ka shitteru?",
+          "vi": "Ồ, cậu có biết thầy đang sống ở đâu không?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt05_03",
+          "speaker": "A",
+          "speakerLabel": "Kim",
+          "jp": "吉祥寺（きちじょうじ）に 住（す）んで いて、前（まえ）は ハノイの 学校（がっこう）で 働（はたら）いて いたんだって。",
+          "romaji": "Kichijouji ni sunde ite, mae wa Hanoi no gakkou de hataraite itan datte.",
+          "vi": "Nghe bảo thầy sống ở Kichijoji, trước đây từng làm việc ở trường tại Hà Nội đấy.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt05_04",
+          "speaker": "B",
+          "speakerLabel": "Minh",
+          "jp": "本当（ほんとう）？ じゃあ ベトナムの 料理（りょうり）も 作（つく）ることが できるかもね。",
+          "romaji": "Hontou? Jaa Betonamu no ryouri mo tsukuru koto ga dekiru kamo ne.",
+          "vi": "Thật á? Vậy có khi thầy nấu được cả món Việt Nam nữa nhỉ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt05_05",
+          "speaker": "A",
+          "speakerLabel": "Kim",
+          "jp": "うん、趣味（しゅみ）は 料理（りょうり）と 登山（とざん）だって 言（い）って いたよ。",
+          "romaji": "Un, shumi wa ryouri to tozan datte itte ita yo.",
+          "vi": "Ừ, thầy nói sở thích là nấu ăn và leo núi đấy.",
+          "pauseAfterMs": 500
+        }
       ]
     },
     {
@@ -1836,11 +3859,51 @@
       "description": "Nghe hướng dẫn đường đi qua cầu nối, rẽ góc và nhận diện dấu hiệu nhìn thấy/nghe thấy.",
       "defaultGapMs": 750,
       "lines": [
-        { "id": "l03_lt06_01", "speaker": "B", "speakerLabel": "Nhân viên", "jp": "本館（ほんかん）を 出（で）て まっすぐ 行（い）き、2階（にかい）の 連絡橋（れんらくきょう）を 渡（わた）って ください。", "romaji": "Honkan o dete massugu iki, nikai no renrakukyou o watatte kudasai.", "vi": "Ra khỏi tòa chính đi thẳng, rồi đi qua cầu nối tầng 2 nhé.", "pauseAfterMs": 600 },
-        { "id": "l03_lt06_02", "speaker": "B", "speakerLabel": "Nhân viên", "jp": "橋（はし）を 渡（わた）ってから、廊下（ろうか）の 角（かど）を 右（みぎ）に 曲（ま）がります。", "romaji": "Hashi o watatte kara, rouka no kado o migi ni magarimasu.", "vi": "Qua cầu xong thì rẽ phải ở góc hành lang.", "pauseAfterMs": 600 },
-        { "id": "l03_lt06_03", "speaker": "B", "speakerLabel": "Nhân viên", "jp": "保健室（ほけんしつ）を 通（とお）り過（す）ぎると、大（おお）きい 案内板（あんないばん）が 見（み）えますよ。", "romaji": "Hokenshitsu o toorisugiru to, ookii annaiban ga miemasu yo.", "vi": "Đi qua phòng y tế một chút là nhìn thấy bảng chỉ dẫn lớn ngay.", "pauseAfterMs": 600 },
-        { "id": "l03_lt06_04", "speaker": "B", "speakerLabel": "Nhân viên", "jp": "ドアを 閉（し）めると、外（そと）の 音（おと）が 聞（き）こえなく なって とても 静（しず）かに なります。", "romaji": "Doa o shimeru to, soto no oto ga kikoenaku natte totemo shizuka ni narimasu.", "vi": "Đóng cửa lại thì sẽ không nghe thấy tiếng bên ngoài nữa và trở nên rất yên tĩnh.", "pauseAfterMs": 600 },
-        { "id": "l03_lt06_05", "speaker": "B", "speakerLabel": "Nhân viên", "jp": "受験票（じゅけんひょう）は 今日（きょう）の 夕方（ゆうがた） 届（とど）きますから、安心（あんしん）して ください。", "romaji": "Jukenhyou wa kyou no yuugata todokimasu kara, anshin shite kudasai.", "vi": "Phiếu dự thi chiều tối nay sẽ tới nên em cứ yên tâm nhé.", "pauseAfterMs": 600 }
+        {
+          "id": "l03_lt06_01",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "本館（ほんかん）を 出（で）て まっすぐ 行（い）き、2階（にかい）の 連絡橋（れんらくきょう）を 渡（わた）って ください。",
+          "romaji": "Honkan o dete massugu iki, nikai no renrakukyou o watatte kudasai.",
+          "vi": "Ra khỏi tòa chính đi thẳng, rồi đi qua cầu nối tầng 2 nhé.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt06_02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "橋（はし）を 渡（わた）ってから、廊下（ろうか）の 角（かど）を 右（みぎ）に 曲（ま）がります。",
+          "romaji": "Hashi o watatte kara, rouka no kado o migi ni magarimasu.",
+          "vi": "Qua cầu xong thì rẽ phải ở góc hành lang.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt06_03",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "保健室（ほけんしつ）を 通（とお）り過（す）ぎると、大（おお）きい 案内板（あんないばん）が 見（み）えますよ。",
+          "romaji": "Hokenshitsu o toorisugiru to, ookii annaiban ga miemasu yo.",
+          "vi": "Đi qua phòng y tế một chút là nhìn thấy bảng chỉ dẫn lớn ngay.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt06_04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "ドアを 閉（し）めると、外（そと）の 音（おと）が 聞（き）こえなく なって とても 静（しず）かに なります。",
+          "romaji": "Doa o shimeru to, soto no oto ga kikoenaku natte totemo shizuka ni narimasu.",
+          "vi": "Đóng cửa lại thì sẽ không nghe thấy tiếng bên ngoài nữa và trở nên rất yên tĩnh.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l03_lt06_05",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "受験票（じゅけんひょう）は 今日（きょう）の 夕方（ゆうがた） 届（とど）きますから、安心（あんしん）して ください。",
+          "romaji": "Jukenhyou wa kyou no yuugata todokimasu kara, anshin shite kudasai.",
+          "vi": "Phiếu dự thi chiều tối nay sẽ tới nên em cứ yên tâm nhé.",
+          "pauseAfterMs": 600
+        }
       ]
     },
     {
@@ -1850,11 +3913,51 @@
       "description": "Trao đổi giữa Linh và anh khóa trên Ken về sở thích, tần suất tham gia và cách đăng ký CLB.",
       "defaultGapMs": 550,
       "lines": [
-        { "id": "l03_lt07_01", "speaker": "A", "speakerLabel": "Ken", "jp": "リンさんの 趣味（しゅみ）は 何（なん）ですか。", "romaji": "Rin-san no shumi wa nan desu ka.", "vi": "Sở thích của Linh là gì thế?", "pauseAfterMs": 500 },
-        { "id": "l03_lt07_02", "speaker": "B", "speakerLabel": "Linh", "jp": "料理（りょうり）と 写真（しゃしん）を 撮（と）ることです。週（しゅう）に 二回（にかい） バドミントンも して います。", "romaji": "Ryouri to shashin o toru koto desu. Shuu ni nikai badominton mo shite imasu.", "vi": "Là nấu ăn và chụp ảnh ạ. Em còn chơi cầu lông một tuần 2 lần nữa.", "pauseAfterMs": 500 },
-        { "id": "l03_lt07_03", "speaker": "A", "speakerLabel": "Ken", "jp": "すごいですね！ うちは 週（しゅう）に 一回（いっかい）だけの 参加（さんか）でも 全然（ぜんぜん） 大丈夫（だいじょうぶ）ですよ。", "romaji": "Sugoi desu ne! Uchi wa shuu ni ikkai dake no sanka demo zenzen daijoubu desu yo.", "vi": "Giỏi quá! Bên CLB anh thì chỉ tham gia mỗi tuần một lần thôi cũng hoàn toàn thoải mái nhé.", "pauseAfterMs": 500 },
-        { "id": "l03_lt07_04", "speaker": "B", "speakerLabel": "Linh", "jp": "どうやって 申（もう）し込（こ）めば いいですか。", "romaji": "Dou yatte moushikomeba ii desu ka.", "vi": "Em đăng ký tham gia bằng cách nào được ạ?", "pauseAfterMs": 500 },
-        { "id": "l03_lt07_05", "speaker": "A", "speakerLabel": "Ken", "jp": "掲示板（けいじばん）の QR（キューアール）コードから すぐ 登録（とうろく）できますよ。", "romaji": "Keijiban no kyuu aaru koodo kara sugu touroku dekimasu yo.", "vi": "Em quét mã QR trên bảng thông báo là đăng ký được ngay đấy.", "pauseAfterMs": 500 }
+        {
+          "id": "l03_lt07_01",
+          "speaker": "A",
+          "speakerLabel": "Ken",
+          "jp": "リンさんの 趣味（しゅみ）は 何（なん）ですか。",
+          "romaji": "Rin-san no shumi wa nan desu ka.",
+          "vi": "Sở thích của Linh là gì thế?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt07_02",
+          "speaker": "B",
+          "speakerLabel": "Linh",
+          "jp": "料理（りょうり）と 写真（しゃしん）を 撮（と）ることです。週（しゅう）に 二回（にかい） バドミントンも して います。",
+          "romaji": "Ryouri to shashin o toru koto desu. Shuu ni nikai badominton mo shite imasu.",
+          "vi": "Là nấu ăn và chụp ảnh ạ. Em còn chơi cầu lông một tuần 2 lần nữa.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt07_03",
+          "speaker": "A",
+          "speakerLabel": "Ken",
+          "jp": "すごいですね！ うちは 週（しゅう）に 一回（いっかい）だけの 参加（さんか）でも 全然（ぜんぜん） 大丈夫（だいじょうぶ）ですよ。",
+          "romaji": "Sugoi desu ne! Uchi wa shuu ni ikkai dake no sanka demo zenzen daijoubu desu yo.",
+          "vi": "Giỏi quá! Bên CLB anh thì chỉ tham gia mỗi tuần một lần thôi cũng hoàn toàn thoải mái nhé.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt07_04",
+          "speaker": "B",
+          "speakerLabel": "Linh",
+          "jp": "どうやって 申（もう）し込（こ）めば いいですか。",
+          "romaji": "Dou yatte moushikomeba ii desu ka.",
+          "vi": "Em đăng ký tham gia bằng cách nào được ạ?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "l03_lt07_05",
+          "speaker": "A",
+          "speakerLabel": "Ken",
+          "jp": "掲示板（けいじばん）の QR（キューアール）コードから すぐ 登録（とうろく）できますよ。",
+          "romaji": "Keijiban no kyuu aaru koodo kara sugu touroku dekimasu yo.",
+          "vi": "Em quét mã QR trên bảng thông báo là đăng ký được ngay đấy.",
+          "pauseAfterMs": 500
+        }
       ]
     }
   ],
@@ -1866,8 +3969,15 @@
       "situation": "Giữa học kỳ, Minh vào phòng tư vấn 1-1 gặp cô Takahashi để trao đổi về tiến độ nghe hiểu, những điểm còn vướng, cách luyện phân biệt âm, tham gia CLB hội thoại và định hướng học lên.",
       "knowledgeFocus": "Thể khả năng (聞き取れる), sự biến đổi 〜ようになる, phó từ なかなか〜ない / だんだん và hỏi định hướng 進路.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Minh (Học viên)", "B": "Cô Takahashi (Giáo viên)" },
-      "refTags": ["N4: 可能形 / 〜ようになる", "Dekiru Bài 9", "Dekiru Bài 11"],
+      "roleLabels": {
+        "A": "Minh (Học viên)",
+        "B": "Cô Takahashi (Giáo viên)"
+      },
+      "refTags": [
+        "N4: 可能形 / 〜ようになる",
+        "Dekiru Bài 9",
+        "Dekiru Bài 11"
+      ],
       "lines": [
         {
           "id": "l03_d01_01",
@@ -2000,8 +4110,14 @@
       "situation": "Sau giờ học, Linh và Minh ngồi ở góc tự học chia sẻ cách luyện phát âm, viết nhật ký tiếng Nhật, xem phim bằng phụ đề tiếng Nhật và giữ giờ giấc ngủ nghỉ.",
       "knowledgeFocus": "Cố gắng duy trì thói quen (〜ようにする), liệt kê thói quen (〜たり〜たりする), 夜更かし và liên từ それで.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Linh", "B": "Minh" },
-      "refTags": ["N4: 〜ようにする", "Dekiru Bài 11: 〜たり / それで"],
+      "roleLabels": {
+        "A": "Linh",
+        "B": "Minh"
+      },
+      "refTags": [
+        "N4: 〜ようにする",
+        "Dekiru Bài 11: 〜たり / それで"
+      ],
       "lines": [
         {
           "id": "l03_d02_01",
@@ -2135,8 +4251,14 @@
       "situation": "Giờ nghỉ trưa ở sảnh trường, anh Ken (khóa trên) trò chuyện với Linh về sở thích cá nhân, khả năng chuyên môn, tần suất sinh hoạt CLB và hướng dẫn cách đăng ký tham gia.",
       "knowledgeFocus": "Nêu sở thích Vること, năng lực 〜ことができます, tần suất 週に〜回, giới hạn だけ và nối chuỗi Vて〜Vて.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Ken (Anh khóa trên)", "B": "Linh (Học viên)" },
-      "refTags": ["Dekiru Bài 9: Sở thích & Khả năng", "Tần suất: 週に〜回"],
+      "roleLabels": {
+        "A": "Ken (Anh khóa trên)",
+        "B": "Linh (Học viên)"
+      },
+      "refTags": [
+        "Dekiru Bài 9: Sở thích & Khả năng",
+        "Tần suất: 週に〜回"
+      ],
       "lines": [
         {
           "id": "l03_d03_01",
@@ -2270,8 +4392,14 @@
       "situation": "Giờ ra chơi ở hành lang, Kim và Minh nói chuyện về thầy Tanaka mới chuyển sang dạy lớp buổi chiều và bạn học mới, trao đổi nơi sống, nơi làm việc và dự định học lên.",
       "knowledgeFocus": "Trạng thái nơi sống/làm việc (〜に住んでいます / 働いています), mô tả ngoại hình tính cách (N1はN2がAdj) và 進学.",
       "durationSecHint": 45,
-      "roleLabels": { "A": "Kim", "B": "Minh" },
-      "refTags": ["Dekiru Bài 8: 〜ています & Tả người", "Dekiru Bài 9: Sở thích"],
+      "roleLabels": {
+        "A": "Kim",
+        "B": "Minh"
+      },
+      "refTags": [
+        "Dekiru Bài 8: 〜ています & Tả người",
+        "Dekiru Bài 9: Sở thích"
+      ],
       "lines": [
         {
           "id": "l03_d04_01",
@@ -2404,8 +4532,14 @@
       "situation": "Sáng ngày thi thử định kỳ, Minh đến quầy văn phòng hỏi đường sang hội trường thi ở tòa phụ, kiểm tra bảng thông báo chỗ ngồi và xác nhận lịch nhận phiếu dự thi.",
       "knowledgeFocus": "Chỉ đường 〜を渡る・曲がる・まっすぐ, 見えます／聞こえます, biến đổi 〜くなります và 届く / 安心.",
       "durationSecHint": 55,
-      "roleLabels": { "A": "Minh (Học viên)", "B": "Nhân viên văn phòng" },
-      "refTags": ["Dekiru Bài 10: Chỉ đường & 見えます／聞こえます", "Biến đổi: 〜くなります"],
+      "roleLabels": {
+        "A": "Minh (Học viên)",
+        "B": "Nhân viên văn phòng"
+      },
+      "refTags": [
+        "Dekiru Bài 10: Chỉ đường & 見えます／聞こえます",
+        "Biến đổi: 〜くなります"
+      ],
       "lines": [
         {
           "id": "l03_d05_01",
@@ -2539,8 +4673,15 @@
       "situation": "Giờ ra chơi, Linh hốt hoảng vì vô ý nộp nhầm tờ giấy nháp và quên tờ làm bài chính, đồng thời Minh truyền đạt lại thông báo của cô giáo về việc đổi phòng học do điều hòa hỏng.",
       "knowledgeFocus": "Lỡ làm 〜てしまう (〜ちゃう), tự động từ/tha động từ 壊れる・壊す, truyền đạt 〜と言っていました và nghe nói 〜そうです.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Linh", "B": "Minh" },
-      "refTags": ["N4: 〜てしまう", "N4: 〜と言っていました / 〜そうです", "Tha/Tự động từ"],
+      "roleLabels": {
+        "A": "Linh",
+        "B": "Minh"
+      },
+      "refTags": [
+        "N4: 〜てしまう",
+        "N4: 〜と言っていました / 〜そうです",
+        "Tha/Tự động từ"
+      ],
       "lines": [
         {
           "id": "l03_d06_01",
@@ -3172,4 +5313,3 @@
     }
   ]
 }
-

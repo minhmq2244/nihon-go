@@ -74,8 +74,25 @@ describe('All 11 roadmap lessons (l01..l11)', () => {
       })
 
       for (const v of lesson.vocab) {
+        expect(v.pos).toBeTruthy()
+        expect(v.posCategory === 'noun' || v.posCategory === 'adj' || v.posCategory === 'verb').toBe(true)
         if (v.dialogueRef) {
           expect(lineIndex.has(`${v.dialogueRef.dialogueId}:${v.dialogueRef.lineId}`)).toBe(true)
+        }
+      }
+
+      const adjCount = lesson.vocab.filter((v) => v.posCategory === 'adj').length
+      expect(adjCount).toBeGreaterThanOrEqual(10)
+
+      for (const grp of lesson.grammarGroups) {
+        for (const vb of grp.verbs ?? []) {
+          expect(vb.structure).toBeTruthy()
+          expect(vb.structureHint).toBeTruthy()
+          expect(vb.structureNote).toBeTruthy()
+          expect((vb.buildSteps ?? []).length).toBeGreaterThanOrEqual(2)
+          for (const pt of vb.particles) {
+            expect(pt.snippetJp).toBeTruthy()
+          }
         }
       }
 

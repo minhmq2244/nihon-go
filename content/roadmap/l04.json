@@ -58,6 +58,8 @@
     {
       "id": "l04_v01",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "コンビニ",
       "kana": "こんびに",
       "romaji": "konbini",
@@ -77,6 +79,8 @@
     {
       "id": "l04_v02",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "棚（たな）",
       "kana": "たな",
       "romaji": "tana",
@@ -96,6 +100,8 @@
     {
       "id": "l04_v03",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "コーナー",
       "kana": "こーなー",
       "romaji": "koonaa",
@@ -115,6 +121,8 @@
     {
       "id": "l04_v04",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "お弁当（べんとう）",
       "kana": "おべんとう",
       "romaji": "obentou",
@@ -134,6 +142,8 @@
     {
       "id": "l04_v05",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "おにぎり",
       "kana": "おにぎり",
       "romaji": "onigiri",
@@ -153,6 +163,8 @@
     {
       "id": "l04_v06",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "飲（の）み物（もの）",
       "kana": "のみもの",
       "romaji": "nomimono",
@@ -172,6 +184,8 @@
     {
       "id": "l04_v07",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "日用品（にちようひん）",
       "kana": "にちようひん",
       "romaji": "nichiyouhin",
@@ -191,6 +205,8 @@
     {
       "id": "l04_v08",
       "group": "Không gian & Kệ hàng",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "籠（かご）",
       "kana": "かご",
       "romaji": "kago",
@@ -210,6 +226,8 @@
     {
       "id": "l04_v09",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "値段（ねだん）",
       "kana": "ねだん",
       "romaji": "nedan",
@@ -229,6 +247,8 @@
     {
       "id": "l04_v10",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "税込（ぜいこみ）",
       "kana": "ぜいこみ",
       "romaji": "zeikomi",
@@ -248,6 +268,8 @@
     {
       "id": "l04_v11",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "税抜（ぜいぬき）",
       "kana": "ぜいぬき",
       "romaji": "zeinuki",
@@ -267,6 +289,8 @@
     {
       "id": "l04_v12",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "消費税（しょうひぜい）",
       "kana": "しょうひぜい",
       "romaji": "shouhizei",
@@ -286,6 +310,8 @@
     {
       "id": "l04_v13",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "割引（わりびき）",
       "kana": "わりびき",
       "romaji": "waribiki",
@@ -305,6 +331,8 @@
     {
       "id": "l04_v14",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "半額（はんがく）",
       "kana": "はんがく",
       "romaji": "hangaku",
@@ -324,6 +352,8 @@
     {
       "id": "l04_v15",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "お買（か）い得（どく）",
       "kana": "おかいどく",
       "romaji": "okaidoku",
@@ -343,6 +373,8 @@
     {
       "id": "l04_v16",
       "group": "Giá cả, Thuế & Giảm giá",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "合計（ごうけい）",
       "kana": "ごうけい",
       "romaji": "goukei",
@@ -362,6 +394,8 @@
     {
       "id": "l04_v17",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "消費期限（しょうひきげん）",
       "kana": "しょうひきげん",
       "romaji": "shouhikigen",
@@ -381,6 +415,8 @@
     {
       "id": "l04_v18",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "賞味期限（しょうみきげん）",
       "kana": "しょうみきげん",
       "romaji": "shoumikigen",
@@ -400,6 +436,8 @@
     {
       "id": "l04_v19",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "アレルギー",
       "kana": "あれるぎー",
       "romaji": "arerugii",
@@ -419,6 +457,8 @@
     {
       "id": "l04_v20",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "原材料（げんざいりょう）",
       "kana": "げんざいりょう",
       "romaji": "genzairyou",
@@ -438,6 +478,8 @@
     {
       "id": "l04_v21",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "カロリー",
       "kana": "かろりー",
       "romaji": "karorii",
@@ -457,6 +499,8 @@
     {
       "id": "l04_v22",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "辛口（からくち）",
       "kana": "からくち",
       "romaji": "karakuchi",
@@ -476,6 +520,8 @@
     {
       "id": "l04_v23",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "甘（あま）さ",
       "kana": "あまさ",
       "romaji": "amasa",
@@ -495,6 +541,8 @@
     {
       "id": "l04_v24",
       "group": "Hạn dùng, Thành phần & Nhãn mác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "サイズ",
       "kana": "さいず",
       "romaji": "saizu",
@@ -514,6 +562,8 @@
     {
       "id": "l04_v25",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "新商品（しんしょうひん）",
       "kana": "しんしょうひん",
       "romaji": "shinshouhin",
@@ -533,6 +583,8 @@
     {
       "id": "l04_v26",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "限定（げんてい）",
       "kana": "げんてい",
       "romaji": "gentei",
@@ -552,6 +604,8 @@
     {
       "id": "l04_v27",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ホット",
       "kana": "ほっと",
       "romaji": "hotto",
@@ -571,6 +625,8 @@
     {
       "id": "l04_v28",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "アイス",
       "kana": "あいす",
       "romaji": "aisu",
@@ -590,6 +646,8 @@
     {
       "id": "l04_v29",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "惣菜（そうざい）",
       "kana": "そうざい",
       "romaji": "souzai",
@@ -609,6 +667,8 @@
     {
       "id": "l04_v30",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "デザート",
       "kana": "でざーと",
       "romaji": "dezaato",
@@ -628,6 +688,8 @@
     {
       "id": "l04_v31",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "冷凍食品（れいとうしょくひん）",
       "kana": "れいとうしょくひん",
       "romaji": "reitou shokuhin",
@@ -647,6 +709,8 @@
     {
       "id": "l04_v32",
       "group": "Đồ ăn thức uống & Tiện lợi",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "カップ麺（めん）",
       "kana": "かっぷめん",
       "romaji": "kappumen",
@@ -666,6 +730,8 @@
     {
       "id": "l04_v33",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "在庫（ざいこ）",
       "kana": "ざいこ",
       "romaji": "zaiko",
@@ -685,6 +751,8 @@
     {
       "id": "l04_v34",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "売（う）り切（き）れ",
       "kana": "うりきれ",
       "romaji": "urikire",
@@ -704,6 +772,8 @@
     {
       "id": "l04_v35",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "店員（てんいん）",
       "kana": "てんいん",
       "romaji": "tenin",
@@ -723,6 +793,8 @@
     {
       "id": "l04_v36",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "おすすめ",
       "kana": "おすすめ",
       "romaji": "osusume",
@@ -742,6 +814,8 @@
     {
       "id": "l04_v37",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "種類（しゅるい）",
       "kana": "しゅるい",
       "romaji": "shurui",
@@ -761,6 +835,8 @@
     {
       "id": "l04_v38",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ / Định từ",
+      "posCategory": "noun",
       "jp": "別（べつ）の",
       "kana": "べつの",
       "romaji": "betsu no",
@@ -780,6 +856,8 @@
     {
       "id": "l04_v39",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "持（も）ち帰（かえ）り",
       "kana": "もちかえり",
       "romaji": "mochikaeri",
@@ -799,6 +877,8 @@
     {
       "id": "l04_v40",
       "group": "Tồn kho & Chọn lựa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "店内（てんない）飲食（いんしょく）",
       "kana": "てんないいんしょく",
       "romaji": "tennai inshoku",
@@ -818,6 +898,8 @@
     {
       "id": "l04_v41",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 1",
+      "posCategory": "verb",
       "jp": "探（さが）す",
       "kana": "さがす",
       "romaji": "sagasu",
@@ -837,6 +919,8 @@
     {
       "id": "l04_v42",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 1",
+      "posCategory": "verb",
       "jp": "選（えら）ぶ",
       "kana": "えらぶ",
       "romaji": "erabu",
@@ -856,6 +940,8 @@
     {
       "id": "l04_v43",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 2",
+      "posCategory": "verb",
       "jp": "比（くら）べる",
       "kana": "くらべる",
       "romaji": "kuraberu",
@@ -875,6 +961,8 @@
     {
       "id": "l04_v44",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 1",
+      "posCategory": "verb",
       "jp": "迷（まよ）う",
       "kana": "まよう",
       "romaji": "mayou",
@@ -894,6 +982,8 @@
     {
       "id": "l04_v45",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 3",
+      "posCategory": "verb",
       "jp": "確認（かくにん）する",
       "kana": "かくにんする",
       "romaji": "kakunin suru",
@@ -913,6 +1003,8 @@
     {
       "id": "l04_v46",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 1",
+      "posCategory": "verb",
       "jp": "見（み）つかる",
       "kana": "みつかる",
       "romaji": "mitsukaru",
@@ -932,6 +1024,8 @@
     {
       "id": "l04_v47",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 1",
+      "posCategory": "verb",
       "jp": "気（き）に入（い）る",
       "kana": "きにいる",
       "romaji": "ki ni iru",
@@ -951,6 +1045,8 @@
     {
       "id": "l04_v48",
       "group": "Cụm giao tiếp khi tìm & chọn đồ",
+      "pos": "Động từ · Nhóm 2",
+      "posCategory": "verb",
       "jp": "買（か）いすぎる",
       "kana": "かいすぎる",
       "romaji": "kaisugiru",
@@ -970,6 +1066,8 @@
     {
       "id": "l04_v49",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
+      "pos": "Hậu tố / Lượng từ",
+      "posCategory": "noun",
       "jp": "〜百（ひゃく）",
       "kana": "ひゃく",
       "romaji": "~hyaku",
@@ -985,6 +1083,8 @@
     {
       "id": "l04_v50",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
+      "pos": "Hậu tố / Lượng từ",
+      "posCategory": "noun",
       "jp": "〜千（せん）",
       "kana": "せん",
       "romaji": "~sen",
@@ -1000,6 +1100,8 @@
     {
       "id": "l04_v51",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
+      "pos": "Hậu tố / Lượng từ",
+      "posCategory": "noun",
       "jp": "〜万（まん）",
       "kana": "まん",
       "romaji": "~man",
@@ -1007,7 +1109,7 @@
       "formality": "both",
       "usageNote": "Tiếng Nhật nhóm 4 chữ số theo 万（まん）: 1万（いちまん） = 10.000, 10万（じゅうまん） = 100.000.",
       "example": {
-        "jp": "この カメラは 1万5000円（いちまんごせんえん）です。",
+        "jp": "この カメラは 1万（いちまん）5000円（ごせんえん）です。",
         "romaji": "Kono kamera wa ichiman gosen'en desu.",
         "vi": "Chiếc máy ảnh này giá 15.000 yên."
       }
@@ -1015,6 +1117,8 @@
     {
       "id": "l04_v52",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
+      "pos": "Hậu tố / Lượng từ",
+      "posCategory": "noun",
       "jp": "〜杯（はい）",
       "kana": "はい",
       "romaji": "~hai",
@@ -1030,6 +1134,8 @@
     {
       "id": "l04_v53",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
+      "pos": "Từ hỏi",
+      "posCategory": "noun",
       "jp": "いくら",
       "kana": "いくら",
       "romaji": "ikura",
@@ -1044,6 +1150,210 @@
       "dialogueRef": {
         "dialogueId": "d02",
         "lineId": "d02-03"
+      }
+    },
+    {
+      "id": "l04_v54",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "安（やす）い",
+      "kana": "やすい",
+      "romaji": "yasui",
+      "meaning": "Rẻ (giá cả)",
+      "formality": "both",
+      "usageNote": "Bỏ い thêm くない thành 安（やす）くない (không rẻ); quá khứ 安（やす）かった. Trái nghĩa với 高（たか）い (đắt).",
+      "example": {
+        "jp": "この おにぎりは おいしくて 安（やす）いです。",
+        "romaji": "Kono onigiri wa oishikute yasui desu.",
+        "vi": "Cơm nắm này vừa ngon vừa rẻ."
+      }
+    },
+    {
+      "id": "l04_v55",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "高（たか）い",
+      "kana": "たかい",
+      "romaji": "takai",
+      "meaning": "Đắt (giá cả) / Cao",
+      "formality": "both",
+      "usageNote": "Dùng chỉ giá đắt (値段（ねだん）が 高（たか）い) hoặc lượng calo cao (カロリーが 高（たか）い).",
+      "example": {
+        "jp": "この お弁当（べんとう）は 少（すこ）し 値段（ねだん）が 高（たか）すぎます。",
+        "romaji": "Kono obentou wa sukoshi nedan ga takasugimasu.",
+        "vi": "Hộp cơm này giá hơi đắt quá."
+      }
+    },
+    {
+      "id": "l04_v56",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "新（あたら）しい",
+      "kana": "あたらしい",
+      "romaji": "atarashii",
+      "meaning": "Mới (sản phẩm mới ra mắt)",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 古（ふる）い (cũ). Rất hay dùng khi tìm bánh ngọt hay đồ uống mới ra ở konbini.",
+      "example": {
+        "jp": "今週（こんしゅう） 出（で）た 新（あたら）しい スイーツを 買（か）って みます。",
+        "romaji": "Konshuu deta atarashii suiitsu o katte mimasu.",
+        "vi": "Tôi sẽ mua thử món bánh ngọt mới ra mắt tuần này."
+      }
+    },
+    {
+      "id": "l04_v57",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "温（あたた）かい",
+      "kana": "あたたかい",
+      "romaji": "atatakai",
+      "meaning": "Ấm / Nóng (đồ uống, cơm hộp vừa hâm)",
+      "formality": "both",
+      "usageNote": "Trong hội thoại hay nói thân mật là あったかい. Đồ uống tủ giữ nhiệt ở konbini dán nhãn 「あったか〜い」.",
+      "example": {
+        "jp": "寒（さむ）いので、温（あたた）かい お茶（ちゃ）を 1本（いっぽん） 買（か）いました。",
+        "romaji": "Samui node, atatakai ocha o ippon kaimashita.",
+        "vi": "Vì trời lạnh nên tôi đã mua một chai trà ấm."
+      }
+    },
+    {
+      "id": "l04_v58",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "冷（つめ）たい",
+      "kana": "つめたい",
+      "romaji": "tsumetai",
+      "meaning": "Lạnh / Mát (nước tủ lạnh, salad)",
+      "formality": "both",
+      "usageNote": "Dùng cho đồ vật, đồ ăn thức uống mát lạnh (khác với 寒（さむ）い dùng cho thời tiết).",
+      "example": {
+        "jp": "冷（つめ）たい ドリンクは 入口（いりぐち）の 奥（おく）の 棚（たな）に あります。",
+        "romaji": "Tsumetai dorinku wa iriguchi no oku no tana ni arimasu.",
+        "vi": "Đồ uống lạnh nằm ở kệ phía trong lối vào ạ."
+      }
+    },
+    {
+      "id": "l04_v59",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "甘（あま）い",
+      "kana": "あまい",
+      "romaji": "amai",
+      "meaning": "Ngọt (bánh kẹo, trà sữa)",
+      "formality": "both",
+      "usageNote": "Ghép すぎます thành 甘（あま）すぎます (ngọt quá); bỏ い + さ thành 甘（あま）さ (độ ngọt).",
+      "example": {
+        "jp": "この デザートは あまり 甘（あま）くなくて 食（た）べやすいです。",
+        "romaji": "Kono dezaato wa amari amakunakute tabeyasui desu.",
+        "vi": "Món tráng miệng này không ngọt quá nên rất dễ ăn."
+      }
+    },
+    {
+      "id": "l04_v60",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "辛（から）い",
+      "kana": "からい",
+      "romaji": "karai",
+      "meaning": "Cay (cà ri, mì cay)",
+      "formality": "both",
+      "usageNote": "Dùng cho vị cay nồng. Món không quá cay là あまり 辛（から）くない; quá cay là 辛（から）すぎる.",
+      "example": {
+        "jp": "この カップ麺（めん）は 私（わたし）には 少（すこ）し 辛（から）いです。",
+        "romaji": "Kono kappumen wa watashi ni wa sukoshi karai desu.",
+        "vi": "Mì ly này đối với tôi hơi cay một chút."
+      }
+    },
+    {
+      "id": "l04_v61",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "塩辛（しおから）い",
+      "kana": "しおからい",
+      "romaji": "shiokarai",
+      "meaning": "Mặn (đồ ăn chế biến sẵn, snack)",
+      "formality": "both",
+      "usageNote": "Chỉ vị mặn của muối (khác với 辛（から）い chỉ vị cay). Trong giao tiếp thường ngày vùng Kanto còn nói しょっぱい.",
+      "example": {
+        "jp": "お惣菜（そうざい）の 塩気（しおけ）が 強（つよ）くて、少（すこ）し 塩辛（しおから）かったです。",
+        "romaji": "Osouzai no shioke ga tsuyokute, sukoshi shiokarakatta desu.",
+        "vi": "Món ăn kèm hơi nhiều muối nên vị bị mặn một chút."
+      }
+    },
+    {
+      "id": "l04_v62",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "おいしそう",
+      "kana": "おいしそう",
+      "romaji": "oishisou",
+      "meaning": "Trông ngon mắt / Có vẻ ngon",
+      "formality": "both",
+      "usageNote": "Ghép từ おいしい (bỏ い) + そう, chia như tính từ đuôi な: おいしそうな パン (cái bánh trông có vẻ ngon).",
+      "example": {
+        "jp": "おいしそうな プリンを 見（み）つけたので、1つ（ひとつ） 買（か）って みます。",
+        "romaji": "Oishisou na purin o mitsuketa node, hitotsu katte mimasu.",
+        "vi": "Vì thấy bánh pudding trông ngon mắt quá nên tôi mua thử một hộp."
+      }
+    },
+    {
+      "id": "l04_v63",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ な / Danh từ",
+      "posCategory": "adj",
+      "jp": "人気（にんき）",
+      "kana": "にんき",
+      "romaji": "ninki",
+      "meaning": "Được ưa chuộng / Bán chạy",
+      "formality": "both",
+      "usageNote": "Thường dùng dạng 人気（にんき）が あります (được yêu thích) hoặc 人気（にんき）の／な 商品（しょうひん） (sản phẩm bán chạy).",
+      "example": {
+        "jp": "この 抹茶（まっちゃ） デザートは 今（いま） とても 人気（にんき）です。",
+        "romaji": "Kono matcha dezaato wa ima totemo ninki desu.",
+        "vi": "Món tráng miệng matcha này hiện đang rất được ưa chuộng."
+      }
+    },
+    {
+      "id": "l04_v64",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "お得（とく）",
+      "kana": "おとく",
+      "romaji": "otoku",
+      "meaning": "Có lợi / Tiết kiệm / Hời",
+      "formality": "both",
+      "usageNote": "Biển khuyến mãi konbini hay ghi 「お得（とく）な セット」 (combo tiết kiệm) hoặc 「まとめ買いで お得（とく）」.",
+      "example": {
+        "jp": "パンと コーヒーの セットは 100円（ひゃくえん） 安（やす）くて お得（とく）です。",
+        "romaji": "Pan to koohii no setto wa hyakuen yasukute otoku desu.",
+        "vi": "Combo bánh mì và cà phê rẻ hơn 100 yên nên rất hời."
+      }
+    },
+    {
+      "id": "l04_v65",
+      "group": "Mô tả Giá cả, Nhiệt độ & Hương vị",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "手軽（てがる）",
+      "kana": "てがる",
+      "romaji": "tegaru",
+      "meaning": "Tiện gọn / Dễ dàng / Nhanh gọn",
+      "formality": "both",
+      "usageNote": "Dùng khi nhận xét món ăn tiện mua, dễ chuẩn bị: 手軽（てがる）な 朝（あさ）ごはん (bữa sáng nhanh gọn), 手軽（てがる）に 買（か）える.",
+      "example": {
+        "jp": "おにぎりは 安（やす）くて 手軽（てがる）なので、忙（いそが）しい 朝（あさ）に ぴったりです。",
+        "romaji": "Onigiri wa yasukute tegaru na node, isogashii asa ni pittari desu.",
+        "vi": "Cơm nắm vừa rẻ vừa tiện gọn nên rất hợp cho buổi sáng bận rộn."
       }
     }
   ],
@@ -1608,25 +1918,43 @@
           "masu": "探（さが）します",
           "group": "Nhóm 1",
           "meaning": "Tìm kiếm (sản phẩm / kệ hàng)",
+          "structure": "[Ai] は [Cửa hàng / Nơi] で [Sản phẩm] を 探（さが）します",
+          "structureHint": "Ai tìm kiếm sản phẩm gì tại cửa hàng hoặc khu vực nào.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Tìm cái gì?",
-              "situation": "Tìm một mặt hàng cụ thể trong cửa hàng",
+              "particle": "は",
+              "question": "Ai tìm?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người tìm",
+              "situation": "Chủ thể đang đi tìm mặt hàng trong cửa hàng",
               "example": {
-                "jp": "すみません、雨傘（あまがさ）を 探（さが）して います。",
-                "romaji": "Sumimasen, amagasa o sagashite imasu.",
-                "vi": "Xin lỗi, tôi đang tìm ô che mưa ạ."
+                "jp": "私（わたし）は 朝（あさ）ごはんの パンを 探（さが）して います。",
+                "romaji": "Watashi wa asagohan no pan o sagashite imasu.",
+                "vi": "Tôi đang tìm bánh mì cho bữa sáng."
               }
             },
             {
               "particle": "で",
               "question": "Tìm ở đâu?",
+              "snippetJp": "駅前（えきまえ）の コンビニで",
+              "snippetHint": "ở konbini trước ga",
               "situation": "Tìm đồ tại cửa hàng gần nhà",
               "example": {
                 "jp": "駅前（えきまえ）の コンビニで マスクを 探（さが）しました。",
                 "romaji": "Ekimae no konbini de masuku o sagashimashita.",
                 "vi": "Tôi đã tìm khẩu trang ở konbini trước ga."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Tìm cái gì?",
+              "snippetJp": "雨傘（あまがさ）を",
+              "snippetHint": "ô che mưa",
+              "situation": "Tìm một mặt hàng cụ thể trong cửa hàng",
+              "example": {
+                "jp": "すみません、雨傘（あまがさ）を 探（さが）して います。",
+                "romaji": "Sumimasen, amagasa o sagashite imasu.",
+                "vi": "Xin lỗi, tôi đang tìm ô che mưa ạ."
               }
             }
           ],
@@ -1635,6 +1963,24 @@
             "romaji": "Kinou kara yasui kasa o sagashite irun desu ga, koko ni arimasu ka.",
             "vi": "Từ hôm qua tôi đang tìm cái ô rẻ, ở đây có không ạ?"
           },
+          "buildSteps": [
+            {
+              "jp": "傘（かさ）を 探（さが）して います。",
+              "romaji": "Kasa o sagashite imasu.",
+              "vi": "Đang tìm ô."
+            },
+            {
+              "jp": "安（やす）い 傘（かさ）を 探（さが）して いるんですが。",
+              "romaji": "Yasui kasa o sagashite irun desu ga.",
+              "vi": "Tôi đang tìm chiếc ô giá rẻ ạ."
+            },
+            {
+              "jp": "昨日（きのう）から 安（やす）い 傘（かさ）を 探（さが）して いるんですが、ここに ありますか。",
+              "romaji": "Kinou kara yasui kasa o sagashite irun desu ga, koko ni arimasu ka.",
+              "vi": "Từ hôm qua tôi đang tìm cái ô rẻ, ở đây có không ạ?"
+            }
+          ],
+          "structureNote": "Món đồ cần tìm luôn đi với trợ từ を; nơi tìm kiếm (cửa hàng, dãy kệ) đi với で. Khi hỏi nhân viên, dùng mẫu 「〜を 探（さが）して いるんですが」 nghe lịch sự và tự nhiên.",
           "mistakes": [
             {
               "wrong": "✗ パンに 探（さが）します",
@@ -1649,25 +1995,43 @@
           "masu": "選（えら）びます",
           "group": "Nhóm 1",
           "meaning": "Chọn lựa",
+          "structure": "[Ai] は [Kệ / Nhóm hàng] から [Sản phẩm] を 選（えら）びます",
+          "structureHint": "Ai chọn món hàng nào từ trong kệ hoặc nhóm sản phẩm nào.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Chọn cái gì?",
-              "situation": "Chọn cơm nắm hoặc nước uống hợp khẩu vị",
+              "particle": "は",
+              "question": "Ai chọn?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người mua",
+              "situation": "Người mua chọn món hợp khẩu vị",
               "example": {
-                "jp": "甘（あま）すぎない お茶（ちゃ）を 選（えら）びます。",
-                "romaji": "Amasuginai ocha o erabimasu.",
-                "vi": "Tôi chọn loại trà không quá ngọt."
+                "jp": "私（わたし）は カロリーが 低（ひく）い サラダを 選（えら）びます。",
+                "romaji": "Watashi wa karorii ga hikui sarada o erabimasu.",
+                "vi": "Tôi chọn món salad ít calo."
               }
             },
             {
               "particle": "から",
               "question": "Chọn từ trong nhóm nào?",
+              "snippetJp": "この 棚（たな）から",
+              "snippetHint": "từ kệ hàng này",
               "situation": "Chọn một món từ kệ hàng",
               "example": {
                 "jp": "この 棚（たな）から 1つ（ひとつ） 選（えら）んで ください。",
                 "romaji": "Kono tana kara hitotsu erande kudasai.",
                 "vi": "Hãy chọn một món từ kệ này nhé."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Chọn cái gì?",
+              "snippetJp": "甘（あま）すぎない お茶（ちゃ）を",
+              "snippetHint": "trà không quá ngọt",
+              "situation": "Chọn cơm nắm hoặc nước uống hợp khẩu vị",
+              "example": {
+                "jp": "甘（あま）すぎない お茶（ちゃ）を 選（えら）びます。",
+                "romaji": "Amasuginai ocha o erabimasu.",
+                "vi": "Tôi chọn loại trà không quá ngọt."
               }
             }
           ],
@@ -1676,6 +2040,24 @@
             "romaji": "Mayoimashita ga, kekkyoku sake no onigiri o erabimashita.",
             "vi": "Tôi phân vân một lúc nhưng rốt cuộc đã chọn cơm nắm cá hồi."
           },
+          "buildSteps": [
+            {
+              "jp": "おにぎりを 選（えら）びました。",
+              "romaji": "Onigiri o erabimashita.",
+              "vi": "Đã chọn cơm nắm."
+            },
+            {
+              "jp": "鮭（さけ）の おにぎりを 選（えら）びました。",
+              "romaji": "Sake no onigiri o erabimashita.",
+              "vi": "Đã chọn cơm nắm cá hồi."
+            },
+            {
+              "jp": "迷（まよ）いましたが、結局（けっきょく） 鮭（さけ）の おにぎりを 選（えら）びました。",
+              "romaji": "Mayoimashita ga, kekkyoku sake no onigiri o erabimashita.",
+              "vi": "Tôi phân vân một lúc nhưng rốt cuộc đã chọn cơm nắm cá hồi."
+            }
+          ],
+          "structureNote": "Sản phẩm được chọn đi với を; kệ hàng hoặc tập hợp để chọn ra đi với から. 選（えら）ぶ thuộc Nhóm 1 đuôi ぶ nên thể て là 選（えら）んで.",
           "mistakes": [
             {
               "wrong": "✗ お弁当（べんとう）に 選（えら）びます",
@@ -1690,11 +2072,39 @@
           "masu": "迷（まよ）います",
           "group": "Nhóm 1",
           "meaning": "Phân vân / Do dự",
+          "structure": "[Ai] は [Quầy hàng] で [Lựa chọn / Câu hỏi] に／か 迷（まよ）います",
+          "structureHint": "Ai phân vân ở đâu trước lựa chọn hoặc câu hỏi nào.",
           "particles": [
             {
-              "particle": "に / で",
-              "question": "Phân vân về điều gì?",
-              "situation": "Đứng trước tủ đồ uống chọn giữa hai món",
+              "particle": "で",
+              "question": "Phân vân ở đâu?",
+              "snippetJp": "飲（の）み物（もの） コーナーで",
+              "snippetHint": "ở quầy đồ uống",
+              "situation": "Đứng phân vân trước tủ đồ uống",
+              "example": {
+                "jp": "飲（の）み物（もの） コーナーで どれを 買（か）うか 迷（まよ）って います。",
+                "romaji": "Nomimono koonaa de dore o kau ka mayotte imasu.",
+                "vi": "Tôi đang phân vân ở quầy đồ uống không biết mua chai nào."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Phân vân trước việc gì?",
+              "snippetJp": "デザート選（えら）びに",
+              "snippetHint": "khi chọn đồ tráng miệng",
+              "situation": "Phân vân khi chọn món tráng miệng mới",
+              "example": {
+                "jp": "種類（しゅるい）が 多（おお）くて、デザート選（えら）びに 迷（まよ）います。",
+                "romaji": "Shurui ga ookute, dezaato erabi ni mayoimasu.",
+                "vi": "Nhiều loại quá nên tôi phân vân khi chọn đồ tráng miệng."
+              }
+            },
+            {
+              "particle": "か",
+              "question": "Phân vân câu hỏi nào?",
+              "snippetJp": "どちらに しようか",
+              "snippetHint": "nên chọn cái nào",
+              "situation": "Đắn đo giữa hai món đồ ăn hoặc đồ uống",
               "example": {
                 "jp": "どちらに しようか 迷（まよ）って います。",
                 "romaji": "Dochira ni shiyou ka mayotte imasu.",
@@ -1704,9 +2114,27 @@
           ],
           "fullExample": {
             "jp": "新商品（しんしょうひん）が 多（おお）くて、どれを 買（か）うか いつも 迷（まよ）います。",
-            "romaji": "Shinshouhin ga ookute, dore o kau ka itsumo mayoumasu.",
+            "romaji": "Shinshouhin ga ookute, dore o kau ka itsumo mayoimasu.",
             "vi": "Sản phẩm mới nhiều quá nên lúc nào tôi cũng phân vân mua cái nào."
           },
+          "buildSteps": [
+            {
+              "jp": "いつも 迷（まよ）います。",
+              "romaji": "Itsumo mayoimasu.",
+              "vi": "Lúc nào cũng phân vân."
+            },
+            {
+              "jp": "どれを 買（か）うか いつも 迷（まよ）います。",
+              "romaji": "Dore o kau ka itsumo mayoimasu.",
+              "vi": "Lúc nào cũng phân vân mua cái nào."
+            },
+            {
+              "jp": "新商品（しんしょうひん）が 多（おお）くて、どれを 買（か）うか いつも 迷（まよ）います。",
+              "romaji": "Shinshouhin ga ookute, dore o kau ka itsumo mayoimasu.",
+              "vi": "Sản phẩm mới nhiều quá nên lúc nào tôi cũng phân vân mua cái nào."
+            }
+          ],
+          "structureNote": "Không gắn を trực tiếp sau đồ vật với 迷（まよ）う; hãy lồng câu hỏi gián tiếp 「どれに しようか / どれを 買（か）うか」 hoặc dùng 「〜選（えら）びに 迷（まよ）う」.",
           "mistakes": [
             {
               "wrong": "✗ パンを 迷（まよ）います",
@@ -1721,25 +2149,43 @@
           "masu": "買（か）います",
           "group": "Nhóm 1",
           "meaning": "Mua",
+          "structure": "[Ai] は [Cửa hàng] で [Mức giá] で [Sản phẩm] を 買（か）います",
+          "structureHint": "Ai mua sản phẩm gì, ở đâu hoặc với mức giá nào.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Mua cái gì?",
-              "situation": "Mua đồ ăn sáng trước khi tới trường",
+              "particle": "は",
+              "question": "Ai mua?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người mua",
+              "situation": "Người mua đồ ở konbini trước khi đi học",
               "example": {
-                "jp": "朝（あさ）、駅（えき）の コンビニで コーヒーを 買（か）います。",
-                "romaji": "Asa, eki no konbini de koohii o kaimasu.",
-                "vi": "Buổi sáng tôi mua cà phê ở konbini nhà ga."
+                "jp": "私（わたし）は 毎朝（まいあさ） ホットコーヒーを 買（か）います。",
+                "romaji": "Watashi wa maiasa hotto koohii o kaimasu.",
+                "vi": "Sáng nào tôi cũng mua cà phê nóng."
               }
             },
             {
               "particle": "で",
               "question": "Mua ở đâu / Bằng giá nào?",
+              "snippetJp": "半額（はんがく）で",
+              "snippetHint": "với giá giảm nửa",
               "situation": "Mua được món đồ với giá giảm một nửa",
               "example": {
                 "jp": "半額（はんがく）で サラダを 買（か）いました。",
                 "romaji": "Hangaku de sarada o kaimashita.",
                 "vi": "Tôi đã mua salad với giá giảm một nửa."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Mua cái gì?",
+              "snippetJp": "コーヒーを",
+              "snippetHint": "cà phê",
+              "situation": "Mua đồ ăn sáng trước khi tới trường",
+              "example": {
+                "jp": "朝（あさ）、駅（えき）の コンビニで コーヒーを 買（か）います。",
+                "romaji": "Asa, eki no konbini de koohii o kaimasu.",
+                "vi": "Buổi sáng tôi mua cà phê ở konbini nhà ga."
               }
             }
           ],
@@ -1748,6 +2194,24 @@
             "romaji": "Waribiki datta node, tsui okashi o mittsu mo kaisugimashita.",
             "vi": "Vì đang giảm giá nên tôi lỡ tay mua quá tới 3 gói bánh."
           },
+          "buildSteps": [
+            {
+              "jp": "お菓子（かし）を 買（か）いすぎました。",
+              "romaji": "Okashi o kaisugimashita.",
+              "vi": "Đã lỡ mua quá nhiều bánh kẹo."
+            },
+            {
+              "jp": "つい お菓子（かし）を 3つ（みっつ）も 買（か）いすぎました。",
+              "romaji": "Tsui okashi o mittsu mo kaisugimashita.",
+              "vi": "Đã lỡ tay mua quá tới 3 gói bánh kẹo."
+            },
+            {
+              "jp": "割引（わりびき）だった ので、つい お菓子（かし）を 3つ（みっつ）も 買（か）いすぎました。",
+              "romaji": "Waribiki datta node, tsui okashi o mittsu mo kaisugimashita.",
+              "vi": "Vì đang giảm giá nên tôi lỡ tay mua quá tới 3 gói bánh."
+            }
+          ],
+          "structureNote": "Cửa hàng diễn ra việc mua sắm và mức giá/phương thức thanh toán đều dùng で; món đồ mua dùng を. Lấy gốc 買（か）い + すぎる để nói mua quá đà.",
           "mistakes": [
             {
               "wrong": "✗ コンビニに 買（か）います",
@@ -1808,15 +2272,43 @@
           "masu": "開（あ）けます",
           "group": "Nhóm 2",
           "meaning": "Mở (nắp hộp / bao bì)",
+          "structure": "[Ai] は [Thứ tự / Cách thức] に／で [Hộp / Bao bì] を 開（あ）けます",
+          "structureHint": "Ai mở hộp hoặc lớp bọc nào theo thứ tự hay cách thức nào.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Mở cái gì?",
+              "particle": "に",
+              "question": "Mở theo thứ tự nào?",
+              "snippetJp": "番号（ばんごう）の 順番（じゅんばん）に",
+              "snippetHint": "theo thứ tự số",
               "situation": "Bóc vỏ cơm nắm 1-2-3 ở Nhật",
               "example": {
                 "jp": "番号（ばんごう）の 順番（じゅんばん）に おにぎりを 開（あ）けます。",
                 "romaji": "Bangou no junban ni onigiri o akemasu.",
                 "vi": "Mở cơm nắm theo thứ tự các con số."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Mở ở đâu / bằng cách nào?",
+              "snippetJp": "片手（かたて）で",
+              "snippetHint": "bằng một tay",
+              "situation": "Mở nắp chai hoặc gói đồ ăn nhẹ",
+              "example": {
+                "jp": "この 蓋（ふた）は 片手（かたて）で 簡単（かんたん）に 開（あ）けられます。",
+                "romaji": "Kono futa wa katate de kantan ni akeraremasu.",
+                "vi": "Nắp này có thể mở dễ dàng bằng một tay."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Mở cái gì?",
+              "snippetJp": "おにぎりの フィルムを",
+              "snippetHint": "lớp bọc cơm nắm",
+              "situation": "Bóc lớp bọc nilon của cơm nắm hoặc bánh",
+              "example": {
+                "jp": "ゆっくり おにぎりの フィルムを 開（あ）けます。",
+                "romaji": "Yukkuri onigiri no firumu o akemasu.",
+                "vi": "Tôi từ từ bóc lớp bọc của cơm nắm."
               }
             }
           ],
@@ -1825,6 +2317,24 @@
             "romaji": "Kono onigiri no firumu wa bangou ga kaite atte, totemo akeyasui desu.",
             "vi": "Lớp bọc cơm nắm này có ghi số nên rất dễ bóc."
           },
+          "buildSteps": [
+            {
+              "jp": "とても 開（あ）けやすいです。",
+              "romaji": "Totemo akeyasui desu.",
+              "vi": "Rất dễ bóc."
+            },
+            {
+              "jp": "この フィルムは とても 開（あ）けやすいです。",
+              "romaji": "Kono firumu wa totemo akeyasui desu.",
+              "vi": "Lớp bọc này rất dễ bóc."
+            },
+            {
+              "jp": "この おにぎりの フィルムは 番号（ばんごう）が 書（か）いて あって、とても 開（あ）けやすいです。",
+              "romaji": "Kono onigiri no firumu wa bangou ga kaite atte, totemo akeyasui desu.",
+              "vi": "Lớp bọc cơm nắm này có ghi số nên rất dễ bóc."
+            }
+          ],
+          "structureNote": "開（あ）ける là tha động từ Nhóm 2 (mình chủ động mở nắp/vỏ) nên vật được mở đi với を. Ghép bỏ ます + やすい／にくい thành 開（あ）けやすい (dễ mở) / 開（あ）けにくい (khó mở).",
           "mistakes": [
             {
               "wrong": "✗ ふたが 開（あ）けます",
@@ -1839,11 +2349,27 @@
           "masu": "持（も）ちます",
           "group": "Nhóm 1",
           "meaning": "Cầm / Mang theo",
+          "structure": "[Ai] は [Cách thức] で [Giỏ / Đồ vật] を 持（も）ちます",
+          "structureHint": "Ai cầm hoặc mang món đồ nào theo cách thức nào.",
           "particles": [
+            {
+              "particle": "で",
+              "question": "Cầm bằng gì / cách nào?",
+              "snippetJp": "片手（かたて）で",
+              "snippetHint": "bằng một tay",
+              "situation": "Cầm chai nước nhỏ hoặc cơm nắm bằng một tay",
+              "example": {
+                "jp": "小（ちい）さい ペットボトルは 片手（かたて）で 楽（らく）に 持（も）てます。",
+                "romaji": "Chiisai pettobotoru wa katate de raku ni motemasu.",
+                "vi": "Chai nhựa nhỏ có thể cầm gọn bằng một tay."
+              }
+            },
             {
               "particle": "を",
               "question": "Cầm gì?",
-              "situation": "Cầm giỏ hàng hoặc mang hộp cơm",
+              "snippetJp": "重（おも）い 荷物（にもつ）を",
+              "snippetHint": "túi đồ nặng",
+              "situation": "Cầm giỏ hàng hoặc xách túi đồ vừa mua",
               "example": {
                 "jp": "重（おも）い 荷物（にもつ）を 持（も）ちます。",
                 "romaji": "Omoi nimotsu o mochimasu.",
@@ -1856,6 +2382,19 @@
             "romaji": "Shirumono wa koboreyasui node, mochinikui desu.",
             "vi": "Đồ có nước canh dễ bị đổ nên hơi khó cầm mang đi."
           },
+          "buildSteps": [
+            {
+              "jp": "持（も）ちにくいです。",
+              "romaji": "Mochinikui desu.",
+              "vi": "Khó cầm mang đi."
+            },
+            {
+              "jp": "汁物（しるもの）は こぼれやすい ので、持（も）ちにくいです。",
+              "romaji": "Shirumono wa koboreyasui node, mochinikui desu.",
+              "vi": "Đồ có nước canh dễ bị đổ nên hơi khó cầm mang đi."
+            }
+          ],
+          "structureNote": "Đuôi つ của Nhóm 1 chia thể ます là 持（も）ちます, thể て là 持（も）って. Lấy gốc 持（も）ち ghép やすい／にくい thành 持（も）ちやすい (dễ cầm) / 持（も）ちにくい (khó cầm).",
           "mistakes": [
             {
               "wrong": "✗ 持（も）てやすい",
@@ -1870,25 +2409,43 @@
           "masu": "食（た）べます",
           "group": "Nhóm 2",
           "meaning": "Ăn",
+          "structure": "[Ai] は [Thời điểm] に [Nơi / Dụng cụ] で [Món ăn] を 食（た）べます",
+          "structureHint": "Ai ăn món gì, vào lúc nào, ở đâu hoặc bằng dụng cụ gì.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Ăn gì?",
-              "situation": "Ăn thử đồ ăn mua ở konbini",
+              "particle": "に",
+              "question": "Ăn vào lúc nào?",
+              "snippetJp": "夜（よる）のうちに",
+              "snippetHint": "trong tối nay",
+              "situation": "Ăn món sắp hết hạn ngay trong ngày",
               "example": {
-                "jp": "夜（よる）のうちに ヨーグルトを 食（た）べます。",
-                "romaji": "Yoru no uchi ni yooguruto o tabemasu.",
-                "vi": "Tôi ăn sữa chua trong tối nay."
+                "jp": "消費期限（しょうひきげん）が 近（ちか）いので、夜（よる）のうちに 食（た）べます。",
+                "romaji": "Shouhikigen ga chikai node, yoru no uchi ni tabemasu.",
+                "vi": "Vì sắp hết hạn sử dụng nên tôi ăn ngay trong tối nay."
               }
             },
             {
               "particle": "で",
               "question": "Ăn ở đâu / Bằng gì?",
+              "snippetJp": "イートインで",
+              "snippetHint": "ở khu bàn ăn cửa hàng",
               "situation": "Ăn tại góc bàn cửa hàng",
               "example": {
                 "jp": "イートインで お弁当（べんとう）を 食（た）べます。",
                 "romaji": "Iitoin de obentou o tabemasu.",
                 "vi": "Tôi ăn cơm hộp tại khu bàn ăn cửa hàng."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Ăn gì?",
+              "snippetJp": "ヨーグルトを",
+              "snippetHint": "sữa chua",
+              "situation": "Ăn thử đồ ăn mua ở konbini",
+              "example": {
+                "jp": "夜（よる）のうちに ヨーグルトを 食（た）べます。",
+                "romaji": "Yoru no uchi ni yooguruto o tabemasu.",
+                "vi": "Tôi ăn sữa chua trong tối nay."
               }
             }
           ],
@@ -1897,6 +2454,24 @@
             "romaji": "Kono sandoitchi wa hitokuchi saizu de tabeyasui desu ne.",
             "vi": "Bánh mì kẹp này cỡ vừa một miếng nên dễ ăn quá nhỉ."
           },
+          "buildSteps": [
+            {
+              "jp": "食（た）べやすいですね。",
+              "romaji": "Tabeyasui desu ne.",
+              "vi": "Dễ ăn quá nhỉ."
+            },
+            {
+              "jp": "一口（ひとくち） サイズで 食（た）べやすいですね。",
+              "romaji": "Hitokuchi saizu de tabeyasui desu ne.",
+              "vi": "Cỡ vừa một miếng nên dễ ăn quá nhỉ."
+            },
+            {
+              "jp": "この サンドイッチは 一口（ひとくち） サイズで 食（た）べやすいですね。",
+              "romaji": "Kono sandoitchi wa hitokuchi saizu de tabeyasui desu ne.",
+              "vi": "Bánh mì kẹp này cỡ vừa một miếng nên dễ ăn quá nhỉ."
+            }
+          ],
+          "structureNote": "Món ăn đi với を; địa điểm ăn (イートイン) hoặc dụng cụ ăn (お箸（はし）, スプーン) đi với で. Ghép bỏ ます + やすい／にくい thành 食（た）べやすい (dễ ăn).",
           "mistakes": [
             {
               "wrong": "✗ スプーンを 食（た）べます",
@@ -1911,15 +2486,31 @@
           "masu": "飲（の）みます",
           "group": "Nhóm 1",
           "meaning": "Uống",
+          "structure": "[Ai] は [Nơi / Cách thức] で [Đồ uống] を 飲（の）みます",
+          "structureHint": "Ai uống món gì, ở đâu hoặc bằng cách nào.",
           "particles": [
             {
               "particle": "を",
               "question": "Uống gì?",
+              "snippetJp": "甘（あま）くない 緑茶（りょくちゃ）を",
+              "snippetHint": "trà xanh không đường",
               "situation": "Uống trà hoặc cà phê nóng",
               "example": {
                 "jp": "甘（あま）くない 緑茶（りょくちゃ）を 飲（の）みます。",
                 "romaji": "Amakunai ryokucha o nomimasu.",
                 "vi": "Tôi uống trà xanh không đường."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Uống bằng gì / ở đâu?",
+              "snippetJp": "ストローで",
+              "snippetHint": "bằng ống hút",
+              "situation": "Uống sinh tố hoặc trà sữa bằng ống hút gắn sẵn",
+              "example": {
+                "jp": "ストローで カフェラテを 飲（の）みます。",
+                "romaji": "Sutoroo de kaferate o nomimasu.",
+                "vi": "Tôi uống cà phê sữa bằng ống hút."
               }
             }
           ],
@@ -1928,6 +2519,19 @@
             "romaji": "Sutoroo ga tsuite iru node, arukinagara demo nomiyasui desu.",
             "vi": "Vì có gắn sẵn ống hút nên vừa đi bộ vừa uống cũng dễ."
           },
+          "buildSteps": [
+            {
+              "jp": "飲（の）みやすいです。",
+              "romaji": "Nomiyasui desu.",
+              "vi": "Rất dễ uống."
+            },
+            {
+              "jp": "ストローが 付（つ）いて いるので、歩（ある）きながら でも 飲（の）みやすいです。",
+              "romaji": "Sutoroo ga tsuite iru node, arukinagara demo nomiyasui desu.",
+              "vi": "Vì có gắn sẵn ống hút nên vừa đi bộ vừa uống cũng dễ."
+            }
+          ],
+          "structureNote": "Đồ uống trực tiếp đi với を; dụng cụ (cốc, ống hút) hoặc nơi uống đi với で. Đuôi む của Nhóm 1 chia thể て là 飲（の）んで, ghép やすい thành 飲（の）みやすい (dễ uống).",
           "mistakes": [
             {
               "wrong": "✗ 水（みず）が 飲（の）みます",
@@ -1988,14 +2592,30 @@
           "masu": "比（くら）べます",
           "group": "Nhóm 2",
           "meaning": "So sánh",
+          "structure": "[Ai] は [Món B] と [Món A] の [Đặc điểm] を 比（くら）べます",
+          "structureHint": "Ai so sánh đặc điểm nào của món A với món B.",
           "particles": [
             {
-              "particle": "と / を",
-              "question": "So sánh cái gì với cái gì?",
+              "particle": "と",
+              "question": "So sánh với bên nào?",
+              "snippetJp": "スーパーと",
+              "snippetHint": "với siêu thị",
+              "situation": "Đối chiếu giá giữa siêu thị và konbini",
+              "example": {
+                "jp": "スーパーと コンビニの 値段（ねだん）を 比（くら）べます。",
+                "romaji": "Suupaa to konbini no nedan o kurabemasu.",
+                "vi": "Tôi so sánh giá của siêu thị với konbini."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "So sánh đặc điểm gì?",
+              "snippetJp": "大（おお）きさを",
+              "snippetHint": "kích cỡ",
               "situation": "So sánh giá và kích thước giữa 2 sản phẩm",
               "example": {
-                "jp": "Aと Bの 大（おお）きさを 比（くら）べます。",
-                "romaji": "A to B no ookisa o kurabemasu.",
+                "jp": "A（えー）と B（びー）の 大（おお）きさを 比（くら）べます。",
+                "romaji": "Ee to bii no ookisa o kurabemasu.",
                 "vi": "Tôi so sánh kích cỡ giữa A và B."
               }
             }
@@ -2005,6 +2625,24 @@
             "romaji": "Suupaa to konbini no nedan no yasusa o kurabete mimashita.",
             "vi": "Tôi đã thử so sánh độ rẻ của giá ở siêu thị và konbini."
           },
+          "buildSteps": [
+            {
+              "jp": "安（やす）さを 比（くら）べて みました。",
+              "romaji": "Yasusa o kurabete mimashita.",
+              "vi": "Đã thử so sánh độ rẻ."
+            },
+            {
+              "jp": "値段（ねだん）の 安（やす）さを 比（くら）べて みました。",
+              "romaji": "Nedan no yasusa o kurabete mimashita.",
+              "vi": "Đã thử so sánh độ rẻ của giá cả."
+            },
+            {
+              "jp": "スーパーと コンビニの 値段（ねだん）の 安（やす）さを 比（くら）べて みました。",
+              "romaji": "Suupaa to konbini no nedan no yasusa o kurabete mimashita.",
+              "vi": "Tôi đã thử so sánh độ rẻ của giá ở siêu thị và konbini."
+            }
+          ],
+          "structureNote": "比（くら）べる là động từ Nhóm 2. Đặc điểm đem ra so sánh (độ rẻ, kích cỡ, độ ngọt) dùng を; mốc dùng để đối chiếu dùng と.",
           "mistakes": [
             {
               "wrong": "✗ 値段（ねだん）に 比（くら）べます",
@@ -2019,15 +2657,31 @@
           "masu": "確（たし）かめます",
           "group": "Nhóm 2",
           "meaning": "Kiểm tra chắc chắn",
+          "structure": "[Ai] は [Thời điểm] に [Thông tin / Nhãn] を 確（たし）かめます",
+          "structureHint": "Ai kiểm tra chắc chắn thông tin gì vào thời điểm nào.",
           "particles": [
             {
-              "particle": "を",
-              "question": "Kiểm tra điều gì?",
-              "situation": "Kiểm tra kỹ hạn dùng hoặc số tiền",
+              "particle": "に",
+              "question": "Kiểm tra lúc nào?",
+              "snippetJp": "買（か）う 前（まえ）に",
+              "snippetHint": "trước khi mua",
+              "situation": "Kiểm tra hạn dùng trước khi bỏ vào giỏ",
               "example": {
                 "jp": "買（か）う 前（まえ）に 期限（きげん）を 確（たし）かめます。",
                 "romaji": "Kau mae ni kigen o tashikamemasu.",
                 "vi": "Trước khi mua tôi kiểm tra kỹ hạn dùng."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Kiểm tra điều gì?",
+              "snippetJp": "辛（から）さの レベルを",
+              "snippetHint": "mức độ cay",
+              "situation": "Kiểm tra mức độ cay hoặc số tiền trên nhãn",
+              "example": {
+                "jp": "パッケージの 辛（から）さの レベルを 確（たし）かめます。",
+                "romaji": "Pakkeeji no karasa no reberu o tashikamemasu.",
+                "vi": "Tôi kiểm tra chắc mức độ cay trên bao bì."
               }
             }
           ],
@@ -2036,6 +2690,24 @@
             "romaji": "Karasa no reberu o tashikamete kara, basuketto ni iremashita.",
             "vi": "Tôi kiểm tra chắc mức độ cay rồi mới bỏ vào giỏ."
           },
+          "buildSteps": [
+            {
+              "jp": "レベルを 確（たし）かめました。",
+              "romaji": "Reberu o tashikamemashita.",
+              "vi": "Đã kiểm tra chắc mức độ."
+            },
+            {
+              "jp": "辛（から）さの レベルを 確（たし）かめました。",
+              "romaji": "Karasa no reberu o tashikamemashita.",
+              "vi": "Đã kiểm tra chắc mức độ cay."
+            },
+            {
+              "jp": "辛（から）さの レベルを 確（たし）かめて から、バスケットに 入（い）れました。",
+              "romaji": "Karasa no reberu o tashikamete kara, basuketto ni iremashita.",
+              "vi": "Tôi kiểm tra chắc mức độ cay rồi mới bỏ vào giỏ."
+            }
+          ],
+          "structureNote": "確（たし）かめる là tha động từ Nhóm 2 đi với を. Hay kết hợp với 〜て から (sau khi kiểm tra xong mới làm tiếp) trước khi mua hàng.",
           "mistakes": [
             {
               "wrong": "✗ 値段（ねだん）が 確（たし）かめます",
@@ -2050,10 +2722,26 @@
           "masu": "見（み）ます",
           "group": "Nhóm 2",
           "meaning": "Xem / Nhìn kỹ",
+          "structure": "[Ai] は [Bao bì / Nhãn] を 見（み）て [Kiểm tra / Chọn]",
+          "structureHint": "Ai xem nhãn mác hay mặt sau bao bì để kiểm tra hoặc chọn hàng.",
           "particles": [
+            {
+              "particle": "は",
+              "question": "Ai xem?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "người mua",
+              "situation": "Người mua xem kỹ giá hoặc thành phần trước khi chọn",
+              "example": {
+                "jp": "私（わたし）は いつも 原材料（げんざいりょう）を 見（み）ます。",
+                "romaji": "Watashi wa itsumo genzairyou o mimasu.",
+                "vi": "Tôi lúc nào cũng xem bảng nguyên liệu."
+              }
+            },
             {
               "particle": "を",
               "question": "Xem cái gì?",
+              "snippetJp": "税込（ぜいこみ） 価格（かかく）を",
+              "snippetHint": "giá đã gồm thuế",
               "situation": "Xem mặt sau bao bì và bảng giá",
               "example": {
                 "jp": "ラベルの 税込（ぜいこみ） 価格（かかく）を 見（み）ます。",
@@ -2067,6 +2755,24 @@
             "romaji": "Pakkeeji no ura o mite, karorii to genzairyou o kakunin shimashita.",
             "vi": "Tôi xem mặt sau bao bì để kiểm tra calo và nguyên liệu."
           },
+          "buildSteps": [
+            {
+              "jp": "パッケージの 裏（うら）を 見（み）ました。",
+              "romaji": "Pakkeeji no ura o mimashita.",
+              "vi": "Đã xem mặt sau bao bì."
+            },
+            {
+              "jp": "パッケージの 裏（うら）を 見（み）て、カロリーを 確認（かくにん）しました。",
+              "romaji": "Pakkeeji no ura o mite, karorii o kakunin shimashita.",
+              "vi": "Xem mặt sau bao bì và kiểm tra lượng calo."
+            },
+            {
+              "jp": "パッケージの 裏（うら）を 見（み）て、カロリーと 原材料（げんざいりょう）を 確認（かくにん）しました。",
+              "romaji": "Pakkeeji no ura o mite, karorii to genzairyou o kakunin shimashita.",
+              "vi": "Tôi xem mặt sau bao bì để kiểm tra calo và nguyên liệu."
+            }
+          ],
+          "structureNote": "見（み）る là động từ Nhóm 2 đặc biệt (chỉ có 1 âm tiết trước る), thể て là 見（み）て. Nhãn mác, giá cả hoặc hạn dùng được xem đi với trợ từ を.",
           "mistakes": [
             {
               "wrong": "✗ ラベルに 見（み）ます",
@@ -2081,11 +2787,15 @@
           "masu": "決（き）めます",
           "group": "Nhóm 2",
           "meaning": "Quyết định (chọn món nào)",
+          "structure": "[Ai] は [Món hàng] に 決（き）めます｜[Kế hoạch] を 決（き）めます",
+          "structureHint": "Ai chốt chọn món nào (に) hoặc quyết định vấn đề gì (を).",
           "particles": [
             {
               "particle": "を",
               "question": "Quyết định điều gì?",
-              "situation": "Chốt món sẽ mua sau khi cân nhắc",
+              "snippetJp": "今日（きょう）の 晩（ばん）ごはんを",
+              "snippetHint": "bữa tối hôm nay",
+              "situation": "Cân nhắc quyết định thực đơn hoặc ngân sách",
               "example": {
                 "jp": "今日（きょう）の 晩（ばん）ごはんを 決（き）めます。",
                 "romaji": "Kyou no bangohan o kimemasu.",
@@ -2095,7 +2805,9 @@
             {
               "particle": "に",
               "question": "Chọn chốt phương án nào?",
-              "situation": "Chốt mua hộp cơm giảm giá",
+              "snippetJp": "サラダチキンに",
+              "snippetHint": "món ức gà salad",
+              "situation": "Chốt mua món đồ cụ thể",
               "example": {
                 "jp": "この サラダチキンに 決（き）めました。",
                 "romaji": "Kono sarada chikin ni kimemashita.",
@@ -2108,6 +2820,19 @@
             "romaji": "Ookisa to nedan o mite, kore ni kimemashita.",
             "vi": "Xem kích cỡ và giá xong, tôi quyết định chọn cái này."
           },
+          "buildSteps": [
+            {
+              "jp": "これに 決（き）めました。",
+              "romaji": "Kore ni kimemashita.",
+              "vi": "Quyết định chọn cái này."
+            },
+            {
+              "jp": "大（おお）きさと 値段（ねだん）を 見（み）て、これに 決（き）めました。",
+              "romaji": "Ookisa to nedan o mite, kore ni kimemashita.",
+              "vi": "Xem kích cỡ và giá xong, tôi quyết định chọn cái này."
+            }
+          ],
+          "structureNote": "Chốt chọn một món đồ hoặc phương án giữa nhiều lựa chọn dùng に; quyết định cả một vấn đề/kế hoạch lớn dùng を. Chia thể て của Nhóm 2 là 決（き）めて.",
           "mistakes": [
             {
               "wrong": "✗ これを 決（き）めました (khi muốn nói chọn lấy món này)",
@@ -2173,10 +2898,26 @@
           "masu": "調（しら）べます",
           "group": "Nhóm 2",
           "meaning": "Kiểm tra / Tra cứu",
+          "structure": "[Ai] は [Công cụ] で [Thông tin / Câu hỏi] を 調（しら）べます",
+          "structureHint": "Ai tra cứu thông tin hoặc câu hỏi có/không bằng công cụ gì.",
           "particles": [
+            {
+              "particle": "で",
+              "question": "Tra cứu bằng gì?",
+              "snippetJp": "スマホで",
+              "snippetHint": "bằng điện thoại",
+              "situation": "Dùng điện thoại tra hàng tồn kho hoặc thành phần",
+              "example": {
+                "jp": "スマホで 新商品（しんしょうひん）の 値段（ねだん）を 調（しら）べます。",
+                "romaji": "Sumaho de shinshouhin no nedan o shirabemasu.",
+                "vi": "Tôi tra giá sản phẩm mới bằng điện thoại."
+              }
+            },
             {
               "particle": "を",
               "question": "Kiểm tra cái gì?",
+              "snippetJp": "アレルギー 成分（せいぶん）を",
+              "snippetHint": "thành phần gây dị ứng",
               "situation": "Tra tồn kho hoặc đọc thành phần sản phẩm",
               "example": {
                 "jp": "アレルギー 成分（せいぶん）を 調（しら）べます。",
@@ -2190,6 +2931,24 @@
             "romaji": "Hoka no mise ni zaiko ga aru ka dou ka sumaho de shirabete mimasu.",
             "vi": "Tôi thử tra bằng điện thoại xem cửa hàng khác còn hàng không."
           },
+          "buildSteps": [
+            {
+              "jp": "スマホで 調（しら）べて みます。",
+              "romaji": "Sumaho de shirabete mimasu.",
+              "vi": "Thử tra bằng điện thoại xem sao."
+            },
+            {
+              "jp": "在庫（ざいこ）が あるかどうか スマホで 調（しら）べて みます。",
+              "romaji": "Zaiko ga aru ka dou ka sumaho de shirabete mimasu.",
+              "vi": "Thử tra bằng điện thoại xem còn hàng trong kho không."
+            },
+            {
+              "jp": "他（ほか）の 店（みせ）に 在庫（ざいこ）が あるかどうか スマホで 調（しら）べて みます。",
+              "romaji": "Hoka no mise ni zaiko ga aru ka dou ka sumaho de shirabete mimasu.",
+              "vi": "Tôi thử tra bằng điện thoại xem cửa hàng khác còn hàng không."
+            }
+          ],
+          "structureNote": "Nội dung cần kiểm tra dùng を; nếu tra xem có hay không thì gắn mệnh đề 「〜かどうか」 ngay trước 調（しら）べる (không cần を). Thiết bị tra cứu dùng で.",
           "mistakes": [
             {
               "wrong": "✗ 在庫（ざいこ）に 調（しら）べます",
@@ -2204,15 +2963,31 @@
           "masu": "聞（き）きます",
           "group": "Nhóm 1",
           "meaning": "Hỏi (nhân viên)",
+          "structure": "[Ai] は [Người] に [Nội dung / Câu hỏi] を 聞（き）きます",
+          "structureHint": "Ai hỏi nhân viên hoặc người nào về thông tin hoặc câu hỏi gì.",
           "particles": [
             {
               "particle": "に",
               "question": "Hỏi ai?",
+              "snippetJp": "店員（てんいん）に",
+              "snippetHint": "với nhân viên",
               "situation": "Hỏi nhân viên cửa hàng khi không tìm thấy đồ",
               "example": {
                 "jp": "店員（てんいん）に 棚（たな）の 場所（ばしょ）を 聞（き）きます。",
                 "romaji": "Tenin ni tana no basho o kikimasu.",
                 "vi": "Tôi hỏi nhân viên vị trí kệ hàng."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Hỏi điều gì?",
+              "snippetJp": "在庫（ざいこ）の 有無（うむ）を",
+              "snippetHint": "tình trạng còn hàng hay không",
+              "situation": "Hỏi giá tiền, vị trí kệ hoặc tình trạng hàng hóa",
+              "example": {
+                "jp": "レジで 税込（ぜいこみ）の 値段（ねだん）を 聞（き）きました。",
+                "romaji": "Reji de zeikomi no nedan o kikimashita.",
+                "vi": "Tôi đã hỏi giá gồm thuế tại quầy thu ngân."
               }
             }
           ],
@@ -2221,6 +2996,24 @@
             "romaji": "Doko ni aru ka wakaranai toki wa, enryo shinaide tenin ni kiite kudasai.",
             "vi": "Khi không biết để ở đâu, cứ đừng ngại hỏi nhân viên nhé."
           },
+          "buildSteps": [
+            {
+              "jp": "店員（てんいん）に 聞（き）いて ください。",
+              "romaji": "Tenin ni kiite kudasai.",
+              "vi": "Hãy hỏi nhân viên nhé."
+            },
+            {
+              "jp": "遠慮（えんりょ）しないで 店員（てんいん）に 聞（き）いて ください。",
+              "romaji": "Enryo shinaide tenin ni kiite kudasai.",
+              "vi": "Đừng ngại mà hãy hỏi nhân viên nhé."
+            },
+            {
+              "jp": "どこに あるか 分（わ）からない ときは、遠慮（えんりょ）しないで 店員（てんいん）に 聞（き）いて ください。",
+              "romaji": "Doko ni aru ka wakaranai toki wa, enryo shinaide tenin ni kiite kudasai.",
+              "vi": "Khi không biết để ở đâu, cứ đừng ngại hỏi nhân viên nhé."
+            }
+          ],
+          "structureNote": "Đối tượng được hỏi (nhân viên, bạn bè) luôn đi với に; nội dung câu hỏi đi với を (hoặc lồng câu hỏi 「〜か / 〜かどうか」). Đuôi く của Nhóm 1 chia thể て là 聞（き）いて.",
           "mistakes": [
             {
               "wrong": "✗ 店員（てんいん）を 聞（き）きます",
@@ -2235,10 +3028,26 @@
           "masu": "確認（かくにん）します",
           "group": "Nhóm 3",
           "meaning": "Xác nhận",
+          "structure": "[Ai] は [Người] に [Thông tin / Câu hỏi] を 確認（かくにん）します",
+          "structureHint": "Ai xác nhận lại thông tin hoặc thắc mắc gì với ai.",
           "particles": [
+            {
+              "particle": "に",
+              "question": "Xác nhận với ai?",
+              "snippetJp": "店員（てんいん）に",
+              "snippetHint": "với nhân viên",
+              "situation": "Hỏi xác nhận lại với nhân viên ở quầy",
+              "example": {
+                "jp": "店員（てんいん）に 消費期限（しょうひきげん）を 確認（かくにん）しました。",
+                "romaji": "Tenin ni shouhikigen o kakunin shimashita.",
+                "vi": "Tôi đã xác nhận lại hạn sử dụng với nhân viên."
+              }
+            },
             {
               "particle": "を",
               "question": "Xác nhận điều gì?",
+              "snippetJp": "税込（ぜいこみ）の 金額（きんがく）を",
+              "snippetHint": "số tiền đã gồm thuế",
               "situation": "Xác nhận giá sau thuế và hạn sử dụng",
               "example": {
                 "jp": "税込（ぜいこみ）の 金額（きんがく）を 確認（かくにん）します。",
@@ -2252,6 +3061,24 @@
             "romaji": "Tenin ni kono waribiki ga kyou made ka dou ka kakunin shimashita.",
             "vi": "Tôi đã xác nhận với nhân viên xem ưu đãi giảm giá này có phải đến hết hôm nay không."
           },
+          "buildSteps": [
+            {
+              "jp": "店員（てんいん）に 確認（かくにん）しました。",
+              "romaji": "Tenin ni kakunin shimashita.",
+              "vi": "Đã xác nhận với nhân viên."
+            },
+            {
+              "jp": "今日（きょう）までかどうか 確認（かくにん）しました。",
+              "romaji": "Kyou made ka dou ka kakunin shimashita.",
+              "vi": "Đã xác nhận xem có phải đến hết hôm nay không."
+            },
+            {
+              "jp": "店員（てんいん）に この 割引（わりびき）が 今日（きょう）までかどうか 確認（かくにん）しました。",
+              "romaji": "Tenin ni kono waribiki ga kyou made ka dou ka kakunin shimashita.",
+              "vi": "Tôi đã xác nhận với nhân viên xem ưu đãi giảm giá này có phải đến hết hôm nay không."
+            }
+          ],
+          "structureNote": "確認（かくにん）する thuộc Nhóm 3, thể て là 確認（かくにん）して. Khi kiểm tra chắc đúng/sai bằng câu hỏi Có/Không, đặt 「〜かどうか」 ngay trước động từ.",
           "mistakes": [
             {
               "wrong": "✗ 期限（きげん）に 確認（かくにん）します",
@@ -2266,15 +3093,31 @@
           "masu": "試（ため）します",
           "group": "Nhóm 1",
           "meaning": "Thử nghiệm / Dùng thử",
+          "structure": "[Ai] は [Nơi / Dịp] で [Món mới] を 試（ため）します",
+          "structureHint": "Ai dùng thử sản phẩm mới nào, ở đâu hoặc trong dịp nào.",
           "particles": [
             {
               "particle": "を",
               "question": "Thử cái gì?",
+              "snippetJp": "新（あたら）しい 味（あじ）を",
+              "snippetHint": "hương vị mới",
               "situation": "Mua thử hương vị mới của konbini",
               "example": {
                 "jp": "新（あたら）しい 味（あじ）を 試（ため）して みます。",
                 "romaji": "Atarashii aji o tameshite mimasu.",
                 "vi": "Tôi dùng thử vị mới xem sao."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Thử ở đâu / qua gì?",
+              "snippetJp": "お店（みせ）の 試食（ししょく）で",
+              "snippetHint": "ở quầy ăn thử",
+              "situation": "Nếm thử vị mới tại quầy giới thiệu sản phẩm",
+              "example": {
+                "jp": "お店（みせ）の 試食（ししょく）で 新商品（しんしょうひん）を 試（ため）しました。",
+                "romaji": "Omise no shishoku de shinshouhin o tameshimashita.",
+                "vi": "Tôi đã dùng thử sản phẩm mới ở quầy ăn thử của cửa hàng."
               }
             }
           ],
@@ -2283,6 +3126,24 @@
             "romaji": "Kisetsu gentei no suiitsu ga ki ni naru node, kondo tameshite mitai desu.",
             "vi": "Tôi thấy tò mò món bánh ngọt theo mùa nên lần tới muốn thử xem sao."
           },
+          "buildSteps": [
+            {
+              "jp": "今度（こんど） 試（ため）して みたいです。",
+              "romaji": "Kondo tameshite mitai desu.",
+              "vi": "Lần tới muốn thử xem sao."
+            },
+            {
+              "jp": "限定（げんてい）の スイーツを 試（ため）して みたいです。",
+              "romaji": "Gentei no suiitsu o tameshite mitai desu.",
+              "vi": "Muốn thử món bánh ngọt giới hạn xem sao."
+            },
+            {
+              "jp": "季節（きせつ） 限定（げんてい）の スイーツが 気（き）に なるので、今度（こんど） 試（ため）して みたいです。",
+              "romaji": "Kisetsu gentei no suiitsu ga ki ni naru node, kondo tameshite mitai desu.",
+              "vi": "Tôi thấy tò mò món bánh ngọt theo mùa nên lần tới muốn thử xem sao."
+            }
+          ],
+          "structureNote": "試（ため）す thuộc Nhóm 1 đuôi す nên thể ます là 試（ため）します, thể て là 試（ため）して. Rất hay ghép thành 試（ため）して みる (thử làm xem sao).",
           "mistakes": [
             {
               "wrong": "✗ 味（あじ）に 試（ため）します",
@@ -2323,7 +3184,7 @@
           "vi": "Mua gộp đồ dùng sinh hoạt, tổng cộng hết 3.800 yên."
         },
         {
-          "jp": "この 部屋（へや）の 初期費用（しょきひよう）は 1万5000円（いちまんごせんえん）くらい 安（やす）く なりました。",
+          "jp": "この 部屋（へや）の 初期費用（しょきひよう）は 1万（いちまん）5000円（ごせんえん）くらい 安（やす）く なりました。",
           "romaji": "Kono heya no shokihiyou wa ichiman gosen'en kurai yasuku narimashita.",
           "vi": "Chi phí ban đầu của căn phòng này đã rẻ đi khoảng 15.000 yên."
         }

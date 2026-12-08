@@ -58,6 +58,8 @@
     {
       "id": "l08_v01",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "アパート",
       "kana": "あぱーと",
       "romaji": "apaato",
@@ -69,11 +71,16 @@
         "romaji": "Gakkou kara aruite juppun no apaato ni sunde imasu.",
         "vi": "Tôi đang sống ở khu nhà trọ cách trường 10 phút đi bộ."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-03" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-03"
+      }
     },
     {
       "id": "l08_v02",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "マンション",
       "kana": "まんしょん",
       "romaji": "manshon",
@@ -85,11 +92,16 @@
         "romaji": "Kono manshon wa ootorokku ga tsuite ite anshin desu.",
         "vi": "Chung cư này có khóa cửa tự động nên rất yên tâm."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-02" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "d06-02"
+      }
     },
     {
       "id": "l08_v03",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "管理人（かんりにん）",
       "kana": "かんりにん",
       "romaji": "kanrinin",
@@ -101,11 +113,16 @@
         "romaji": "Gomi no dashikata ga wakaranai toki wa, kanrinin-san ni kikimasu.",
         "vi": "Khi không rõ cách đổ rác thì tôi hỏi bác quản lý."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-01" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-01"
+      }
     },
     {
       "id": "l08_v04",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "管理会社（かんりがいしゃ）",
       "kana": "かんりがいしゃ",
       "romaji": "kanrigaisha",
@@ -117,11 +134,16 @@
         "romaji": "Eakon ga kowareta node, kanrigaisha ni denwa shimashita.",
         "vi": "Vì điều hòa bị hỏng nên tôi đã gọi cho công ty quản lý."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-01" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-01"
+      }
     },
     {
       "id": "l08_v05",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "大家（おおや）さん",
       "kana": "おおやさん",
       "romaji": "ooyasan",
@@ -133,11 +155,16 @@
         "romaji": "Ooyasan ni yasashiku aisatsu shite itadakimashita.",
         "vi": "Tôi được chủ nhà chào hỏi rất thân thiện."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-11" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-11"
+      }
     },
     {
       "id": "l08_v06",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "隣（となり）の人（ひと）",
       "kana": "となりのひと",
       "romaji": "tonari no hito",
@@ -149,11 +176,16 @@
         "romaji": "Hikkoshita hi ni tonari no hito e aisatsu ni ikimashita.",
         "vi": "Ngày chuyển nhà tôi đã sang chào hỏi hàng xóm phòng bên."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-01" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-01"
+      }
     },
     {
       "id": "l08_v07",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "玄関（げんかん）",
       "kana": "げんかん",
       "romaji": "genkan",
@@ -165,11 +197,16 @@
         "romaji": "Nimotsu o genkan no mae ni oita mama ni shinaide kudasai.",
         "vi": "Đừng để nguyên đồ đạc trước cửa ra vào nhé."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-05"
+      }
     },
     {
       "id": "l08_v08",
       "group": "Nhà ở & Hàng xóm / Quản lý",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ベランダ",
       "kana": "べらんだ",
       "romaji": "beranda",
@@ -181,11 +218,16 @@
         "romaji": "Beranda de sentakumono o hoshimasu.",
         "vi": "Tôi phơi quần áo ở ban công."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-09" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-09"
+      }
     },
     {
       "id": "l08_v09",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "燃（も）えるゴミ",
       "kana": "もえるごみ",
       "romaji": "moeru gomi",
@@ -197,11 +239,16 @@
         "romaji": "Moeru gomi wa getsuyoubi to mokuyoubi no asa ni dashimasu.",
         "vi": "Rác cháy được đổ vào sáng thứ Hai và thứ Năm."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-03" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-03"
+      }
     },
     {
       "id": "l08_v10",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "燃（も）えないゴミ",
       "kana": "もえないごみ",
       "romaji": "moenai gomi",
@@ -213,11 +260,16 @@
         "romaji": "Wareta osara wa moenai gomi no hi ni dasanakereba narimasen.",
         "vi": "Đĩa bị vỡ phải đổ vào ngày thu rác không cháy được."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-05" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-05"
+      }
     },
     {
       "id": "l08_v11",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "資源（しげん）ゴミ",
       "kana": "しげんごみ",
       "romaji": "shigen gomi",
@@ -229,11 +281,16 @@
         "romaji": "Shigen gomi wa shikkari aratte kara dashite kudasai.",
         "vi": "Rác tái chế hãy rửa sạch kỹ rồi mới mang ra đổ nhé."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-07" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-07"
+      }
     },
     {
       "id": "l08_v12",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ペットボトル",
       "kana": "ぺっとぼとる",
       "romaji": "petto botoru",
@@ -245,11 +302,16 @@
         "romaji": "Petto botoru wa futa to raberu o hazushite tsubushimasu.",
         "vi": "Chai nhựa PET thì tháo nắp và nhãn ra rồi bóp dẹp."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-08" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-08"
+      }
     },
     {
       "id": "l08_v13",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "缶（かん）・瓶（びん）",
       "kana": "かん・びん",
       "romaji": "kan / bin",
@@ -261,11 +323,16 @@
         "romaji": "Kan to bin wa fukuro ni irezu, sen'you no kago ni iremasu.",
         "vi": "Lon và chai thủy tinh không bỏ vào túi mà bỏ vào rổ riêng."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-10" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-10"
+      }
     },
     {
       "id": "l08_v14",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "段（だん）ボール",
       "kana": "だんぼーる",
       "romaji": "danbooru",
@@ -277,11 +344,16 @@
         "romaji": "Danbooru wa oritatande, himo de shibatte dashimasu.",
         "vi": "Thùng các-tông phải gấp lại, buộc dây rồi mới mang ra."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-12" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-12"
+      }
     },
     {
       "id": "l08_v15",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "粗大（そだい）ゴミ",
       "kana": "そだいごみ",
       "romaji": "sodai gomi",
@@ -293,11 +365,16 @@
         "romaji": "Furui tsukue wa sodai gomi nanode, jizen ni yoyaku ga irimasu.",
         "vi": "Bàn cũ là rác cồng kềnh nên cần phải đặt lịch thu gom trước."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-13" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-13"
+      }
     },
     {
       "id": "l08_v16",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "ゴミ集積所（しゅうせきじょ）",
       "kana": "ごみしゅうせきじょ",
       "romaji": "gomi shuusekijo",
@@ -309,11 +386,16 @@
         "romaji": "Asa hachiji made ni gomi shuusekijo e motte itte kudasai.",
         "vi": "Hãy mang rác ra điểm tập kết trước 8 giờ sáng."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-02" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-02"
+      }
     },
     {
       "id": "l08_v17",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "指定（してい）ゴミ袋（ぶくろ）",
       "kana": "していごみぶくろ",
       "romaji": "shitei gomibukuro",
@@ -325,11 +407,16 @@
         "romaji": "Kono shi de wa hantoumei no shitei gomibukuro o tsukawanakereba narimasen.",
         "vi": "Ở thành phố này bắt buộc phải dùng túi rác chỉ định loại bán trong suốt."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-04" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-04"
+      }
     },
     {
       "id": "l08_v18",
       "group": "Phân loại rác & Quy định đổ rác",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "回収（かいしゅう）",
       "kana": "かいしゅう",
       "romaji": "kaishuu",
@@ -341,11 +428,16 @@
         "romaji": "Kaishuu ga owatta ato ni gomi o dashite wa ikemasen.",
         "vi": "Không được bỏ rác sau khi xe thu gom đã đi qua."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-05" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-05"
+      }
     },
     {
       "id": "l08_v19",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "故障（こしょう）",
       "kana": "こしょう",
       "romaji": "koshou",
@@ -357,11 +449,16 @@
         "romaji": "Eakon ga koshou shite ite, reibou ga tsukimasen.",
         "vi": "Điều hòa đang bị hỏng, chế độ làm lạnh không bật được."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-06" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-06"
+      }
     },
     {
       "id": "l08_v20",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "水漏（みずも）れ",
       "kana": "みずもれ",
       "romaji": "mizumore",
@@ -373,11 +470,16 @@
         "romaji": "Kicchin no shita kara mizumore ga shite imasu.",
         "vi": "Nước đang bị rò rỉ từ phía dưới bồn rửa bếp."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-02" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-02"
+      }
     },
     {
       "id": "l08_v21",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Động từ Nhóm 1",
+      "posCategory": "verb",
       "jp": "詰（つ）まる",
       "kana": "つまる",
       "romaji": "tsumaru",
@@ -389,11 +491,16 @@
         "romaji": "Ofuro no haisuikou ga tsumatte, mizu ga nagaremasen.",
         "vi": "Cống thoát nước nhà tắm bị tắc nên nước không chảy xuống được."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-04" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-04"
+      }
     },
     {
       "id": "l08_v22",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "排水口（はいすいこう）",
       "kana": "はいすいこう",
       "romaji": "haisuikou",
@@ -405,11 +512,16 @@
         "romaji": "Haisuikou no souji o shinakatta node, nioi ga shimasu.",
         "vi": "Vì không dọn lỗ thoát nước nên có mùi hôi."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-05" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-05"
+      }
     },
     {
       "id": "l08_v23",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "給湯器（きゅうとうき）",
       "kana": "きゅうとうき",
       "romaji": "kyuutouki",
@@ -421,11 +533,16 @@
         "romaji": "Kyuutouki no choushi ga okashikute, oyu ga demasen.",
         "vi": "Máy nước nóng có vấn đề nên không ra nước nóng được."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-08" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-08"
+      }
     },
     {
       "id": "l08_v24",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "電球（でんきゅう）",
       "kana": "でんきゅう",
       "romaji": "denkyuu",
@@ -437,11 +554,16 @@
         "romaji": "Toire no denkyuu ga kireta node, atarashii no ni kaemasu.",
         "vi": "Bóng đèn nhà vệ sinh bị cháy nên tôi thay bóng mới."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-12" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-12"
+      }
     },
     {
       "id": "l08_v25",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "修理（しゅうり）",
       "kana": "しゅうり",
       "romaji": "shuuri",
@@ -453,11 +575,16 @@
         "romaji": "Narubeku hayaku shuuri ni kite itadakemasu ka.",
         "vi": "Anh/chị có thể cho người đến sửa càng sớm càng tốt được không ạ?"
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-10" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-10"
+      }
     },
     {
       "id": "l08_v26",
       "group": "Sự cố phòng trọ & Sửa chữa",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "業者（ぎょうしゃ）",
       "kana": "ぎょうしゃ",
       "romaji": "gyousha",
@@ -469,11 +596,16 @@
         "romaji": "Ashita no gogo niji goro, shuuri no gyousha ga ukagaimasu.",
         "vi": "Khoảng 2 giờ chiều mai thợ sửa chữa sẽ tới nhà bạn."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-11" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-11"
+      }
     },
     {
       "id": "l08_v27",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "騒音（そうおん）",
       "kana": "そうおん",
       "romaji": "souon",
@@ -485,11 +617,16 @@
         "romaji": "Yoru osoku no souon ni ki o tsukete kudasai.",
         "vi": "Xin hãy chú ý tránh gây tiếng ồn vào đêm muộn."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-08" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-08"
+      }
     },
     {
       "id": "l08_v28",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "苦情（くじょう）",
       "kana": "くじょう",
       "romaji": "kujou",
@@ -501,11 +638,16 @@
         "romaji": "Shita no kai no hito kara ashioto no kujou ga kimashita.",
         "vi": "Có lời phàn nàn về tiếng bước chân từ người ở tầng dưới gửi lên."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-07" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-07"
+      }
     },
     {
       "id": "l08_v29",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "深夜（しんや）",
       "kana": "しんや",
       "romaji": "shinya",
@@ -517,11 +659,16 @@
         "romaji": "Shinya ni sentakuki o mawasanaide kudasai.",
         "vi": "Xin đừng chạy máy giặt vào lúc đêm khuya."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-09" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-09"
+      }
     },
     {
       "id": "l08_v30",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "禁煙（きんえん）",
       "kana": "きんえん",
       "romaji": "kin'en",
@@ -533,11 +680,16 @@
         "romaji": "Kono tatemono wa heya mo beranda mo zenmen kin'en desu.",
         "vi": "Tòa nhà này cấm hút thuốc hoàn toàn cả trong phòng lẫn ngoài ban công."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-10" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-10"
+      }
     },
     {
       "id": "l08_v31",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "オートロック",
       "kana": "おーとろっく",
       "romaji": "ootorokku",
@@ -549,11 +701,16 @@
         "romaji": "Kagi o motazu ni dete shimai, ootorokku de hairenaku narimashita.",
         "vi": "Tôi lỡ ra ngoài mà không mang chìa khóa nên bị cửa khóa tự động chặn không vào lại được."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-03" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "d06-03"
+      }
     },
     {
       "id": "l08_v32",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "インターホン",
       "kana": "いんたーほん",
       "romaji": "intaahon",
@@ -565,11 +722,16 @@
         "romaji": "Takuhaibin ga kitara, intaahon ga narimasu.",
         "vi": "Khi có người giao hàng tới thì chuông cửa nội bộ sẽ kêu."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-01" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-01"
+      }
     },
     {
       "id": "l08_v33",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "鍵（かぎ）",
       "kana": "かぎ",
       "romaji": "kagi",
@@ -581,11 +743,16 @@
         "romaji": "Gomi o dasu toki mo kanarazu kagi o motte kudasai.",
         "vi": "Kể cả khi đi đổ rác cũng nhất định phải cầm theo chìa khóa."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-05" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "d06-05"
+      }
     },
     {
       "id": "l08_v34",
       "group": "Nội quy sinh hoạt & An ninh",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "合鍵（あいかぎ）",
       "kana": "あいかぎ",
       "romaji": "aikagi",
@@ -597,11 +764,16 @@
         "romaji": "Kanrigaisha ni aikagi ga nokotte imasu ka.",
         "vi": "Ở công ty quản lý có giữ chìa khóa dự phòng không ạ?"
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-08" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "d06-08"
+      }
     },
     {
       "id": "l08_v35",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "家賃（やちん）",
       "kana": "やちん",
       "romaji": "yachin",
@@ -613,11 +785,16 @@
         "romaji": "Maitsuki nijuushichinichi made ni yachin o harawanakereba narimasen.",
         "vi": "Hàng tháng phải đóng tiền nhà trước ngày 27."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-02" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-02"
+      }
     },
     {
       "id": "l08_v36",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "共益費（きょうえきひ）",
       "kana": "きょうえきひ",
       "romaji": "kyouekihi",
@@ -629,11 +806,16 @@
         "romaji": "Yachin no hoka ni, kyouekihi ga tsuki sanzen-en kakarimasu.",
         "vi": "Ngoài tiền nhà ra, mỗi tháng mất thêm 3000 yên phí dịch vụ chung."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-04" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-04"
+      }
     },
     {
       "id": "l08_v37",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "水道光熱費（すいどうこうねつひ）",
       "kana": "すいどうこうねつひ",
       "romaji": "suidou kounetsuhi",
@@ -645,11 +827,16 @@
         "romaji": "Fuyu wa danbou o tsukau node, suidou kounetsuhi ga takaku narimasu.",
         "vi": "Mùa đông dùng máy sưởi nên tiền điện nước gas tăng cao."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-06" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-06"
+      }
     },
     {
       "id": "l08_v38",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "請求書（せいきゅうしょ）",
       "kana": "せいきゅうしょ",
       "romaji": "seikyuusho",
@@ -661,11 +848,16 @@
         "romaji": "Posuto ni suidou no seikyuusho ga todoite imashita.",
         "vi": "Có giấy báo tiền nước gửi tới trong hòm thư."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-07" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-07"
+      }
     },
     {
       "id": "l08_v39",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "引（ひ）き落（お）とし",
       "kana": "ひきおとし",
       "romaji": "hikiotoshi",
@@ -677,11 +869,16 @@
         "romaji": "Denkidai wa raigetsu kara kouza hikiotoshi ni narimasu.",
         "vi": "Tiền điện từ tháng sau sẽ chuyển sang trừ tự động qua tài khoản."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-08" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-08"
+      }
     },
     {
       "id": "l08_v40",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "更新（こうしん）",
       "kana": "こうしん",
       "romaji": "koushin",
@@ -693,11 +890,16 @@
         "romaji": "Rainen no sangatsu ga keiyaku no koushin desu.",
         "vi": "Tháng 3 năm sau là kỳ gia hạn hợp đồng nhà."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-12" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-12"
+      }
     },
     {
       "id": "l08_v41",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Danh từ",
+      "posCategory": "noun",
       "jp": "退去（たいきょ）",
       "kana": "たいきょ",
       "romaji": "taikyo",
@@ -709,11 +911,16 @@
         "romaji": "Taikyo suru ikkagetsu mae made ni kanrigaisha e renraku shimasu.",
         "vi": "Phải liên lạc cho công ty quản lý ít nhất 1 tháng trước khi trả phòng."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-13" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-13"
+      }
     },
     {
       "id": "l08_v42",
       "group": "Hóa đơn & Hợp đồng thuê nhà",
+      "pos": "Cụm động từ",
+      "posCategory": "noun",
       "jp": "ルールを 守（まも）る",
       "kana": "るーるを まもる",
       "romaji": "ruuru o mamoru",
@@ -725,11 +932,16 @@
         "romaji": "Minna ga kaiteki ni sumeru you ni, ruuru o mamorimashou.",
         "vi": "Hãy tuân thủ nội quy để mọi người cùng sống thoải mái nhé."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-14" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-14"
+      }
     },
     {
       "id": "l08_v43",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 3",
+      "posCategory": "verb",
       "jp": "分別（ぶんべつ）する",
       "kana": "ぶんべつする",
       "romaji": "bunbetsu suru",
@@ -741,11 +953,16 @@
         "romaji": "Gomi wa shurui goto ni kichinto bunbetsu shinakereba narimasen.",
         "vi": "Rác phải được phân loại cẩn thận theo từng loại."
       },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-04" }
+      "dialogueRef": {
+        "dialogueId": "d02",
+        "lineId": "d02-04"
+      }
     },
     {
       "id": "l08_v44",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 1",
+      "posCategory": "verb",
       "jp": "縛（しば）る",
       "kana": "しばる",
       "romaji": "shibaru",
@@ -757,11 +974,16 @@
         "romaji": "Gomibukuro no kuchi o shikkari shibatte dashimashita.",
         "vi": "Tôi đã buộc chặt miệng túi rác rồi mới mang ra ngoài."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-03" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-03"
+      }
     },
     {
       "id": "l08_v45",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "漏（も）れる",
       "kana": "もれる",
       "romaji": "moreru",
@@ -773,11 +995,16 @@
         "romaji": "Senmenjo no paipu kara mizu ga morete imasu.",
         "vi": "Nước đang bị rò từ ống dẫn ở bồn rửa mặt."
       },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-03" }
+      "dialogueRef": {
+        "dialogueId": "d04",
+        "lineId": "d04-03"
+      }
     },
     {
       "id": "l08_v46",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "壊（こわ）れる",
       "kana": "こわれる",
       "romaji": "kowareru",
@@ -789,11 +1016,16 @@
         "romaji": "Sengetsu naoshita bakari nanoni, mata kagi ga kowaremashita.",
         "vi": "Dù mới sửa tháng trước mà ổ khóa lại hỏng nữa rồi."
       },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-11" }
+      "dialogueRef": {
+        "dialogueId": "d06",
+        "lineId": "d06-11"
+      }
     },
     {
       "id": "l08_v47",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 2",
+      "posCategory": "verb",
       "jp": "気（き）をつける",
       "kana": "きをつける",
       "romaji": "ki o tsukeru",
@@ -805,11 +1037,16 @@
         "romaji": "Korekara wa yoru no oto ni ki o tsukemasu.",
         "vi": "Từ nay về sau tôi sẽ chú ý giữ yên tĩnh vào buổi tối."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-12" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-12"
+      }
     },
     {
       "id": "l08_v48",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Cụm động từ",
+      "posCategory": "noun",
       "jp": "迷惑（めいわく）を かける",
       "kana": "めいわくをかける",
       "romaji": "meiwaku o kakeru",
@@ -821,11 +1058,16 @@
         "romaji": "Gokinjo ni meiwaku o kakenai you ni shimasu.",
         "vi": "Tôi sẽ cố gắng không làm phiền đến hàng xóm xung quanh."
       },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-10" }
+      "dialogueRef": {
+        "dialogueId": "d03",
+        "lineId": "d03-10"
+      }
     },
     {
       "id": "l08_v49",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 3",
+      "posCategory": "verb",
       "jp": "挨拶（あいさつ）する",
       "kana": "あいさつする",
       "romaji": "aisatsu suru",
@@ -837,11 +1079,16 @@
         "romaji": "Hikkoshi no toki, kinjo no hito ni aisatsu shimashita.",
         "vi": "Lúc chuyển nhà tôi đã sang chào hỏi mọi người xung quanh."
       },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-02" }
+      "dialogueRef": {
+        "dialogueId": "d01",
+        "lineId": "d01-02"
+      }
     },
     {
       "id": "l08_v50",
       "group": "Động từ & Hành động sinh hoạt",
+      "pos": "Động từ Nhóm 3",
+      "posCategory": "verb",
       "jp": "留守（るす）にする",
       "kana": "るすにする",
       "romaji": "rusu ni suru",
@@ -853,7 +1100,214 @@
         "romaji": "Raigetsu nishuukan heya o rusu ni shimasu.",
         "vi": "Tháng sau tôi sẽ vắng nhà 2 tuần."
       },
-      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-10" }
+      "dialogueRef": {
+        "dialogueId": "d05",
+        "lineId": "d05-10"
+      }
+    },
+    {
+      "id": "l08_v51",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "うるさい",
+      "kana": "うるさい",
+      "romaji": "urusai",
+      "meaning": "Ồn ào, ầm ĩ",
+      "formality": "both",
+      "usageNote": "Dùng miêu tả tiếng bước chân, tiếng máy giặt đêm khuya hoặc tiếng nói chuyện vọng qua tường.",
+      "example": {
+        "jp": "深夜（しんや）に 洗濯機（せんたくき）を 使（つか）うと、隣（となり）の 部屋（へや）に うるさいです。",
+        "romaji": "Shinya ni sentakuki o tsukau to, tonari no heya ni urusai desu.",
+        "vi": "Dùng máy giặt lúc đêm khuya thì sẽ gây ồn cho phòng bên cạnh."
+      }
+    },
+    {
+      "id": "l08_v52",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "静（しず）か",
+      "kana": "しずか",
+      "romaji": "shizuka",
+      "meaning": "Yên tĩnh",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi な: đứng trước danh từ thêm な (静（しず）かな 住宅街（じゅうたくがい）); nhờ giữ trật tự dùng 静（しず）かに.",
+      "example": {
+        "jp": "この マンションは 夜（よる） とても 静（しず）かで 住（す）みやすいです。",
+        "romaji": "Kono manshon wa yoru totemo shizuka de sumiyasui desu.",
+        "vi": "Chung cư này ban đêm rất yên tĩnh nên dễ sống."
+      }
+    },
+    {
+      "id": "l08_v53",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "汚（きたな）い",
+      "kana": "きたない",
+      "romaji": "kitanai",
+      "meaning": "Bẩn, dơ, bừa bộn",
+      "formality": "both",
+      "usageNote": "Thường dùng khi nói về bãi tập kết rác chưa dọn, lỗ thoát nước hoặc hành lang chung.",
+      "example": {
+        "jp": "ゴミ集積所（しゅうせきじょ）が 汚（きたな）く ならない ように、ネットを かけて ください。",
+        "romaji": "Gomi shuusekijo ga kitanaku naranai you ni, netto o kakete kudasai.",
+        "vi": "Để điểm tập kết rác không bị bẩn, hãy phủ lưới lên nhé."
+      }
+    },
+    {
+      "id": "l08_v54",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "きれい",
+      "kana": "きれい",
+      "romaji": "kirei",
+      "meaning": "Sạch sẽ / Gọn gàng / Đẹp",
+      "formality": "both",
+      "usageNote": "Dù kết thúc bằng い nhưng là tính từ đuôi な! Chia phủ định: きれいじゃ ありません; trạng từ: きれいに 洗（あら）う.",
+      "example": {
+        "jp": "ペットボトルは 中（なか）を きれいに 洗（あら）ってから 出（だ）しましょう。",
+        "romaji": "Petto botoru wa naka o kirei ni aratte kara dashimashou.",
+        "vi": "Chai nhựa PET hãy rửa sạch bên trong rồi mới mang ra đổ nhé."
+      }
+    },
+    {
+      "id": "l08_v55",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "狭（せま）い",
+      "kana": "せまい",
+      "romaji": "semai",
+      "meaning": "Chật, hẹp (phòng, lối đi, ban công)",
+      "formality": "both",
+      "usageNote": "Phòng trọ một người ở Nhật (ワンルーム) thường khá 狭（せま）い nên cần sắp xếp gọn đồ ở 玄関（げんかん）.",
+      "example": {
+        "jp": "玄関（げんかん）が 狭（せま）い ので、靴（くつ）を 並（なら）べて 置（お）いて います。",
+        "romaji": "Genkan ga semai node, kutsu o narabete oite imasu.",
+        "vi": "Vì lối vào nhà hơi hẹp nên tôi xếp giày dép gọn thành hàng."
+      }
+    },
+    {
+      "id": "l08_v56",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "広（ひろ）い",
+      "kana": "ひろい",
+      "romaji": "hiroi",
+      "meaning": "Rộng, rộng rãi",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 狭（せま）い. Dùng cho phòng, nhà bếp, ban công hoặc sân phơi.",
+      "example": {
+        "jp": "ベランダが 広（ひろ）い ので、布団（ふとん）も 干（ほ）す ことが できます。",
+        "romaji": "Beranda ga hiroi node, futon mo hosu koto ga dekimasu.",
+        "vi": "Vì ban công rộng nên có thể phơi được cả đệm futon."
+      }
+    },
+    {
+      "id": "l08_v57",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "暗（くら）い",
+      "kana": "くらい",
+      "romaji": "kurai",
+      "meaning": "Tối, thiếu ánh sáng",
+      "formality": "both",
+      "usageNote": "Dùng báo hỏng đèn hành lang, phòng thiếu nắng hoặc trời tối sớm.",
+      "example": {
+        "jp": "廊下（ろうか）の 電球（でんきゅう）が 切（き）れて、とても 暗（くら）いです。",
+        "romaji": "Rouka no denkyuu ga kirete, totemo kurai desu.",
+        "vi": "Bóng đèn hành lang bị cháy nên tối quá."
+      }
+    },
+    {
+      "id": "l08_v58",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "明（あか）るい",
+      "kana": "あかるい",
+      "romaji": "akarui",
+      "meaning": "Sáng sủa, nhiều ánh sáng",
+      "formality": "both",
+      "usageNote": "Trái nghĩa với 暗（くら）い. Phòng hướng Nam (南向（みなみむ）き) thường 明（あか）るい.",
+      "example": {
+        "jp": "新（あたら）しい 電球（でんきゅう）に 換（か）えたら、部屋（へや）が 明（あか）るく なりました。",
+        "romaji": "Atarashii denkyuu ni kaetara, heya ga akaruku narimashita.",
+        "vi": "Sau khi thay bóng đèn mới, căn phòng trở nên sáng sủa hẳn."
+      }
+    },
+    {
+      "id": "l08_v59",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "危（あぶ）ない",
+      "kana": "あぶない",
+      "romaji": "abunai",
+      "meaning": "Nguy hiểm",
+      "formality": "both",
+      "usageNote": "Dùng khi cảnh báo thủy tinh vỡ, rò rỉ gas, hoặc để đồ chắn lối thoát hiểm ban công.",
+      "example": {
+        "jp": "割（わ）れた ガラスは 危（あぶ）ない ので、厚（あつ）い 紙（かみ）に 包（つつ）んで 出（だ）して ください。",
+        "romaji": "Wareta garasu wa abunai node, atsui kami ni tsutsunde dashite kudasai.",
+        "vi": "Thủy tinh vỡ rất nguy hiểm nên hãy bọc vào giấy dày rồi mới mang đi đổ."
+      }
+    },
+    {
+      "id": "l08_v60",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "大切（たいせつ）",
+      "kana": "たいせつ",
+      "romaji": "taisetsu",
+      "meaning": "Quan trọng, cần giữ gìn cẩn thận",
+      "formality": "both",
+      "usageNote": "Dùng cho chìa khóa nhà, hợp đồng thuê phòng, hoặc sự yên tĩnh chung của khu nhà.",
+      "example": {
+        "jp": "部屋（へや）の 鍵（かぎ）と 契約書（けいやくしょ）は 大切（たいせつ）に 保管（ほかん）して ください。",
+        "romaji": "Heya no kagi to keiyakusho wa taisetsu ni hokan shite kudasai.",
+        "vi": "Chìa khóa phòng và hợp đồng thuê nhà hãy cất giữ cẩn thận nhé."
+      }
+    },
+    {
+      "id": "l08_v61",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ い",
+      "posCategory": "adj",
+      "jp": "めんどくさい",
+      "kana": "めんどくさい",
+      "romaji": "mendokusai",
+      "meaning": "Phiền phức, lỉnh kỉnh, ngại làm",
+      "formality": "casual",
+      "usageNote": "Khẩu ngữ rất tự nhiên (trang trọng hơn là 面倒（めんどう）です). Hay dùng khi nói về việc phân loại rác hay làm thủ tục.",
+      "example": {
+        "jp": "ペットボトルの ラベルを 外（はず）すのは 少（すこ）し めんどくさいですが、ルールなので 守（まも）ります。",
+        "romaji": "Petto botoru no raberu o hazusu no wa sukoshi mendokusai desu ga, ruuru nanode mamorimasu.",
+        "vi": "Việc bóc nhãn chai nhựa PET hơi lỉnh kỉnh một chút nhưng vì là nội quy nên tôi vẫn tuân thủ."
+      }
+    },
+    {
+      "id": "l08_v62",
+      "group": "Mô tả Nhà ở & Quy định",
+      "pos": "Tính từ な",
+      "posCategory": "adj",
+      "jp": "失礼（しつれい）",
+      "kana": "しつれい",
+      "romaji": "shitsurei",
+      "meaning": "Thất lễ, bất lịch sự, vô phép",
+      "formality": "polite",
+      "usageNote": "Thường gặp trong câu xin phép hoặc xin lỗi nhẹ: 失礼（しつれい）します (Em xin phép), 夜分（やぶん）に 失礼（しつれい）します (Xin lỗi làm phiền buổi tối).",
+      "example": {
+        "jp": "夜遅（よるおそ）くに インターホンを 鳴（な）らすのは 隣（となり）の 人（ひと）に 失礼（しつれい）です。",
+        "romaji": "Yoru osoku ni intaahon o narasu no wa tonari no hito ni shitsurei desu.",
+        "vi": "Bấm chuông cửa vào lúc đêm muộn là thất lễ với hàng xóm."
+      }
     }
   ],
   "kanji": [
@@ -865,9 +1319,21 @@
       "kun": "も(える)",
       "meaning": "Cháy, đốt",
       "compounds": [
-        { "jp": "燃（も）えるゴミ", "romaji": "moeru gomi", "meaning": "Rác cháy được" },
-        { "jp": "燃（も）えないゴミ", "romaji": "moenai gomi", "meaning": "Rác không cháy được" },
-        { "jp": "可燃（かねん）ゴミ", "romaji": "kanen gomi", "meaning": "Rác dễ cháy (chữ in trên biển)" }
+        {
+          "jp": "燃（も）えるゴミ",
+          "romaji": "moeru gomi",
+          "meaning": "Rác cháy được"
+        },
+        {
+          "jp": "燃（も）えないゴミ",
+          "romaji": "moenai gomi",
+          "meaning": "Rác không cháy được"
+        },
+        {
+          "jp": "可燃（かねん）ゴミ",
+          "romaji": "kanen gomi",
+          "meaning": "Rác dễ cháy (chữ in trên biển)"
+        }
       ],
       "note": "Chữ Kanji quan trọng nhất ở khu vực đổ rác Nhật Bản."
     },
@@ -879,9 +1345,21 @@
       "kun": "—",
       "meaning": "Tài nguyên, tư liệu",
       "compounds": [
-        { "jp": "資源（しげん）", "romaji": "shigen", "meaning": "Tài nguyên" },
-        { "jp": "資源（しげん）ゴミ", "romaji": "shigen gomi", "meaning": "Rác tái chế" },
-        { "jp": "資料（しりょう）", "romaji": "shiryou", "meaning": "Tài liệu" }
+        {
+          "jp": "資源（しげん）",
+          "romaji": "shigen",
+          "meaning": "Tài nguyên"
+        },
+        {
+          "jp": "資源（しげん）ゴミ",
+          "romaji": "shigen gomi",
+          "meaning": "Rác tái chế"
+        },
+        {
+          "jp": "資料（しりょう）",
+          "romaji": "shiryou",
+          "meaning": "Tài liệu"
+        }
       ]
     },
     {
@@ -892,9 +1370,21 @@
       "kun": "みなもと",
       "meaning": "Nguồn gốc",
       "compounds": [
-        { "jp": "資源（しげん）", "romaji": "shigen", "meaning": "Tài nguyên" },
-        { "jp": "電源（でんげん）", "romaji": "dengen", "meaning": "Nguồn điện" },
-        { "jp": "原因（げんいん）", "romaji": "gen'in", "meaning": "Nguyên nhân" }
+        {
+          "jp": "資源（しげん）",
+          "romaji": "shigen",
+          "meaning": "Tài nguyên"
+        },
+        {
+          "jp": "電源（でんげん）",
+          "romaji": "dengen",
+          "meaning": "Nguồn điện"
+        },
+        {
+          "jp": "原因（げんいん）",
+          "romaji": "gen'in",
+          "meaning": "Nguyên nhân"
+        }
       ]
     },
     {
@@ -905,9 +1395,21 @@
       "kun": "ふくろ",
       "meaning": "Túi, bao",
       "compounds": [
-        { "jp": "ゴミ袋（ごみぶくろ）", "romaji": "gomibukuro", "meaning": "Túi đựng rác" },
-        { "jp": "指定袋（していぶくろ）", "romaji": "shiteibukuro", "meaning": "Túi rác chỉ định" },
-        { "jp": "レジ袋（ぶくろ）", "romaji": "rejibukuro", "meaning": "Túi ni lông siêu thị" }
+        {
+          "jp": "ゴミ袋（ごみぶくろ）",
+          "romaji": "gomibukuro",
+          "meaning": "Túi đựng rác"
+        },
+        {
+          "jp": "指定袋（していぶくろ）",
+          "romaji": "shiteibukuro",
+          "meaning": "Túi rác chỉ định"
+        },
+        {
+          "jp": "レジ袋（ぶくろ）",
+          "romaji": "rejibukuro",
+          "meaning": "Túi ni lông siêu thị"
+        }
       ]
     },
     {
@@ -918,9 +1420,21 @@
       "kun": "す(てる)",
       "meaning": "Vứt bỏ",
       "compounds": [
-        { "jp": "捨（す）てる", "romaji": "suteru", "meaning": "Vứt (rác)" },
-        { "jp": "ゴミ捨（す）て場（ば）", "romaji": "gomisuteba", "meaning": "Nơi vứt rác" },
-        { "jp": "使（つか）い捨（す）て", "romaji": "tsukaisute", "meaning": "Đồ dùng một lần" }
+        {
+          "jp": "捨（す）てる",
+          "romaji": "suteru",
+          "meaning": "Vứt (rác)"
+        },
+        {
+          "jp": "ゴミ捨（す）て場（ば）",
+          "romaji": "gomisuteba",
+          "meaning": "Nơi vứt rác"
+        },
+        {
+          "jp": "使（つか）い捨（す）て",
+          "romaji": "tsukaisute",
+          "meaning": "Đồ dùng một lần"
+        }
       ]
     },
     {
@@ -931,9 +1445,21 @@
       "kun": "—",
       "meaning": "Thứ trong tuần",
       "compounds": [
-        { "jp": "月曜日（げつようび）", "romaji": "getsuyoubi", "meaning": "Thứ Hai" },
-        { "jp": "木曜日（もくようび）", "romaji": "mokuyoubi", "meaning": "Thứ Năm" },
-        { "jp": "収集（しゅうしゅう）曜日（ようび）", "romaji": "shuushuu youbi", "meaning": "Ngày thu gom rác" }
+        {
+          "jp": "月曜日（げつようび）",
+          "romaji": "getsuyoubi",
+          "meaning": "Thứ Hai"
+        },
+        {
+          "jp": "木曜日（もくようび）",
+          "romaji": "mokuyoubi",
+          "meaning": "Thứ Năm"
+        },
+        {
+          "jp": "収集（しゅうしゅう）曜日（ようび）",
+          "romaji": "shuushuu youbi",
+          "meaning": "Ngày thu gom rác"
+        }
       ]
     },
     {
@@ -944,9 +1470,21 @@
       "kun": "くだ",
       "meaning": "Quản lý / Ống dẫn",
       "compounds": [
-        { "jp": "管理人（かんりにん）", "romaji": "kanrinin", "meaning": "Người quản lý tòa nhà" },
-        { "jp": "管理会社（かんりがいしゃ）", "romaji": "kanrigaisha", "meaning": "Công ty quản lý" },
-        { "jp": "水道管（すいどうかん）", "romaji": "suidoukan", "meaning": "Ống dẫn nước" }
+        {
+          "jp": "管理人（かんりにん）",
+          "romaji": "kanrinin",
+          "meaning": "Người quản lý tòa nhà"
+        },
+        {
+          "jp": "管理会社（かんりがいしゃ）",
+          "romaji": "kanrigaisha",
+          "meaning": "Công ty quản lý"
+        },
+        {
+          "jp": "水道管（すいどうかん）",
+          "romaji": "suidoukan",
+          "meaning": "Ống dẫn nước"
+        }
       ]
     },
     {
@@ -957,9 +1495,21 @@
       "kun": "—",
       "meaning": "Quản lý, sửa sang, lý lẽ",
       "compounds": [
-        { "jp": "管理（かんり）", "romaji": "kanri", "meaning": "Quản lý" },
-        { "jp": "修理（しゅうり）", "romaji": "shuuri", "meaning": "Sửa chữa" },
-        { "jp": "整理（せいり）", "romaji": "seiri", "meaning": "Sắp xếp gọn gàng" }
+        {
+          "jp": "管理（かんり）",
+          "romaji": "kanri",
+          "meaning": "Quản lý"
+        },
+        {
+          "jp": "修理（しゅうり）",
+          "romaji": "shuuri",
+          "meaning": "Sửa chữa"
+        },
+        {
+          "jp": "整理（せいり）",
+          "romaji": "seiri",
+          "meaning": "Sắp xếp gọn gàng"
+        }
       ]
     },
     {
@@ -970,9 +1520,21 @@
       "kun": "となり",
       "meaning": "Bên cạnh, hàng xóm",
       "compounds": [
-        { "jp": "隣（となり）", "romaji": "tonari", "meaning": "Bên cạnh" },
-        { "jp": "隣（となり）の 部屋（へや）", "romaji": "tonari no heya", "meaning": "Phòng bên cạnh" },
-        { "jp": "近隣（きんりん）", "romaji": "kinrin", "meaning": "Vùng lân cận" }
+        {
+          "jp": "隣（となり）",
+          "romaji": "tonari",
+          "meaning": "Bên cạnh"
+        },
+        {
+          "jp": "隣（となり）の 部屋（へや）",
+          "romaji": "tonari no heya",
+          "meaning": "Phòng bên cạnh"
+        },
+        {
+          "jp": "近隣（きんりん）",
+          "romaji": "kinrin",
+          "meaning": "Vùng lân cận"
+        }
       ]
     },
     {
@@ -983,9 +1545,21 @@
       "kun": "かぎ",
       "meaning": "Chìa khóa, ổ khóa",
       "compounds": [
-        { "jp": "鍵（かぎ）", "romaji": "kagi", "meaning": "Chìa khóa" },
-        { "jp": "合鍵（あいかぎ）", "romaji": "aikagi", "meaning": "Chìa khóa dự phòng" },
-        { "jp": "鍵（かぎ）を かける", "romaji": "kagi o kakeru", "meaning": "Khóa cửa" }
+        {
+          "jp": "鍵（かぎ）",
+          "romaji": "kagi",
+          "meaning": "Chìa khóa"
+        },
+        {
+          "jp": "合鍵（あいかぎ）",
+          "romaji": "aikagi",
+          "meaning": "Chìa khóa dự phòng"
+        },
+        {
+          "jp": "鍵（かぎ）を かける",
+          "romaji": "kagi o kakeru",
+          "meaning": "Khóa cửa"
+        }
       ]
     },
     {
@@ -996,9 +1570,21 @@
       "kun": "こわ(れる)・こわ(す)",
       "meaning": "Hỏng, phá vỡ",
       "compounds": [
-        { "jp": "壊（こわ）れる", "romaji": "kowareru", "meaning": "Bị hỏng" },
-        { "jp": "壊（こわ）す", "romaji": "kowasu", "meaning": "Làm hỏng" },
-        { "jp": "故障（こしょう）・破損（はそん）", "romaji": "koshou / hason", "meaning": "Hỏng hóc / Hư hại" }
+        {
+          "jp": "壊（こわ）れる",
+          "romaji": "kowareru",
+          "meaning": "Bị hỏng"
+        },
+        {
+          "jp": "壊（こわ）す",
+          "romaji": "kowasu",
+          "meaning": "Làm hỏng"
+        },
+        {
+          "jp": "故障（こしょう）・破損（はそん）",
+          "romaji": "koshou / hason",
+          "meaning": "Hỏng hóc / Hư hại"
+        }
       ]
     },
     {
@@ -1009,9 +1595,21 @@
       "kun": "も(れる)",
       "meaning": "Rò rỉ, dột",
       "compounds": [
-        { "jp": "水漏（みずも）れ", "romaji": "mizumore", "meaning": "Rò rỉ nước" },
-        { "jp": "漏（も）れる", "romaji": "moreru", "meaning": "Rò rỉ, chảy ra" },
-        { "jp": "ガス漏（も）れ", "romaji": "gasumore", "meaning": "Rò rỉ khí gas" }
+        {
+          "jp": "水漏（みずも）れ",
+          "romaji": "mizumore",
+          "meaning": "Rò rỉ nước"
+        },
+        {
+          "jp": "漏（も）れる",
+          "romaji": "moreru",
+          "meaning": "Rò rỉ, chảy ra"
+        },
+        {
+          "jp": "ガス漏（も）れ",
+          "romaji": "gasumore",
+          "meaning": "Rò rỉ khí gas"
+        }
       ]
     },
     {
@@ -1022,9 +1620,21 @@
       "kun": "おさ(める)",
       "meaning": "Sửa chữa, tu sửa",
       "compounds": [
-        { "jp": "修理（しゅうり）", "romaji": "shuuri", "meaning": "Sửa chữa" },
-        { "jp": "補修（ほしゅう）", "romaji": "hoshuu", "meaning": "Tu bổ, sửa nhỏ" },
-        { "jp": "修理費（しゅうりひ）", "romaji": "shuurihi", "meaning": "Chi phí sửa chữa" }
+        {
+          "jp": "修理（しゅうり）",
+          "romaji": "shuuri",
+          "meaning": "Sửa chữa"
+        },
+        {
+          "jp": "補修（ほしゅう）",
+          "romaji": "hoshuu",
+          "meaning": "Tu bổ, sửa nhỏ"
+        },
+        {
+          "jp": "修理費（しゅうりひ）",
+          "romaji": "shuurihi",
+          "meaning": "Chi phí sửa chữa"
+        }
       ]
     },
     {
@@ -1035,9 +1645,21 @@
       "kun": "—",
       "meaning": "Tiền thuê, tiền công",
       "compounds": [
-        { "jp": "家賃（やちん）", "romaji": "yachin", "meaning": "Tiền thuê nhà" },
-        { "jp": "賃貸（ちんたい）", "romaji": "chintai", "meaning": "Cho thuê nhà" },
-        { "jp": "運賃（うんちん）", "romaji": "unchin", "meaning": "Tiền vé tàu/xe" }
+        {
+          "jp": "家賃（やちん）",
+          "romaji": "yachin",
+          "meaning": "Tiền thuê nhà"
+        },
+        {
+          "jp": "賃貸（ちんたい）",
+          "romaji": "chintai",
+          "meaning": "Cho thuê nhà"
+        },
+        {
+          "jp": "運賃（うんちん）",
+          "romaji": "unchin",
+          "meaning": "Tiền vé tàu/xe"
+        }
       ]
     },
     {
@@ -1048,9 +1670,21 @@
       "kun": "さわ(ぐ)",
       "meaning": "Ồn ào, làm ầm",
       "compounds": [
-        { "jp": "騒音（そうおん）", "romaji": "souon", "meaning": "Tiếng ồn" },
-        { "jp": "騒（さわ）ぐ", "romaji": "sawagu", "meaning": "Làm ồn, náo loạn" },
-        { "jp": "騒（さわ）がしい", "romaji": "sawagashii", "meaning": "Ồn ào" }
+        {
+          "jp": "騒音（そうおん）",
+          "romaji": "souon",
+          "meaning": "Tiếng ồn"
+        },
+        {
+          "jp": "騒（さわ）ぐ",
+          "romaji": "sawagu",
+          "meaning": "Làm ồn, náo loạn"
+        },
+        {
+          "jp": "騒（さわ）がしい",
+          "romaji": "sawagashii",
+          "meaning": "Ồn ào"
+        }
       ]
     },
     {
@@ -1061,9 +1695,21 @@
       "kun": "おと・ね",
       "meaning": "Âm thanh, tiếng động",
       "compounds": [
-        { "jp": "音（おと）", "romaji": "oto", "meaning": "Tiếng động" },
-        { "jp": "足音（あしおと）", "romaji": "ashioto", "meaning": "Tiếng bước chân" },
-        { "jp": "騒音（そうおん）", "romaji": "souon", "meaning": "Tiếng ồn" }
+        {
+          "jp": "音（おと）",
+          "romaji": "oto",
+          "meaning": "Tiếng động"
+        },
+        {
+          "jp": "足音（あしおと）",
+          "romaji": "ashioto",
+          "meaning": "Tiếng bước chân"
+        },
+        {
+          "jp": "騒音（そうおん）",
+          "romaji": "souon",
+          "meaning": "Tiếng ồn"
+        }
       ]
     },
     {
@@ -1074,9 +1720,21 @@
       "kun": "—",
       "meaning": "Cấm đoán",
       "compounds": [
-        { "jp": "禁煙（きんえん）", "romaji": "kin'en", "meaning": "Cấm hút thuốc" },
-        { "jp": "禁止（きんし）", "romaji": "kinshi", "meaning": "Nghiêm cấm" },
-        { "jp": "立入禁止（たちいりきんし）", "romaji": "tachiiri kinshi", "meaning": "Cấm vào" }
+        {
+          "jp": "禁煙（きんえん）",
+          "romaji": "kin'en",
+          "meaning": "Cấm hút thuốc"
+        },
+        {
+          "jp": "禁止（きんし）",
+          "romaji": "kinshi",
+          "meaning": "Nghiêm cấm"
+        },
+        {
+          "jp": "立入禁止（たちいりきんし）",
+          "romaji": "tachiiri kinshi",
+          "meaning": "Cấm vào"
+        }
       ]
     },
     {
@@ -1087,9 +1745,21 @@
       "kun": "けむり",
       "meaning": "Khói, thuốc lá",
       "compounds": [
-        { "jp": "禁煙（きんえん）", "romaji": "kin'en", "meaning": "Cấm hút thuốc" },
-        { "jp": "喫煙所（きつえんじょ）", "romaji": "kitsuenjo", "meaning": "Khu vực hút thuốc" },
-        { "jp": "煙（けむり）", "romaji": "kemuri", "meaning": "Khói" }
+        {
+          "jp": "禁煙（きんえん）",
+          "romaji": "kin'en",
+          "meaning": "Cấm hút thuốc"
+        },
+        {
+          "jp": "喫煙所（きつえんじょ）",
+          "romaji": "kitsuenjo",
+          "meaning": "Khu vực hút thuốc"
+        },
+        {
+          "jp": "煙（けむり）",
+          "romaji": "kemuri",
+          "meaning": "Khói"
+        }
       ]
     },
     {
@@ -1100,9 +1770,21 @@
       "kun": "とど(く)・とど(ける)",
       "meaning": "Đến tay, gửi báo",
       "compounds": [
-        { "jp": "届（とど）く", "romaji": "todoku", "meaning": "Được giao đến" },
-        { "jp": "届（とど）ける", "romaji": "todokeru", "meaning": "Gửi nộp, báo tin" },
-        { "jp": "退去届（たいきょとどけ）", "romaji": "taikyotodoke", "meaning": "Đơn báo trả phòng" }
+        {
+          "jp": "届（とど）く",
+          "romaji": "todoku",
+          "meaning": "Được giao đến"
+        },
+        {
+          "jp": "届（とど）ける",
+          "romaji": "todokeru",
+          "meaning": "Gửi nộp, báo tin"
+        },
+        {
+          "jp": "退去届（たいきょとどけ）",
+          "romaji": "taikyotodoke",
+          "meaning": "Đơn báo trả phòng"
+        }
       ]
     },
     {
@@ -1113,9 +1795,21 @@
       "kun": "まも(る)",
       "meaning": "Giữ, tuân thủ, bảo vệ",
       "compounds": [
-        { "jp": "守（まも）る", "romaji": "mamoru", "meaning": "Tuân thủ (luật/giờ)" },
-        { "jp": "留守（るす）", "romaji": "rusu", "meaning": "Vắng nhà" },
-        { "jp": "厳守（げんしゅ）", "romaji": "genshu", "meaning": "Tuân thủ nghiêm ngặt" }
+        {
+          "jp": "守（まも）る",
+          "romaji": "mamoru",
+          "meaning": "Tuân thủ (luật/giờ)"
+        },
+        {
+          "jp": "留守（るす）",
+          "romaji": "rusu",
+          "meaning": "Vắng nhà"
+        },
+        {
+          "jp": "厳守（げんしゅ）",
+          "romaji": "genshu",
+          "meaning": "Tuân thủ nghiêm ngặt"
+        }
       ]
     }
   ],
@@ -1175,15 +1869,43 @@
           "masu": "確認（かくにん）します",
           "group": "Nhóm 3",
           "meaning": "Kiểm tra, xác nhận",
+          "structure": "[Người] は [Phòng/Số] の [Đối tượng] を 確認（かくにん）させて ください",
+          "structureHint": "Xin phép ai cho mình kiểm tra, xác nhận lại thông tin hay tình trạng thiết bị.",
           "particles": [
             {
+              "particle": "は",
+              "question": "Ai xin phép kiểm tra?",
+              "snippetJp": "管理人（かんりにん）は",
+              "snippetHint": "bác quản lý",
+              "situation": "Chủ thể đứng ra xin phép kiểm tra tình trạng sự cố",
+              "example": {
+                "jp": "管理人（かんりにん）は 排水口（はいすいこう）の 状態（じょうたい）を 確認（かくにん）します。",
+                "romaji": "Kanrinin wa haisuikou no joutai o kakunin shimasu.",
+                "vi": "Bác quản lý kiểm tra tình trạng lỗ thoát nước."
+              }
+            },
+            {
               "particle": "を",
-              "question": "Xin kiểm tra cái gì?",
+              "question": "Kiểm tra cái gì?",
+              "snippetJp": "鍵（かぎ）の 番号（ばんごう）を",
+              "snippetHint": "mã số chìa khóa",
               "situation": "Quản lý hoặc thợ xin phép vào phòng kiểm tra ổ khóa/ống nước",
               "example": {
                 "jp": "すみません、鍵（かぎ）の 番号（ばんごう）を 確認（かくにん）させて ください。",
                 "romaji": "Sumimasen, kagi no bangou o kakunin sasete kudasai.",
                 "vi": "Xin lỗi, vui lòng cho tôi xác nhận lại mã số chìa khóa ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Kiểm tra ở đâu / bằng gì?",
+              "snippetJp": "管理室（かんりしつ）で",
+              "snippetHint": "tại phòng quản lý",
+              "situation": "Xác nhận hợp đồng hoặc giấy tờ tại quầy/phòng quản lý",
+              "example": {
+                "jp": "管理室（かんりしつ）で 書類（しょるい）を 確認（かくにん）させて いただけますか。",
+                "romaji": "Kanrishitsu de shorui o kakunin sasete itadakemasu ka.",
+                "vi": "Cho phép tôi kiểm tra giấy tờ tại phòng quản lý được không ạ?"
               }
             }
           ],
@@ -1192,6 +1914,24 @@
             "romaji": "Oisogashii tokoro kyoushuku desu ga, haisuikou no joutai o kakunin sasete itadakemasu ka.",
             "vi": "Xin lỗi làm phiền lúc anh/chị đang bận, cho phép tôi kiểm tra tình trạng lỗ thoát nước được không ạ?"
           },
+          "buildSteps": [
+            {
+              "jp": "確認（かくにん）させて いただけますか。",
+              "romaji": "Kakunin sasete itadakemasu ka.",
+              "vi": "Cho phép tôi kiểm tra được không ạ?"
+            },
+            {
+              "jp": "排水口（はいすいこう）の 状態（じょうたい）を 確認（かくにん）させて いただけますか。",
+              "romaji": "Haisuikou no joutai o kakunin sasete itadakemasu ka.",
+              "vi": "Cho phép tôi kiểm tra tình trạng lỗ thoát nước được không ạ?"
+            },
+            {
+              "jp": "お忙（いそが）しい ところ 恐縮（きょうしゅく）ですが、排水口（はいすいこう）の 状態（じょうたい）を 確認（かくにん）させて いただけますか。",
+              "romaji": "Oisogashii tokoro kyoushuku desu ga, haisuikou no joutai o kakunin sasete itadakemasu ka.",
+              "vi": "Xin lỗi làm phiền lúc anh/chị đang bận, cho phép tôi kiểm tra tình trạng lỗ thoát nước được không ạ?"
+            }
+          ],
+          "structureNote": "Với động từ Nhóm 3 確認（かくにん）する, thể sai khiến bỏ する thành させる. Khi xin phép lịch sự dùng 確認させて ください / 確認させて いただけますか.",
           "mistakes": [
             {
               "wrong": "✗ 確認（かくにん）しさせて ください",
@@ -1206,15 +1946,43 @@
           "masu": "入（はい）ります",
           "group": "Nhóm 1",
           "meaning": "Vào (phòng / căn hộ)",
+          "structure": "[Người cho phép] は [Người vào] を／に [Phòng] に 入（はい）らせて くれます",
+          "structureHint": "Xin phép cho ai (hoặc bản thân) được bước vào phòng hoặc khu vực nào.",
           "particles": [
             {
-              "particle": "に / へ",
-              "question": "Vào đâu?",
-              "situation": "Xin phép quản lý mở cửa cho thợ vào phòng khi mình không có ở nhà",
+              "particle": "を",
+              "question": "Cho phép ai vào?",
+              "snippetJp": "業者（ぎょうしゃ）を",
+              "snippetHint": "thợ sửa chữa",
+              "situation": "Người được cho phép vào phòng (thường dùng を trong câu sai khiến)",
+              "example": {
+                "jp": "修理（しゅうり）の 業者（ぎょうしゃ）を 部屋（へや）に 入（はい）らせます。",
+                "romaji": "Shuuri no gyousha o heya ni hairasemasu.",
+                "vi": "Cho thợ sửa chữa vào trong phòng."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Vào không gian nào?",
+              "snippetJp": "部屋（へや）に",
+              "snippetHint": "vào trong phòng",
+              "situation": "Xin phép quản lý mở cửa cho vào phòng khi quên chìa khóa",
               "example": {
                 "jp": "鍵（かぎ）を 開（あ）けて、部屋（へや）に 入（はい）らせて いただけませんか。",
                 "romaji": "Kagi o akete, heya ni hairasete itadakemasen ka.",
                 "vi": "Anh có thể mở khóa cho em vào phòng được không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Vào với điều kiện / bối cảnh nào?",
+              "snippetJp": "立（た）ち会（あ）いで",
+              "snippetHint": "với sự chứng kiến",
+              "situation": "Nhờ quản lý đứng chứng kiến khi thợ vào phòng sửa",
+              "example": {
+                "jp": "管理人（かんりにん）さん 立（た）ち会（あ）いで 部屋（へや）に 入（はい）らせて いただけますか。",
+                "romaji": "Kanrinin-san tachiai de heya ni hairasete itadakemasu ka.",
+                "vi": "Nhờ bác quản lý đứng chứng kiến để cho vào phòng được không ạ?"
               }
             }
           ],
@@ -1223,6 +1991,24 @@
             "romaji": "Hiruma wa jugyou ga aru node, kanrinin-san tachiai de gyousha o heya ni hairasete itadakemasu ka.",
             "vi": "Ban ngày em có giờ học nên nhờ bác quản lý đứng chứng kiến để cho thợ vào phòng được không ạ?"
           },
+          "buildSteps": [
+            {
+              "jp": "部屋（へや）に 入（はい）らせて いただけますか。",
+              "romaji": "Heya ni hairasete itadakemasu ka.",
+              "vi": "Cho phép vào phòng được không ạ?"
+            },
+            {
+              "jp": "業者（ぎょうしゃ）を 部屋（へや）に 入（はい）らせて いただけますか。",
+              "romaji": "Gyousha o heya ni hairasete itadakemasu ka.",
+              "vi": "Cho phép thợ vào phòng được không ạ?"
+            },
+            {
+              "jp": "昼間（ひるま）は 授業（じゅぎょう）が ある ので、管理人（かんりにん）さん 立（た）ち会（あ）いで 業者（ぎょうしゃ）を 部屋（へや）に 入（はい）らせて いただけますか。",
+              "romaji": "Hiruma wa jugyou ga aru node, kanrinin-san tachiai de gyousha o heya ni hairasete itadakemasu ka.",
+              "vi": "Ban ngày em có giờ học nên nhờ bác quản lý đứng chứng kiến để cho thợ vào phòng được không ạ?"
+            }
+          ],
+          "structureNote": "入（はい）る là tự động từ Nhóm 1 nên điểm đến dùng に, còn người được cho vào trong câu sai khiến dùng を (hoặc に). Không chia thành 入（はい）りさせる.",
           "mistakes": [
             {
               "wrong": "✗ 入（はい）りさせて ください",
@@ -1237,15 +2023,43 @@
           "masu": "使（つか）います",
           "group": "Nhóm 1",
           "meaning": "Sử dụng, dùng",
+          "structure": "[Người] は [Vật/Thiết bị] を [Mục đích/Chỗ] で 使（つか）わせて もらいます",
+          "structureHint": "Xin phép dùng nhờ đồ vật, thiết bị hoặc không gian chung.",
           "particles": [
             {
               "particle": "を",
-              "question": "Dùng cái gì?",
-              "situation": "Xin phép dùng khu vực chung hoặc điện nước tạm",
+              "question": "Dùng nhờ cái gì?",
+              "snippetJp": "電話（でんわ）を",
+              "snippetHint": "điện thoại",
+              "situation": "Xin phép dùng máy hút bụi chung hoặc điện thoại phòng quản lý",
               "example": {
                 "jp": "共用（きょうよう）の 掃除機（そうじき）を 使（つか）わせて いただけますか。",
                 "romaji": "Kyouyou no soujiki o tsukawasete itadakemasu ka.",
                 "vi": "Cho phép tôi dùng máy hút bụi dùng chung được không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Dùng ở đâu / cho dịp nào?",
+              "snippetJp": "管理室（かんりしつ）で",
+              "snippetHint": "ở phòng quản lý",
+              "situation": "Xin phép sử dụng khu vực chung hoặc phòng họp cư dân",
+              "example": {
+                "jp": "ロビーで 少（すこ）し コンセントを 使（つか）わせて ください。",
+                "romaji": "Robii de sukoshi konsento o tsukawasete kudasai.",
+                "vi": "Cho phép tôi dùng nhờ ổ điện ở sảnh một chút ạ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Dùng vào lúc nào / cho việc gì?",
+              "snippetJp": "連絡（れんらく）に",
+              "snippetHint": "để liên lạc",
+              "situation": "Nêu rõ mục đích sử dụng khi xin phép quản lý",
+              "example": {
+                "jp": "管理会社（かんりがいしゃ）への 連絡（れんらく）に 電話（でんわ）を 使（つか）わせて ください。",
+                "romaji": "Kanrigaisha e no renraku ni denwa o tsukawasete kudasai.",
+                "vi": "Cho em dùng nhờ điện thoại để liên lạc cho công ty quản lý với ạ."
               }
             }
           ],
@@ -1254,6 +2068,24 @@
             "romaji": "Heya no kagi o wasureta node, kanrishitsu no denwa o tsukawasete kudasai.",
             "vi": "Vì em quên chìa khóa phòng nên cho em dùng nhờ điện thoại của phòng quản lý với ạ."
           },
+          "buildSteps": [
+            {
+              "jp": "電話（でんわ）を 使（つか）わせて ください。",
+              "romaji": "Denwa o tsukawasete kudasai.",
+              "vi": "Cho em dùng nhờ điện thoại với ạ."
+            },
+            {
+              "jp": "管理室（かんりしつ）の 電話（でんわ）を 使（つか）わせて ください。",
+              "romaji": "Kanrishitsu no denwa o tsukawasete kudasai.",
+              "vi": "Cho em dùng nhờ điện thoại của phòng quản lý với ạ."
+            },
+            {
+              "jp": "部屋（へや）の 鍵（かぎ）を 忘（わす）れた ので、管理室（かんりしつ）の 電話（でんわ）を 使（つか）わせて ください。",
+              "romaji": "Heya no kagi o wasureta node, kanrishitsu no denwa o tsukawasete kudasai.",
+              "vi": "Vì em quên chìa khóa phòng nên cho em dùng nhờ điện thoại của phòng quản lý với ạ."
+            }
+          ],
+          "structureNote": "Động từ đuôi う chuyển sang thể sai khiến phải biến âm thành わ + せる → 使（つか）わせる, không bao giờ là 使あせる.",
           "mistakes": [
             {
               "wrong": "✗ 使（つか）あせて ください",
@@ -1268,15 +2100,43 @@
           "masu": "待（ま）ちます",
           "group": "Nhóm 1",
           "meaning": "Đợi, chờ",
+          "structure": "[Người] は [Người khác] を [Thời lượng] 待（ま）たせて しまいます／いただきます",
+          "structureHint": "Để ai chờ hoặc xin lỗi / xin phép ai chờ mình trong bao lâu.",
           "particles": [
             {
               "particle": "を",
-              "question": "Chờ ai / chờ bao lâu?",
-              "situation": "Xin lỗi vì bắt hàng xóm/thợ phải đợi, hoặc xin chờ tới kỳ lương",
+              "question": "Để ai chờ / chờ việc gì?",
+              "snippetJp": "業者（ぎょうしゃ）を",
+              "snippetHint": "thợ sửa chữa",
+              "situation": "Xin lỗi vì bắt hàng xóm/thợ phải đợi, hoặc xin chờ một chút",
               "example": {
                 "jp": "お待（ま）たせ して すみません。",
                 "romaji": "Omatase shite sumimasen.",
                 "vi": "Xin lỗi vì đã để anh/chị phải chờ ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Chờ ở đâu?",
+              "snippetJp": "ロビーで",
+              "snippetHint": "ở sảnh chờ",
+              "situation": "Nhờ khách hoặc thợ ngồi chờ tạm ở sảnh dưới nhà",
+              "example": {
+                "jp": "すみません、5分（ごふん）ほど ロビーで 待（ま）たせて いただけますか。",
+                "romaji": "Sumimasen, gofun hodo robii de matasete itadakemasu ka.",
+                "vi": "Xin lỗi, phiền anh chờ giúp em khoảng 5 phút ở sảnh được không ạ?"
+              }
+            },
+            {
+              "particle": "まで",
+              "question": "Chờ cho tới khi nào?",
+              "snippetJp": "明日（あした）まで",
+              "snippetHint": "đến ngày mai",
+              "situation": "Xin phép chủ nhà/công ty đợi đến ngày hôm sau mới đóng tiền hoặc giao chìa",
+              "example": {
+                "jp": "家賃（やちん）の 振込（ふりこみ）を 明日（あした）まで 待（ま）って いただけますか。",
+                "romaji": "Yachin no furikomi o ashita made matte itadakemasu ka.",
+                "vi": "Anh/chị có thể chờ em chuyển khoản tiền nhà đến ngày mai được không ạ?"
               }
             }
           ],
@@ -1285,6 +2145,24 @@
             "romaji": "Ima sugu modorimasu node, gofun hodo matasete itadakemasu ka.",
             "vi": "Bây giờ em quay về ngay, phiền anh chờ giúp em khoảng 5 phút được không ạ?"
           },
+          "buildSteps": [
+            {
+              "jp": "待（ま）たせて いただけますか。",
+              "romaji": "Matasete itadakemasu ka.",
+              "vi": "Phiền anh chờ giúp em được không ạ?"
+            },
+            {
+              "jp": "5分（ごふん）ほど 待（ま）たせて いただけますか。",
+              "romaji": "Gofun hodo matasete itadakemasu ka.",
+              "vi": "Phiền anh chờ giúp em khoảng 5 phút được không ạ?"
+            },
+            {
+              "jp": "今（いま） すぐ 戻（もど）ります ので、5分（ごふん）ほど 待（ま）たせて いただけますか。",
+              "romaji": "Ima sugu modorimasu node, gofun hodo matasete itadakemasu ka.",
+              "vi": "Bây giờ em quay về ngay, phiền anh chờ giúp em khoảng 5 phút được không ạ?"
+            }
+          ],
+          "structureNote": "Khoảng thời gian (5分ほど) không cần trợ từ に đứng sau. Khi đã lỡ để người khác chờ xong, nói câu cố định お待（ま）たせ しました / お待（ま）たせ して すみません.",
           "mistakes": [
             {
               "wrong": "✗ 待（ま）ちさせて すみません",
@@ -1350,15 +2228,43 @@
           "masu": "払（はら）います",
           "group": "Nhóm 1",
           "meaning": "Trả tiền, thanh toán",
+          "structure": "[Người] は [Người/Công ty] に [Số tiền/Khoản phí] を 払（はら）わされました",
+          "structureHint": "Bị bắt buộc phải trả khoản tiền hay chi phí phát sinh nào cho ai.",
           "particles": [
             {
-              "particle": "を / に",
-              "question": "Phải trả tiền gì / cho ai?",
-              "situation": "Mất chìa khóa hoặc hỏng đồ phòng nên bị yêu cầu bồi thường",
+              "particle": "を",
+              "question": "Phải trả khoản tiền gì?",
+              "snippetJp": "特別（とくべつ） 料金（りょうきん）を",
+              "snippetHint": "khoản phí đặc biệt",
+              "situation": "Mất chìa khóa hoặc hỏng đồ phòng nên bị yêu cầu đóng phí",
               "example": {
-                "jp": "開錠（かいじょう）料金（りょうきん）として 1万円（いちまんえん） 払（はら）わされました。",
-                "romaji": "Kaijou ryoukin to shite ichiman-en harawasaremashita.",
+                "jp": "開錠（かいじょう）料金（りょうきん）として 1万円（いちまんえん）を 払（はら）わされました。",
+                "romaji": "Kaijou ryoukin to shite ichiman-en o harawasaremashita.",
                 "vi": "Tôi bị bắt trả 10.000 yên phí mở khóa cửa."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Trả cho bên nào / nhân dịp gì?",
+              "snippetJp": "管理会社（かんりがいしゃ）に",
+              "snippetHint": "cho công ty quản lý",
+              "situation": "Nêu rõ đơn vị thu khoản phí bồi thường hoặc mở khóa",
+              "example": {
+                "jp": "管理会社（かんりがいしゃ）に 修理費（しゅうりひ）を 払（はら）わされました。",
+                "romaji": "Kanrigaisha ni shuurihi o harawasaremashita.",
+                "vi": "Tôi bị công ty quản lý bắt trả chi phí sửa chữa."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Trả bằng hình thức nào / vì lý do gì?",
+              "snippetJp": "現金（げんきん）で",
+              "snippetHint": "bằng tiền mặt",
+              "situation": "Bị yêu cầu thanh toán ngay bằng tiền mặt tại chỗ lúc nửa đêm",
+              "example": {
+                "jp": "深夜（しんや）だった ので、その場（ば）で 現金（げんきん）で 払（はら）わされました。",
+                "romaji": "Shinya datta node, sono ba de genkin de harawasaremashita.",
+                "vi": "Vì lúc đó là nửa đêm nên tôi bị bắt trả bằng tiền mặt ngay tại chỗ."
               }
             }
           ],
@@ -1367,6 +2273,24 @@
             "romaji": "Shinya ni kagi o wasureta sei de, tokubetsu ryoukin o harawasarete shimaimashita.",
             "vi": "Vì quên chìa khóa lúc đêm khuya nên tôi bị bắt trả khoản phí đặc biệt mất rồi."
           },
+          "buildSteps": [
+            {
+              "jp": "料金（りょうきん）を 払（はら）わされました。",
+              "romaji": "Ryoukin o harawasaremashita.",
+              "vi": "Tôi bị bắt trả phí."
+            },
+            {
+              "jp": "特別（とくべつ） 料金（りょうきん）を 払（はら）わされて しまいました。",
+              "romaji": "Tokubetsu ryoukin o harawasarete shimaimashita.",
+              "vi": "Tôi bị bắt trả khoản phí đặc biệt mất rồi."
+            },
+            {
+              "jp": "深夜（しんや）に 鍵（かぎ）を 忘（わす）れた せいで、特別（とくべつ） 料金（りょうきん）を 払（はら）わされて しまいました。",
+              "romaji": "Shinya ni kagi o wasureta sei de, tokubetsu ryoukin o harawasarete shimaimashita.",
+              "vi": "Vì quên chìa khóa lúc đêm khuya nên tôi bị bắt trả khoản phí đặc biệt mất rồi."
+            }
+          ],
+          "structureNote": "Nhóm 1 đuôi う chia sai khiến bị động dạng rút gọn là わされる (払う → 払わされる). Phía sau hay ghép thêm 〜て しまいました để nhấn sự tiếc nuối.",
           "mistakes": [
             {
               "wrong": "✗ 払（はら）わせられました",
@@ -1381,15 +2305,43 @@
           "masu": "やり直（なお）します",
           "group": "Nhóm 1",
           "meaning": "Làm lại từ đầu",
+          "structure": "[Người] は [Người yêu cầu] に [Việc] を やり直（なお）させられました",
+          "structureHint": "Bị ai bắt làm lại từ đầu việc gì (do sai quy định hay lỗi).",
           "particles": [
             {
               "particle": "を",
               "question": "Làm lại việc gì?",
+              "snippetJp": "分別（ぶんべつ）を",
+              "snippetHint": "việc phân loại",
               "situation": "Đổ rác không phân loại nên bị nhắc phải phân loại lại",
               "example": {
                 "jp": "分別（ぶんべつ）を やり直（なお）させられました。",
                 "romaji": "Bunbetsu o yarinaosaremashita.",
                 "vi": "Tôi bị bắt phải phân loại lại rác."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bị ai bắt làm lại?",
+              "snippetJp": "管理人（かんりにん）さんに",
+              "snippetHint": "bởi bác quản lý",
+              "situation": "Nêu rõ người yêu cầu mình sửa lại cho đúng quy định",
+              "example": {
+                "jp": "管理人（かんりにん）さんに ゴミの 分別（ぶんべつ）を やり直（なお）させられました。",
+                "romaji": "Kanrinin-san ni gomi no bunbetsu o yarinaosaremashita.",
+                "vi": "Tôi bị bác quản lý bắt phân loại lại rác từ đầu."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Làm lại từ khâu nào?",
+              "snippetJp": "最初（さいしょ）から",
+              "snippetHint": "từ đầu",
+              "situation": "Nhấn mạnh phải làm lại toàn bộ từ bước đầu tiên",
+              "example": {
+                "jp": "書類（しょるい）の 記入（きにゅう）を 最初（さいしょ）から やり直（なお）させられました。",
+                "romaji": "Shorui no kinyuu o saisho kara yarinaosaremashita.",
+                "vi": "Tôi bị bắt điền lại giấy tờ từ đầu."
               }
             }
           ],
@@ -1398,6 +2350,24 @@
             "romaji": "Petto botoru no raberu o toriwasurete, zenbu yarinaosaremashita.",
             "vi": "Quên bóc nhãn chai PET nên tôi bị bắt làm lại toàn bộ."
           },
+          "buildSteps": [
+            {
+              "jp": "やり直（なお）させられました。",
+              "romaji": "Yarinaosaremashita.",
+              "vi": "Tôi bị bắt làm lại."
+            },
+            {
+              "jp": "全部（ぜんぶ） やり直（なお）させられました。",
+              "romaji": "Zenbu yarinaosaremashita.",
+              "vi": "Tôi bị bắt làm lại toàn bộ."
+            },
+            {
+              "jp": "ペットボトルの ラベルを 取（と）り忘（わす）れて、全部（ぜんぶ） やり直（なお）させられました。",
+              "romaji": "Petto botoru no raberu o toriwasurete, zenbu yarinaosaremashita.",
+              "vi": "Quên bóc nhãn chai PET nên tôi bị bắt làm lại toàn bộ."
+            }
+          ],
+          "structureNote": "Động từ kết thúc bằng す (直（なお）す, 出（だ）す) KHÔNG dùng dạng rút gọn される mà bắt buộc chia đầy đủ させられる → やり直（なお）させられました.",
           "mistakes": [
             {
               "wrong": "✗ やり直（なお）されました",
@@ -1412,15 +2382,43 @@
           "masu": "書（か）きます",
           "group": "Nhóm 1",
           "meaning": "Viết, ký (biên bản/giấy cam kết)",
+          "structure": "[Người] は [Địa điểm/Người] で [Giấy tờ] に [Nội dung] を 書（か）かされました",
+          "structureHint": "Bị yêu cầu viết hoặc ký nội dung gì vào giấy tờ nào.",
           "particles": [
             {
               "particle": "を",
-              "question": "Viết giấy gì?",
-              "situation": "Bị yêu cầu điền lại đơn hoặc ký giấy nhận chìa khóa",
+              "question": "Viết cái gì?",
+              "snippetJp": "サインを",
+              "snippetHint": "chữ ký",
+              "situation": "Bị yêu cầu ký tên hoặc viết bản tường trình sự cố",
               "example": {
                 "jp": "管理会社（かんりがいしゃ）で 始末書（しまつしょ）を 書（か）かされました。",
                 "romaji": "Kanrigaisha de shimatsusho o kakasaremashita.",
                 "vi": "Tôi bị công ty quản lý bắt viết bản tường trình."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Viết lên giấy tờ nào?",
+              "snippetJp": "書類（しょるい）に",
+              "snippetHint": "vào giấy tờ",
+              "situation": "Chỉ rõ tài liệu hoặc biểu mẫu phải ký xác nhận",
+              "example": {
+                "jp": "たくさんの 書類（しょるい）に サインを 書（か）かされました。",
+                "romaji": "Takusan no shorui ni sain o kakasaremashita.",
+                "vi": "Tôi bị bắt ký tên vào rất nhiều giấy tờ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Viết ở đâu / bằng bút gì?",
+              "snippetJp": "ボールペンで",
+              "snippetHint": "bằng bút bi",
+              "situation": "Bị yêu cầu viết lại bằng bút bi mực đen thay vì bút chì",
+              "example": {
+                "jp": "黒（くろ）の ボールペンで もう 一度（いちど） 書（か）かされました。",
+                "romaji": "Kuro no boorupen de mou ichido kakasaremashita.",
+                "vi": "Tôi bị bắt viết lại một lần nữa bằng bút bi đen."
               }
             }
           ],
@@ -1429,6 +2427,24 @@
             "romaji": "Taikyo no toki, takusan no shorui ni sain o kakasaremashita.",
             "vi": "Lúc trả phòng, tôi bị bắt ký tên vào rất nhiều giấy tờ."
           },
+          "buildSteps": [
+            {
+              "jp": "サインを 書（か）かされました。",
+              "romaji": "Sain o kakasaremashita.",
+              "vi": "Tôi bị bắt ký tên."
+            },
+            {
+              "jp": "たくさんの 書類（しょるい）に サインを 書（か）かされました。",
+              "romaji": "Takusan no shorui ni sain o kakasaremashita.",
+              "vi": "Tôi bị bắt ký tên vào rất nhiều giấy tờ."
+            },
+            {
+              "jp": "退去（たいきょ）の とき、たくさんの 書類（しょるい）に サインを 書（か）かされました。",
+              "romaji": "Taikyo no toki, takusan no shorui ni sain o kakasaremashita.",
+              "vi": "Lúc trả phòng, tôi bị bắt ký tên vào rất nhiều giấy tờ."
+            }
+          ],
+          "structureNote": "Giấy tờ/ô trống là nơi chữ viết đặt lên trên nên dùng に (書類に), còn nội dung được viết ra (サイン, 始末書) dùng を.",
           "mistakes": [
             {
               "wrong": "✗ 書（か）かれました",
@@ -1499,15 +2515,43 @@
           "masu": "直（なお）します",
           "group": "Nhóm 1",
           "meaning": "Sửa chữa (tha động từ)",
+          "structure": "[Người/Thợ] は [Thiết bị] を 直（なお）した のに、[Kết quả vẫn lỗi]",
+          "structureHint": "Đã sửa thiết bị gì rồi mà vẫn gặp trục trặc ngoài mong đợi.",
           "particles": [
             {
               "particle": "を",
               "question": "Sửa cái gì?",
-              "situation": "Thợ sửa điều hòa hoặc khóa cửa nhưng vẫn lỗi",
+              "snippetJp": "給湯器（きゅうとうき）を",
+              "snippetHint": "máy nước nóng",
+              "situation": "Thợ sửa điều hòa, máy nước nóng hoặc khóa cửa nhưng vẫn lỗi",
               "example": {
-                "jp": "先週（せんしゅう） 直（なお）した のに、また おかしく なりました。",
-                "romaji": "Senshuu naoshita noni, mata okashiku narimashita.",
-                "vi": "Dù tuần trước đã sửa rồi mà lại trục trặc nữa."
+                "jp": "先週（せんしゅう） エアコンを 直（なお）した のに、また おかしく なりました。",
+                "romaji": "Senshuu eakon o naoshita noni, mata okashiku narimashita.",
+                "vi": "Dù tuần trước đã sửa điều hòa rồi mà lại trục trặc nữa."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Nhờ ai sửa?",
+              "snippetJp": "業者（ぎょうしゃ）に",
+              "snippetHint": "nhờ thợ sửa",
+              "situation": "Dùng với 〜て もらう để nói người đứng ra sửa giúp mình",
+              "example": {
+                "jp": "業者（ぎょうしゃ）に 直（なお）して もらった のに、まだ 変（へん）な 音（おと）が します。",
+                "romaji": "Gyousha ni naoshite moratta noni, mada hen na oto ga shimasu.",
+                "vi": "Dù đã nhờ thợ sửa giúp rồi mà vẫn còn tiếng kêu lạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Sửa bằng cách nào / ở đâu?",
+              "snippetJp": "自分（じぶん）で",
+              "snippetHint": "tự mình sửa",
+              "situation": "Tự thử chỉnh lại nhưng không khắc phục được",
+              "example": {
+                "jp": "自分（じぶん）で 直（なお）して みた のに、うまく いきませんでした。",
+                "romaji": "Jibun de naoshite mita noni, umaku ikimasen deshita.",
+                "vi": "Dù tôi đã thử tự sửa rồi mà vẫn không được."
               }
             }
           ],
@@ -1516,6 +2560,24 @@
             "romaji": "Gyousha ni kyuutouki o naoshite moratta noni, mada oyu ga nurui desu.",
             "vi": "Dù đã nhờ thợ sửa máy nước nóng rồi mà nước vẫn chỉ âm ấm thôi."
           },
+          "buildSteps": [
+            {
+              "jp": "給湯器（きゅうとうき）を 直（なお）して もらいました。",
+              "romaji": "Kyuutouki o naoshite moraimashita.",
+              "vi": "Tôi đã nhờ sửa máy nước nóng."
+            },
+            {
+              "jp": "業者（ぎょうしゃ）に 給湯器（きゅうとうき）を 直（なお）して もらいました。",
+              "romaji": "Gyousha ni kyuutouki o naoshite moraimashita.",
+              "vi": "Tôi đã nhờ thợ sửa máy nước nóng."
+            },
+            {
+              "jp": "業者（ぎょうしゃ）に 給湯器（きゅうとうき）を 直（なお）して もらった のに、まだ お湯（ゆ）が ぬるいです。",
+              "romaji": "Gyousha ni kyuutouki o naoshite moratta noni, mada oyu ga nurui desu.",
+              "vi": "Dù đã nhờ thợ sửa máy nước nóng rồi mà nước vẫn chỉ âm ấm thôi."
+            }
+          ],
+          "structureNote": "Khi chỉ một hành động trong quá khứ (đã sửa) trái ngược với hiện tại, dùng thể た + のに (直したのに / 直してもらったのに).",
           "mistakes": [
             {
               "wrong": "✗ 自分（じぶん）で 直（なお）りました",
@@ -1530,15 +2592,43 @@
           "masu": "漏（も）れます",
           "group": "Nhóm 2",
           "meaning": "Bị rò rỉ (nước/gas)",
+          "structure": "[Biện pháp] を した のに、[Vị trí] から [Nước/Gas] が 漏（も）れて います",
+          "structureHint": "Nước hoặc khí gas bị rò rỉ ra từ chỗ nào dù đã xử lý.",
           "particles": [
             {
-              "particle": "から / が",
-              "question": "Rò từ đâu?",
+              "particle": "が",
+              "question": "Chất gì bị rò rỉ?",
+              "snippetJp": "水（みず）が",
+              "snippetHint": "nước",
               "situation": "Báo nước vẫn rò dù đã vặn chặt vòi",
               "example": {
                 "jp": "蛇口（じゃぐち）を 閉（し）めた のに、水（みず）が 漏（も）れて います。",
                 "romaji": "Jaguchi o shimeta noni, mizu ga morete imasu.",
                 "vi": "Dù đã khóa vòi rồi mà nước vẫn bị rò."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Rò rỉ từ vị trí nào?",
+              "snippetJp": "シンクの 下（した）から",
+              "snippetHint": "từ dưới bồn rửa",
+              "situation": "Chỉ chính xác chỗ rò rỉ để thợ dễ kiểm tra",
+              "example": {
+                "jp": "シンクの 下（した）から 水（みず）が 漏（も）れて います。",
+                "romaji": "Shinku no shita kara mizu ga morete imasu.",
+                "vi": "Nước đang bị rò từ phía dưới bồn rửa."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Rò xuống / thấm ra chỗ nào?",
+              "snippetJp": "床（ゆか）に",
+              "snippetHint": "ra sàn nhà",
+              "situation": "Mô tả hậu quả nước thấm xuống sàn hoặc phòng dưới",
+              "example": {
+                "jp": "床（ゆか）に 水（みず）が 漏（も）れて、ぬれて います。",
+                "romaji": "Yuka ni mizu ga morete, nurete imasu.",
+                "vi": "Nước rò xuống sàn làm ướt hết cả."
               }
             }
           ],
@@ -1547,6 +2637,24 @@
             "romaji": "Pakkin o koukan shita noni, shinku no shita kara mada mizu ga morete kimasu.",
             "vi": "Dù đã thay gioăng cao su rồi mà nước vẫn rò ra từ dưới bồn rửa."
           },
+          "buildSteps": [
+            {
+              "jp": "水（みず）が 漏（も）れて きます。",
+              "romaji": "Mizu ga morete kimasu.",
+              "vi": "Nước bị rò ra."
+            },
+            {
+              "jp": "シンクの 下（した）から まだ 水（みず）が 漏（も）れて きます。",
+              "romaji": "Shinku no shita kara mada mizu ga morete kimasu.",
+              "vi": "Nước vẫn rò ra từ dưới bồn rửa."
+            },
+            {
+              "jp": "パッキンを 交換（こうかん）した のに、シンクの 下（した）から まだ 水（みず）が 漏（も）れて きます。",
+              "romaji": "Pakkin o koukan shita noni, shinku no shita kara mada mizu ga morete kimasu.",
+              "vi": "Dù đã thay gioăng cao su rồi mà nước vẫn rò ra từ dưới bồn rửa."
+            }
+          ],
+          "structureNote": "漏（も）れる là tự động từ Nhóm 2 nên thứ bị rò (水, ガス) luôn đi với trợ từ が, vị trí phát ra dùng から.",
           "mistakes": [
             {
               "wrong": "✗ 水（みず）を 漏（も）れて います",
@@ -1561,15 +2669,43 @@
           "masu": "聞（き）こえます",
           "group": "Nhóm 2",
           "meaning": "Nghe thấy (tự nhiên lọt vào tai)",
+          "structure": "[Điều kiện phòng] なのに、[Vị trí] から [Âm thanh] が 聞（き）こえます",
+          "structureHint": "Âm thanh nào từ đâu lọt vào tai dù đã đóng cửa hay ở nhà kiên cố.",
           "particles": [
             {
-              "particle": "から / が",
-              "question": "Nghe thấy tiếng gì từ đâu?",
-              "situation": "Nghe thấy tiếng ồn phòng bên dù đã đóng cửa sổ",
+              "particle": "が",
+              "question": "Nghe thấy tiếng gì?",
+              "snippetJp": "隣（となり）の 足音（あしおと）が",
+              "snippetHint": "tiếng bước chân phòng bên",
+              "situation": "Tiếng ồn, tiếng nói chuyện hoặc tiếng bước chân lọt sang phòng",
               "example": {
                 "jp": "窓（まど）を 閉（し）めた のに、外（そと）の 音（おと）が よく 聞（き）こえます。",
                 "romaji": "Mado o shimeta noni, soto no oto ga yoku kikoemasu.",
                 "vi": "Dù đã đóng cửa sổ mà tiếng bên ngoài vẫn nghe rõ mồn một."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Âm thanh vọng ra từ đâu?",
+              "snippetJp": "上（うえ）の 部屋（へや）から",
+              "snippetHint": "từ phòng tầng trên",
+              "situation": "Xác định hướng phát ra tiếng ồn để báo quản lý",
+              "example": {
+                "jp": "上（うえ）の 部屋（へや）から 洗濯機（せんたくき）の 音（おと）が 聞（き）こえます。",
+                "romaji": "Ue no heya kara sentakuki no oto ga kikoemasu.",
+                "vi": "Tôi nghe thấy tiếng máy giặt từ phòng tầng trên."
+              }
+            },
+            {
+              "particle": "まで",
+              "question": "Âm thanh vọng tới tận đâu?",
+              "snippetJp": "部屋（へや）まで",
+              "snippetHint": "vọng tới tận phòng",
+              "situation": "Hàng xóm góp ý rằng tiếng nói chuyện vọng sang tận phòng họ",
+              "example": {
+                "jp": "電話（でんわ）の 話（はな）し声（ごえ）が 隣（となり）の 部屋（へや）まで 聞（き）こえて います。",
+                "romaji": "Denwa no hanashigoe ga tonari no heya made kikoete imasu.",
+                "vi": "Tiếng nói chuyện điện thoại vọng sang tận phòng bên cạnh đấy."
               }
             }
           ],
@@ -1578,6 +2714,24 @@
             "romaji": "Tekkin no manshon nanoni, tonari no ashioto ga kanari kikoemasu.",
             "vi": "Dù là chung cư bê tông cốt thép mà vẫn nghe khá rõ tiếng bước chân phòng bên."
           },
+          "buildSteps": [
+            {
+              "jp": "足音（あしおと）が 聞（き）こえます。",
+              "romaji": "Ashioto ga kikoemasu.",
+              "vi": "Nghe thấy tiếng bước chân."
+            },
+            {
+              "jp": "隣（となり）の 足音（あしおと）が かなり 聞（き）こえます。",
+              "romaji": "Tonari no ashioto ga kanari kikoemasu.",
+              "vi": "Nghe khá rõ tiếng bước chân phòng bên."
+            },
+            {
+              "jp": "鉄筋（てっきん）の マンション なのに、隣（となり）の 足音（あしおと）が かなり 聞（き）こえます。",
+              "romaji": "Tekkin no manshon nanoni, tonari no ashioto ga kanari kikoemasu.",
+              "vi": "Dù là chung cư bê tông cốt thép mà vẫn nghe khá rõ tiếng bước chân phòng bên."
+            }
+          ],
+          "structureNote": "Khác với 聞（き）く (chủ động nghe → を), 聞（き）こえる là tự động từ chỉ âm thanh tự lọt vào tai nên dùng trợ từ が. Danh từ trước のに nhớ thêm な (マンションなのに).",
           "mistakes": [
             {
               "wrong": "✗ 音（おと）を 聞（き）こえます",
@@ -1592,15 +2746,43 @@
           "masu": "届（とど）きます",
           "group": "Nhóm 1",
           "meaning": "Được gửi tới, đến nơi",
+          "structure": "[Lý do/Tương phản] のに、[Nơi nhận] に [Thư/Giấy tờ] が 届（とど）きます",
+          "structureHint": "Giấy tờ hoặc bưu kiện được giao tới đâu (hoặc chưa tới dù đến hẹn).",
           "particles": [
             {
-              "particle": "に / が",
-              "question": "Thư/bưu phẩm tới đâu?",
-              "situation": "Kiểm tra hóa đơn hoặc bưu phẩm gửi tới hòm thư",
+              "particle": "が",
+              "question": "Thứ gì được giao tới?",
+              "snippetJp": "督促状（とくそくじょう）が",
+              "snippetHint": "giấy nhắc nợ",
+              "situation": "Hóa đơn hoặc giấy báo bất ngờ được gửi tới nhà",
               "example": {
-                "jp": "今日（きょう） 届く（とどく） はず なのに、まだ 届（とど）きません。",
+                "jp": "今日（きょう） 届（とど）く はず なのに、まだ 届（とど）きません。",
                 "romaji": "Kyou todoku hazu nanoni, mada todokimasen.",
                 "vi": "Đáng lẽ hôm nay tới rồi mà vẫn chưa thấy giao đến."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Được gửi tới chỗ nào?",
+              "snippetJp": "ポストに",
+              "snippetHint": "tới hòm thư",
+              "situation": "Kiểm tra hòm thư tầng 1 hoặc địa chỉ căn hộ mới",
+              "example": {
+                "jp": "ポストに 水道（すいどう）の 請求書（せいきゅうしょ）が 届（とど）きました。",
+                "romaji": "Posuto ni suidou no seikyuusho ga todokimashita.",
+                "vi": "Giấy báo tiền nước đã được gửi tới hòm thư."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Được gửi từ đâu tới?",
+              "snippetJp": "管理会社（かんりがいしゃ）から",
+              "snippetHint": "từ công ty quản lý",
+              "situation": "Thông báo gia hạn hợp đồng hoặc kiểm tra định kỳ gửi từ công ty quản lý",
+              "example": {
+                "jp": "管理会社（かんりがいしゃ）から 更新（こうしん）の お知（し）らせが 届（とど）きました。",
+                "romaji": "Kanrigaisha kara koushin no oshirase ga todokimashita.",
+                "vi": "Thông báo gia hạn hợp đồng từ công ty quản lý đã gửi tới rồi."
               }
             }
           ],
@@ -1609,6 +2791,24 @@
             "romaji": "Seikyuusho o mou haratta noni, tokusokujou ga todoite shimaimashita.",
             "vi": "Dù đã trả hóa đơn rồi mà lại có giấy nhắc nợ gửi tới mất rồi."
           },
+          "buildSteps": [
+            {
+              "jp": "督促状（とくそくじょう）が 届（とど）きました。",
+              "romaji": "Tokusokujou ga todokimashita.",
+              "vi": "Có giấy nhắc nợ gửi tới."
+            },
+            {
+              "jp": "督促状（とくそくじょう）が 届（とど）いて しまいました。",
+              "romaji": "Tokusokujou ga todoite shimaimashita.",
+              "vi": "Có giấy nhắc nợ gửi tới mất rồi."
+            },
+            {
+              "jp": "請求書（せいきゅうしょ）を もう 払（はら）った のに、督促状（とくそくじょう）が 届（とど）いて しまいました。",
+              "romaji": "Seikyuusho o mou haratta noni, tokusokujou ga todoite shimaimashita.",
+              "vi": "Dù đã trả hóa đơn rồi mà lại có giấy nhắc nợ gửi tới mất rồi."
+            }
+          ],
+          "structureNote": "届（とど）く là tự động từ (vật tự đến tay → が届く), khác với tha động từ 届（とど）ける (mang đi gửi/nộp → を届ける).",
           "mistakes": [
             {
               "wrong": "✗ 手紙（てがみ）を 届（とど）きました",
@@ -1674,15 +2874,43 @@
           "masu": "出（だ）します",
           "group": "Nhóm 1",
           "meaning": "Đổ (rác), mang ra, nộp",
+          "structure": "[Người] は [Hạn giờ] までに [Điểm thu] に [Rác] を 出（だ）さなければ なりません",
+          "structureHint": "Phải mang rác (hoặc đơn từ) ra đổ ở đâu, trước mấy giờ.",
           "particles": [
             {
-              "particle": "を / に / までに",
-              "question": "Đổ cái gì, ở đâu, trước mấy giờ?",
-              "situation": "Quy định đổ rác buổi sáng",
+              "particle": "を",
+              "question": "Mang cái gì ra đổ?",
+              "snippetJp": "ゴミを",
+              "snippetHint": "rác thải",
+              "situation": "Nói về loại rác phải mang ra đúng ngày thu gom",
+              "example": {
+                "jp": "月曜日（げつようび）に 燃（も）えるゴミを 出（だ）さなければ なりません。",
+                "romaji": "Getsuyoubi ni moeru gomi o dasanakereba narimasen.",
+                "vi": "Thứ Hai phải mang rác cháy được ra đổ."
+              }
+            },
+            {
+              "particle": "までに",
+              "question": "Phải đổ trước hạn mấy giờ?",
+              "snippetJp": "朝（あさ） 8時（はちじ）までに",
+              "snippetHint": "trước 8 giờ sáng",
+              "situation": "Mốc thời hạn chót trước khi xe thu gom đi qua",
               "example": {
                 "jp": "燃（も）えるゴミは 8時（はちじ）までに 出（だ）さなければ なりません。",
                 "romaji": "Moeru gomi wa hachiji made ni dasanakereba narimasen.",
                 "vi": "Rác cháy được phải mang ra trước 8 giờ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Mang ra đổ vào ngày nào / chỗ nào?",
+              "snippetJp": "当日（とうじつ）の 朝（あさ）に",
+              "snippetHint": "vào sáng đúng ngày thu",
+              "situation": "Thời điểm hoặc điểm tập kết rác quy định",
+              "example": {
+                "jp": "ゴミは ゴミ集積所（しゅうせきじょ）に 出（だ）して ください。",
+                "romaji": "Gomi wa gomi shuusekijo ni dashite kudasai.",
+                "vi": "Hãy mang rác ra đổ tại điểm tập kết rác."
               }
             }
           ],
@@ -1691,6 +2919,24 @@
             "romaji": "Mae no hi no yoru ni gomi o dashite wa ikemasen. Kanarazu toujitsu no asa dasanakereba narimasen.",
             "vi": "Không được bỏ rác từ tối hôm trước. Nhất định phải mang ra vào sáng đúng ngày thu."
           },
+          "buildSteps": [
+            {
+              "jp": "ゴミを 出（だ）さなければ なりません。",
+              "romaji": "Gomi o dasanakereba narimasen.",
+              "vi": "Phải mang rác ra đổ."
+            },
+            {
+              "jp": "当日（とうじつ）の 朝（あさ） ゴミを 出（だ）さなければ なりません。",
+              "romaji": "Toujitsu no asa gomi o dasanakereba narimasen.",
+              "vi": "Phải mang rác ra đổ vào sáng đúng ngày thu."
+            },
+            {
+              "jp": "前（まえ）の 日（ひ）の 夜（よる）に ゴミを 出（だ）しては いけません。必（かなら）ず 当日（とうじつ）の 朝（あさ） 出（だ）さなければ なりません。",
+              "romaji": "Mae no hi no yoru ni gomi o dashite wa ikemasen. Kanarazu toujitsu no asa dasanakereba narimasen.",
+              "vi": "Không được bỏ rác từ tối hôm trước. Nhất định phải mang ra vào sáng đúng ngày thu."
+            }
+          ],
+          "structureNote": "Lưu ý sự khác biệt giữa まで (kéo dài liên tục đến...) và までに (hạn chót hoàn thành trước...). Đổ rác đúng hạn luôn dùng までに.",
           "mistakes": [
             {
               "wrong": "✗ 出（だ）すなければ なりません",
@@ -1705,15 +2951,43 @@
           "masu": "分別（ぶんべつ）します",
           "group": "Nhóm 3",
           "meaning": "Phân loại (rác)",
+          "structure": "[Người] は [Đối tượng] を [Cách thức/Tiêu chí] で 分別（ぶんべつ）しなければ なりません",
+          "structureHint": "Phải phân loại rác hoặc đồ vật theo tiêu chí, quy định nào.",
           "particles": [
             {
               "particle": "を",
-              "question": "Phân loại cái gì?",
+              "question": "Phân loại những gì?",
+              "snippetJp": "プラスチックと 燃（も）えるゴミを",
+              "snippetHint": "nhựa và rác cháy được",
               "situation": "Nhắc quy định phân loại rác cơ bản ở Nhật",
               "example": {
                 "jp": "プラスチックと 燃（も）えるゴミを 分別（ぶんべつ）しなければ なりません。",
                 "romaji": "Purasuchikku to moeru gomi o bunbetsu shinakereba narimasen.",
                 "vi": "Phải phân loại đồ nhựa và rác cháy được."
+              }
+            },
+            {
+              "particle": "ごとに",
+              "question": "Phân loại theo từng nhóm nào?",
+              "snippetJp": "種類（しゅるい）ごとに",
+              "snippetHint": "theo từng loại",
+              "situation": "Phân tách rõ theo từng danh mục rác trong tờ hướng dẫn",
+              "example": {
+                "jp": "ゴミは 種類（しゅるい）ごとに きちんと 分別（ぶんべつ）します。",
+                "romaji": "Gomi wa shurui goto ni kichinto bunbetsu shimasu.",
+                "vi": "Rác được phân loại cẩn thận theo từng loại."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Phân loại theo phương pháp nào?",
+              "snippetJp": "地域（ちいき）の 方法（ほうほう）で",
+              "snippetHint": "theo cách của địa phương",
+              "situation": "Tuân theo quy chuẩn phân loại của từng quận/thành phố",
+              "example": {
+                "jp": "その 地域（ちいき）の 方法（ほうほう）で 分別（ぶんべつ）しなければ なりません。",
+                "romaji": "Sono chiiki no houhou de bunbetsu shinakereba narimasen.",
+                "vi": "Phải phân loại theo đúng cách của khu vực mình sống."
               }
             }
           ],
@@ -1722,6 +2996,24 @@
             "romaji": "Machi ni yotte ruuru ga chigau node, sono chiiki no houhou de bunbetsu shinakereba narimasen.",
             "vi": "Vì mỗi khu phố có quy định khác nhau nên phải phân loại theo đúng cách của khu mình ở."
           },
+          "buildSteps": [
+            {
+              "jp": "分別（ぶんべつ）しなければ なりません。",
+              "romaji": "Bunbetsu shinakereba narimasen.",
+              "vi": "Phải phân loại."
+            },
+            {
+              "jp": "地域（ちいき）の 方法（ほうほう）で 分別（ぶんべつ）しなければ なりません。",
+              "romaji": "Chiiki no houhou de bunbetsu shinakereba narimasen.",
+              "vi": "Phải phân loại theo cách của khu vực mình ở."
+            },
+            {
+              "jp": "町（まち）に よって ルールが 違（ちが）う ので、その 地域（ちいき）の 方法（ほうほう）で 分別（ぶんべつ）しなければ なりません。",
+              "romaji": "Machi ni yotte ruuru ga chigau node, sono chiiki no houhou de bunbetsu shinakereba narimasen.",
+              "vi": "Vì mỗi khu phố có quy định khác nhau nên phải phân loại theo đúng cách của khu mình ở."
+            }
+          ],
+          "structureNote": "分別（ぶんべつ）する là động từ Nhóm 3 nên phủ định là 分別しない → 分別しなければ なりません (hoặc rút gọn khi nói: 分別しないと).",
           "mistakes": [
             {
               "wrong": "✗ 分別（ぶんべつ）ないければ なりません",
@@ -1736,15 +3028,43 @@
           "masu": "外（はず）します",
           "group": "Nhóm 1",
           "meaning": "Tháo ra, gỡ ra (nắp chai, nhãn)",
+          "structure": "[Người] は [Vật gốc] から [Bộ phận] を 外（はず）さなければ なりません",
+          "structureHint": "Phải tháo, gỡ bộ phận nào ra khỏi vật gì trước khi bỏ rác.",
           "particles": [
             {
-              "particle": "を / から",
-              "question": "Tháo cái gì ra khỏi đâu?",
+              "particle": "を",
+              "question": "Tháo bỏ bộ phận gì?",
+              "snippetJp": "フタと ラベルを",
+              "snippetHint": "nắp và nhãn mác",
               "situation": "Xử lý chai nhựa PET trước khi bỏ rác tái chế",
+              "example": {
+                "jp": "ペットボトルは フタを 外（はず）さなければ なりません。",
+                "romaji": "Petto botoru wa futa o hazusanakereba narimasen.",
+                "vi": "Chai nhựa PET phải tháo nắp ra."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Tháo ra khỏi vật gì?",
+              "snippetJp": "ペットボトルから",
+              "snippetHint": "từ chai nhựa PET",
+              "situation": "Tách riêng phần nhựa nhãn khỏi thân chai",
               "example": {
                 "jp": "ペットボトルから ラベルを 外（はず）さなければ なりません。",
                 "romaji": "Petto botoru kara raberu o hazusanakereba narimasen.",
                 "vi": "Phải tháo nhãn ra khỏi chai nhựa PET."
+              }
+            },
+            {
+              "particle": "まえに",
+              "question": "Tháo trước khi làm gì?",
+              "snippetJp": "出（だ）す 前（まえ）に",
+              "snippetHint": "trước khi mang ra đổ",
+              "situation": "Nhắc thời điểm cần gỡ nắp chai trước khi mang ra bãi rác",
+              "example": {
+                "jp": "ゴミを 出（だ）す 前（まえ）に、フタを 外（はず）して おきます。",
+                "romaji": "Gomi o dasu mae ni, futa o hazushite okimasu.",
+                "vi": "Trước khi mang rác ra đổ, tôi tháo sẵn nắp ra."
               }
             }
           ],
@@ -1753,6 +3073,24 @@
             "romaji": "Kan wa tsubusanakute mo ii desu ga, petto botoru wa futa o hazusanakereba narimasen.",
             "vi": "Lon thì không cần bóp dẹp nhưng chai nhựa PET phải tháo nắp ra."
           },
+          "buildSteps": [
+            {
+              "jp": "フタを 外（はず）さなければ なりません。",
+              "romaji": "Futa o hazusanakereba narimasen.",
+              "vi": "Phải tháo nắp ra."
+            },
+            {
+              "jp": "ペットボトルは フタを 外（はず）さなければ なりません。",
+              "romaji": "Petto botoru wa futa o hazusanakereba narimasen.",
+              "vi": "Chai nhựa PET thì phải tháo nắp ra."
+            },
+            {
+              "jp": "缶（かん）は つぶさなくても いいですが、ペットボトルは フタを 外（はず）さなければ なりません。",
+              "romaji": "Kan wa tsubusanakute mo ii desu ga, petto botoru wa futa o hazusanakereba narimasen.",
+              "vi": "Lon thì không cần bóp dẹp nhưng chai nhựa PET phải tháo nắp ra."
+            }
+          ],
+          "structureNote": "外（はず）す là tha động từ Nhóm 1 (tự tay tháo ra → を外す). Đối lập với tự động từ 外（はず）れる (bị tuột ra → が外れる).",
           "mistakes": [
             {
               "wrong": "✗ 外（はず）って ください",
@@ -1767,11 +3105,39 @@
           "masu": "縛（しば）ります",
           "group": "Nhóm 1",
           "meaning": "Buộc, cột chặt",
+          "structure": "[Người] は [Vật] を [Dây] で [Cách thức] に 縛（しば）ります",
+          "structureHint": "Buộc chặt vật gì bằng dây gì theo quy định (hoặc không cần buộc nếu đủ điều kiện).",
           "particles": [
             {
-              "particle": "を / で",
-              "question": "Buộc cái gì bằng dây gì?",
-              "situation": "Buộc bó giấy báo hoặc thùng các-tông",
+              "particle": "を",
+              "question": "Buộc cái gì?",
+              "snippetJp": "段（だん）ボールを",
+              "snippetHint": "thùng các-tông",
+              "situation": "Buộc gọn thùng bìa hoặc báo cũ thành bó trước khi đổ rác",
+              "example": {
+                "jp": "段（だん）ボールを 折（お）りたたんで 縛（しば）ります。",
+                "romaji": "Danbooru o oritatande shibarimasu.",
+                "vi": "Gấp thùng các-tông lại rồi buộc chặt."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Buộc bằng dây gì?",
+              "snippetJp": "ひもで",
+              "snippetHint": "bằng dây dù",
+              "situation": "Dùng dây buộc báo/thùng carton thành bó",
+              "example": {
+                "jp": "ひもで 縛（しば）らなくても いいです。",
+                "romaji": "Himo de shibaranakute mo ii desu.",
+                "vi": "Không cần buộc bằng dây cũng được."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Buộc theo kiểu / hình dáng nào?",
+              "snippetJp": "十文字（じゅうもんじ）に",
+              "snippetHint": "theo hình chữ thập",
+              "situation": "Cách buộc chéo hai chiều để bó giấy không bị bung",
               "example": {
                 "jp": "ひもで 十文字（じゅうもんじ）に 縛（しば）らなければ なりません。",
                 "romaji": "Himo de juumonji ni shibaranakereba narimasen.",
@@ -1780,10 +3146,28 @@
             }
           ],
           "fullExample": {
-            "jp": "小さ（ちいさ）い 箱（はこ）でも 紙（かみ）袋（ぶくろ）に 入（い）れる なら、ひもで 縛（しば）らなくても いいです。",
+            "jp": "小（ちい）さい 箱（はこ）でも 紙（かみ）袋（ぶくろ）に 入（い）れる なら、ひもで 縛（しば）らなくても いいです。",
             "romaji": "Chiisai hako demo kamibukuro ni ireru nara, himo de shibaranakute mo ii desu.",
             "vi": "Kể cả hộp nhỏ, nếu bỏ vào túi giấy rồi thì không cần buộc dây cũng được."
           },
+          "buildSteps": [
+            {
+              "jp": "ひもで 縛（しば）らなくても いいです。",
+              "romaji": "Himo de shibaranakute mo ii desu.",
+              "vi": "Không cần buộc dây cũng được."
+            },
+            {
+              "jp": "紙（かみ）袋（ぶくろ）に 入（い）れる なら、ひもで 縛（しば）らなくても いいです。",
+              "romaji": "Kamibukuro ni ireru nara, himo de shibaranakute mo ii desu.",
+              "vi": "Nếu bỏ vào túi giấy thì không cần buộc dây cũng được."
+            },
+            {
+              "jp": "小（ちい）さい 箱（はこ）でも 紙（かみ）袋（ぶくろ）に 入（い）れる なら、ひもで 縛（しば）らなくても いいです。",
+              "romaji": "Chiisai hako demo kamibukuro ni ireru nara, himo de shibaranakute mo ii desu.",
+              "vi": "Kể cả hộp nhỏ, nếu bỏ vào túi giấy rồi thì không cần buộc dây cũng được."
+            }
+          ],
+          "structureNote": "Dụng cụ dùng để buộc (ひも, テープ) đi với で; trạng thái/hình dáng kết quả (十文字, きつく) đi với に.",
           "mistakes": [
             {
               "wrong": "✗ 縛（しば）りなくても いいです",
@@ -1849,15 +3233,43 @@
           "masu": "つけます",
           "group": "Nhóm 2",
           "meaning": "Bật (đèn, điều hòa, quạt)",
+          "structure": "[Người] は [Thời điểm] に [Thiết bị] を つけた まま [Hành động khác]",
+          "structureHint": "Bật thiết bị gì và giữ nguyên trạng thái đang bật để làm việc khác.",
           "particles": [
             {
               "particle": "を",
               "question": "Bật thiết bị gì?",
+              "snippetJp": "エアコンを",
+              "snippetHint": "điều hòa",
               "situation": "Quên tắt đèn hoặc điều hòa khi ra khỏi phòng",
               "example": {
                 "jp": "部屋（へや）の 電気（でんき）を つけた まま 寝（ね）て しまいました。",
                 "romaji": "Heya no denki o tsuketa mama nete shimaimashita.",
                 "vi": "Tôi lỡ để nguyên đèn phòng bật rồi ngủ quên mất."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Vào thời điểm nào?",
+              "snippetJp": "夏（なつ）に",
+              "snippetHint": "vào mùa hè",
+              "situation": "Nói về mùa hoặc thời điểm xảy ra sự cố quên tắt máy",
+              "example": {
+                "jp": "夏（なつ）に エアコンを つけた まま 出（で）かけて しまいました。",
+                "romaji": "Natsu ni eakon o tsuketa mama dekakete shimaimashita.",
+                "vi": "Mùa hè tôi lỡ để nguyên điều hòa chạy mà đi ra ngoài mất."
+              }
+            },
+            {
+              "particle": "へ",
+              "question": "Để nguyên rồi đi đâu?",
+              "snippetJp": "旅行（りょこう）へ",
+              "snippetHint": "đi du lịch",
+              "situation": "Vắng nhà nhiều ngày mà quên không tắt thiết bị điện",
+              "example": {
+                "jp": "テレビを つけた まま 旅行（りょこう）へ 行（い）って しまいました。",
+                "romaji": "Terebi o tsuketa mama ryokou e itte shimaimashita.",
+                "vi": "Tôi lỡ để nguyên tivi bật mà đi du lịch mất rồi."
               }
             }
           ],
@@ -1866,6 +3278,24 @@
             "romaji": "Natsu ni eakon o tsuketa mama ryokou ni itte shimai, denkidai ga taihen deshita.",
             "vi": "Mùa hè tôi lỡ để nguyên điều hòa chạy mà đi du lịch, tiền điện tăng khủng khiếp."
           },
+          "buildSteps": [
+            {
+              "jp": "エアコンを つけた まま 出（で）かけました。",
+              "romaji": "Eakon o tsuketa mama dekakemashita.",
+              "vi": "Tôi để nguyên điều hòa bật rồi ra ngoài."
+            },
+            {
+              "jp": "夏（なつ）に エアコンを つけた まま 旅行（りょこう）に 行（い）って しまいました。",
+              "romaji": "Natsu ni eakon o tsuketa mama ryokou ni itte shimaimashita.",
+              "vi": "Mùa hè tôi lỡ để nguyên điều hòa chạy mà đi du lịch mất."
+            },
+            {
+              "jp": "夏（なつ）に エアコンを つけた まま 旅行（りょこう）に 行（い）って しまい、電気代（でんきだい）が 大変（たいへん）でした。",
+              "romaji": "Natsu ni eakon o tsuketa mama ryokou ni itte shimai, denkidai ga taihen deshita.",
+              "vi": "Mùa hè tôi lỡ để nguyên điều hòa chạy mà đi du lịch, tiền điện tăng khủng khiếp."
+            }
+          ],
+          "structureNote": "Trước まま dùng thể た (つけた まま = để nguyên trạng thái đã bật) khi nói về hành động đã làm, hoặc thể ない (つけない まま) khi chưa bật.",
           "mistakes": [
             {
               "wrong": "✗ エアコンが つけた まま",
@@ -1880,15 +3310,43 @@
           "masu": "閉（し）めます",
           "group": "Nhóm 2",
           "meaning": "Đóng (cửa, van nước, van gas)",
+          "structure": "[Người] は [Thời điểm] に [Cửa/Van] を 閉（し）めずに／閉（し）める ように 言（い）われました",
+          "structureHint": "Đóng cửa/van khóa gì, giữ nguyên trạng thái hay được dặn phải đóng.",
           "particles": [
             {
               "particle": "を",
-              "question": "Đóng cái gì?",
-              "situation": "Khóa van nước khi bị rò rỉ hoặc đóng cửa khi vắng nhà",
+              "question": "Đóng cửa hay van nào?",
+              "snippetJp": "玄関（げんかん）の 鍵（かぎ）を",
+              "snippetHint": "khóa cửa ra vào",
+              "situation": "Khóa van nước khi bị rò rỉ hoặc khóa cửa khi đi ngủ/vắng nhà",
               "example": {
                 "jp": "留守（るす）に する ときは、ガス栓（せん）を 閉（し）める ように 言（い）われました。",
                 "romaji": "Rusu ni suru toki wa, gasusen o shimeru you ni iwaremashita.",
                 "vi": "Tôi được dặn là khi vắng nhà dài ngày phải khóa van gas lại."
+              }
+            },
+            {
+              "particle": "まで",
+              "question": "Giữ đóng cho đến khi nào?",
+              "snippetJp": "業者（ぎょうしゃ）が 来（く）るまで",
+              "snippetHint": "đến khi thợ tới",
+              "situation": "Giữ nguyên van khóa để nước không tràn thêm ra sàn",
+              "example": {
+                "jp": "業者（ぎょうしゃ）が 来（く）るまで、水（みず）の 元栓（もとせん）を 閉（し）めた ままに します。",
+                "romaji": "Gyousha ga kuru made, mizu no motosen o shimeta mama ni shimasu.",
+                "vi": "Cho đến khi thợ tới, tôi cứ để nguyên van tổng nước ở trạng thái khóa."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Đóng vào lúc nào?",
+              "snippetJp": "寝（ね）る 前（まえ）に",
+              "snippetHint": "trước khi đi ngủ",
+              "situation": "Nhắc thói quen kiểm tra khóa cửa sổ và cửa chính mỗi tối",
+              "example": {
+                "jp": "寝（ね）る 前（まえ）に 必（かなら）ず 窓（まど）を 閉（し）める ように して います。",
+                "romaji": "Neru mae ni kanarazu mado o shimeru you ni shite imasu.",
+                "vi": "Trước khi ngủ tôi luôn chú ý đóng cửa sổ cẩn thận."
               }
             }
           ],
@@ -1897,6 +3355,24 @@
             "romaji": "Genkan no kagi o shimenai mama nete shimatta node, asa bikkuri shimashita.",
             "vi": "Tôi lỡ không khóa cửa ra vào mà đi ngủ nên sáng ra hết hồn."
           },
+          "buildSteps": [
+            {
+              "jp": "鍵（かぎ）を 閉（し）めない まま 寝（ね）て しまいました。",
+              "romaji": "Kagi o shimenai mama nete shimaimashita.",
+              "vi": "Tôi lỡ không khóa cửa mà đi ngủ mất."
+            },
+            {
+              "jp": "玄関（げんかん）の 鍵（かぎ）を 閉（し）めない まま 寝（ね）て しまいました。",
+              "romaji": "Genkan no kagi o shimenai mama nete shimaimashita.",
+              "vi": "Tôi lỡ không khóa cửa ra vào mà đi ngủ mất."
+            },
+            {
+              "jp": "玄関（げんかん）の 鍵（かぎ）を 閉（し）めない まま 寝（ね）て しまった ので、朝（あさ） びっくり しました。",
+              "romaji": "Genkan no kagi o shimenai mama nete shimatta node, asa bikkuri shimashita.",
+              "vi": "Tôi lỡ không khóa cửa ra vào mà đi ngủ nên sáng ra hết hồn."
+            }
+          ],
+          "structureNote": "閉（し）める là tha động từ (người thực hiện → を閉める); khi muốn nói \"chưa đóng mà cứ để nguyên thế\" dùng thể ない + まま (閉めない まま).",
           "mistakes": [
             {
               "wrong": "✗ 閉（し）まった まま (dùng tự động từ sai ngữ cảnh)",
@@ -1911,15 +3387,43 @@
           "masu": "守（まも）ります",
           "group": "Nhóm 1",
           "meaning": "Tuân thủ, giữ đúng (nội quy, giờ giấc)",
+          "structure": "[Người] は [Nơi/Dịp] で [Quy định/Giờ] を 守（まも）る ように 言（い）われました",
+          "structureHint": "Tuân thủ nội quy hay giờ giấc nào ở đâu theo lời dặn của ai.",
           "particles": [
             {
               "particle": "を",
               "question": "Tuân thủ điều gì?",
+              "snippetJp": "建物（たてもの）の ルールを",
+              "snippetHint": "nội quy tòa nhà",
               "situation": "Nhắc lại quy định của quản lý tòa nhà",
               "example": {
                 "jp": "ゴミ出（だ）しの 時間（じかん）を 守（まも）る ように 言（い）われました。",
                 "romaji": "Gomidashi no jikan o mamoru you ni iwaremashita.",
                 "vi": "Tôi được nhắc là phải giữ đúng giờ đổ rác."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Được dặn ở buổi nào / nơi nào?",
+              "snippetJp": "説明会（せつめいかい）で",
+              "snippetHint": "trong buổi hướng dẫn",
+              "situation": "Dịp nhận chìa khóa hoặc họp cư dân ký túc xá",
+              "example": {
+                "jp": "入居（にゅうきょ）の 説明会（せつめいかい）で、ルールを 守（まも）る ように 言（い）われました。",
+                "romaji": "Nyuukyo no setsumeikai de, ruuru o mamoru you ni iwaremashita.",
+                "vi": "Trong buổi hướng dẫn nhận phòng, tôi được dặn phải tuân thủ nội quy."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Được ai nhắc nhở?",
+              "snippetJp": "管理人（かんりにん）さんに",
+              "snippetHint": "bởi bác quản lý",
+              "situation": "Nêu người đưa ra lời nhắc nhở tuân thủ giờ giấc/quy định",
+              "example": {
+                "jp": "管理人（かんりにん）さんに 夜（よる）の マナーを 守（まも）る ように 言（い）われました。",
+                "romaji": "Kanrinin-san ni yoru no manaa o mamoru you ni iwaremashita.",
+                "vi": "Tôi được bác quản lý nhắc phải giữ phép lịch sự vào ban đêm."
               }
             }
           ],
@@ -1928,6 +3432,24 @@
             "romaji": "Nyuukyo no setsumeikai de, tatemono no ruuru o kanarazu mamoru you ni iwaremashita.",
             "vi": "Trong buổi hướng dẫn nhận phòng, tôi được dặn nhất định phải tuân thủ nội quy tòa nhà."
           },
+          "buildSteps": [
+            {
+              "jp": "ルールを 守（まも）る ように 言（い）われました。",
+              "romaji": "Ruuru o mamoru you ni iwaremashita.",
+              "vi": "Tôi được dặn phải tuân thủ nội quy."
+            },
+            {
+              "jp": "建物（たてもの）の ルールを 必（かなら）ず 守（まも）る ように 言（い）われました。",
+              "romaji": "Tatemono no ruuru o kanarazu mamoru you ni iwaremashita.",
+              "vi": "Tôi được dặn nhất định phải tuân thủ nội quy tòa nhà."
+            },
+            {
+              "jp": "入居（にゅうきょ）の 説明会（せつめいかい）で、建物（たてもの）の ルールを 必（かなら）ず 守（まも）る ように 言（い）われました。",
+              "romaji": "Nyuukyo no setsumeikai de, tatemono no ruuru o kanarazu mamoru you ni iwaremashita.",
+              "vi": "Trong buổi hướng dẫn nhận phòng, tôi được dặn nhất định phải tuân thủ nội quy tòa nhà."
+            }
+          ],
+          "structureNote": "Tác nhân dặn dò trong câu bị động 言（い）われました đi với trợ từ に (管理人さんに). Quy định được tuân thủ luôn dùng を.",
           "mistakes": [
             {
               "wrong": "✗ ルールに 守（まも）ります",
@@ -2291,8 +3813,14 @@
       "situation": "Ngày đầu chuyển vào căn hộ mới, bạn mang một món quà nhỏ (khăn tay hoặc bánh) sang chào bác hàng xóm phòng bên.",
       "knowledgeFocus": "Mẫu câu chào hỏi chuyển nhà (引っ越しの挨拶), nói trước về tiếng ồn dọn đồ và hỏi nội quy sinh hoạt.",
       "durationSecHint": 45,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Hàng xóm (Cô Sato)" },
-      "refTags": ["引っ越し", "挨拶"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Hàng xóm (Cô Sato)"
+      },
+      "refTags": [
+        "引っ越し",
+        "挨拶"
+      ],
       "lines": [
         {
           "id": "d01-01",
@@ -2425,8 +3953,14 @@
       "situation": "Bạn xuống phòng quản lý tầng 1 để hỏi chi tiết cách phân loại rác và ngày giờ bỏ rác đúng quy định.",
       "knowledgeFocus": "Hỏi/đáp quy định dùng 〜なければなりません và 〜なくてもいいです; từ vựng 5 nhóm rác chính.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Bác quản lý" },
-      "refTags": ["分別", "ゴミ出し"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Bác quản lý"
+      },
+      "refTags": [
+        "分別",
+        "ゴミ出し"
+      ],
       "lines": [
         {
           "id": "d02-01",
@@ -2557,8 +4091,14 @@
       "situation": "Bác quản lý bấm chuông cửa nhắc về một túi rác bỏ sai quy định và phản ánh tiếng ồn buổi tối từ phòng bạn.",
       "knowledgeFocus": "Thể tương phản 〜のに, sai khiến bị động 〜させられる, xin lỗi lịch sự và cam kết khắc phục.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Bác quản lý" },
-      "refTags": ["苦情", "騒音"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Bác quản lý"
+      },
+      "refTags": [
+        "苦情",
+        "騒音"
+      ],
       "lines": [
         {
           "id": "d03-01",
@@ -2689,8 +4229,14 @@
       "situation": "Bồn rửa bếp bị rò nước và điều hòa không mát. Bạn gọi điện cho công ty quản lý để báo tình trạng và hẹn thợ sửa chữa.",
       "knowledgeFocus": "Mô tả sự cố hỏng hóc (水漏れ, 詰まる, 故障), dùng 〜まま trong hướng dẫn tạm thời và xin thợ vào sửa.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên công ty quản lý" },
-      "refTags": ["水漏れ", "修理"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Nhân viên công ty quản lý"
+      },
+      "refTags": [
+        "水漏れ",
+        "修理"
+      ],
       "lines": [
         {
           "id": "d04-01",
@@ -2821,8 +4367,14 @@
       "situation": "Bạn nhận được giấy báo tiền nước trong hòm thư và muốn hỏi về cách trừ tự động cũng như thủ tục khi về Việt Nam 2 tuần.",
       "knowledgeFocus": "Từ vựng tài chính thuê nhà (家賃, 共益費, 水道光熱費, 請求書, 引き落とし) và mẫu 〜ように言われました.",
       "durationSecHint": 50,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Bác quản lý" },
-      "refTags": ["家賃", "水道光熱費"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Bác quản lý"
+      },
+      "refTags": [
+        "家賃",
+        "水道光熱費"
+      ],
       "lines": [
         {
           "id": "d05-01",
@@ -2953,8 +4505,14 @@
       "situation": "Bạn chạy xuống vứt rác mà quên cầm chìa khóa nên bị cửa khóa tự động (オートロック) chặn ngoài. Bạn gọi số khẩn cấp của công ty quản lý.",
       "knowledgeFocus": "Xử lý tình huống mất/quên chìa khóa, hỏi chìa dự phòng (合鍵), nghe giải thích chi phí và bảo vệ tài sản.",
       "durationSecHint": 45,
-      "roleLabels": { "A": "Học viên (Minh)", "B": "Trực tổng đài khẩn cấp" },
-      "refTags": ["オートロック", "鍵"],
+      "roleLabels": {
+        "A": "Học viên (Minh)",
+        "B": "Trực tổng đài khẩn cấp"
+      },
+      "refTags": [
+        "オートロック",
+        "鍵"
+      ],
       "lines": [
         {
           "id": "d06-01",
@@ -3115,17 +4673,41 @@
           {
             "label": "Số phòng",
             "options": [
-              { "jp": "203号室（ごうしつ）", "romaji": "203-goushitsu", "vi": "phòng 203" },
-              { "jp": "305号室（ごうしつ）", "romaji": "305-goushitsu", "vi": "phòng 305" },
-              { "jp": "102号室（ごうしつ）", "romaji": "102-goushitsu", "vi": "phòng 102" }
+              {
+                "jp": "203号室（ごうしつ）",
+                "romaji": "203-goushitsu",
+                "vi": "phòng 203"
+              },
+              {
+                "jp": "305号室（ごうしつ）",
+                "romaji": "305-goushitsu",
+                "vi": "phòng 305"
+              },
+              {
+                "jp": "102号室（ごうしつ）",
+                "romaji": "102-goushitsu",
+                "vi": "phòng 102"
+              }
             ]
           },
           {
             "label": "Chủ đề nội quy",
             "options": [
-              { "jp": "ゴミ出（だ）し", "romaji": "gomidashi", "vi": "đổ rác" },
-              { "jp": "駐輪場（ちゅうりんじょう）", "romaji": "chuurinjou", "vi": "bãi đỗ xe đạp" },
-              { "jp": "洗濯機（せんたくき）の 時間（じかん）", "romaji": "sentakuki no jikan", "vi": "giờ dùng máy giặt" }
+              {
+                "jp": "ゴミ出（だ）し",
+                "romaji": "gomidashi",
+                "vi": "đổ rác"
+              },
+              {
+                "jp": "駐輪場（ちゅうりんじょう）",
+                "romaji": "chuurinjou",
+                "vi": "bãi đỗ xe đạp"
+              },
+              {
+                "jp": "洗濯機（せんたくき）の 時間（じかん）",
+                "romaji": "sentakuki no jikan",
+                "vi": "giờ dùng máy giặt"
+              }
             ]
           }
         ]
@@ -3142,24 +4724,56 @@
           {
             "label": "Loại rác",
             "options": [
-              { "jp": "燃（も）えるゴミ", "romaji": "moeru gomi", "vi": "Rác cháy được" },
-              { "jp": "資源（しげん）ゴミ", "romaji": "shigen gomi", "vi": "Rác tài nguyên" },
-              { "jp": "ペットボトル", "romaji": "petto botoru", "vi": "Chai nhựa PET" }
+              {
+                "jp": "燃（も）えるゴミ",
+                "romaji": "moeru gomi",
+                "vi": "Rác cháy được"
+              },
+              {
+                "jp": "資源（しげん）ゴミ",
+                "romaji": "shigen gomi",
+                "vi": "Rác tài nguyên"
+              },
+              {
+                "jp": "ペットボトル",
+                "romaji": "petto botoru",
+                "vi": "Chai nhựa PET"
+              }
             ]
           },
           {
             "label": "Ngày thu gom",
             "options": [
-              { "jp": "火曜日（かようび）と 金曜日（きんようび）", "romaji": "kayoubi to kinyoubi", "vi": "thứ Ba và thứ Sáu" },
-              { "jp": "毎週（まいしゅう） 水曜日（すいようび）", "romaji": "maishuu suiyoubi", "vi": "thứ Tư hàng tuần" }
+              {
+                "jp": "火曜日（かようび）と 金曜日（きんようび）",
+                "romaji": "kayoubi to kinyoubi",
+                "vi": "thứ Ba và thứ Sáu"
+              },
+              {
+                "jp": "毎週（まいしゅう） 水曜日（すいようび）",
+                "romaji": "maishuu suiyoubi",
+                "vi": "thứ Tư hàng tuần"
+              }
             ]
           },
           {
             "label": "Thao tác xử lý",
             "options": [
-              { "jp": "ラベルを 外（はず）す こと", "romaji": "raberu o hazusu koto", "vi": "tháo nhãn chai" },
-              { "jp": "ひもで 縛（しば）る こと", "romaji": "himo de shibaru koto", "vi": "buộc dây lại" },
-              { "jp": "指定袋（していぶくろ）に 入（い）れる こと", "romaji": "shiteibukuro ni ireru koto", "vi": "bỏ vào túi chỉ định" }
+              {
+                "jp": "ラベルを 外（はず）す こと",
+                "romaji": "raberu o hazusu koto",
+                "vi": "tháo nhãn chai"
+              },
+              {
+                "jp": "ひもで 縛（しば）る こと",
+                "romaji": "himo de shibaru koto",
+                "vi": "buộc dây lại"
+              },
+              {
+                "jp": "指定袋（していぶくろ）に 入（い）れる こと",
+                "romaji": "shiteibukuro ni ireru koto",
+                "vi": "bỏ vào túi chỉ định"
+              }
             ]
           }
         ]
@@ -3176,16 +4790,36 @@
           {
             "label": "Sơ suất đã làm",
             "options": [
-              { "jp": "窓（まど）を 開（あ）けた", "romaji": "mado o aketa", "vi": "để nguyên cửa sổ mở" },
-              { "jp": "イヤホンを しない", "romaji": "iyahon o shinai", "vi": "không đeo tai nghe" },
-              { "jp": "テレビを つけた", "romaji": "terebi o tsuketa", "vi": "để nguyên tivi bật" }
+              {
+                "jp": "窓（まど）を 開（あ）けた",
+                "romaji": "mado o aketa",
+                "vi": "để nguyên cửa sổ mở"
+              },
+              {
+                "jp": "イヤホンを しない",
+                "romaji": "iyahon o shinai",
+                "vi": "không đeo tai nghe"
+              },
+              {
+                "jp": "テレビを つけた",
+                "romaji": "terebi o tsuketa",
+                "vi": "để nguyên tivi bật"
+              }
             ]
           },
           {
             "label": "Cam kết khắc phục",
             "options": [
-              { "jp": "夜（よる） 10時（じゅうじ）から 静（しず）かに する", "romaji": "yoru juuji kara shizuka ni suru", "vi": "giữ yên tĩnh từ 10 giờ đêm" },
-              { "jp": "ドアを 静（しず）かに 閉（し）める", "romaji": "doa o shizuka ni shimeru", "vi": "đóng cửa nhẹ tay" }
+              {
+                "jp": "夜（よる） 10時（じゅうじ）から 静（しず）かに する",
+                "romaji": "yoru juuji kara shizuka ni suru",
+                "vi": "giữ yên tĩnh từ 10 giờ đêm"
+              },
+              {
+                "jp": "ドアを 静（しず）かに 閉（し）める",
+                "romaji": "doa o shizuka ni shimeru",
+                "vi": "đóng cửa nhẹ tay"
+              }
             ]
           }
         ]
@@ -3202,24 +4836,56 @@
           {
             "label": "Thiết bị / Vị trí",
             "options": [
-              { "jp": "台所（だいどころ）の 下（した）", "romaji": "daidokoro no shita", "vi": "phía dưới bồn bếp" },
-              { "jp": "エアコン", "romaji": "eakon", "vi": "máy điều hòa" },
-              { "jp": "お風呂（ふろ）の 排水口（はいすいこう）", "romaji": "ofuro no haisuikou", "vi": "cống thoát nước nhà tắm" }
+              {
+                "jp": "台所（だいどころ）の 下（した）",
+                "romaji": "daidokoro no shita",
+                "vi": "phía dưới bồn bếp"
+              },
+              {
+                "jp": "エアコン",
+                "romaji": "eakon",
+                "vi": "máy điều hòa"
+              },
+              {
+                "jp": "お風呂（ふろ）の 排水口（はいすいこう）",
+                "romaji": "ofuro no haisuikou",
+                "vi": "cống thoát nước nhà tắm"
+              }
             ]
           },
           {
             "label": "Tình trạng hỏng",
             "options": [
-              { "jp": "水漏（みずも）れして いる", "romaji": "mizumore shite iru", "vi": "rò rỉ nước" },
-              { "jp": "故障（こしょう）して 動（うご）かない", "romaji": "koshou shite ugokanai", "vi": "hỏng không chạy" },
-              { "jp": "詰（つ）まって 流（なが）れない", "romaji": "tsumatte nagarenai", "vi": "tắc không thoát được" }
+              {
+                "jp": "水漏（みずも）れして いる",
+                "romaji": "mizumore shite iru",
+                "vi": "rò rỉ nước"
+              },
+              {
+                "jp": "故障（こしょう）して 動（うご）かない",
+                "romaji": "koshou shite ugokanai",
+                "vi": "hỏng không chạy"
+              },
+              {
+                "jp": "詰（つ）まって 流（なが）れない",
+                "romaji": "tsumatte nagarenai",
+                "vi": "tắc không thoát được"
+              }
             ]
           },
           {
             "label": "Thời gian ở nhà",
             "options": [
-              { "jp": "明日（あした）の 午後（ごご）", "romaji": "ashita no gogo", "vi": "chiều ngày mai" },
-              { "jp": "今日（きょう）の 夕方（ゆうがた） 4時（よじ） 以降（いこう）", "romaji": "kyou no yuugata yoji ikou", "vi": "từ 4 giờ chiều nay trở đi" }
+              {
+                "jp": "明日（あした）の 午後（ごご）",
+                "romaji": "ashita no gogo",
+                "vi": "chiều ngày mai"
+              },
+              {
+                "jp": "今日（きょう）の 夕方（ゆうがた） 4時（よじ） 以降（いこう）",
+                "romaji": "kyou no yuugata yoji ikou",
+                "vi": "từ 4 giờ chiều nay trở đi"
+              }
             ]
           }
         ]
@@ -3236,23 +4902,51 @@
           {
             "label": "Loại chi phí",
             "options": [
-              { "jp": "水道光熱費（すいどうこうねつひ）", "romaji": "suidou kounetsuhi", "vi": "tiền điện nước gas" },
-              { "jp": "共益費（きょうえきひ）", "romaji": "kyouekihi", "vi": "phí dịch vụ chung" }
+              {
+                "jp": "水道光熱費（すいどうこうねつひ）",
+                "romaji": "suidou kounetsuhi",
+                "vi": "tiền điện nước gas"
+              },
+              {
+                "jp": "共益費（きょうえきひ）",
+                "romaji": "kyouekihi",
+                "vi": "phí dịch vụ chung"
+              }
             ]
           },
           {
             "label": "Cách thanh toán",
             "options": [
-              { "jp": "コンビニ", "romaji": "konbini", "vi": "cửa hàng tiện lợi" },
-              { "jp": "口座（こうざ） 引（ひ）き落（お）とし", "romaji": "kouza hikiotoshi", "vi": "trừ tài khoản tự động" }
+              {
+                "jp": "コンビニ",
+                "romaji": "konbini",
+                "vi": "cửa hàng tiện lợi"
+              },
+              {
+                "jp": "口座（こうざ） 引（ひ）き落（お）とし",
+                "romaji": "kouza hikiotoshi",
+                "vi": "trừ tài khoản tự động"
+              }
             ]
           },
           {
             "label": "Thời gian vắng nhà",
             "options": [
-              { "jp": "1週間（いっしゅうかん）", "romaji": "isshuukan", "vi": "1 tuần" },
-              { "jp": "2週間（にしゅうかん）", "romaji": "nishuukan", "vi": "2 tuần" },
-              { "jp": "1か月（いっかげつ）ほど", "romaji": "ikkagetsu hodo", "vi": "khoảng 1 tháng" }
+              {
+                "jp": "1週間（いっしゅうかん）",
+                "romaji": "isshuukan",
+                "vi": "1 tuần"
+              },
+              {
+                "jp": "2週間（にしゅうかん）",
+                "romaji": "nishuukan",
+                "vi": "2 tuần"
+              },
+              {
+                "jp": "1か月（いっかげつ）ほど",
+                "romaji": "ikkagetsu hodo",
+                "vi": "khoảng 1 tháng"
+              }
             ]
           }
         ]
@@ -3269,16 +4963,36 @@
           {
             "label": "Hành động lúc ra ngoài",
             "options": [
-              { "jp": "ゴミを 出（だ）しに 行（い）った", "romaji": "gomi o dashi ni itta", "vi": "đi đổ rác" },
-              { "jp": "ポストを 見（み）に 行（い）った", "romaji": "posuto o mi ni itta", "vi": "xuống kiểm tra hòm thư" },
-              { "jp": "宅配便（たくはいびん）を 受（う）け取（と）った", "romaji": "takuhaibin o uketotta", "vi": "xuống nhận hàng giao" }
+              {
+                "jp": "ゴミを 出（だ）しに 行（い）った",
+                "romaji": "gomi o dashi ni itta",
+                "vi": "đi đổ rác"
+              },
+              {
+                "jp": "ポストを 見（み）に 行（い）った",
+                "romaji": "posuto o mi ni itta",
+                "vi": "xuống kiểm tra hòm thư"
+              },
+              {
+                "jp": "宅配便（たくはいびん）を 受（う）け取（と）った",
+                "romaji": "takuhaibin o uketotta",
+                "vi": "xuống nhận hàng giao"
+              }
             ]
           },
           {
             "label": "Vị trí bỏ quên",
             "options": [
-              { "jp": "部屋（へや）に 置（お）いた", "romaji": "heya ni oita", "vi": "trong phòng" },
-              { "jp": "机（つくえ）の 上（うえ）に 置（お）いた", "romaji": "tsukue no ue ni oita", "vi": "trên bàn" }
+              {
+                "jp": "部屋（へや）に 置（お）いた",
+                "romaji": "heya ni oita",
+                "vi": "trong phòng"
+              },
+              {
+                "jp": "机（つくえ）の 上（うえ）に 置（お）いた",
+                "romaji": "tsukue no ue ni oita",
+                "vi": "trên bàn"
+              }
             ]
           }
         ]
