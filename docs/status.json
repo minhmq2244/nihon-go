@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất chế độ Che từ / Che nghĩa 2 chiều (Ẩn ↔ Hiện) từng dòng và tự động reset đồng bộ giữa Header với tab Từ vựng"
+  "task": "Hoàn tất Phần 8 Flashcard (lọc loại từ, chọn từ riêng, mặt trước Nhật/Việt, lật 3D + trượt) và đẩy lên GitHub"
 }

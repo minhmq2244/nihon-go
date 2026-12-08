@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
+  ArrowLeftRight,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -9,15 +11,17 @@ import {
   Eye,
   EyeOff,
   Layers,
+  ListChecks,
   MicOff,
   RotateCw,
+  Search,
   Shuffle,
   Sparkles,
   UserCheck,
   Volume2,
   X,
 } from 'lucide-react'
-import type { RoadmapLesson } from '../../types'
+import type { RoadmapLesson, RoadmapPosCategory } from '../../types'
 import { useUnit } from '../../lib/data'
 import { ROADMAP_SECTIONS, roadmapLessonPath } from '../../lib/roadmapLesson'
 import { speak } from '../../lib/speech'
@@ -427,6 +431,8 @@ export function PartShadowing({ lesson }: { lesson: RoadmapLesson }) {
 
 interface FlashItem {
   key: string
+  posCategory?: RoadmapPosCategory
+  posLabel?: string
   front: string
   subFront?: string
   backTitle: string
@@ -440,84 +446,131 @@ interface FlashItem {
 export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
   const [deckKind, setDeckKind] = useState<'vocab' | 'kanji'>('vocab')
+  const [vocabFilter, setVocabFilter] = useState<'all' | RoadmapPosCategory>('all')
+  const [frontSide, setFrontSide] = useState<'jp' | 'vi'>('jp')
+  const [pickerOpen, setPickerOpen] = useState(false)
+  const [pickerQuery, setPickerQuery] = useState('')
+  const [selectedKeys, setSelectedKeys] = useState<string[] | null>(null)
   const [flipped, setFlipped] = useState(false)
   const [index, setIndex] = useState(0)
   const [seed, setSeed] = useState(0)
+  const [slideAnim, setSlideAnim] = useState<{ dir: 'next' | 'prev' | null; tick: number }>({ dir: null, tick: 0 })
+
+  const allVocabItems = useMemo<FlashItem[]>(() => {
+    const stripF = (s: string) => s.replace(/（[^）]+）/g, '').trim()
+    const seen = new Set(lesson.vocab.map((v) => stripF(v.jp)))
+    const vItems: FlashItem[] = lesson.vocab.map((v) => ({
+      key: v.id,
+      posCategory: v.posCategory ?? 'noun',
+      posLabel: v.pos ?? 'Danh từ',
+      front: v.jp,
+      subFront: showRomaji ? v.romaji : undefined,
+      backTitle: v.meaning,
+      backSub: v.usageNote,
+      exampleJp: v.example.jp,
+      exampleVi: v.example.vi,
+      romaji: v.example.romaji,
+      audioText: v.jp,
+    }))
+    for (const g of lesson.grammarGroups) {
+      for (const vb of g.verbs ?? []) {
+        const cleanM = stripF(vb.masu)
+        const cleanD = stripF(vb.dict)
+        if (seen.has(cleanM) || seen.has(cleanD)) continue
+        seen.add(cleanM)
+        vItems.push({
+          key: `${lesson.meta.id}-${vb.id}`,
+          posCategory: 'verb',
+          posLabel: `Động từ · ${vb.group}`,
+          front: vb.masu,
+          subFront: vb.dict !== vb.masu ? `${vb.group} · ${vb.dict}` : vb.group,
+          backTitle: vb.meaning,
+          backSub: vb.structureHint ?? vb.structureNote ?? vb.group,
+          exampleJp: vb.fullExample.jp,
+          exampleVi: vb.fullExample.vi,
+          romaji: vb.fullExample.romaji,
+          audioText: vb.masu,
+        })
+      }
+    }
+    return vItems
+  }, [lesson, showRomaji])
+
+  const allKanjiItems = useMemo<FlashItem[]>(
+    () =>
+      lesson.kanji.map((k) => ({
+        key: k.id,
+        posLabel: `Kanji · ${k.hanviet}`,
+        front: k.char,
+        subFront: `${k.hanviet} · On: ${k.on} · Kun: ${k.kun}`,
+        backTitle: k.meaning,
+        backSub: k.compounds.map((c) => `${c.jp} (${c.meaning})`).join(' · '),
+        exampleJp: k.compounds[0]?.jp,
+        exampleVi: k.compounds[0]?.meaning,
+        romaji: k.compounds[0]?.romaji,
+        audioText: k.compounds[0]?.jp ?? k.char,
+      })),
+    [lesson],
+  )
+
+  const vocabCounts = useMemo(
+    () => ({
+      all: allVocabItems.length,
+      noun: allVocabItems.filter((x) => x.posCategory === 'noun').length,
+      adj: allVocabItems.filter((x) => x.posCategory === 'adj').length,
+      verb: allVocabItems.filter((x) => x.posCategory === 'verb').length,
+    }),
+    [allVocabItems],
+  )
+
+  const poolItems = useMemo(() => {
+    if (deckKind === 'kanji') return allKanjiItems
+    if (vocabFilter === 'all') return allVocabItems
+    return allVocabItems.filter((item) => item.posCategory === vocabFilter)
+  }, [deckKind, vocabFilter, allVocabItems, allKanjiItems])
 
   const cards = useMemo(() => {
-    const stripF = (s: string) => s.replace(/（[^）]+）/g, '').trim()
-    const rawVocab: FlashItem[] =
-      deckKind === 'vocab'
-        ? (() => {
-            const seen = new Set(lesson.vocab.map((v) => stripF(v.jp)))
-            const vItems: FlashItem[] = lesson.vocab.map((v) => ({
-              key: v.id,
-              front: v.jp,
-              subFront: showRomaji ? v.romaji : undefined,
-              backTitle: v.meaning,
-              backSub: v.usageNote,
-              exampleJp: v.example.jp,
-              exampleVi: v.example.vi,
-              romaji: v.example.romaji,
-              audioText: v.jp,
-            }))
-            for (const g of lesson.grammarGroups) {
-              for (const vb of g.verbs ?? []) {
-                const cleanM = stripF(vb.masu)
-                const cleanD = stripF(vb.dict)
-                if (seen.has(cleanM) || seen.has(cleanD)) continue
-                seen.add(cleanM)
-                vItems.push({
-                  key: `${lesson.meta.id}-${vb.id}`,
-                  front: vb.masu,
-                  subFront: vb.dict !== vb.masu ? `${vb.group} · ${vb.dict}` : vb.group,
-                  backTitle: vb.meaning,
-                  backSub: vb.structureHint ?? vb.structureNote ?? vb.group,
-                  exampleJp: vb.fullExample.jp,
-                  exampleVi: vb.fullExample.vi,
-                  romaji: vb.fullExample.romaji,
-                  audioText: vb.masu,
-                })
-              }
-            }
-            return vItems
-          })()
-        : lesson.kanji.map((k) => ({
-            key: k.id,
-            front: k.char,
-            subFront: `${k.hanviet} · On: ${k.on} · Kun: ${k.kun}`,
-            backTitle: k.meaning,
-            backSub: k.compounds.map((c) => `${c.jp} (${c.meaning})`).join(' · '),
-            exampleJp: k.compounds[0]?.jp,
-            exampleVi: k.compounds[0]?.meaning,
-            romaji: k.compounds[0]?.romaji,
-            audioText: k.compounds[0]?.jp ?? k.char,
-          }))
-    const raw = rawVocab
-
-    if (seed === 0) return raw
-    const arr = [...raw]
+    const picked = selectedKeys ? poolItems.filter((item) => selectedKeys.includes(item.key)) : poolItems
+    if (seed === 0) return picked
+    const arr = [...picked]
     for (let i = arr.length - 1; i > 0; i--) {
       const j = (i * 7 + seed * 13) % (i + 1)
       ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
     }
     return arr
-  }, [deckKind, lesson, showRomaji, seed])
+  }, [poolItems, selectedKeys, seed])
 
-  const totalVocabAndVerbCount = useMemo(() => {
-    const stripF = (s: string) => s.replace(/（[^）]+）/g, '').trim()
-    const seen = new Set(lesson.vocab.map((v) => stripF(v.jp)))
-    let extra = 0
-    for (const g of lesson.grammarGroups) {
-      for (const vb of g.verbs ?? []) {
-        if (!seen.has(stripF(vb.masu)) && !seen.has(stripF(vb.dict))) extra++
-      }
-    }
-    return lesson.vocab.length + extra
-  }, [lesson])
+  const pickerFiltered = useMemo(() => {
+    const q = pickerQuery.trim().toLowerCase()
+    if (!q) return poolItems
+    return poolItems.filter(
+      (item) =>
+        item.front.toLowerCase().includes(q) ||
+        item.backTitle.toLowerCase().includes(q) ||
+        (item.subFront ?? '').toLowerCase().includes(q),
+    )
+  }, [poolItems, pickerQuery])
 
-  const safeIdx = Math.min(index, Math.max(0, cards.length - 1))
-  const card = cards[safeIdx]!
+  const activeSet = useMemo(() => new Set(selectedKeys ?? poolItems.map((x) => x.key)), [selectedKeys, poolItems])
+
+  const togglePickKey = (key: string) => {
+    const next = new Set(selectedKeys ?? poolItems.map((x) => x.key))
+    if (next.has(key)) next.delete(key)
+    else next.add(key)
+    setSelectedKeys(next.size === poolItems.length ? null : Array.from(next))
+    setIndex(0)
+    setFlipped(false)
+  }
+
+  const safeIdx = cards.length > 0 ? Math.min(index, cards.length - 1) : 0
+  const card = cards[safeIdx]
+
+  const goStep = (dir: 'prev' | 'next') => {
+    if (cards.length === 0) return
+    setFlipped(false)
+    setSlideAnim((s) => ({ dir, tick: s.tick + 1 }))
+    setIndex((i) => (dir === 'next' ? (i + 1) % cards.length : (i - 1 + cards.length) % cards.length))
+  }
 
   return (
     <div className="space-y-4">
@@ -527,103 +580,300 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
             active={deckKind === 'vocab'}
             onClick={() => {
               setDeckKind('vocab')
+              setSelectedKeys(null)
               setIndex(0)
               setFlipped(false)
             }}
           >
-            Bộ Từ vựng ({totalVocabAndVerbCount})
+            Bộ Từ vựng ({vocabCounts.all})
           </Chip>
           <Chip
             active={deckKind === 'kanji'}
             onClick={() => {
               setDeckKind('kanji')
+              setSelectedKeys(null)
               setIndex(0)
               setFlipped(false)
             }}
           >
-            Bộ Kanji ({lesson.kanji.length})
+            Bộ Kanji ({allKanjiItems.length})
           </Chip>
         </div>
 
-        <Button size="sm" onClick={() => setSeed((s) => s + 1)}>
-          <Shuffle size={14} /> Trộn thẻ
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            variant={selectedKeys ? 'primary' : 'default'}
+            onClick={() => setPickerOpen((o) => !o)}
+          >
+            <ListChecks size={14} /> Chọn từ riêng {selectedKeys ? `(${cards.length}/${poolItems.length})` : ''}
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              setFrontSide((s) => (s === 'jp' ? 'vi' : 'jp'))
+              setFlipped(false)
+            }}
+            title="Đổi ngôn ngữ hiển thị ở mặt trước thẻ"
+          >
+            <ArrowLeftRight size={14} /> Mặt trước: {frontSide === 'jp' ? 'Tiếng Nhật' : 'Tiếng Việt'}
+          </Button>
+          <Button size="sm" onClick={() => setSeed((s) => s + 1)}>
+            <Shuffle size={14} /> Trộn thẻ
+          </Button>
+        </div>
       </div>
+
+      {deckKind === 'vocab' && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { id: 'all', label: `Tất cả (${vocabCounts.all})` },
+              { id: 'noun', label: `Danh từ & Cụm (${vocabCounts.noun})` },
+              { id: 'adj', label: `Tính từ (${vocabCounts.adj})` },
+              { id: 'verb', label: `Động từ (${vocabCounts.verb})` },
+            ] as const
+          ).map((item) => (
+            <Chip
+              key={item.id}
+              active={vocabFilter === item.id}
+              onClick={() => {
+                setVocabFilter(item.id)
+                setSelectedKeys(null)
+                setIndex(0)
+                setFlipped(false)
+              }}
+              className="px-3 py-1 text-xs"
+            >
+              {item.label}
+            </Chip>
+          ))}
+        </div>
+      )}
+
+      {pickerOpen && (
+        <Card className="space-y-3 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-extrabold text-ink">
+              Chọn các thẻ muốn ôn ({activeSet.size}/{poolItems.length})
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              <Button
+                size="sm"
+                onClick={() => {
+                  setSelectedKeys(null)
+                  setIndex(0)
+                  setFlipped(false)
+                }}
+              >
+                Chọn tất cả
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  setSelectedKeys([])
+                  setIndex(0)
+                  setFlipped(false)
+                }}
+              >
+                Bỏ chọn hết
+              </Button>
+              <Button size="sm" variant="primary" onClick={() => setPickerOpen(false)}>
+                Xong
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative">
+            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sub" />
+            <input
+              type="search"
+              value={pickerQuery}
+              onChange={(e) => setPickerQuery(e.target.value)}
+              placeholder="Lọc nhanh từ hoặc nghĩa để tích chọn..."
+              className="w-full rounded-xl border border-line bg-surface py-1.5 pl-8 pr-3 text-xs outline-none focus:border-accent"
+            />
+          </div>
+
+          <div className="grid max-h-60 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+            {pickerFiltered.map((item) => {
+              const checked = activeSet.has(item.key)
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => togglePickKey(item.key)}
+                  className={cx(
+                    'flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition cursor-pointer',
+                    checked
+                      ? 'border-accent/50 bg-accent-soft/45 text-ink'
+                      : 'border-line bg-surface text-sub hover:border-accent/30',
+                  )}
+                >
+                  <span
+                    className={cx(
+                      'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
+                      checked ? 'border-accent bg-accent text-white' : 'border-line bg-surface',
+                    )}
+                  >
+                    {checked && <Check size={11} />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-bold text-ink">
+                      <Jp text={item.front} />
+                    </p>
+                    <p className="truncate text-[11px] text-sub">{item.backTitle}</p>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </Card>
+      )}
 
       <div className="mx-auto max-w-xl space-y-4">
         <div className="flex items-center justify-between text-xs font-bold text-sub">
-          <span>
-            Thẻ {safeIdx + 1} / {cards.length}
-          </span>
-          <span>Bấm thẻ để lật</span>
+          <span>{cards.length > 0 ? `Thẻ ${safeIdx + 1} / ${cards.length}` : '0 thẻ được chọn'}</span>
+          <span>Bấm thẻ để lật 3D · Mặt trước: {frontSide === 'jp' ? 'Tiếng Nhật' : 'Tiếng Việt'}</span>
         </div>
-        <ProgressBar value={(safeIdx + 1) / cards.length} />
+        <ProgressBar value={cards.length > 0 ? (safeIdx + 1) / cards.length : 0} />
 
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={() => setFlipped((f) => !f)}
-          onKeyDown={(e) => {
-            if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault()
-              setFlipped((f) => !f)
-            }
-          }}
-          className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-3xl border border-line bg-surface p-6 text-center shadow-md transition hover:border-accent/40 sm:p-8"
-        >
-          {!flipped ? (
-            <div className="space-y-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-sub">
-                <RotateCw size={12} /> Lật xem nghĩa
-              </span>
-              <p className={cx('font-black text-ink', deckKind === 'kanji' ? 'text-6xl' : 'text-3xl sm:text-4xl')}>
-                <Jp text={card.front} />
-              </p>
-              {card.subFront && <p className="font-mono text-sm text-sub">{card.subFront}</p>}
-              <div className="pt-1">
-                <SpeakButton text={card.audioText} className="h-10 w-10 bg-accent-soft text-accent" />
+        {!card ? (
+          <Card className="space-y-3 p-8 text-center">
+            <p className="text-sm font-semibold text-sub">Bạn chưa chọn thẻ nào để ôn.</p>
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={() => {
+                setSelectedKeys(null)
+                setIndex(0)
+                setFlipped(false)
+              }}
+            >
+              Chọn lại tất cả thẻ
+            </Button>
+          </Card>
+        ) : (
+          <div
+            key={`${card.key}-${slideAnim.tick}`}
+            className={cx(
+              'quizlet-perspective',
+              slideAnim.dir === 'next' && 'quizlet-slide-next',
+              slideAnim.dir === 'prev' && 'quizlet-slide-prev',
+            )}
+          >
+            <div
+              role="button"
+              tabIndex={0}
+              aria-pressed={flipped}
+              onClick={() => setFlipped((f) => !f)}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault()
+                  setFlipped((f) => !f)
+                }
+              }}
+              className={cx('quizlet-card-inner', flipped && 'is-flipped')}
+            >
+              {/* Mặt trước */}
+              <div className="quizlet-card-face quizlet-card-face-front items-center justify-center overflow-y-auto p-6 text-center sm:p-8">
+                {frontSide === 'jp' ? (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      {card.posLabel && (
+                        <span className="rounded-full border border-line bg-muted/60 px-2.5 py-0.5 text-[11px] font-bold text-sub">
+                          {card.posLabel}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-0.5 text-xs font-semibold text-sub">
+                        <RotateCw size={11} /> Lật xem nghĩa
+                      </span>
+                    </div>
+                    <p className={cx('font-black text-ink', deckKind === 'kanji' ? 'text-6xl' : 'text-3xl sm:text-4xl')}>
+                      <Jp text={card.front} />
+                    </p>
+                    {card.subFront && <p className="font-mono text-sm text-sub">{card.subFront}</p>}
+                    <div className="pt-1">
+                      <SpeakButton text={card.audioText} className="h-10 w-10 bg-accent-soft text-accent" />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      {card.posLabel && (
+                        <span className="rounded-full border border-line bg-muted/60 px-2.5 py-0.5 text-[11px] font-bold text-sub">
+                          {card.posLabel}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-0.5 text-xs font-semibold text-sub">
+                        <RotateCw size={11} /> Lật xem tiếng Nhật
+                      </span>
+                    </div>
+                    <p className="text-2xl font-black text-ink sm:text-3xl">{card.backTitle}</p>
+                    {card.exampleVi && (
+                      <p className="mx-auto max-w-md rounded-xl bg-muted/50 px-3.5 py-2 text-xs text-sub">
+                        Gợi ý: {card.exampleVi}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Mặt sau */}
+              <div className="quizlet-card-face quizlet-card-face-back items-center justify-center overflow-y-auto p-6 text-center sm:p-8">
+                {frontSide === 'jp' ? (
+                  <div className="w-full space-y-3">
+                    <p className="text-2xl font-extrabold text-accent">{card.backTitle}</p>
+                    <p className="text-xs text-sub sm:text-sm">{card.backSub}</p>
+                    {card.exampleJp && (
+                      <div className="mx-auto max-w-md rounded-2xl bg-muted/50 p-3 text-left">
+                        <div className="flex items-center gap-2">
+                          <SpeakButton text={card.exampleJp} />
+                          <p className="text-sm font-semibold text-ink">
+                            <Jp text={card.exampleJp} />
+                          </p>
+                        </div>
+                        {showRomaji && card.romaji && <p className="pl-10 font-mono text-xs text-sub">{card.romaji}</p>}
+                        {card.exampleVi && <p className="pl-10 text-xs text-sub">{card.exampleVi}</p>}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="w-full space-y-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <SpeakButton text={card.audioText} className="h-9 w-9 bg-accent-soft text-accent" />
+                      <p className={cx('font-black text-accent', deckKind === 'kanji' ? 'text-5xl' : 'text-2xl sm:text-3xl')}>
+                        <Jp text={card.front} />
+                      </p>
+                    </div>
+                    {card.subFront && <p className="font-mono text-xs text-sub sm:text-sm">{card.subFront}</p>}
+                    <p className="text-xs text-sub">{card.backSub}</p>
+                    {card.exampleJp && (
+                      <div className="mx-auto max-w-md rounded-2xl bg-muted/50 p-3 text-left">
+                        <div className="flex items-center gap-2">
+                          <SpeakButton text={card.exampleJp} />
+                          <p className="text-sm font-semibold text-ink">
+                            <Jp text={card.exampleJp} />
+                          </p>
+                        </div>
+                        {showRomaji && card.romaji && <p className="pl-10 font-mono text-xs text-sub">{card.romaji}</p>}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
-          ) : (
-            <div className="w-full space-y-3">
-              <p className="text-2xl font-extrabold text-accent">{card.backTitle}</p>
-              <p className="text-xs text-sub sm:text-sm">{card.backSub}</p>
-              {card.exampleJp && (
-                <div className="mx-auto max-w-md rounded-2xl bg-muted/50 p-3 text-left">
-                  <div className="flex items-center gap-2">
-                    <SpeakButton text={card.exampleJp} />
-                    <p className="text-sm font-semibold text-ink">
-                      <Jp text={card.exampleJp} />
-                    </p>
-                  </div>
-                  {showRomaji && card.romaji && <p className="pl-10 font-mono text-xs text-sub">{card.romaji}</p>}
-                  {card.exampleVi && <p className="pl-10 text-xs text-sub">{card.exampleVi}</p>}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="flex items-center justify-between gap-2">
-          <Button
-            size="sm"
-            onClick={() => {
-              setFlipped(false)
-              setIndex((i) => (i - 1 + cards.length) % cards.length)
-            }}
-          >
+          <Button size="sm" onClick={() => goStep('prev')} disabled={cards.length === 0}>
             <ChevronLeft size={16} /> Thẻ trước
           </Button>
-          <Button size="sm" variant="primary" onClick={() => setFlipped((f) => !f)}>
+          <Button size="sm" variant="primary" onClick={() => setFlipped((f) => !f)} disabled={!card}>
             <RotateCw size={15} /> Lật thẻ
           </Button>
-          <Button
-            size="sm"
-            onClick={() => {
-              setFlipped(false)
-              setIndex((i) => (i + 1) % cards.length)
-            }}
-          >
+          <Button size="sm" onClick={() => goStep('next')} disabled={cards.length === 0}>
             Thẻ sau <ChevronRight size={16} />
           </Button>
         </div>
