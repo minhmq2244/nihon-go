@@ -98,27 +98,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l10_v03",
-      "group": "Gọi điện hẹn phỏng vấn",
-      "jp": "募集（ぼしゅう）",
-      "kana": "ぼしゅう",
-      "romaji": "boshuu",
-      "meaning": "Đang tuyển / Chiêu mộ",
-      "formality": "both",
-      "usageNote": "Hay thấy trên bảng dán cửa kính: スタッフ募集中（ぼしゅうちゅう） (đang tuyển nhân viên).",
-      "example": {
-        "jp": "現在（げんざい）、まだ 募集（ぼしゅう）して おりますよ。",
-        "romaji": "Genzai, mada boshuu shite orimasu yo.",
-        "vi": "Hiện tại bên anh/chị vẫn còn đang tuyển em nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-03"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
       "id": "l10_v04",
       "group": "Gọi điện hẹn phỏng vấn",
       "jp": "面接（めんせつ）",
@@ -329,27 +308,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l10_v14",
-      "group": "Trả lời phỏng vấn & lịch rảnh",
-      "jp": "接客（せっきゃく）",
-      "kana": "せっきゃく",
-      "romaji": "sekkyaku",
-      "meaning": "Tiếp khách / Phục vụ khách",
-      "formality": "both",
-      "usageNote": "Công việc trực tiếp giao tiếp với khách ở quầy, sảnh ăn hoặc cửa hàng tiện lợi.",
-      "example": {
-        "jp": "ベトナムで 飲食店（いんしょくてん）の 接客（せっきゃく）を していました。",
-        "romaji": "Betonamu de inshokuten no sekkyaku o shite imashita.",
-        "vi": "Ở Việt Nam em đã từng làm phục vụ khách tại quán ăn ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-07"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
       "id": "l10_v15",
       "group": "Trả lời phỏng vấn & lịch rảnh",
       "jp": "通勤（つうきん）",
@@ -453,27 +411,6 @@
       },
       "pos": "Danh từ",
       "posCategory": "noun"
-    },
-    {
-      "id": "l10_v20",
-      "group": "Trả lời phỏng vấn & lịch rảnh",
-      "jp": "拝見（はいけん）する",
-      "kana": "はいけんする",
-      "romaji": "haiken suru",
-      "meaning": "Xin phép xem (khiêm nhường ngữ của 見（み）る)",
-      "formality": "polite",
-      "usageNote": "Dùng khi mình xem đồ, hồ sơ, lịch của người trên/đối phương.",
-      "example": {
-        "jp": "履歴書（りれきしょ）を 拝見（はいけん）しても よろしいですか。",
-        "romaji": "Rirekisho o haiken shite mo yoroshii desu ka.",
-        "vi": "Anh xem qua sơ yếu lý lịch của em một chút được không?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-02"
-      },
-      "pos": "Động từ (Nhóm 3)",
-      "posCategory": "verb"
     },
     {
       "id": "l10_v21",
@@ -665,27 +602,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l10_v30",
-      "group": "Thuật ngữ ca làm konbini & quán ăn",
-      "jp": "休憩（きゅうけい）",
-      "kana": "きゅうけい",
-      "romaji": "kyuukei",
-      "meaning": "Nghỉ giải lao giữa ca",
-      "formality": "both",
-      "usageNote": "Thường đi với 取（と）る hoặc 入（はい）る: 休憩（きゅうけい）を取（と）る (đi nghỉ giải lao).",
-      "example": {
-        "jp": "先（さき）に 休憩（きゅうけい）を 取（と）って きて いいですよ。",
-        "romaji": "Saki ni kyuukei o totte kite ii desu yo.",
-        "vi": "Em đi nghỉ giải lao trước đi nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-07"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
       "id": "l10_v31",
       "group": "Thuật ngữ ca làm konbini & quán ăn",
       "jp": "まかない",
@@ -723,27 +639,6 @@
       "dialogueRef": {
         "dialogueId": "d04",
         "lineId": "d04-05"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v33",
-      "group": "Xin đổi ca & xin nghỉ ốm",
-      "jp": "交代（こうたい）",
-      "kana": "こうたい",
-      "romaji": "koutai",
-      "meaning": "Đổi ca / Thay ca cho nhau",
-      "formality": "both",
-      "usageNote": "Dùng cả lúc đổi vị trí quầy thu ngân lẫn lúc xin đổi ca làm với đồng nghiệp.",
-      "example": {
-        "jp": "土曜日（どようび）を 別（べつ）の 日（ひ）と 交代（こうたい）したい のですが。",
-        "romaji": "Doyoubi o betsu no hi to koutai shitai no desu ga.",
-        "vi": "Em muốn đổi ca thứ Bảy sang một ngày khác ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-10"
       },
       "pos": "Danh từ",
       "posCategory": "noun"
@@ -791,48 +686,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l10_v36",
-      "group": "Xin đổi ca & xin nghỉ ốm",
-      "jp": "変更（へんこう）",
-      "kana": "へんこう",
-      "romaji": "henkou",
-      "meaning": "Thay đổi (lịch, ca làm)",
-      "formality": "both",
-      "usageNote": "Cụm lịch sự: シフトを変更（へんこう）していただく (được đổi ca làm).",
-      "example": {
-        "jp": "シフトを 変更（へんこう）して いただく ことは できますか。",
-        "romaji": "Shifuto o henkou shite itadaku koto wa dekimasu ka.",
-        "vi": "Em có thể xin đổi ca làm được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-09"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v37",
-      "group": "Xin đổi ca & xin nghỉ ốm",
-      "jp": "振（ふ）り替（か）える",
-      "kana": "ふりかえる",
-      "romaji": "furikaeru",
-      "meaning": "Chuyển bù sang ngày khác",
-      "formality": "both",
-      "usageNote": "Rất hữu ích khi xin nghỉ ngày A và đề xuất làm bù vào ngày B.",
-      "example": {
-        "jp": "日曜日（にちようび）の 午後（ごご）に 振（ふ）り替（か）えさせて いただきたい のですが。",
-        "romaji": "Nichiyoubi no gogo ni furikaesasete itadakitai no desu ga.",
-        "vi": "Em xin phép chuyển bù sang chiều Chủ Nhật được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-11"
-      },
-      "pos": "Động từ (Nhóm 2)",
-      "posCategory": "verb"
-    },
-    {
       "id": "l10_v38",
       "group": "Xin đổi ca & xin nghỉ ốm",
       "jp": "出勤（しゅっきん）",
@@ -852,27 +705,6 @@
       },
       "pos": "Danh từ",
       "posCategory": "noun"
-    },
-    {
-      "id": "l10_v39",
-      "group": "Xin đổi ca & xin nghỉ ốm",
-      "jp": "迷惑（めいわく）をかける",
-      "kana": "めいわくをかける",
-      "romaji": "meiwaku o kakeru",
-      "meaning": "Gây phiền hà / Làm ảnh hưởng tới người khác",
-      "formality": "polite",
-      "usageNote": "Khi xin lỗi quản lý hay nói ご迷惑（めいわく）をおかけして申し訳（もうしわけ）ありません.",
-      "example": {
-        "jp": "ご迷惑（めいわく）を おかけして 本当（ほんとう）に すみません。",
-        "romaji": "Gomeiwaku o okake shite hontou ni sumimasen.",
-        "vi": "Em thật sự xin lỗi vì đã gây phiền hà cho mọi người ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-07"
-      },
-      "pos": "Động từ (Nhóm 2)",
-      "posCategory": "verb"
     },
     {
       "id": "l10_v40",
@@ -917,27 +749,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l10_v42",
-      "group": "Xin đổi ca & xin nghỉ ốm",
-      "jp": "連絡（れんらく）",
-      "kana": "れんらく",
-      "romaji": "renraku",
-      "meaning": "Liên lạc / Báo tin",
-      "formality": "both",
-      "usageNote": "Khi báo muộn hoặc báo kết quả khám bệnh, luôn liên lạc sớm nhất có thể bằng điện thoại hoặc tin nhắn theo quy định quán.",
-      "example": {
-        "jp": "病院（びょういん）の あと、結果（けっか）だけ メッセージで 連絡（れんらく）して ね。",
-        "romaji": "Byouin no ato, kekka dake messeeji de renraku shite ne.",
-        "vi": "Sau khi đi viện xong nhớ nhắn tin báo kết quả cho anh nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-14"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
       "id": "l10_v43",
       "group": "Báo cáo sự cố & Kính ngữ công sở",
       "jp": "店長（てんちょう）",
@@ -954,27 +765,6 @@
       "dialogueRef": {
         "dialogueId": "d06",
         "lineId": "d06-01"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v44",
-      "group": "Báo cáo sự cố & Kính ngữ công sở",
-      "jp": "報連相（ほうれんそう）",
-      "kana": "ほうれんそう",
-      "romaji": "hourensou",
-      "meaning": "Báo cáo - Liên lạc - Thảo luận",
-      "formality": "both",
-      "usageNote": "Viết tắt của 報告（ほうこく）・連絡（れんらく）・相談（そうだん）. Nguyên tắc làm việc số 1 ở Nhật.",
-      "example": {
-        "jp": "大事（だいじ）なのは、隠（かく）さず すぐ 報連相（ほうれんそう）する ことですよ。",
-        "romaji": "Daiji na no wa, kakusazu sugu hourensou suru koto desu yo.",
-        "vi": "Điều quan trọng là không giấu giếm mà phải báo-liên-thảo ngay em nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-14"
       },
       "pos": "Danh từ",
       "posCategory": "noun"
@@ -1038,69 +828,6 @@
       "dialogueRef": {
         "dialogueId": "d06",
         "lineId": "d06-13"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v48",
-      "group": "Báo cáo sự cố & Kính ngữ công sở",
-      "jp": "お詫（わ）び",
-      "kana": "おわび",
-      "romaji": "owabi",
-      "meaning": "Lời xin lỗi (trang trọng)",
-      "formality": "polite",
-      "usageNote": "Trang trọng hơn ごめんなさい; hay đi với する: お詫（わ）びする (xin lỗi khách hàng/đối tác).",
-      "example": {
-        "jp": "その 場（ば）で お客（きゃく）さまに お詫（わ）びして 正（ただ）しい 金額（きんがく）を お渡（わた）し しました。",
-        "romaji": "Sono ba de okyakusama ni owabi shite tadashii kingaku o owatashi shimashita.",
-        "vi": "Em đã xin lỗi khách ngay tại chỗ và gửi lại đúng số tiền ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-05"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v49",
-      "group": "Báo cáo sự cố & Kính ngữ công sở",
-      "jp": "対応（たいおう）",
-      "kana": "たいおう",
-      "romaji": "taiou",
-      "meaning": "Xử lý / Ứng phó / Tiếp nhận",
-      "formality": "both",
-      "usageNote": "Chỉ cách nhân viên xử lý phàn nàn hoặc sự cố của khách hàng: すぐに対応（たいおう）する.",
-      "example": {
-        "jp": "すぐ 対応（たいおう）して くれたのなら よかった。",
-        "romaji": "Sugu taiou shite kureta no nara yokatta.",
-        "vi": "Nếu em đã xử lý ngay lúc đó thì tốt rồi."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-06"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "l10_v50",
-      "group": "Báo cáo sự cố & Kính ngữ công sở",
-      "jp": "確認（かくにん）",
-      "kana": "かくにん",
-      "romaji": "kakunin",
-      "meaning": "Xác nhận / Kiểm tra lại",
-      "formality": "both",
-      "usageNote": "Cụm hay dùng nơi làm việc: 指差（ゆびさ）し確認（かくにん） (chỉ tay xác nhận), 念（ねん）のため確認（かくにん）.",
-      "example": {
-        "jp": "レジを 打（う）つ ときは 声（こえ）を 出（だ）して 確認（かくにん）しましょう。",
-        "romaji": "Reji o utsu toki wa koe o dashite kakunin shimashou.",
-        "vi": "Lúc bấm máy thu ngân hãy nói thành tiếng để kiểm tra nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-08"
       },
       "pos": "Danh từ",
       "posCategory": "noun"
@@ -2670,6 +2397,136 @@
             }
           ],
           "structureNote": "おる dùng cho bản thân hoặc thành viên công ty/cửa hàng mình khi thưa với khách hàng/người ngoài; tuyệt đối không dùng cho khách hàng."
+        },
+        {
+          "id": "l10_vb19",
+          "dict": "拝見（はいけん）する",
+          "masu": "拝見（はいけん）します",
+          "group": "Nhóm 3",
+          "meaning": "Xin phép xem (Khiêm nhường ngữ của 見（み）る · Nhóm 3 lịch sự/khiêm nhường)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Xem cái gì của đối phương?",
+              "snippetJp": "履歴書（りれきしょ）を",
+              "snippetHint": "hồ sơ xin việc của em",
+              "situation": "Người phỏng vấn hoặc nhân viên xin phép xem giấy tờ, hồ sơ của đối phương",
+              "example": {
+                "jp": "履歴書（りれきしょ）を 拝見（はいけん）しても よろしいですか。",
+                "romaji": "Rirekisho o haiken shite mo yoroshii desu ka.",
+                "vi": "Tôi xem qua sơ yếu lý lịch của bạn một chút được không?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Xem qua phương tiện nào?",
+              "snippetJp": "メールで",
+              "snippetHint": "qua email",
+              "situation": "Xác nhận đã xem tin nhắn, bảng ca hoặc thông báo gửi qua điện thoại/email",
+              "example": {
+                "jp": "シフト表（ひょう）は メールで 拝見（はいけん）いたしました。",
+                "romaji": "Shifutohyou wa meeru de haiken itashimashita.",
+                "vi": "Em đã xem qua bảng phân ca qua email rồi ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "さっそくですが、在留（ざいりゅう）カードと 履歴書（りれきしょ）を 拝見（はいけん）しても よろしいですか。",
+            "romaji": "Sassoku desu ga, zairyuu kaado to rirekisho o haiken shite mo yoroshii desu ka.",
+            "vi": "Vào việc luôn nhé, tôi xin phép xem qua thẻ cư trú và sơ yếu lý lịch của bạn được không?"
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 先生（せんせい）、写真（しゃしん）を 拝見（はいけん）して ください",
+              "right": "✓ 先生（せんせい）、写真（しゃしん）を ご覧（らん）になって ください",
+              "tip": "拝見（はいけん）する là khiêm nhường ngữ (chỉ hành động XEM của chính mình), không dùng cho hành động của người khác."
+            }
+          ],
+          "structure": "[Tôi] は [Hồ sơ / Đồ của đối phương] を 拝見（はいけん）します",
+          "structureHint": "Khiêm nhường ngữ của 見（み）る, dùng khi mình xin phép xem đồ hay giấy tờ của khách, sếp hoặc ứng viên.",
+          "buildSteps": [
+            {
+              "jp": "拝見（はいけん）しても よろしいですか。",
+              "romaji": "Haiken shite mo yoroshii desu ka.",
+              "vi": "Xin phép xem một chút được không ạ?"
+            },
+            {
+              "jp": "履歴書（りれきしょ）を 拝見（はいけん）しても よろしいですか。",
+              "romaji": "Rirekisho o haiken shite mo yoroshii desu ka.",
+              "vi": "Tôi xin phép xem qua sơ yếu lý lịch được không?"
+            },
+            {
+              "jp": "さっそくですが、在留（ざいりゅう）カードと 履歴書（りれきしょ）を 拝見（はいけん）しても よろしいですか。",
+              "romaji": "Sassoku desu ga, zairyuu kaado to rirekisho o haiken shite mo yoroshii desu ka.",
+              "vi": "Vào việc luôn nhé, tôi xin phép xem qua thẻ cư trú và sơ yếu lý lịch của bạn được không?"
+            }
+          ],
+          "structureNote": "拝見（はいけん）する là động từ Nhóm 3 mang sắc thái khiêm nhường (謙譲語（けんじょうご）) thay cho 見（み）る. Không ghép thêm お〜する (tránh nói お拝見（はいけん）する); khi muốn trang trọng hơn nữa thì đổi する thành いたす → 拝見（はいけん）いたします."
+        },
+        {
+          "id": "l10_vb20",
+          "dict": "お詫（わ）びする",
+          "masu": "お詫（わ）びします",
+          "group": "Nhóm 3",
+          "meaning": "Xin lỗi trang trọng (Khiêm nhường ngữ của 謝（あやま）る · Nhóm 3 lịch sự/khiêm nhường)",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Xin lỗi ai?",
+              "snippetJp": "お客（きゃく）さまに",
+              "snippetHint": "với quý khách",
+              "situation": "Xin lỗi trực tiếp khách hàng hoặc cấp trên khi có sai sót",
+              "example": {
+                "jp": "その 場（ば）で お客（きゃく）さまに お詫（わ）びしました。",
+                "romaji": "Sono ba de okyakusama ni owabi shimashita.",
+                "vi": "Em đã xin lỗi quý khách ngay tại chỗ rồi ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Xin lỗi vì lỗi gì?",
+              "snippetJp": "ミスを",
+              "snippetHint": "lỗi sai sót",
+              "situation": "Nêu rõ lỗi sai để tạ lỗi trang trọng",
+              "example": {
+                "jp": "レジの ミスを 心（こころ）より お詫（わ）び いたします。",
+                "romaji": "Reji no misu o kokoro yori owabi itashimasu.",
+                "vi": "Em xin chân thành tạ lỗi vì sai sót ở quầy thu ngân ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "その 場（ば）で お客（きゃく）さまに お詫（わ）びして、正（ただ）しい 金額（きんがく）を お渡（わた）し いたしました。",
+            "romaji": "Sono ba de okyakusama ni owabi shite, tadashii kingaku o owatashi itashimashita.",
+            "vi": "Em đã xin lỗi quý khách ngay tại chỗ và gửi lại đúng số tiền rồi ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ お客（きゃく）さまを お詫（わ）びします",
+              "right": "✓ お客（きゃく）さまに お詫（わ）びします",
+              "tip": "Người tiếp nhận lời xin lỗi luôn đi với trợ từ に."
+            }
+          ],
+          "structure": "[Tôi] は [Khách / Quản lý] に [Sai sót] を お詫（わ）びします",
+          "structureHint": "Cách nói xin lỗi trang trọng nơi làm việc (cao hơn ごめんなさい và lịch sự hơn 謝（あやま）る).",
+          "buildSteps": [
+            {
+              "jp": "お詫（わ）び いたします。",
+              "romaji": "Owabi itashimasu.",
+              "vi": "Em xin chân thành xin lỗi ạ."
+            },
+            {
+              "jp": "お客（きゃく）さまに お詫（わ）びしました。",
+              "romaji": "Okyakusama ni owabi shimashita.",
+              "vi": "Em đã xin lỗi quý khách ạ."
+            },
+            {
+              "jp": "その 場（ば）で お客（きゃく）さまに お詫（わ）びして、正（ただ）しい 金額（きんがく）を お渡（わた）し いたしました。",
+              "romaji": "Sono ba de okyakusama ni owabi shite, tadashii kingaku o owatashi itashimashita.",
+              "vi": "Em đã xin lỗi quý khách ngay tại chỗ và gửi lại đúng số tiền rồi ạ."
+            }
+          ],
+          "structureNote": "お詫（わ）びする thuộc Nhóm 3 mang cấu trúc khiêm nhường 「お + V-ます + する」 (謙譲語（けんじょうご）). Trong văn phong cửa hàng/công ty rất hay nâng thành お詫（わ）び いたします hoặc 心（こころ）より お詫（わ）び 申（もう）し上（あ）げます."
         }
       ]
     },
@@ -3029,7 +2886,267 @@
               "vi": "Để không nhầm lẫn, em xin phép kiểm tra cùng quý khách ngay tại đây ạ."
             }
           ],
-          "structureNote": "Phân biệt rõ: kiểm tra đồ vật/số liệu dùng を; hỏi xác nhận lại với người trên/khách dùng に (店長に確認する)."
+          "structureNote": "Phân biệt rõ: kiểm tra đồ vật/số liệu dùng を; hỏi xác nhận lại với người trên/khách dùng に (店長（てんちょう）に 確認（かくにん）する)."
+        },
+        {
+          "id": "l10_vb21",
+          "dict": "募集（ぼしゅう）する",
+          "masu": "募集（ぼしゅう）します",
+          "group": "Nhóm 3",
+          "meaning": "Tuyển dụng / Chiêu mộ (nhân viên, người tham gia)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Tuyển vị trí / đối tượng nào?",
+              "snippetJp": "スタッフを",
+              "snippetHint": "nhân viên",
+              "situation": "Quán ăn hoặc cửa hàng đăng tuyển nhân viên làm thêm",
+              "example": {
+                "jp": "夕方（ゆうがた）の スタッフを 募集（ぼしゅう）して います。",
+                "romaji": "Yuugata no sutaffu o boshuu shite imasu.",
+                "vi": "Bên anh đang tuyển nhân viên ca chiều tối."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Tuyển ở nơi nào / qua kênh nào?",
+              "snippetJp": "お店（みせ）の 入口（いりぐち）で",
+              "snippetHint": "ở cửa vào quán",
+              "situation": "Nêu nơi dán bảng hoặc kênh tuyển dụng",
+              "example": {
+                "jp": "駅（えき）の 掲示板（けいじばん）で アルバイトを 募集（ぼしゅう）して いました。",
+                "romaji": "Eki no keijiban de arubaito o boshuu shite imashita.",
+                "vi": "Tôi thấy bảng tin ở nhà ga đang đăng tuyển việc làm thêm."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "現在（げんざい）、土日（どにち）に 入（はい）れる アルバイトを 募集（ぼしゅう）して おりますよ。",
+            "romaji": "Genzai, donichi ni haireru arubaito o boshuu shite orimasu yo.",
+            "vi": "Hiện tại bên anh vẫn đang tuyển nhân viên làm thêm có thể vào ca thứ Bảy, Chủ Nhật em nhé."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ アルバイトに 募集（ぼしゅう）します",
+              "right": "✓ アルバイトを 募集（ぼしゅう）します（Ứng tuyển là 応募（おうぼ）する）",
+              "tip": "Cửa hàng tuyển người là 募集（ぼしゅう）する (dùng với を), còn người đi xin việc nộp đơn là 応募（おうぼ）する."
+            }
+          ],
+          "structure": "[Cửa hàng] は [Vị trí / Nhân viên] を 募集（ぼしゅう）します",
+          "structureHint": "Dùng ở thể 募集（ぼしゅう）して いる / おります để hỏi hoặc báo vẫn đang nhận hồ sơ.",
+          "buildSteps": [
+            {
+              "jp": "まだ 募集（ぼしゅう）して おりますよ。",
+              "romaji": "Mada boshuu shite orimasu yo.",
+              "vi": "Hiện vẫn còn đang tuyển nhé."
+            },
+            {
+              "jp": "アルバイトを 募集（ぼしゅう）して おりますよ。",
+              "romaji": "Arubaito o boshuu shite orimasu yo.",
+              "vi": "Bên anh đang tuyển nhân viên làm thêm nhé."
+            },
+            {
+              "jp": "現在（げんざい）、土日（どにち）に 入（はい）れる アルバイトを 募集（ぼしゅう）して おりますよ。",
+              "romaji": "Genzai, donichi ni haireru arubaito o boshuu shite orimasu yo.",
+              "vi": "Hiện tại bên anh vẫn đang tuyển nhân viên làm thêm có thể vào ca thứ Bảy, Chủ Nhật em nhé."
+            }
+          ],
+          "structureNote": "Khi gọi điện hỏi xin việc, người xin thường hỏi 「まだ 募集（ぼしゅう）して いらっしゃいますか」 (tôn kính ngữ) và quản lý đáp bằng khiêm nhường ngữ 「募集（ぼしゅう）して おります」."
+        },
+        {
+          "id": "l10_vb22",
+          "dict": "接客（せっきゃく）する",
+          "masu": "接客（せっきゃく）します",
+          "group": "Nhóm 3",
+          "meaning": "Tiếp khách / Phục vụ khách hàng",
+          "particles": [
+            {
+              "particle": "で",
+              "question": "Làm phục vụ ở đâu / bằng thái độ nào?",
+              "snippetJp": "飲食店（いんしょくてん）で",
+              "snippetHint": "tại quán ăn",
+              "situation": "Kể kinh nghiệm làm việc khi trả lời phỏng vấn",
+              "example": {
+                "jp": "ベトナムで 2年間（にねんかん） 接客（せっきゃく）して いました。",
+                "romaji": "Betonamu de ninenkan sekkyaku shite imashita.",
+                "vi": "Ở Việt Nam em đã làm phục vụ khách suốt 2 năm ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Phục vụ ai?",
+              "snippetJp": "お客様（きゃくさま）を",
+              "snippetHint": "phục vụ quý khách",
+              "situation": "Mô tả trực tiếp việc đón tiếp khách tại quầy hoặc sảnh",
+              "example": {
+                "jp": "笑顔（えがお）で お客様（きゃくさま）を 接客（せっきゃく）します。",
+                "romaji": "Egao de okyakusama o sekkyaku shimasu.",
+                "vi": "Em phục vụ quý khách bằng nụ cười tươi ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "日本（にほん）での 経験（けいけん）は ありませんが、国（くに）の カフェで 丁寧（ていねい）に 接客（せっきゃく）して いました。",
+            "romaji": "Nihon de no keiken wa arimasen ga, kuni no kafe de teinei ni sekkyaku shite imashita.",
+            "vi": "Em chưa có kinh nghiệm ở Nhật, nhưng ở quê nhà em từng phục vụ khách chu đáo tại quán cà phê ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 客（きゃく）に 接客（せっきゃく）します",
+              "right": "✓ お客様（きゃくさま）を 接客（せっきゃく）します / 丁寧（ていねい）に 接客（せっきゃく）します",
+              "tip": "Thường dùng 接客（せっきゃく）する đứng độc lập hoặc kèm trạng thái (笑顔（えがお）で・丁寧（ていねい）に)."
+            }
+          ],
+          "structure": "[Nhân viên] は [Địa điểm] で [Thái độ] に 接客（せっきゃく）します",
+          "structureHint": "Từ khóa sáng giá trong buổi phỏng vấn baito quán ăn, konbini hoặc cửa hàng bán lẻ.",
+          "buildSteps": [
+            {
+              "jp": "丁寧（ていねい）に 接客（せっきゃく）して いました。",
+              "romaji": "Teinei ni sekkyaku shite imashita.",
+              "vi": "Em từng phục vụ khách chu đáo ạ."
+            },
+            {
+              "jp": "国（くに）の カフェで 丁寧（ていねい）に 接客（せっきゃく）して いました。",
+              "romaji": "Kuni no kafe de teinei ni sekkyaku shite imashita.",
+              "vi": "Ở quê nhà em từng phục vụ khách chu đáo tại quán cà phê ạ."
+            },
+            {
+              "jp": "日本（にほん）での 経験（けいけん）は ありませんが、国（くに）の カフェで 丁寧（ていねい）に 接客（せっきゃく）して いました。",
+              "romaji": "Nihon de no keiken wa arimasen ga, kuni no kafe de teinei ni sekkyaku shite imashita.",
+              "vi": "Em chưa có kinh nghiệm ở Nhật, nhưng ở quê nhà em từng phục vụ khách chu đáo tại quán cà phê ạ."
+            }
+          ],
+          "structureNote": "Có thể dùng dạng danh từ 接客（せっきゃく）を する hoặc dạng ghép trực tiếp 接客（せっきゃく）する (Nhóm 3). Khi trả lời phỏng vấn, nối thêm lý do 「接客（せっきゃく）が 好（す）きなので」 sẽ ghi điểm rất cao."
+        },
+        {
+          "id": "l10_vb23",
+          "dict": "休憩（きゅうけい）する",
+          "masu": "休憩（きゅうけい）します",
+          "group": "Nhóm 3",
+          "meaning": "Nghỉ giải lao (giữa ca làm)",
+          "particles": [
+            {
+              "particle": "で",
+              "question": "Nghỉ ở đâu?",
+              "snippetJp": "控（ひか）え室（しつ）で",
+              "snippetHint": "trong phòng nghỉ nhân viên",
+              "situation": "Đi nghỉ giải lao tại phòng nhân viên giữa ca",
+              "example": {
+                "jp": "控（ひか）え室（しつ）で 30分（さんじゅっぷん） 休憩（きゅうけい）して ください。",
+                "romaji": "Hikaeshitsu de sanjuppun kyuukei shite kudasai.",
+                "vi": "Em hãy vào phòng nghỉ giải lao 30 phút nhé."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Bắt đầu nghỉ từ mấy giờ?",
+              "snippetJp": "5時（ごじ）から",
+              "snippetHint": "từ 5 giờ",
+              "situation": "Xin phép quản lý thời điểm bắt đầu vào giờ nghỉ",
+              "example": {
+                "jp": "5時（ごじ）から 休憩（きゅうけい）させて いただいても よろしいでしょうか。",
+                "romaji": "Goji kara kyuukei sasete itadaitemo yoroshii deshou ka.",
+                "vi": "Từ 5 giờ em xin phép đi nghỉ giải lao được không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "忙（いそが）しい 時間（じかん）が 落（お）ち着（つ）いたら、控（ひか）え室（しつ）で 30分（さんじゅっぷん） 休憩（きゅうけい）させて いただきます。",
+            "romaji": "Isogashii jikan ga ochitsuitara, hikaeshitsu de sanjuppun kyuukei sasete itadakimasu.",
+            "vi": "Đợi giờ cao điểm lắng xuống một chút, em xin phép vào phòng nhân viên nghỉ giải lao 30 phút ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 休憩（きゅうけい）を 休（やす）みます",
+              "right": "✓ 休憩（きゅうけい）します / 休憩（きゅうけい）を 取（と）ります",
+              "tip": "Không lặp chữ 'nghỉ': dùng 休憩（きゅうけい）する hoặc cụm 休憩（きゅうけい）を 取（と）る."
+            }
+          ],
+          "structure": "[Tôi] は [Phòng nghỉ] で [Thời lượng] 休憩（きゅうけい）します",
+          "structureHint": "Xin phép nghỉ giữa ca lịch sự bằng 〜させて いただいても よろしいでしょうか.",
+          "buildSteps": [
+            {
+              "jp": "休憩（きゅうけい）させて いただきます。",
+              "romaji": "Kyuukei sasete itadakimasu.",
+              "vi": "Em xin phép đi nghỉ giải lao ạ."
+            },
+            {
+              "jp": "控（ひか）え室（しつ）で 30分（さんじゅっぷん） 休憩（きゅうけい）させて いただきます。",
+              "romaji": "Hikaeshitsu de sanjuppun kyuukei sasete itadakimasu.",
+              "vi": "Em xin phép vào phòng nhân viên nghỉ giải lao 30 phút ạ."
+            },
+            {
+              "jp": "忙（いそが）しい 時間（じかん）が 落（お）ち着（つ）いたら、控（ひか）え室（しつ）で 30分（さんじゅっぷん） 休憩（きゅうけい）させて いただきます。",
+              "romaji": "Isogashii jikan ga ochitsuitara, hikaeshitsu de sanjuppun kyuukei sasete itadakimasu.",
+              "vi": "Đợi giờ cao điểm lắng xuống một chút, em xin phép vào phòng nhân viên nghỉ giải lao 30 phút ạ."
+            }
+          ],
+          "structureNote": "Trong ca làm việc ở Nhật, trước khi đi nghỉ luôn báo câu 「休憩（きゅうけい） いただいて よろしいですか」 và lúc quay lại quầy nhớ chào 「戻（もど）りました / ただいま 戻（もど）りました」."
+        },
+        {
+          "id": "l10_vb24",
+          "dict": "変更（へんこう）する",
+          "masu": "変更（へんこう）します",
+          "group": "Nhóm 3",
+          "meaning": "Thay đổi / Điều chỉnh (ca làm, lịch hẹn)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Thay đổi cái gì?",
+              "snippetJp": "シフトを",
+              "snippetHint": "ca làm việc",
+              "situation": "Xin điều chỉnh lại lịch ca đã đăng ký trước đó",
+              "example": {
+                "jp": "来週（らいしゅう）の シフトを 変更（へんこう）して いただく ことは できますか。",
+                "romaji": "Raishuu no shifuto o henkou shite itadaku koto wa dekimasu ka.",
+                "vi": "Anh/chị có thể đổi giúp em ca làm tuần sau được không ạ?"
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Đổi sang ngày/mốc nào?",
+              "snippetJp": "日曜日（にちようび） 出勤（しゅっきん）に",
+              "snippetHint": "sang đi làm Chủ Nhật",
+              "situation": "Chốt lịch mới sau khi thống nhất đổi ca",
+              "example": {
+                "jp": "来週（らいしゅう）は 日曜日（にちようび） 出勤（しゅっきん）に 変更（へんこう）して おきますね。",
+                "romaji": "Raishuu wa nichiyoubi shukkin ni henkou shite okimasu ne.",
+                "vi": "Tuần sau anh đổi sẵn sang lịch đi làm Chủ Nhật cho em nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "学校（がっこう）の テストの ため、土曜日（どようび）の シフトを 日曜日（にちようび）に 変更（へんこう）させて いただけないでしょうか。",
+            "romaji": "Gakkou no tesuto no tame, doyoubi no shifuto o nichiyoubi ni henkou sasete itadakenai deshou ka.",
+            "vi": "Vì có bài kiểm tra ở trường, em xin phép được đổi ca thứ Bảy sang Chủ Nhật có được không ạ?"
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ シフトが 変更（へんこう）します",
+              "right": "✓ シフトを 変更（へんこう）します（hoặc シフトが 変更（へんこう）に なります）",
+              "tip": "Người đứng ra sửa lịch là tha động từ nên dùng を; khi nói lịch tự đổi thì dùng が + 変更（へんこう）に なる."
+            }
+          ],
+          "structure": "[Tôi / Quản lý] は [Lịch cũ] を [Lịch mới] に 変更（へんこう）します",
+          "structureHint": "Dùng khi xin sửa ca làm hoặc đổi giờ phỏng vấn với quản lý.",
+          "buildSteps": [
+            {
+              "jp": "変更（へんこう）させて いただけないでしょうか。",
+              "romaji": "Henkou sasete itadakenai deshou ka.",
+              "vi": "Em xin phép được thay đổi có được không ạ?"
+            },
+            {
+              "jp": "土曜日（どようび）の シフトを 日曜日（にちようび）に 変更（へんこう）させて いただけないでしょうか。",
+              "romaji": "Doyoubi no shifuto o nichiyoubi ni henkou sasete itadakenai deshou ka.",
+              "vi": "Em xin phép được đổi ca thứ Bảy sang Chủ Nhật có được không ạ?"
+            },
+            {
+              "jp": "学校（がっこう）の テストの ため、土曜日（どようび）の シフトを 日曜日（にちようび）に 変更（へんこう）させて いただけないでしょうか。",
+              "romaji": "Gakkou no tesuto no tame, doyoubi no shifuto o nichiyoubi ni henkou sasete itadakenai deshou ka.",
+              "vi": "Vì có bài kiểm tra ở trường, em xin phép được đổi ca thứ Bảy sang Chủ Nhật có được không ạ?"
+            }
+          ],
+          "structureNote": "So với 変（か）える (thay đổi nói chung), 変更（へんこう）する (Nhóm 3) mang sắc thái trang trọng, chuẩn mực công việc hơn khi nói về ca làm, thời khóa biểu hay quy định."
         }
       ]
     },
@@ -3425,6 +3542,278 @@
             }
           ],
           "structureNote": "Cụm 気（き）をつける bản thân đã chứa を ở giữa nên đối tượng cần chú ý bên ngoài BẮT BUỘC dùng trợ từ に (ミスに気をつける), tuyệt đối không dùng を hai lần."
+        },
+        {
+          "id": "l10_vb25",
+          "dict": "連絡（れんらく）する",
+          "masu": "連絡（れんらく）します",
+          "group": "Nhóm 3",
+          "meaning": "Liên lạc / Báo tin",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Liên lạc cho ai?",
+              "snippetJp": "店長（てんちょう）に",
+              "snippetHint": "cho cửa hàng trưởng",
+              "situation": "Gọi báo ngay cho quản lý khi đi trễ hoặc xin nghỉ ốm",
+              "example": {
+                "jp": "熱（ねつ）が あるときは、朝（あさ） 早（はや）く 店長（てんちょう）に 連絡（れんらく）します。",
+                "romaji": "Netsu ga aru toki wa, asa hayaku tenchou ni renraku shimasu.",
+                "vi": "Khi bị sốt thì sáng sớm phải liên lạc ngay cho cửa hàng trưởng."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Liên lạc bằng phương tiện gì?",
+              "snippetJp": "電話（でんわ）で",
+              "snippetHint": "bằng điện thoại",
+              "situation": "Phân biệt khi nào gọi điện trực tiếp, khi nào nhắn tin LINE",
+              "example": {
+                "jp": "急（きゅう）な 欠勤（けっきん）は 必（かなら）ず 電話（でんわ）で 連絡（れんらく）して ください。",
+                "romaji": "Kyuuna kekkin wa kanarazu denwa de renraku shite kudasai.",
+                "vi": "Nghỉ đột xuất thì nhất định phải gọi điện thoại liên lạc nhé."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Báo tin nội dung gì?",
+              "snippetJp": "結果（けっか）を",
+              "snippetHint": "kết quả khám / tuyển dụng",
+              "situation": "Báo lại kết quả sau khi đi khám bệnh hoặc kết quả phỏng vấn",
+              "example": {
+                "jp": "病院（びょういん）の あと、結果（けっか）を 連絡（れんらく）して くださいね。",
+                "romaji": "Byouin no ato, kekka o renraku shite kudasai ne.",
+                "vi": "Khám ở bệnh viện xong nhớ báo lại kết quả nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "遅刻（ちこく）しそうな ときは、始業（しぎょう） 15分（じゅうごふん）前（まえ）までに 必（かなら）ず お店（みせ）に 電話（でんわ）で 連絡（れんらく）する ように します。",
+            "romaji": "Chikoku shisou na toki wa, shigyou juugofun-mae made ni kanarazu omise ni denwa de renraku suru you ni shimasu.",
+            "vi": "Khi có nguy cơ đi muộn, em sẽ cố gắng gọi điện liên lạc cho cửa hàng trước giờ vào ca 15 phút ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 店長（てんちょう）と 連絡（れんらく）します（khi báo cáo 1 chiều）",
+              "right": "✓ 店長（てんちょう）に 連絡（れんらく）します",
+              "tip": "Báo tin cho ai dùng trợ từ に; chỉ dùng と khi hai bên giữ liên lạc qua lại với nhau."
+            }
+          ],
+          "structure": "[Tôi] は [Người nhận] に [Phương tiện] で [Nội dung] を 連絡（れんらく）します",
+          "structureHint": "Quy tắc sống còn nơi làm việc: báo sớm cho người phụ trách qua đúng kênh.",
+          "buildSteps": [
+            {
+              "jp": "電話（でんわ）で 連絡（れんらく）する ように します。",
+              "romaji": "Denwa de renraku suru you ni shimasu.",
+              "vi": "Em sẽ cố gắng liên lạc bằng điện thoại ạ."
+            },
+            {
+              "jp": "必（かなら）ず お店（みせ）に 電話（でんわ）で 連絡（れんらく）する ように します。",
+              "romaji": "Kanarazu omise ni denwa de renraku suru you ni shimasu.",
+              "vi": "Em sẽ nhất định gọi điện liên lạc cho cửa hàng ạ."
+            },
+            {
+              "jp": "遅刻（ちこく）しそうな ときは、始業（しぎょう） 15分（じゅうごふん）前（まえ）までに 必（かなら）ず お店（みせ）に 電話（でんわ）で 連絡（れんらく）する ように します。",
+              "romaji": "Chikoku shisou na toki wa, shigyou juugofun-mae made ni kanarazu omise ni denwa de renraku suru you ni shimasu.",
+              "vi": "Khi có nguy cơ đi muộn, em sẽ cố gắng gọi điện liên lạc cho cửa hàng trước giờ vào ca 15 phút ạ."
+            }
+          ],
+          "structureNote": "Với cấp trên, dạng khiêm nhường ngữ trang trọng là ご連絡（れんらく） いたします hoặc ご連絡（れんらく） させて いただきます."
+        },
+        {
+          "id": "l10_vb26",
+          "dict": "報連相（ほうれんそう）する",
+          "masu": "報連相（ほうれんそう）します",
+          "group": "Nhóm 3",
+          "meaning": "Báo cáo - Liên lạc - Thảo luận (nguyên tắc Hou-Ren-Sou)",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Báo cáo - trao đổi với ai?",
+              "snippetJp": "先輩（せんぱい）や 店長（てんちょう）に",
+              "snippetHint": "với đàn anh hoặc quản lý",
+              "situation": "Khi có sự cố hoặc chưa chắc quy trình, hỏi báo cáo ngay cho người phụ trách",
+              "example": {
+                "jp": "分（わ）からない ときは すぐ 先輩（せんぱい）に 報連相（ほうれんそう）しましょう。",
+                "romaji": "Wakaranai toki wa sugu senpai ni hourensou shimashou.",
+                "vi": "Lúc không rõ thì hãy báo cáo - trao đổi ngay với đàn anh nhé."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Báo cáo vấn đề gì?",
+              "snippetJp": "小（ちい）さな ミスを",
+              "snippetHint": "những lỗi sai nhỏ",
+              "situation": "Không giấu lỗi nhỏ để tránh sự cố lớn hơn",
+              "example": {
+                "jp": "小（ちい）さな ミスでも 隠（かく）さずに 報連相（ほうれんそう）して ください。",
+                "romaji": "Chiisana misu demo kakusazu ni hourensou shite kudasai.",
+                "vi": "Dù là lỗi nhỏ cũng đừng giấu mà hãy báo cáo - trao đổi ngay nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "ミスを して しまった ときは、ひとりで 悩（なや）まずに すぐ 店長（てんちょう）に 報連相（ほうれんそう）する ように 気（き）を つけます。",
+            "romaji": "Misu o shite shimatta toki wa, hitori de nayamazu ni sugu tenchou ni hourensou suru you ni ki o tsukemasu.",
+            "vi": "Khi lỡ làm sai, em sẽ chú ý không tự lo một mình mà báo cáo - liên lạc - thảo luận ngay với quản lý ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 自力（じりき）で 直（なお）してから 報連相（ほうれんそう）します",
+              "right": "✓ すぐ 店長（てんちょう）に 報連相（ほうれんそう）します",
+              "tip": "Ở Nhật, tự ý sửa lỗi thu ngân hay hàng hỏng khi chưa báo cáo có thể bị coi là vi phạm nghiêm trọng."
+            }
+          ],
+          "structure": "[Nhân viên] は [Quản lý / Đàn anh] に すぐ 報連相（ほうれんそう）します",
+          "structureHint": "Nguyên tắc vàng nơi làm việc Nhật: 報告（ほうこく） (báo cáo) - 連絡（れんらく） (liên lạc) - 相談（そうだん） (thảo luận).",
+          "buildSteps": [
+            {
+              "jp": "すぐ 報連相（ほうれんそう）する ように 気（き）を つけます。",
+              "romaji": "Sugu hourensou suru you ni ki o tsukemasu.",
+              "vi": "Em sẽ chú ý báo cáo - trao đổi ngay ạ."
+            },
+            {
+              "jp": "店長（てんちょう）に すぐ 報連相（ほうれんそう）する ように 気（き）を つけます。",
+              "romaji": "Tenchou ni sugu hourensou suru you ni ki o tsukemasu.",
+              "vi": "Em sẽ chú ý báo cáo - trao đổi ngay với quản lý ạ."
+            },
+            {
+              "jp": "ミスを して しまった ときは、ひとりで 悩（なや）まずに すぐ 店長（てんちょう）に 報連相（ほうれんそう）する ように 気（き）を つけます。",
+              "romaji": "Misu o shite shimatta toki wa, hitori de nayamazu ni sugu tenchou ni hourensou suru you ni ki o tsukemasu.",
+              "vi": "Khi lỡ làm sai, em sẽ chú ý không tự lo một mình mà báo cáo - liên lạc - thảo luận ngay với quản lý ạ."
+            }
+          ],
+          "structureNote": "報連相（ほうれんそう） vừa dùng như danh từ (報連相（ほうれんそう）が 大切（たいせつ）) vừa dùng làm động từ Nhóm 3 (報連相（ほうれんそう）する). Luôn đi với trợ từ に chỉ người cấp trên mình báo cáo."
+        },
+        {
+          "id": "l10_vb27",
+          "dict": "対応（たいおう）する",
+          "masu": "対応（たいおう）します",
+          "group": "Nhóm 3",
+          "meaning": "Xử lý / Ứng phó / Tiếp nhận (sự cố, yêu cầu của khách)",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Xử lý việc gì / tiếp ai?",
+              "snippetJp": "お客（きゃく）さまの 質問（しつもん）に",
+              "snippetHint": "câu hỏi của quý khách",
+              "situation": "Giải quyết yêu cầu, khiếu nại hoặc sự cố tại cửa hàng",
+              "example": {
+                "jp": "クレームや トラブルに も 落（お）ち着（つ）いて 対応（たいおう）します。",
+                "romaji": "Kureemu ya toraburu ni mo ochitsuite taiou shimasu.",
+                "vi": "Ngay cả với phàn nàn hay sự cố em cũng bình tĩnh xử lý ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Xử lý bằng cách nào / thái độ nào?",
+              "snippetJp": "丁寧（ていねい）な 言葉（ことば）で",
+              "snippetHint": "bằng lời nói lịch sự",
+              "situation": "Nêu cách thức xử lý tình huống đúng chuẩn",
+              "example": {
+                "jp": "まず 丁寧（ていねい）な 言葉（ことば）で 対応（たいおう）して ください。",
+                "romaji": "Mazu teinei na kotoba de taiou shite kudasai.",
+                "vi": "Trước tiên hãy tiếp nhận xử lý bằng lời nói lịch sự nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "レジの ミスに 気（き）づいたら、その 場（ば）で お客（きゃく）さまに すぐ 対応（たいおう）する ように しています。",
+            "romaji": "Reji no misu ni kizuitara, sono ba de okyakusama ni sugu taiou suru you ni shite imasu.",
+            "vi": "Khi nhận ra nhầm lẫn ở quầy thu ngân, em luôn cố gắng xử lý ngay tại chỗ cho quý khách ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ クレームを 対応（たいおう）します",
+              "right": "✓ クレームに 対応（たいおう）します",
+              "tip": "Đối tượng được tiếp nhận hoặc xử lý với 対応（たいおう）する dùng trợ từ に, không dùng を."
+            }
+          ],
+          "structure": "[Nhân viên] は [Khách hàng / Sự cố] に [Cách thức] で 対応（たいおう）します",
+          "structureHint": "Từ khóa đánh giá năng lực xử lý tình huống khi đi làm baito hoặc phỏng vấn.",
+          "buildSteps": [
+            {
+              "jp": "すぐ 対応（たいおう）する ように しています。",
+              "romaji": "Sugu taiou suru you ni shite imasu.",
+              "vi": "Em luôn cố gắng xử lý ngay lập tức ạ."
+            },
+            {
+              "jp": "お客（きゃく）さまに すぐ 対応（たいおう）する ように しています。",
+              "romaji": "Okyakusama ni sugu taiou suru you ni shite imasu.",
+              "vi": "Em luôn cố gắng hỗ trợ xử lý ngay cho quý khách ạ."
+            },
+            {
+              "jp": "レジの ミスに 気（き）づいたら、その 場（ば）で お客（きゃく）さまに すぐ 対応（たいおう）する ように しています。",
+              "romaji": "Reji no misu ni kizuitara, sono ba de okyakusama ni sugu taiou suru you ni shite imasu.",
+              "vi": "Khi nhận ra nhầm lẫn ở quầy thu ngân, em luôn cố gắng xử lý ngay tại chỗ cho quý khách ạ."
+            }
+          ],
+          "structureNote": "対応（たいおう）する (Nhóm 3) đi với trợ từ に cho đối tượng (お客（きゃく）さまに 対応（たいおう）する / トラブルに 対応（たいおう）する). Khi một mình không xử lý nổi, hãy báo với khách 「店長（てんちょう）に 代（か）わります」."
+        },
+        {
+          "id": "l10_vb28",
+          "dict": "迷惑（めいわく）をかける",
+          "masu": "迷惑（めいわく）をかけます",
+          "group": "Nhóm 2",
+          "meaning": "Gây phiền hà / Làm ảnh hưởng tới người khác",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Gây phiền hà cho ai?",
+              "snippetJp": "お店（みせ）の みんなに",
+              "snippetHint": "cho mọi người ở quán",
+              "situation": "Xin lỗi khi nghỉ đột xuất hoặc làm sai gây ảnh hưởng tới ca làm",
+              "example": {
+                "jp": "急（きゅう）な 欠勤（けっきん）で お店（みせ）の みんなに 迷惑（めいわく）を かけて しまいました。",
+                "romaji": "Kyuuna kekkin de omise no minna ni meiwaku o kakete shimaimashita.",
+                "vi": "Vì nghỉ đột xuất nên em đã lỡ gây phiền cho mọi người ở quán mất rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Gây phiền hà vì lý do gì?",
+              "snippetJp": "私（わたし）の ミスで",
+              "snippetHint": "vì lỗi của em",
+              "situation": "Nhận trách nhiệm khi lỗi của mình khiến đồng nghiệp phải xử lý hộ",
+              "example": {
+                "jp": "私（わたし）の ミスで ご迷惑（めいわく）を おかけして 申（もう）し訳（わけ）ありません。",
+                "romaji": "Watashi no misu de gomeiwaku o okake shite moushiwake arimasen.",
+                "vi": "Em thành thật xin lỗi vì lỗi của em đã gây phiền hà ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "急（きゅう）な お休（やす）みで お店（みせ）に ご迷惑（めいわく）を おかけして しまい、本当（ほんとう）に 申（もう）し訳（わけ）ありません。",
+            "romaji": "Kyuuna oyasumi de omise ni gomeiwaku o okake shite shimai, hontou ni moushiwake arimasen.",
+            "vi": "Em thật sự rất xin lỗi vì việc nghỉ đột xuất đã lỡ gây phiền hà cho cửa hàng ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ お店（みせ）を 迷惑（めいわく）かけます",
+              "right": "✓ お店（みせ）に ご迷惑（めいわく）を おかけします",
+              "tip": "迷惑（めいわく） đi với を, còn người/nơi bị ảnh hưởng đi với に."
+            }
+          ],
+          "structure": "[Tôi] は [Người / Cửa hàng] に [Lý do] で ご迷惑（めいわく）を おかけします",
+          "structureHint": "Cụm từ không thể thiếu khi xin lỗi quản lý lúc xin nghỉ gấp, đi trễ hay báo sự cố.",
+          "buildSteps": [
+            {
+              "jp": "ご迷惑（めいわく）を おかけして しまい、申（もう）し訳（わけ）ありません。",
+              "romaji": "Gomeiwaku o okake shite shimai, moushiwake arimasen.",
+              "vi": "Em xin lỗi vì đã lỡ gây phiền hà ạ."
+            },
+            {
+              "jp": "お店（みせ）に ご迷惑（めいわく）を おかけして しまい、本当（ほんとう）に 申（もう）し訳（わけ）ありません。",
+              "romaji": "Omise ni gomeiwaku o okake shite shimai, hontou ni moushiwake arimasen.",
+              "vi": "Em thật sự xin lỗi vì đã lỡ gây phiền hà cho cửa hàng ạ."
+            },
+            {
+              "jp": "急（きゅう）な お休（やす）みで お店（みせ）に ご迷惑（めいわく）を おかけして しまい、本当（ほんとう）に 申（もう）し訳（わけ）ありません。",
+              "romaji": "Kyuuna oyasumi de omise ni gomeiwaku o okake shite shimai, hontou ni moushiwake arimasen.",
+              "vi": "Em thật sự rất xin lỗi vì việc nghỉ đột xuất đã lỡ gây phiền hà cho cửa hàng ạ."
+            }
+          ],
+          "structureNote": "Động từ gốc là 迷惑（めいわく）を かける (Nhóm 2), nhưng khi nói với cấp trên hoặc khách hàng luôn nâng thành dạng khiêm nhường 「ご迷惑（めいわく）を おかけします」."
         }
       ]
     }

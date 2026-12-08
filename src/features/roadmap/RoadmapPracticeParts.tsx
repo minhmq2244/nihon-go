@@ -445,19 +445,43 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
   const [seed, setSeed] = useState(0)
 
   const cards = useMemo(() => {
-    const raw: FlashItem[] =
+    const stripF = (s: string) => s.replace(/（[^）]+）/g, '').trim()
+    const rawVocab: FlashItem[] =
       deckKind === 'vocab'
-        ? lesson.vocab.map((v) => ({
-            key: v.id,
-            front: v.jp,
-            subFront: showRomaji ? v.romaji : undefined,
-            backTitle: v.meaning,
-            backSub: v.usageNote,
-            exampleJp: v.example.jp,
-            exampleVi: v.example.vi,
-            romaji: v.example.romaji,
-            audioText: v.jp,
-          }))
+        ? (() => {
+            const seen = new Set(lesson.vocab.map((v) => stripF(v.jp)))
+            const vItems: FlashItem[] = lesson.vocab.map((v) => ({
+              key: v.id,
+              front: v.jp,
+              subFront: showRomaji ? v.romaji : undefined,
+              backTitle: v.meaning,
+              backSub: v.usageNote,
+              exampleJp: v.example.jp,
+              exampleVi: v.example.vi,
+              romaji: v.example.romaji,
+              audioText: v.jp,
+            }))
+            for (const g of lesson.grammarGroups) {
+              for (const vb of g.verbs ?? []) {
+                const cleanM = stripF(vb.masu)
+                const cleanD = stripF(vb.dict)
+                if (seen.has(cleanM) || seen.has(cleanD)) continue
+                seen.add(cleanM)
+                vItems.push({
+                  key: `${lesson.meta.id}-${vb.id}`,
+                  front: vb.masu,
+                  subFront: vb.dict !== vb.masu ? `${vb.group} · ${vb.dict}` : vb.group,
+                  backTitle: vb.meaning,
+                  backSub: vb.structureHint ?? vb.structureNote ?? vb.group,
+                  exampleJp: vb.fullExample.jp,
+                  exampleVi: vb.fullExample.vi,
+                  romaji: vb.fullExample.romaji,
+                  audioText: vb.masu,
+                })
+              }
+            }
+            return vItems
+          })()
         : lesson.kanji.map((k) => ({
             key: k.id,
             front: k.char,
@@ -469,6 +493,7 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
             romaji: k.compounds[0]?.romaji,
             audioText: k.compounds[0]?.jp ?? k.char,
           }))
+    const raw = rawVocab
 
     if (seed === 0) return raw
     const arr = [...raw]
@@ -478,6 +503,18 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
     }
     return arr
   }, [deckKind, lesson, showRomaji, seed])
+
+  const totalVocabAndVerbCount = useMemo(() => {
+    const stripF = (s: string) => s.replace(/（[^）]+）/g, '').trim()
+    const seen = new Set(lesson.vocab.map((v) => stripF(v.jp)))
+    let extra = 0
+    for (const g of lesson.grammarGroups) {
+      for (const vb of g.verbs ?? []) {
+        if (!seen.has(stripF(vb.masu)) && !seen.has(stripF(vb.dict))) extra++
+      }
+    }
+    return lesson.vocab.length + extra
+  }, [lesson])
 
   const safeIdx = Math.min(index, Math.max(0, cards.length - 1))
   const card = cards[safeIdx]!
@@ -494,7 +531,7 @@ export function PartFlashcard({ lesson }: { lesson: RoadmapLesson }) {
               setFlipped(false)
             }}
           >
-            Bộ Từ vựng ({lesson.vocab.length})
+            Bộ Từ vựng ({totalVocabAndVerbCount})
           </Chip>
           <Chip
             active={deckKind === 'kanji'}

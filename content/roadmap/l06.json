@@ -497,27 +497,6 @@
       }
     },
     {
-      "id": "l06_v22",
-      "group": "Điện máy, 100 yên & Miễn thuế",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "対応（たいおう）",
-      "kana": "たいおう",
-      "romaji": "taiou",
-      "meaning": "Tương thích / Hỗ trợ xử lý",
-      "formality": "both",
-      "usageNote": "Dùng cho thiết bị (〜に対応: tương thích với...) hoặc thái độ xử lý của cửa hàng (丁寧な対応).",
-      "example": {
-        "jp": "この ケーブルは 私（わたし）の スマホに 対応（たいおう）して いますか。",
-        "romaji": "Kono keeburu wa watashi no sumaho ni taiou shite imasu ka.",
-        "vi": "Sợi cáp này có tương thích với điện thoại của tôi không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-05"
-      }
-    },
-    {
       "id": "l06_v23",
       "group": "Điện máy, 100 yên & Miễn thuế",
       "pos": "Danh từ",
@@ -599,27 +578,6 @@
       "dialogueRef": {
         "dialogueId": "d03",
         "lineId": "d03-12"
-      }
-    },
-    {
-      "id": "l06_v27",
-      "group": "Quần áo, Thử đồ & Tồn kho",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "試着（しちゃく）",
-      "kana": "しちゃく",
-      "romaji": "shichaku",
-      "meaning": "Mặc thử (quần áo)",
-      "formality": "both",
-      "usageNote": "Mẫu câu chuẩn xin thử đồ: 「試着（しちゃく）しても いいですか」 (Tôi mặc thử được không ạ?).",
-      "example": {
-        "jp": "すみません、この ジャケットを 試着（しちゃく）して みても いいですか。",
-        "romaji": "Sumimasen, kono jaketto o shichaku shite mite mo ii desu ka.",
-        "vi": "Xin lỗi, tôi mặc thử chiếc áo khoác này xem sao được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-03"
       }
     },
     {
@@ -809,111 +767,6 @@
       "dialogueRef": {
         "dialogueId": "d05",
         "lineId": "d05-04"
-      }
-    },
-    {
-      "id": "l06_v37",
-      "group": "Đổi trả, Hàng lỗi & Sự cố",
-      "pos": "Động từ Nhóm 2 (phủ định)",
-      "posCategory": "verb",
-      "jp": "足（た）りない",
-      "kana": "たりない",
-      "romaji": "tarinai",
-      "meaning": "Thiếu / Không đủ",
-      "formality": "both",
-      "usageNote": "Dạng phủ định của 足（た）りる (đủ). Đi với trợ từ が: 「部品（ぶひん）が 1（ひと）つ 足（た）りない」.",
-      "example": {
-        "jp": "中（なか）の 部品（ぶひん）が 1（ひと）つ 足（た）りないんですが、確認（かくにん）して いただけますか。",
-        "romaji": "Naka no buhin ga hitotsu tarinain desu ga, kakunin shite itadakemasu ka.",
-        "vi": "Bên trong bị thiếu một linh kiện, bạn kiểm tra giúp tôi được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-05"
-      }
-    },
-    {
-      "id": "l06_v38",
-      "group": "Đổi trả, Hàng lỗi & Sự cố",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "壊（こわ）れる",
-      "kana": "こわれる",
-      "romaji": "kowareru",
-      "meaning": "Bị hỏng / Bị vỡ",
-      "formality": "both",
-      "usageNote": "Tự động từ đi với が (khác với 壊（こわ）す là làm hỏng - đi với を).",
-      "example": {
-        "jp": "昨日（きのう） 買（か）った ばかりなのに、ファスナーが 壊（こわ）れて しまいました。",
-        "romaji": "Kinou katta bakari na noni, fasunaa ga kowarete shimaimashita.",
-        "vi": "Mới mua hôm qua thôi mà khóa kéo đã bị hỏng mất rồi."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-06"
-      }
-    },
-    {
-      "id": "l06_v39",
-      "group": "Đổi trả, Hàng lỗi & Sự cố",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "交換（こうかん）",
-      "kana": "こうかん",
-      "romaji": "koukan",
-      "meaning": "Đổi hàng (sang sản phẩm khác)",
-      "formality": "both",
-      "usageNote": "Dùng khi đổi sang món mới cùng loại hoặc đổi sang cỡ/màu khác: 「交換（こうかん）して もらえますか」.",
-      "example": {
-        "jp": "サイズを 間違（まちが）えた 場合（ばあい）は、タグを 切（き）らなければ 交換（こうかん）が できます。",
-        "romaji": "Saizu o machigaeta baai wa, tagu o kiranakereba koukan ga dekimasu.",
-        "vi": "Trường hợp mua nhầm cỡ, nếu chưa cắt tem mác thì có thể đổi được."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-07"
-      }
-    },
-    {
-      "id": "l06_v40",
-      "group": "Đổi trả, Hàng lỗi & Sự cố",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "返品（へんぴん）",
-      "kana": "へんぴん",
-      "romaji": "henpin",
-      "meaning": "Trả lại hàng",
-      "formality": "both",
-      "usageNote": "Một số cửa hàng không nhận trả hàng vì lý do cá nhân (Khách tự đổi ý), nhưng hàng lỗi luôn được trả.",
-      "example": {
-        "jp": "在庫（ざいこ）が なければ、返品（へんぴん）を お願（ねが）いしたいのですが。",
-        "romaji": "Zaiko ga nakereba, henpin o onegai shitai no desu ga.",
-        "vi": "Nếu hết hàng tồn kho thì cho tôi xin trả lại hàng được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-08"
-      }
-    },
-    {
-      "id": "l06_v41",
-      "group": "Đổi trả, Hàng lỗi & Sự cố",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "返金（へんきん）",
-      "kana": "へんきん",
-      "romaji": "henkin",
-      "meaning": "Hoàn tiền",
-      "formality": "both",
-      "usageNote": "Nếu thanh toán bằng thẻ/QR, tiền thường hoàn về phương thức đã trả (có thể mất vài ngày).",
-      "example": {
-        "jp": "お支払（しはら）いされた カードの 方（ほう）へ 返金（へんきん）させて いただきます。",
-        "romaji": "Oshiharai sareta kaado no hou e henkin sasete itadakimasu.",
-        "vi": "Chúng tôi xin phép hoàn tiền về thẻ mà quý khách đã thanh toán ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-09"
       }
     },
     {
@@ -2350,6 +2203,71 @@
               "tip": "Bộ phận cơ thể nơi bôi thuốc lên dùng trợ từ に, loại thuốc/kem dùng を."
             }
           ]
+        },
+        {
+          "id": "l06_vb19",
+          "dict": "試着（しちゃく）する",
+          "masu": "試着（しちゃく）します",
+          "group": "Nhóm 3",
+          "meaning": "Mặc thử (quần áo, giày dép)",
+          "structure": "[Ai] は [Quần áo] を [Nơi] で 試着（しちゃく）します",
+          "structureHint": "Ai mặc thử món quần áo nào ở phòng thử đồ.",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Mặc thử cái gì?",
+              "snippetJp": "この ジャケットを",
+              "snippetHint": "chiếc áo khoác này",
+              "situation": "Xin phép nhân viên cửa hàng mặc thử áo khoác",
+              "example": {
+                "jp": "すみません、この ジャケットを 試着（しちゃく）しても いいですか。",
+                "romaji": "Sumimasen, kono jaketto o shichaku shite mo ii desu ka.",
+                "vi": "Xin lỗi, tôi mặc thử chiếc áo khoác này được không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Mặc thử ở đâu?",
+              "snippetJp": "試着室（しちゃくしつ）で",
+              "snippetHint": "ở phòng thử đồ",
+              "situation": "Mang áo vào phòng thử đồ để kiểm tra cỡ",
+              "example": {
+                "jp": "あちらの 試着室（しちゃくしつ）で ご試着（しちゃく） いただけます。",
+                "romaji": "Achira no shichakushitsu de goshichaku itadakemasu.",
+                "vi": "Quý khách có thể mặc thử ở phòng thử đồ đằng kia ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "サイズを 確（たし）かめる ために、M（えむ）と L（える）を 両方（りょうほう） 試着（しちゃく）して みました。",
+            "romaji": "Saizu o tashikameru tame ni, emu to eru o ryouhou shichaku shite mimashita.",
+            "vi": "Để kiểm tra kích cỡ, tôi đã mặc thử cả cỡ M lẫn cỡ L xem sao."
+          },
+          "buildSteps": [
+            {
+              "jp": "両方（りょうほう） 試着（しちゃく）して みました。",
+              "romaji": "Ryouhou shichaku shite mimashita.",
+              "vi": "Tôi đã mặc thử cả hai xem sao."
+            },
+            {
+              "jp": "M（えむ）と L（える）を 両方（りょうほう） 試着（しちゃく）して みました。",
+              "romaji": "Emu to eru o ryouhou shichaku shite mimashita.",
+              "vi": "Tôi đã mặc thử cả cỡ M lẫn cỡ L xem sao."
+            },
+            {
+              "jp": "サイズを 確（たし）かめる ために、M（えむ）と L（える）を 両方（りょうほう） 試着（しちゃく）して みました。",
+              "romaji": "Saizu o tashikameru tame ni, emu to eru o ryouhou shichaku shite mimashita.",
+              "vi": "Để kiểm tra kích cỡ, tôi đã mặc thử cả cỡ M lẫn cỡ L xem sao."
+            }
+          ],
+          "structureNote": "試着（しちゃく）する thuộc Nhóm 3 (thể て là 試着（しちゃく）して), chỉ dùng cho quần áo/giày; với đồ ăn dùng 試食（ししょく）する, với mỹ phẩm dùng 試（ため）す. Hay ghép với 〜て みる hoặc 〜ても いいですか.",
+          "mistakes": [
+            {
+              "wrong": "✗ 試着室（しちゃくしつ）に 試着（しちゃく）します",
+              "right": "✓ 試着室（しちゃくしつ）で 試着（しちゃく）します",
+              "tip": "Nơi diễn ra hành động mặc thử dùng trợ từ で."
+            }
+          ]
         }
       ]
     },
@@ -2468,9 +2386,9 @@
           "dict": "足（た）りる",
           "masu": "足（た）ります",
           "group": "Nhóm 2",
-          "meaning": "Đủ (số lượng / tiền)",
+          "meaning": "Đủ / Thiếu, không đủ (dạng phủ định: thiếu)",
           "structure": "[Thứ gì] が [Mức / Số lượng] で 足（た）ります",
-          "structureHint": "Cái gì đủ (hoặc thiếu) với số lượng hay mức nào.",
+          "structureHint": "Cái gì đủ hoặc thiếu, không đủ với số lượng hay mức nào.",
           "particles": [
             {
               "particle": "が",
@@ -2908,6 +2826,71 @@
               "tip": "Người nhận bưu kiện phải đi với trợ từ に (hoặc へ)."
             }
           ]
+        },
+        {
+          "id": "l06_vb20",
+          "dict": "返金（へんきん）する",
+          "masu": "返金（へんきん）します",
+          "group": "Nhóm 3",
+          "meaning": "Hoàn tiền / Trả lại tiền",
+          "structure": "[Cửa hàng] は [Khách / Thẻ] に [Số tiền] を 返金（へんきん）します",
+          "structureHint": "Cửa hàng hoàn trả lại số tiền qua tiền mặt hoặc thẻ cho khách hàng.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Hoàn tiền cho ai / về đâu?",
+              "snippetJp": "クレジットカードに",
+              "snippetHint": "về thẻ tín dụng",
+              "situation": "Hoàn tiền về đúng thẻ đã thanh toán hoặc trả lại cho khách",
+              "example": {
+                "jp": "お支払（しはら）いされた クレジットカードに 返金（へんきん）させて いただきます。",
+                "romaji": "Oshiharai sareta kurejitto kaado ni henkin sasete itadakimasu.",
+                "vi": "Chúng tôi xin phép hoàn tiền về thẻ tín dụng quý khách đã thanh toán ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Hoàn lại khoản tiền nào?",
+              "snippetJp": "代金（だいきん）を",
+              "snippetHint": "tiền hàng",
+              "situation": "Cửa hàng hoàn lại tiền hàng khi không còn hàng để đổi",
+              "example": {
+                "jp": "在庫（ざいこ）が ないため、代金（だいきん）を 返金（へんきん）して もらいました。",
+                "romaji": "Zaiko ga nai tame, daikin o henkin shite moraimashita.",
+                "vi": "Vì hết hàng trong kho nên tôi đã được hoàn lại tiền hàng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "不良品（ふりょうひん）だったので、サービスカウンターで 代金（だいきん）を 全額（ぜんがく） 返金（へんきん）して くれました。",
+            "romaji": "Furyouhin datta node, saabisu kauntaa de daikin o zengaku henkin shite kuremashita.",
+            "vi": "Vì là hàng lỗi nên ở quầy dịch vụ họ đã hoàn lại toàn bộ tiền cho tôi."
+          },
+          "buildSteps": [
+            {
+              "jp": "代金（だいきん）を 返金（へんきん）して くれました。",
+              "romaji": "Daikin o henkin shite kuremashita.",
+              "vi": "Họ đã hoàn lại tiền hàng cho tôi."
+            },
+            {
+              "jp": "サービスカウンターで 代金（だいきん）を 全額（ぜんがく） 返金（へんきん）して くれました。",
+              "romaji": "Saabisu kauntaa de daikin o zengaku henkin shite kuremashita.",
+              "vi": "Ở quầy dịch vụ họ đã hoàn lại toàn bộ tiền cho tôi."
+            },
+            {
+              "jp": "不良品（ふりょうひん）だったので、サービスカウンターで 代金（だいきん）を 全額（ぜんがく） 返金（へんきん）して くれました。",
+              "romaji": "Furyouhin datta node, saabisu kauntaa de daikin o zengaku henkin shite kuremashita.",
+              "vi": "Vì là hàng lỗi nên ở quầy dịch vụ họ đã hoàn lại toàn bộ tiền cho tôi."
+            }
+          ],
+          "structureNote": "返金（へんきん）する thuộc Nhóm 3 (thể て là 返金（へんきん）して), chuyên dùng cho việc trả lại tiền. Phân biệt với 返品（へんぴん）する (trả lại món hàng). Số tiền đi với を; nơi nhận tiền (khách hàng, thẻ) đi với に hoặc へ.",
+          "mistakes": [
+            {
+              "wrong": "✗ 服（ふく）を 返金（へんきん）します",
+              "right": "✓ 服（ふく）を 返品（へんぴん）します / 代金（だいきん）を 返金（へんきん）します",
+              "tip": "Trả hàng hóa dùng 返品（へんぴん）する; hoàn lại tiền dùng 返金（へんきん）する."
+            }
+          ]
         }
       ]
     },
@@ -3147,6 +3130,71 @@
               "wrong": "✗ カードに 払（はら）います",
               "right": "✓ カードで 払（はら）います",
               "tip": "Phương tiện/công cụ thanh toán đi với で."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb18",
+          "dict": "対応（たいおう）する",
+          "masu": "対応（たいおう）します",
+          "group": "Nhóm 3",
+          "meaning": "Tương thích (thiết bị) / Hỗ trợ xử lý (khách hàng)",
+          "structure": "[Thiết bị / Quầy] は [Chuẩn / Tình huống] に 対応（たいおう）します",
+          "structureHint": "Thiết bị tương thích với chuẩn/dòng máy nào, hoặc nhân viên xử lý tình huống gì.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Cái gì tương thích / Ai hỗ trợ?",
+              "snippetJp": "この 充電器（じゅうでんき）は",
+              "snippetHint": "cục sạc này",
+              "situation": "Kiểm tra xem phụ kiện điện tử có dùng được cho máy mình không",
+              "example": {
+                "jp": "この 充電器（じゅうでんき）は 急速（きゅうそく） 充電（じゅうでん）に 対応（たいおう）して います。",
+                "romaji": "Kono juudenki wa kyuusoku juuden ni taiou shite imasu.",
+                "vi": "Cục sạc này có hỗ trợ sạc nhanh."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Tương thích / xử lý với cái gì?",
+              "snippetJp": "私（わたし）の スマホに",
+              "snippetHint": "với điện thoại của tôi",
+              "situation": "Hỏi nhân viên điện máy xem dây cáp có hợp với điện thoại không",
+              "example": {
+                "jp": "この ケーブルは 私（わたし）の スマホに 対応（たいおう）して いますか。",
+                "romaji": "Kono keeburu wa watashi no sumaho ni taiou shite imasu ka.",
+                "vi": "Sợi cáp này có tương thích với điện thoại của tôi không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "サービスカウンターで 店員（てんいん）さんが とても 丁寧（ていねい）に 対応（たいおう）して くれました。",
+            "romaji": "Saabisu kauntaa de tenin-san ga totemo teinei ni taiou shite kuremashita.",
+            "vi": "Ở quầy chăm sóc khách hàng, nhân viên đã hỗ trợ xử lý cho tôi rất tận tình."
+          },
+          "buildSteps": [
+            {
+              "jp": "丁寧（ていねい）に 対応（たいおう）して くれました。",
+              "romaji": "Teinei ni taiou shite kuremashita.",
+              "vi": "Họ đã hỗ trợ xử lý rất tận tình."
+            },
+            {
+              "jp": "店員（てんいん）さんが とても 丁寧（ていねい）に 対応（たいおう）して くれました。",
+              "romaji": "Tenin-san ga totemo teinei ni taiou shite kuremashita.",
+              "vi": "Nhân viên đã hỗ trợ xử lý rất tận tình."
+            },
+            {
+              "jp": "サービスカウンターで 店員（てんいん）さんが とても 丁寧（ていねい）に 対応（たいおう）して くれました。",
+              "romaji": "Saabisu kauntaa de tenin-san ga totemo teinei ni taiou shite kuremashita.",
+              "vi": "Ở quầy chăm sóc khách hàng, nhân viên đã hỗ trợ xử lý cho tôi rất tận tình."
+            }
+          ],
+          "structureNote": "対応（たいおう）する là động từ Nhóm 3 (thể て là 対応（たいおう）して). Đối tượng được hỗ trợ hoặc chuẩn tương thích luôn đi với trợ từ に (không dùng を).",
+          "mistakes": [
+            {
+              "wrong": "✗ スマホを 対応（たいおう）して いますか",
+              "right": "✓ スマホに 対応（たいおう）して いますか",
+              "tip": "Tương thích với thiết bị hoặc xử lý sự cố nào luôn dùng trợ từ に."
             }
           ]
         }

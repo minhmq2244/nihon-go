@@ -896,174 +896,6 @@
       }
     },
     {
-      "id": "l04_v41",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 1",
-      "posCategory": "verb",
-      "jp": "探（さが）す",
-      "kana": "さがす",
-      "romaji": "sagasu",
-      "meaning": "Tìm kiếm",
-      "formality": "both",
-      "usageNote": "Rất hay dùng dạng 「〜を 探（さが）して いるんですが」 khi nhờ nhân viên chỉ chỗ.",
-      "example": {
-        "jp": "すみません、雨傘（あまがさ）を 探（さが）して いるんですが、どこですか。",
-        "romaji": "Sumimasen, amagasa o sagashite irun desu ga, doko desu ka.",
-        "vi": "Xin lỗi, tôi đang tìm ô che mưa, không biết để ở đâu ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-02"
-      }
-    },
-    {
-      "id": "l04_v42",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 1",
-      "posCategory": "verb",
-      "jp": "選（えら）ぶ",
-      "kana": "えらぶ",
-      "romaji": "erabu",
-      "meaning": "Chọn lựa",
-      "formality": "both",
-      "usageNote": "Chọn món từ nhiều sản phẩm trên kệ.",
-      "example": {
-        "jp": "アレルギーが ないので、好（す）きな ものを 選（えら）べます。",
-        "romaji": "Arerugii ga nai node, suki na mono o erabemasu.",
-        "vi": "Vì không bị dị ứng nên có thể chọn món mình thích."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-13"
-      }
-    },
-    {
-      "id": "l04_v43",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 2",
-      "posCategory": "verb",
-      "jp": "比（くら）べる",
-      "kana": "くらべる",
-      "romaji": "kuraberu",
-      "meaning": "So sánh",
-      "formality": "both",
-      "usageNote": "Dùng mẫu 「A と B を 比（くら）べる」 để so sánh giá, kích cỡ hoặc lượng calo.",
-      "example": {
-        "jp": "2つの お弁当（べんとう）の 値段（ねだん）と 量（りょう）を 比（くら）べて みます。",
-        "romaji": "Futatsu no obentou no nedan to ryou o kurabete mimasu.",
-        "vi": "Tôi thử so sánh giá và lượng của hai hộp cơm xem sao."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-04"
-      }
-    },
-    {
-      "id": "l04_v44",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 1",
-      "posCategory": "verb",
-      "jp": "迷（まよ）う",
-      "kana": "まよう",
-      "romaji": "mayou",
-      "meaning": "Phân vân / Do dự (không biết chọn gì)",
-      "formality": "both",
-      "usageNote": "Dùng cho cả nghĩa lạc đường (道に迷う) và phân vân chọn món (どれにするか迷う).",
-      "example": {
-        "jp": "種類（しゅるい）が 多（おお）すぎて、どれに しようか 迷（まよ）って います。",
-        "romaji": "Shurui ga oosugite, dore ni shiyou ka mayotte imasu.",
-        "vi": "Nhiều loại quá nên tôi đang phân vân không biết chọn cái nào."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-05"
-      }
-    },
-    {
-      "id": "l04_v45",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 3",
-      "posCategory": "verb",
-      "jp": "確認（かくにん）する",
-      "kana": "かくにんする",
-      "romaji": "kakunin suru",
-      "meaning": "Xác nhận / Kiểm tra lại",
-      "formality": "polite",
-      "usageNote": "Nhân viên hay nói 「ただいま 確認（かくにん）いたします」 (Tôi xin kiểm tra ngay ạ).",
-      "example": {
-        "jp": "念（ねん）のため、消費期限（しょうひきげん）を 確認（かくにん）して おきます。",
-        "romaji": "Nen no tame, shouhikigen o kakunin shite okimasu.",
-        "vi": "Cho chắc ăn, tôi kiểm tra trước hạn sử dụng."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-02"
-      }
-    },
-    {
-      "id": "l04_v46",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 1",
-      "posCategory": "verb",
-      "jp": "見（み）つかる",
-      "kana": "みつかる",
-      "romaji": "mitsukaru",
-      "meaning": "Tìm thấy / Được tìm thấy",
-      "formality": "both",
-      "usageNote": "Tự động từ đi với が: 「探（さが）していた ものが 見（み）つかりました」 (Tìm thấy món đang kiếm rồi).",
-      "example": {
-        "jp": "おかげで 探（さが）して いた 歯（は）ブラシが 見（み）つかりました。",
-        "romaji": "Okage de sagashite ita haburashi ga mitsukarimashita.",
-        "vi": "Nhờ bạn chỉ nên tôi tìm thấy bàn chải đánh răng đang tìm rồi ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-13"
-      }
-    },
-    {
-      "id": "l04_v47",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 1",
-      "posCategory": "verb",
-      "jp": "気（き）に入（い）る",
-      "kana": "きにいる",
-      "romaji": "ki ni iru",
-      "meaning": "Ưng ý / Thích",
-      "formality": "both",
-      "usageNote": "Đi với が: 「この 味（あじ）が 気（き）に入（い）りました」 (Tôi ưng vị này rồi đấy).",
-      "example": {
-        "jp": "とても 飲（の）みやすくて、この お茶（ちゃ）が 気（き）に入（い）りました。",
-        "romaji": "Totemo nomiyasukute, kono ocha ga ki ni irimashita.",
-        "vi": "Trà này rất dễ uống nên tôi ưng lắm."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-13"
-      }
-    },
-    {
-      "id": "l04_v48",
-      "group": "Cụm giao tiếp khi tìm & chọn đồ",
-      "pos": "Động từ · Nhóm 2",
-      "posCategory": "verb",
-      "jp": "買（か）いすぎる",
-      "kana": "かいすぎる",
-      "romaji": "kaisugiru",
-      "meaning": "Mua quá nhiều / Mua quá tay",
-      "formality": "both",
-      "usageNote": "Ghép từ 買（か）います (bỏ ます) + すぎる. Rất hay gặp khi thấy nhiều món giảm giá.",
-      "example": {
-        "jp": "安（やす）いからといって、お菓子（かし）を 買（か）いすぎないように します。",
-        "romaji": "Yasui kara to itte, okashi o kaisuginai you ni shimasu.",
-        "vi": "Dù rẻ tôi cũng cố không mua bánh kẹo quá nhiều."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-11"
-      }
-    },
-    {
       "id": "l04_v49",
       "group": "Số đếm, Tiền tệ & Lượng từ tại quầy",
       "pos": "Hậu tố / Lượng từ",
@@ -2219,6 +2051,71 @@
               "tip": "Nơi diễn ra hành động mua sắm dùng で."
             }
           ]
+        },
+        {
+          "id": "l04_vb19",
+          "dict": "買（か）いすぎる",
+          "masu": "買（か）いすぎます",
+          "group": "Nhóm 2",
+          "meaning": "Mua quá nhiều / Mua quá tay",
+          "structure": "[Ai] は [Đồ vật] を 買（か）いすぎます",
+          "structureHint": "Ai mua quá nhiều món hàng nào so với nhu cầu hoặc ngân sách.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai mua quá tay?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi",
+              "situation": "Tự nhắc bản thân không mua quá nhiều khi thấy hàng giảm giá",
+              "example": {
+                "jp": "私（わたし）は セールの 日（ひ）に よく 買（か）いすぎて しまいます。",
+                "romaji": "Watashi wa seeru no hi ni yoku kaisugite shimaimasu.",
+                "vi": "Vào ngày giảm giá tôi hay lỡ mua quá nhiều."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Mua quá nhiều thứ gì?",
+              "snippetJp": "お菓子（かし）を",
+              "snippetHint": "bánh kẹo",
+              "situation": "Kiểm soát để không mua quá nhiều đồ ăn vặt",
+              "example": {
+                "jp": "お菓子（かし）を 買（か）いすぎないように 気（き）をつけます。",
+                "romaji": "Okashi o kaisuginai you ni ki o tsukemasu.",
+                "vi": "Tôi chú ý để không mua quá nhiều bánh kẹo."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "半額（はんがく）だからといって、お惣菜（そうざい）を 買（か）いすぎると 冷蔵庫（れいぞうこ）に 入（はい）りません。",
+            "romaji": "Hangaku da kara to itte, osouzai o kaisugiru to reizouko ni hairimasen.",
+            "vi": "Dù có giảm nửa giá đi nữa mà mua quá nhiều đồ ăn sẵn thì cũng không nhét vừa tủ lạnh đâu."
+          },
+          "buildSteps": [
+            {
+              "jp": "お惣菜（そうざい）を 買（か）いすぎます。",
+              "romaji": "Osouzai o kaisugimasu.",
+              "vi": "Mua quá nhiều đồ ăn sẵn."
+            },
+            {
+              "jp": "お惣菜（そうざい）を 買（か）いすぎると 冷蔵庫（れいぞうこ）に 入（はい）りません。",
+              "romaji": "Osouzai o kaisugiru to reizouko ni hairimasen.",
+              "vi": "Nếu mua quá nhiều đồ ăn sẵn thì không để vừa tủ lạnh."
+            },
+            {
+              "jp": "半額（はんがく）だからといって、お惣菜（そうざい）を 買（か）いすぎると 冷蔵庫（れいぞうこ）に 入（はい）りません。",
+              "romaji": "Hangaku da kara to itte, osouzai o kaisugiru to reizouko ni hairimasen.",
+              "vi": "Dù có giảm nửa giá đi nữa mà mua quá nhiều đồ ăn sẵn thì cũng không nhét vừa tủ lạnh đâu."
+            }
+          ],
+          "structureNote": "買（か）いすぎる ghép từ 買（か）う (bỏ ます thành 買（か）い) + すぎる (quá mức) và chia theo Nhóm 2 (買（か）いすぎます, phủ định 買（か）いすぎない, thể て 買（か）いすぎて). Món đồ mua đi với を.",
+          "mistakes": [
+            {
+              "wrong": "✗ 買（か）うすぎる",
+              "right": "✓ 買（か）いすぎる",
+              "tip": "Ghép 〜すぎる vào gốc thể ます (買（か）い), không ghép sau dạng từ điển."
+            }
+          ]
         }
       ]
     },
@@ -2537,6 +2434,71 @@
               "wrong": "✗ 水（みず）が 飲（の）みます",
               "right": "✓ 水（みず）を 飲（の）みます",
               "tip": "Đồ uống trực tiếp đi với を (chỉ khi dùng thể khả năng 飲める mới dùng が)."
+            }
+          ]
+        },
+        {
+          "id": "l04_vb18",
+          "dict": "気（き）に入（い）る",
+          "masu": "気（き）に入（い）ります",
+          "group": "Nhóm 1",
+          "meaning": "Ưng ý / Thích",
+          "structure": "[Ai] は [Món đồ / Hương vị] が 気（き）に入（い）ります",
+          "structureHint": "Ai thấy ưng ý hoặc thích sản phẩm, hương vị nào sau khi dùng thử.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai ưng ý?",
+              "snippetJp": "友達（ともだち）は",
+              "snippetHint": "bạn tôi",
+              "situation": "Bạn cùng phòng ăn thử đồ ngọt và rất thích",
+              "example": {
+                "jp": "友達（ともだち）は この 抹茶（まっちゃ）プリンが 気（き）に入（い）りました。",
+                "romaji": "Tomodachi wa kono matcha purin ga ki ni irimashita.",
+                "vi": "Bạn tôi đã rất ưng món pudding matcha này."
+              }
+            },
+            {
+              "particle": "が",
+              "question": "Ưng ý cái gì?",
+              "snippetJp": "この お茶（ちゃ）が",
+              "snippetHint": "loại trà này",
+              "situation": "Chọn mua lại món đồ uống vì hợp khẩu vị",
+              "example": {
+                "jp": "甘（あま）さが ちょうど よくて、この お茶（ちゃ）が 気（き）に入（い）りました。",
+                "romaji": "Amasa ga choudo yokute, kono ocha ga ki ni irimashita.",
+                "vi": "Độ ngọt vừa phải nên tôi rất ưng loại trà này."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "とても 飲（の）みやすくて 値段（ねだん）も 安（やす）いので、この ミルクティーが 気（き）に入（い）りました。",
+            "romaji": "Totemo nomiyasukute nedan mo yasui node, kono mirukutii ga ki ni irimashita.",
+            "vi": "Vì rất dễ uống mà giá lại rẻ nên tôi rất ưng loại trà sữa này."
+          },
+          "buildSteps": [
+            {
+              "jp": "この ミルクティーが 気（き）に入（い）りました。",
+              "romaji": "Kono mirukutii ga ki ni irimashita.",
+              "vi": "Tôi đã ưng loại trà sữa này."
+            },
+            {
+              "jp": "とても 飲（の）みやすいので、この ミルクティーが 気（き）に入（い）りました。",
+              "romaji": "Totemo nomiyasui node, kono mirukutii ga ki ni irimashita.",
+              "vi": "Vì rất dễ uống nên tôi rất ưng loại trà sữa này."
+            },
+            {
+              "jp": "とても 飲（の）みやすくて 値段（ねだん）も 安（やす）いので、この ミルクティーが 気（き）に入（い）りました。",
+              "romaji": "Totemo nomiyasukute nedan mo yasui node, kono mirukutii ga ki ni irimashita.",
+              "vi": "Vì rất dễ uống mà giá lại rẻ nên tôi rất ưng loại trà sữa này."
+            }
+          ],
+          "structureNote": "気（き）に入（い）る là cụm động từ Nhóm 1 (入（い）る ở đây chia như Nhóm 1: 気（き）に入（い）ります, thể て là 気（き）に入（い）って). Món đồ mình thích đi với が (hoặc を trong văn nói), không dùng に sau tên món đồ.",
+          "mistakes": [
+            {
+              "wrong": "✗ この パンを 気（き）に入（い）ります (nên dùng が)",
+              "right": "✓ この パンが 気（き）に入（い）りました",
+              "tip": "Món đồ mình ưng ý đi với が; hay dùng thì quá khứ 気（き）に入（い）りました để nói 'tôi thấy thích rồi'."
             }
           ]
         }
@@ -3149,6 +3111,71 @@
               "wrong": "✗ 味（あじ）に 試（ため）します",
               "right": "✓ 味（あじ）を 試（ため）します",
               "tip": "Đối tượng dùng thử đi với を."
+            }
+          ]
+        },
+        {
+          "id": "l04_vb17",
+          "dict": "見（み）つかる",
+          "masu": "見（み）つかります",
+          "group": "Nhóm 1",
+          "meaning": "Tìm thấy / Được tìm thấy",
+          "structure": "[Đồ vật] が [Nơi chốn] で 見（み）つかります",
+          "structureHint": "Món đồ cần tìm được tìm thấy ở kệ hoặc cửa hàng nào.",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Cái gì được tìm thấy?",
+              "snippetJp": "歯（は）ブラシが",
+              "snippetHint": "bàn chải đánh răng",
+              "situation": "Tìm thấy đúng món đồ đang cần mua trong konbini",
+              "example": {
+                "jp": "探（さが）して いた 歯（は）ブラシが 見（み）つかりました。",
+                "romaji": "Sagashite ita haburashi ga mitsukarimashita.",
+                "vi": "Tôi đã tìm thấy bàn chải đánh răng đang tìm rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Tìm thấy ở đâu?",
+              "snippetJp": "駅（えき）の コンビニで",
+              "snippetHint": "ở konbini tại ga",
+              "situation": "Tìm thấy món hàng khan hiếm tại cửa hàng gần ga",
+              "example": {
+                "jp": "駅（えき）の コンビニで 限定（げんてい）の プリンが 見（み）つかりました。",
+                "romaji": "Eki no konbini de gentei no purin ga mitsukarimashita.",
+                "vi": "Tôi đã tìm thấy bánh pudding phiên bản giới hạn ở konbini tại ga."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "店員（てんいん）さんに 聞（き）いた おかげで、探（さが）して いた 日用品（にちようひん）が すぐ 見（み）つかりました。",
+            "romaji": "Tenin-san ni kiita okage de, sagashite ita nichiyouhin ga sugu mitsukarimashita.",
+            "vi": "Nhờ hỏi nhân viên nên tôi đã tìm thấy ngay đồ sinh hoạt mình đang tìm."
+          },
+          "buildSteps": [
+            {
+              "jp": "日用品（にちようひん）が すぐ 見（み）つかりました。",
+              "romaji": "Nichiyouhin ga sugu mitsukarimashita.",
+              "vi": "Đã tìm thấy ngay đồ sinh hoạt."
+            },
+            {
+              "jp": "探（さが）して いた 日用品（にちようひん）が すぐ 見（み）つかりました。",
+              "romaji": "Sagashite ita nichiyouhin ga sugu mitsukarimashita.",
+              "vi": "Đã tìm thấy ngay đồ sinh hoạt mình đang tìm."
+            },
+            {
+              "jp": "店員（てんいん）さんに 聞（き）いた おかげで、探（さが）して いた 日用品（にちようひん）が すぐ 見（み）つかりました。",
+              "romaji": "Tenin-san ni kiita okage de, sagashite ita nichiyouhin ga sugu mitsukarimashita.",
+              "vi": "Nhờ hỏi nhân viên nên tôi đã tìm thấy ngay đồ sinh hoạt mình đang tìm."
+            }
+          ],
+          "structureNote": "見（み）つかる là tự động từ Nhóm 1 (thể て là 見（み）つかって), nên món đồ tìm thấy luôn đi với trợ từ が (không dùng を). Khác với 見（み）つける (tha động từ, đi với を).",
+          "mistakes": [
+            {
+              "wrong": "✗ パンを 見（み）つかりました",
+              "right": "✓ パンが 見（み）つかりました",
+              "tip": "見（み）つかる là tự động từ nên đi với が; muốn dùng を hãy dùng 見（み）つける."
             }
           ]
         }

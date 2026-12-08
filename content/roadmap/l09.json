@@ -119,27 +119,6 @@
       }
     },
     {
-      "id": "l09_v04",
-      "group": "Đăng ký khám & Triệu chứng",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "予約（よやく）",
-      "kana": "よやく",
-      "romaji": "yoyaku",
-      "meaning": "Đặt lịch hẹn trước",
-      "formality": "both",
-      "usageNote": "Nhiều phòng khám tư ở Nhật ưu tiên người đã 予約（よやく） trên web hoặc qua điện thoại; đến trực tiếp có thể phải đợi lâu hơn.",
-      "example": {
-        "jp": "すみません、予約（よやく）は して いませんが、診（み）て いただけますか。",
-        "romaji": "Sumimasen, yoyaku wa shite imasen ga, mite itadakemasu ka.",
-        "vi": "Xin lỗi, tôi chưa đặt hẹn trước nhưng bác sĩ có thể khám giúp tôi được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-03"
-      }
-    },
-    {
       "id": "l09_v05",
       "group": "Đăng ký khám & Triệu chứng",
       "pos": "Danh từ",
@@ -368,48 +347,6 @@
       "dialogueRef": {
         "dialogueId": "d02",
         "lineId": "d02-03"
-      }
-    },
-    {
-      "id": "l09_v16",
-      "group": "Khám bác sĩ & Dặn dò",
-      "pos": "Phó từ",
-      "posCategory": "noun",
-      "jp": "安静（あんせい）に",
-      "kana": "あんせいに",
-      "romaji": "ansei ni",
-      "meaning": "Nghỉ ngơi yên tĩnh, hạn chế vận động",
-      "formality": "polite",
-      "usageNote": "Câu dặn kinh điển của bác sĩ Nhật: 数日（すうじつ）は 安静（あんせい）に して いて ください.",
-      "example": {
-        "jp": "今日（きょう）は 学校（がっこう）を 休（やす）んで、家（いえ）で 安静（あんせい）に して いた ほうが いいです。",
-        "romaji": "Kyou wa gakkou o yasunde, ie de ansei ni shite ita hou ga ii desu.",
-        "vi": "Hôm nay bạn nên nghỉ học và nằm nghỉ yên tĩnh ở nhà."
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-11"
-      }
-    },
-    {
-      "id": "l09_v17",
-      "group": "Khám bác sĩ & Dặn dò",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "無理（むり）をする",
-      "kana": "むりをする",
-      "romaji": "muri o suru",
-      "meaning": "Cố quá sức, gắng gượng",
-      "formality": "both",
-      "usageNote": "Hay dùng ở dạng phủ định khuyên nhủ: 無理（むり）を しない ように / 無理（むり）を しないで ください (đừng cố quá sức).",
-      "example": {
-        "jp": "熱（ねつ）が 下（さ）がるまで 無理（むり）を しない ように して ください。",
-        "romaji": "Netsu ga sagaru made muri o shinai you ni shite kudasai.",
-        "vi": "Cho tới khi hạ sốt thì đừng cố làm việc quá sức nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-11"
       }
     },
     {
@@ -1043,27 +980,6 @@
       }
     },
     {
-      "id": "l09_v48",
-      "group": "Hành chính tại Kuyakusho / Shiyakusho",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "記入（きにゅう）する",
-      "kana": "きにゅうする",
-      "romaji": "kinyuu suru",
-      "meaning": "Điền thông tin (vào mẫu đơn, phiếu)",
-      "formality": "polite",
-      "usageNote": "Trang trọng hơn 書（か）く khi nói về việc điền đơn từ hành chính hoặc phiếu khám bệnh.",
-      "example": {
-        "jp": "黒（くろ）の ボールペンで 太枠（ふとわく）の 中（なか）に 記入（きにゅう）して ください。",
-        "romaji": "Kuro no boorupen de futowaku no naka ni kinyuu shite kudasai.",
-        "vi": "Xin vui lòng điền vào trong khung viền đậm bằng bút bi đen."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-05"
-      }
-    },
-    {
       "id": "l09_v49",
       "group": "Hành chính tại Kuyakusho / Shiyakusho",
       "pos": "Danh từ",
@@ -1082,27 +998,6 @@
       "dialogueRef": {
         "dialogueId": "d06",
         "lineId": "d06-10"
-      }
-    },
-    {
-      "id": "l09_v50",
-      "group": "Hành chính tại Kuyakusho / Shiyakusho",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "発行（はっこう）する",
-      "kana": "はっこうする",
-      "romaji": "hakkou suru",
-      "meaning": "Cấp phát (giấy tờ, thẻ, hóa đơn)",
-      "formality": "polite",
-      "usageNote": "Dùng cho việc cơ quan chức năng cấp 住民票（じゅうみんひょう）, thẻ khám bệnh hoặc chứng nhận.",
-      "example": {
-        "jp": "住民票（じゅうみんひょう）を 発行（はっこう）して いただくのに 15分（じゅうごふん）ほど かかります。",
-        "romaji": "Juuminhyou o hakkou shite itadaku noni juugofun hodo kakarimasu.",
-        "vi": "Để được cấp giấy xác nhận cư trú thì mất khoảng 15 phút."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-06"
       }
     },
     {
@@ -2187,6 +2082,71 @@
               "tip": "Không ghép 〜ないで với 〜なければなりません; khuyên đừng làm gì dùng 〜ないで ください hoặc 〜ないように してください."
             }
           ]
+        },
+        {
+          "id": "l09_vb18",
+          "dict": "安静（あんせい）にする",
+          "masu": "安静（あんせい）にします",
+          "group": "Nhóm 3",
+          "meaning": "Nghỉ ngơi yên tĩnh, hạn chế vận động (khi ốm)",
+          "structure": "[Người bệnh] は [Nơi / Thời gian] で 安静（あんせい）に して いた ほうが いいです",
+          "structureHint": "Lời khuyên của bác sĩ bảo người bệnh nằm nghỉ ngơi yên tĩnh.",
+          "particles": [
+            {
+              "particle": "で",
+              "question": "Nghỉ ngơi ở đâu?",
+              "snippetJp": "家（いえ）で",
+              "snippetHint": "ở nhà",
+              "situation": "Bác sĩ khuyên nghỉ học/nghỉ làm để nằm nghỉ tĩnh dưỡng tại nhà",
+              "example": {
+                "jp": "今日（きょう）は 学校（がっこう）を 休（やす）んで、家（いえ）で 安静（あんせい）に して いた ほうが いいです。",
+                "romaji": "Kyou wa gakkou o yasunde, ie de ansei ni shite ita hou ga ii desu.",
+                "vi": "Hôm nay bạn nên nghỉ học và nghỉ ngơi yên tĩnh ở nhà."
+              }
+            },
+            {
+              "particle": "は",
+              "question": "Nghỉ trong bao lâu?",
+              "snippetJp": "数日（すうじつ）は",
+              "snippetHint": "trong vài ngày",
+              "situation": "Giới hạn thời gian cần tránh vận động mạnh cho đến khi hạ sốt",
+              "example": {
+                "jp": "熱（ねつ）が 下（さ）がるまで 数日（すうじつ）は 安静（あんせい）に しなければ なりません。",
+                "romaji": "Netsu ga sagaru made suujitsu wa ansei ni shinakereba narimasen.",
+                "vi": "Cho đến khi hạ sốt thì vài ngày tới bạn phải nghỉ ngơi yên tĩnh."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "お薬（くすり）を 飲（の）んで、2日（ふつか）か 3日（みっか）は 家（いえ）で 安静（あんせい）に して いた ほうが いいですよ。",
+            "romaji": "Okusuri o nonde, futsuka ka mikka wa ie de ansei ni shite ita hou ga ii desu yo.",
+            "vi": "Bạn hãy uống thuốc rồi nằm nghỉ yên tĩnh ở nhà 2 đến 3 ngày nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "安静（あんせい）に して いた ほうが いいです。",
+              "romaji": "Ansei ni shite ita hou ga ii desu.",
+              "vi": "Nên nghỉ ngơi yên tĩnh."
+            },
+            {
+              "jp": "家（いえ）で 安静（あんせい）に して いた ほうが いいです。",
+              "romaji": "Ie de ansei ni shite ita hou ga ii desu.",
+              "vi": "Nên nghỉ ngơi yên tĩnh ở nhà."
+            },
+            {
+              "jp": "お薬（くすり）を 飲（の）んで、2日（ふつか）か 3日（みっか）は 家（いえ）で 安静（あんせい）に して いた ほうが いいですよ。",
+              "romaji": "Okusuri o nonde, futsuka ka mikka wa ie de ansei ni shite ita hou ga ii desu yo.",
+              "vi": "Bạn hãy uống thuốc rồi nằm nghỉ yên tĩnh ở nhà 2 đến 3 ngày nhé."
+            }
+          ],
+          "structureNote": "Tính từ な 安静（あんせい） đi với に + する (Nhóm 3) tạo thành động từ 安静（あんせい）にする; trong lời dặn bác sĩ thường dùng ở dạng tiếp diễn 安静（あんせい）に している.",
+          "mistakes": [
+            {
+              "wrong": "✗ 家（いえ）で 安静（あんせい）を して ください",
+              "right": "✓ 家（いえ）で 安静（あんせい）に して ください",
+              "tip": "Trạng thái nghỉ dưỡng tĩnh dưỡng luôn dùng trợ từ に: 安静（あんせい）に する."
+            }
+          ]
         }
       ]
     },
@@ -3001,6 +2961,71 @@
               "wrong": "✗ マイナンバーカードを 注文（ちゅうもん）します",
               "right": "✓ マイナンバーカードを 申請（しんせい）します",
               "tip": "Đặt mua hàng hóa dùng 注文（ちゅうもん）する; xin cấp thẻ/giấy tờ từ cơ quan nhà nước phải dùng 申請（しんせい）する."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb19",
+          "dict": "予約（よやく）する",
+          "masu": "予約（よやく）します",
+          "group": "Nhóm 3",
+          "meaning": "Đặt lịch hẹn trước (khám bệnh, thủ tục hành chính)",
+          "structure": "[Ai] は [Mục đích] ために [Nơi / Lịch] を 予約（よやく）して おきます",
+          "structureHint": "Đặt hẹn trước qua web hoặc điện thoại để không phải đợi lâu khi tới khám.",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Đặt lịch cho việc gì / ở đâu?",
+              "snippetJp": "診察（しんさつ）を",
+              "snippetHint": "lịch khám bệnh",
+              "situation": "Đặt giờ khám ở phòng khám hoặc đặt lịch hẹn ở quầy hành chính",
+              "example": {
+                "jp": "初診（しょしん）なので、事前（じぜん）に 診察（しんさつ）を 予約（よやく）して おきました。",
+                "romaji": "Shoshin nanode, jizen ni shinsatsu o yoyaku shite okimashita.",
+                "vi": "Vì là khám lần đầu nên tôi đã đặt lịch khám trước rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đặt lịch bằng cách nào?",
+              "snippetJp": "ネット（ねっと）で",
+              "snippetHint": "qua mạng",
+              "situation": "Đặt hẹn qua website của phòng khám hoặc qua điện thoại",
+              "example": {
+                "jp": "病院（びょういん）へ 行（い）く 前（まえ）に、電話（でんわ）で 予約（よやく）した ほうが いいですか。",
+                "romaji": "Byouin e iku mae ni, denwa de yoyaku shita hou ga ii desu ka.",
+                "vi": "Trước khi đến bệnh viện thì có nên gọi điện đặt lịch hẹn trước không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "待（ま）ち時間（じかん）を 短（みじか）く する ために、明日（あした）の 午前（ごぜん）に クリニックを 予約（よやく）して おいて ください。",
+            "romaji": "Machi jikan o mijikaku suru tame ni, ashita no gozen ni kurinikku o yoyaku shite oite kudasai.",
+            "vi": "Để rút ngắn thời gian chờ đợi, bạn hãy đặt lịch hẹn trước ở phòng khám vào sáng mai nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "クリニックを 予約（よやく）して おいて ください。",
+              "romaji": "Kurinikku o yoyaku shite oite kudasai.",
+              "vi": "Hãy đặt lịch phòng khám trước nhé."
+            },
+            {
+              "jp": "明日（あした）の 午前（ごぜん）に クリニックを 予約（よやく）して おいて ください。",
+              "romaji": "Ashita no gozen ni kurinikku o yoyaku shite oite kudasai.",
+              "vi": "Hãy đặt lịch phòng khám vào sáng mai trước nhé."
+            },
+            {
+              "jp": "待（ま）ち時間（じかん）を 短（みじか）く する ために、明日（あした）の 午前（ごぜん）に クリニックを 予約（よやく）して おいて ください。",
+              "romaji": "Machi jikan o mijikaku suru tame ni, ashita no gozen ni kurinikku o yoyaku shite oite kudasai.",
+              "vi": "Để rút ngắn thời gian chờ đợi, bạn hãy đặt lịch hẹn trước ở phòng khám vào sáng mai nhé."
+            }
+          ],
+          "structureNote": "予約（よやく）する (Nhóm 3) rất hay kết hợp với 〜ておく (đặt hẹn trước để chuẩn bị) và 〜ために (mục đích tránh đợi lâu ở phòng khám/tòa thị chính).",
+          "mistakes": [
+            {
+              "wrong": "✗ クリニックに 予約（よやく）します",
+              "right": "✓ クリニックを 予約（よやく）します",
+              "tip": "Cơ sở, khung giờ hoặc buổi khám được đặt hẹn đi với trợ từ を."
             }
           ]
         }

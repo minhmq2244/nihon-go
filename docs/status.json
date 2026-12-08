@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất nâng cấp đồng bộ toàn bộ 11/11 bài (nhãn loại từ, Tính từ, 194 cấu trúc động từ), kiểm thử 35 suite / 193 test và push lên GitHub"
+  "task": "Hoàn tất chuyển toàn bộ danh từ-する (~します) và động từ lẻ sang mục Động từ có đủ cấu trúc 5 phần trên cả 11 bài, đồng bộ Flashcard & push GitHub"
 }

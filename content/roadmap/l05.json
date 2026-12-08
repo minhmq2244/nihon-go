@@ -80,24 +80,6 @@
       "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
     },
     {
-      "id": "l05_v04",
-      "group": "Quầy thu ngân & Túi đựng",
-      "pos": "Cụm động từ",
-      "posCategory": "noun",
-      "jp": "袋（ふくろ）を 分（わ）ける",
-      "kana": "ふくろを わける",
-      "romaji": "fukuro o wakeru",
-      "meaning": "Chia túi / Tách túi riêng",
-      "formality": "both",
-      "usageNote": "Dùng khi mua đồ ăn nóng chung với đồ lạnh (kem/nước đá) hoặc hóa chất tẩy rửa.",
-      "example": {
-        "jp": "温（あたた）かい ものと 冷（つめ）たい ものは 袋（ふくろ）を 分（わ）けて いただけますか。",
-        "romaji": "Atatakai mono to tsumetai mono wa fukuro o wakete itadakemasu ka.",
-        "vi": "Đồ nóng và đồ lạnh bạn tách riêng túi giúp tôi được không ạ?"
-      },
-      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-08" }
-    },
-    {
       "id": "l05_v05",
       "group": "Quầy thu ngân & Túi đựng",
       "pos": "Phó từ / Cụm từ",
@@ -168,24 +150,6 @@
         "vi": "Cho chúng tôi thanh toán tách riêng từng người ạ."
       },
       "dialogueRef": { "dialogueId": "d01", "lineId": "d01-09" }
-    },
-    {
-      "id": "l05_v09",
-      "group": "Hâm nóng & Đồ dùng ăn kèm",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "温（あたた）める",
-      "kana": "あたためる",
-      "romaji": "atatameru",
-      "meaning": "Hâm nóng / Làm nóng",
-      "formality": "both",
-      "usageNote": "Câu cửa miệng số 1 ở konbini: 「お弁当（べんとう） 温（あたた）めますか」 (Quý khách có hâm nóng cơm hộp không ạ?).",
-      "example": {
-        "jp": "すみません、この お弁当（べんとう）を 温（あたた）めて ください。",
-        "romaji": "Sumimasen, kono obentou o atatamete kudasai.",
-        "vi": "Xin lỗi, nhờ bạn hâm nóng hộp cơm này giúp tôi ạ."
-      },
-      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-02" }
     },
     {
       "id": "l05_v10",
@@ -420,42 +384,6 @@
         "vi": "Tên trên hóa đơn cứ ghi là \"Uesama\" giúp tôi ạ."
       },
       "dialogueRef": { "dialogueId": "d03", "lineId": "d03-12" }
-    },
-    {
-      "id": "l05_v23",
-      "group": "Thẻ điểm & Hóa đơn",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "貯（た）める",
-      "kana": "ためる",
-      "romaji": "tameru",
-      "meaning": "Tích lũy (điểm / tiền)",
-      "formality": "both",
-      "usageNote": "Tích điểm thẻ (ポイントを貯める). Khi muốn dùng điểm để trừ tiền thì nói 「ポイントで 使（つか）います」.",
-      "example": {
-        "jp": "毎日（まいにち）の 買（か）い物（もの）で ポイントを 貯（た）めて います。",
-        "romaji": "Mainichi no kaimono de pointo o tamete imasu.",
-        "vi": "Tôi đang tích điểm từ việc mua sắm hằng ngày."
-      },
-      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-07" }
-    },
-    {
-      "id": "l05_v24",
-      "group": "Thẻ điểm & Hóa đơn",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "忘（わす）れる",
-      "kana": "わすれる",
-      "romaji": "wasureru",
-      "meaning": "Quên (thẻ điểm / đồ vừa mua)",
-      "formality": "both",
-      "usageNote": "Rất hay dùng với 〜てしまう: 「ポイントカードを 忘（わす）れて しまいました」.",
-      "example": {
-        "jp": "あっ、エコバッグを 寮（りょう）に 忘（わす）れて しまいました。",
-        "romaji": "A, ekobaggu o ryou ni wasurete shimaimashita.",
-        "vi": "Ối, tôi lỡ quên túi vải ở ký túc xá mất rồi."
-      },
-      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-13" }
     },
     {
       "id": "l05_v25",
@@ -726,24 +654,6 @@
         "vi": "Cho tôi 1 ly cà phê nóng cỡ vừa ạ."
       },
       "dialogueRef": { "dialogueId": "d05", "lineId": "d05-08" }
-    },
-    {
-      "id": "l05_v40",
-      "group": "Đồ nóng quầy & Tự thanh toán",
-      "pos": "Động từ Nhóm 1",
-      "posCategory": "verb",
-      "jp": "かざす",
-      "kana": "かざす",
-      "romaji": "kazasu",
-      "meaning": "Đưa sát vào / Chạm vào (đầu đọc thẻ)",
-      "formality": "both",
-      "usageNote": "Nhân viên hay nói 「こちらに カードを かざして ください」 (Quý khách đưa thẻ lại gần chỗ này ạ).",
-      "example": {
-        "jp": "IC（あいしー）カードを 読（よ）み取（と）り機（き）に かざします。",
-        "romaji": "Aishii kaado o yomitoriki ni kazashimasu.",
-        "vi": "Chạm thẻ IC vào máy đọc thẻ."
-      },
-      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-09" }
     },
     {
       "id": "l05_v41",
@@ -1786,7 +1696,7 @@
               "vi": "Vì kem dễ tan chảy nên bạn tách ra thành 2 túi giúp tôi được không ạ?"
             }
           ],
-          "structureNote": "分（わ）ける (Nhóm 2, thể て là 分（わ）けて) là tha động từ: món cần tách dùng を, số lượng hoặc nhóm sau khi chia (2 túi, riêng biệt) dùng に.",
+          "structureNote": "Cụm hay gặp ở quầy thu ngân là 袋（ふくろ）を 分（わ）ける (tách túi riêng cho đồ nóng và đồ lạnh). 分（わ）ける (Nhóm 2, thể て là 分（わ）けて) là tha động từ: món cần tách dùng を, số lượng hoặc nhóm sau khi chia (2 túi, riêng biệt) dùng に.",
           "mistakes": [
             { "wrong": "✗ 袋（ふくろ）が 分（わ）けます", "right": "✓ 袋（ふくろ）を 分（わ）けます", "tip": "Hành động chủ động tách túi dùng を." }
           ]
@@ -2189,6 +2099,67 @@
           "structureNote": "忘（わす）れる (Nhóm 2, thể て là 忘（わす）れて) thường đi kèm 〜て しまう để tỏ ý tiếc nuối. Nơi đồ vật bị bỏ quên lại luôn dùng trợ từ に (không dùng で).",
           "mistakes": [
             { "wrong": "✗ レジで 忘（わす）れました", "right": "✓ レジに 忘（わす）れました", "tip": "Để quên vật đọng lại tại một chỗ dùng に." }
+          ]
+        },
+        {
+          "id": "l05_vb17",
+          "dict": "貯（た）める",
+          "masu": "貯（た）めます",
+          "group": "Nhóm 2",
+          "meaning": "Tích lũy (điểm thưởng / tiền)",
+          "structure": "[Ai] は [Cách thức / Cửa hàng] で [Điểm / Tiền] を 貯（た）めます",
+          "structureHint": "Ai tích lũy điểm thưởng hoặc tiền bằng ứng dụng hay thẻ gì.",
+          "particles": [
+            {
+              "particle": "で",
+              "question": "Tích bằng cách nào / ở đâu?",
+              "snippetJp": "スマホの アプリで",
+              "snippetHint": "bằng ứng dụng điện thoại",
+              "situation": "Quét mã vạch ứng dụng ở quầy thu ngân để tích điểm",
+              "example": {
+                "jp": "スマホの アプリで ポイントを 貯（た）めて います。",
+                "romaji": "Sumaho no apuri de pointo o tamete imasu.",
+                "vi": "Tôi đang tích điểm bằng ứng dụng trên điện thoại."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Tích lũy cái gì?",
+              "snippetJp": "ポイントを",
+              "snippetHint": "điểm tích lũy",
+              "situation": "Tích điểm khi mua đồ hằng ngày ở konbini",
+              "example": {
+                "jp": "毎日（まいにち）の 買（か）い物（もの）で ポイントを 貯（た）めます。",
+                "romaji": "Mainichi no kaimono de pointo o tamemasu.",
+                "vi": "Tôi tích điểm qua việc mua sắm hằng ngày."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "よく 来（く）る コンビニなので、アプリを 見（み）せて ポイントを 貯（た）めて おきます。",
+            "romaji": "Yoku kuru konbini na node, apuri o misete pointo o tamete okimasu.",
+            "vi": "Vì là konbini hay ghé nên tôi đưa ứng dụng ra để tích điểm dần."
+          },
+          "buildSteps": [
+            {
+              "jp": "ポイントを 貯（た）めて おきます。",
+              "romaji": "Pointo o tamete okimasu.",
+              "vi": "Tích điểm dần trước."
+            },
+            {
+              "jp": "アプリを 見（み）せて ポイントを 貯（た）めて おきます。",
+              "romaji": "Apuri o misete pointo o tamete okimasu.",
+              "vi": "Đưa ứng dụng ra để tích điểm dần."
+            },
+            {
+              "jp": "よく 来（く）る コンビニなので、アプリを 見（み）せて ポイントを 貯（た）めて おきます。",
+              "romaji": "Yoku kuru konbini na node, apuri o misete pointo o tamete okimasu.",
+              "vi": "Vì là konbini hay ghé nên tôi đưa ứng dụng ra để tích điểm dần."
+            }
+          ],
+          "structureNote": "貯（た）める là tha động từ Nhóm 2 (thể て là 貯（た）めて), đối tượng tích lũy (điểm, tiền) đi với を. Phân biệt với tự động từ 貯（た）まる (điểm tự tích lại, đi với が).",
+          "mistakes": [
+            { "wrong": "✗ ポイントが 貯（た）めます", "right": "✓ ポイントを 貯（た）めます / ポイントが 貯（た）まります", "tip": "Chủ động tích điểm dùng を 貯（た）める; điểm tự cộng lên dùng が 貯（た）まる." }
           ]
         }
       ]

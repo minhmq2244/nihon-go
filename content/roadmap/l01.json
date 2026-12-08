@@ -650,48 +650,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "v28",
-      "group": "Hỏi lại & Xin phép",
-      "jp": "遅刻（ちこく）・遅（おく）れる",
-      "kana": "ちこく・おくれる",
-      "romaji": "chikoku / okureru",
-      "meaning": "Đi muộn / Bị trễ",
-      "formality": "polite",
-      "usageNote": "Vào lớp muộn luôn nói: 遅（おく）れて すみません (Xin lỗi vì đã đến muộn ạ).",
-      "example": {
-        "jp": "電車（でんしゃ）が 止（と）まって、10分（じゅっぷん） 遅（おく）れました。",
-        "romaji": "Densha ga tomatte, juppun okuremashita.",
-        "vi": "Tàu dừng nên em bị muộn 10 phút ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-02"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v29",
-      "group": "Hỏi lại & Xin phép",
-      "jp": "欠席（けっせき）・休（やす）む",
-      "kana": "けっせき・やすむ",
-      "romaji": "kesseki / yasumu",
-      "meaning": "Vắng mặt / Nghỉ học",
-      "formality": "polite",
-      "usageNote": "Nói lịch sự với trường dùng 欠席（けっせき）します hoặc 授業（じゅぎょう）を 休（やす）みます.",
-      "example": {
-        "jp": "用事（ようじ）が あるので、明日（あした） 休（やす）んでも いいですか。",
-        "romaji": "Youji ga aru node, ashita yasunde mo ii desu ka.",
-        "vi": "Vì em có việc bận nên ngày mai em xin nghỉ được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-11"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
       "id": "v30",
       "group": "Hỏi lại & Xin phép",
       "jp": "用事（ようじ）",
@@ -708,27 +666,6 @@
       "dialogueRef": {
         "dialogueId": "d06",
         "lineId": "d06-12"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v31",
-      "group": "Hỏi lại & Xin phép",
-      "jp": "連絡（れんらく）",
-      "kana": "れんらく",
-      "romaji": "renraku",
-      "meaning": "Liên lạc / Báo tin",
-      "formality": "polite",
-      "usageNote": "Quy tắc trường Nhật: đến muộn hoặc nghỉ phải báo trước (連絡（れんらく）する).",
-      "example": {
-        "jp": "休（やす）む 前（まえ）に 必（かなら）ず 学校（がっこう）に 連絡（れんらく）して ください。",
-        "romaji": "Yasumu mae ni kanarazu gakkou ni renraku shite kudasai.",
-        "vi": "Trước khi nghỉ nhất định phải báo cho nhà trường nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-13"
       },
       "pos": "Danh từ",
       "posCategory": "noun"
@@ -1046,78 +983,6 @@
       "dialogueRef": {
         "dialogueId": "d05",
         "lineId": "d05-04"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v49",
-      "group": "Giờ học & Tài liệu",
-      "jp": "予習（よしゅう）・復習（ふくしゅう）",
-      "kana": "よしゅう・ふくしゅう",
-      "romaji": "yoshuu / fukushuu",
-      "meaning": "Chuẩn bị bài / Ôn tập lại bài",
-      "formality": "both",
-      "usageNote": "予習（よしゅう） (xem trước giờ học), 復習（ふくしゅう） (ôn lại sau giờ học).",
-      "example": {
-        "jp": "授業（じゅぎょう）の 前（まえ）に 予習（よしゅう）を して きます。",
-        "romaji": "Jugyou no mae ni yoshuu o shite kimasu.",
-        "vi": "Tôi chuẩn bị bài trước khi vào lớp."
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v50",
-      "group": "Giờ học & Tài liệu",
-      "jp": "出席（しゅっせき）",
-      "kana": "しゅっせき",
-      "romaji": "shusseki",
-      "meaning": "Có mặt / Tỷ lệ đi học",
-      "formality": "polite",
-      "usageNote": "Ở trường Nhật ngữ tỷ lệ 出席（しゅっせき） (chuyên cần) rất quan trọng khi gia hạn visa.",
-      "example": {
-        "jp": "毎日（まいにち） 授業（じゅぎょう）に 出席（しゅっせき）します。",
-        "romaji": "Mainichi jugyou ni shusseki shimasu.",
-        "vi": "Ngày nào tôi cũng đi học đầy đủ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-12"
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v51",
-      "group": "Giờ học & Tài liệu",
-      "jp": "提出（ていしゅつ）",
-      "kana": "ていしゅつ",
-      "romaji": "teishutsu",
-      "meaning": "Nộp (bài tập / hồ sơ)",
-      "formality": "polite",
-      "usageNote": "Trang trọng hơn 出（だ）す một bậc; thường ghi trên bảng/thông báo trường.",
-      "example": {
-        "jp": "金曜日（きんようび）までに 宿題（しゅくだい）を 提出（ていしゅつ）して ください。",
-        "romaji": "Kinyoubi made ni shukudai o teishutsu shite kudasai.",
-        "vi": "Hãy nộp bài tập về nhà trước thứ Sáu nhé."
-      },
-      "pos": "Danh từ",
-      "posCategory": "noun"
-    },
-    {
-      "id": "v52",
-      "group": "Hỏi lại & Xin phép",
-      "jp": "早退（そうたい）",
-      "kana": "そうたい",
-      "romaji": "soutai",
-      "meaning": "Xin về sớm",
-      "formality": "polite",
-      "usageNote": "Dùng khi bị ốm hoặc có việc giữa buổi phải xin thầy cô về trước.",
-      "example": {
-        "jp": "頭（あたま）が 痛（いた）いので、早退（そうたい）しても いいですか。",
-        "romaji": "Atama ga itai node, soutai shite mo ii desu ka.",
-        "vi": "Vì em bị đau đầu nên em xin phép về sớm được không ạ?"
       },
       "pos": "Danh từ",
       "posCategory": "noun"
@@ -3032,6 +2897,237 @@
             }
           ],
           "structureNote": "つかう thuộc Nhóm 1 kết thúc bằng う, chia thể て là 使（つか）って (có âm ngắt っ)."
+        },
+        {
+          "id": "vb24",
+          "dict": "予習（よしゅう）する",
+          "masu": "予習（よしゅう）します",
+          "group": "Nhóm 3",
+          "meaning": "Chuẩn bị bài mới trước giờ học",
+          "structure": "[Người] は [Thời điểm] に [Bài / Trang] を 予習（よしゅう）します",
+          "structureHint": "Ai chuẩn bị bài gì, vào lúc nào trước giờ lên lớp.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai chuẩn bị bài?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Nêu chủ thể thực hiện",
+              "example": {
+                "jp": "私（わたし）は 毎晩（まいばん） 単語（たんご）を 予習（よしゅう）します。",
+                "romaji": "Watashi wa maiban tango o yoshuu shimasu.",
+                "vi": "Tôi chuẩn bị trước từ mới vào mỗi tối."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Chuẩn bị lúc nào?",
+              "snippetJp": "授業（じゅぎょう）の 前（まえ）に",
+              "snippetHint": "trước giờ học",
+              "situation": "Thời điểm chuẩn bị bài",
+              "example": {
+                "jp": "授業（じゅぎょう）の 前（まえ）に 教科書（きょうかしょ）を 予習（よしゅう）します。",
+                "romaji": "Jugyou no mae ni kyoukasho o yoshuu shimasu.",
+                "vi": "Tôi xem trước sách giáo khoa trước giờ học."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Chuẩn bị nội dung gì?",
+              "snippetJp": "明日（あした）の 漢字（かんじ）を",
+              "snippetHint": "Kanji ngày mai",
+              "situation": "Bài học được chuẩn bị trước",
+              "example": {
+                "jp": "明日（あした）の 漢字（かんじ）を 予習（よしゅう）して きます。",
+                "romaji": "Ashita no kanji o yoshuu shite kimasu.",
+                "vi": "Em sẽ chuẩn bị trước phần Kanji ngày mai rồi đến lớp."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "私（わたし）は 授業（じゅぎょう）の 前（まえ）に 明日（あした）の 漢字（かんじ）を 予習（よしゅう）します。",
+            "romaji": "Watashi wa jugyou no mae ni ashita no kanji o yoshuu shimasu.",
+            "vi": "Trước giờ học tôi chuẩn bị trước phần Kanji cho ngày mai."
+          },
+          "buildSteps": [
+            {
+              "jp": "漢字（かんじ）を 予習（よしゅう）します。",
+              "romaji": "Kanji o yoshuu shimasu.",
+              "vi": "Chuẩn bị trước chữ Kanji."
+            },
+            {
+              "jp": "明日（あした）の 漢字（かんじ）を 予習（よしゅう）します。",
+              "romaji": "Ashita no kanji o yoshuu shimasu.",
+              "vi": "Chuẩn bị trước chữ Kanji ngày mai."
+            },
+            {
+              "jp": "授業（じゅぎょう）の 前（まえ）に 明日（あした）の 漢字（かんじ）を 予習（よしゅう）します。",
+              "romaji": "Jugyou no mae ni ashita no kanji o yoshuu shimasu.",
+              "vi": "Trước giờ học chuẩn bị trước chữ Kanji ngày mai."
+            }
+          ],
+          "structureNote": "Danh động từ Nhóm 3: có thể nói 予習（よしゅう）します hoặc 予習（よしゅう）を します đều đúng, khi đi với tân ngữ thì dùng [Bài] を 予習（よしゅう）します.",
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）で 予習（よしゅう）を 予習（よしゅう）します",
+              "right": "✓ 授業（じゅぎょう）の 前（まえ）に 新（あたら）しい 課（か）を 予習（よしゅう）します",
+              "tip": "Nội dung chuẩn bị là bài mới đặt trước を; thời điểm là 授業（じゅぎょう）の 前（まえ）に."
+            }
+          ]
+        },
+        {
+          "id": "vb25",
+          "dict": "復習（ふくしゅう）する",
+          "masu": "復習（ふくしゅう）します",
+          "group": "Nhóm 3",
+          "meaning": "Ôn tập lại bài đã học",
+          "structure": "[Người] は [Địa điểm] で [Bài đã học] を 復習（ふくしゅう）します",
+          "structureHint": "Ai ôn tập bài gì, ở đâu sau giờ học.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai ôn tập?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Người ôn bài",
+              "example": {
+                "jp": "私（わたし）は 毎日（まいにち） ノートを 復習（ふくしゅう）します。",
+                "romaji": "Watashi wa mainichi nooto o fukushuu shimasu.",
+                "vi": "Tôi ôn lại vở ghi mỗi ngày."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Ôn tập ở đâu?",
+              "snippetJp": "図書館（としょかん）で",
+              "snippetHint": "ở thư viện",
+              "situation": "Nơi diễn ra việc ôn tập",
+              "example": {
+                "jp": "午後（ごご）、図書館（としょかん）で 復習（ふくしゅう）します。",
+                "romaji": "Gogo, toshokan de fukushuu shimasu.",
+                "vi": "Buổi chiều tôi ôn bài ở thư viện."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Ôn lại phần nào?",
+              "snippetJp": "今日（きょう）の 文法（ぶんぽう）を",
+              "snippetHint": "ngữ pháp hôm nay",
+              "situation": "Nội dung cần ôn tập",
+              "example": {
+                "jp": "今日（きょう）の 文法（ぶんぽう）を 復習（ふくしゅう）して おきます。",
+                "romaji": "Kyou no bunpou o fukushuu shite okimasu.",
+                "vi": "Tôi ôn lại sẵn phần ngữ pháp hôm nay."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "私（わたし）は 図書館（としょかん）で 今日（きょう）の 文法（ぶんぽう）を 復習（ふくしゅう）します。",
+            "romaji": "Watashi wa toshokan de kyou no bunpou o fukushuu shimasu.",
+            "vi": "Tôi ôn lại ngữ pháp hôm nay ở thư viện."
+          },
+          "buildSteps": [
+            {
+              "jp": "文法（ぶんぽう）を 復習（ふくしゅう）します。",
+              "romaji": "Bunpou o fukushuu shimasu.",
+              "vi": "Ôn tập ngữ pháp."
+            },
+            {
+              "jp": "今日（きょう）の 文法（ぶんぽう）を 復習（ふくしゅう）します。",
+              "romaji": "Kyou no bunpou o fukushuu shimasu.",
+              "vi": "Ôn tập ngữ pháp hôm nay."
+            },
+            {
+              "jp": "図書館（としょかん）で 今日（きょう）の 文法（ぶんぽう）を 復習（ふくしゅう）します。",
+              "romaji": "Toshokan de kyou no bunpou o fukushuu shimasu.",
+              "vi": "Ôn tập ngữ pháp hôm nay ở thư viện."
+            }
+          ],
+          "structureNote": "Địa điểm thực hiện hành động dùng で (図書館（としょかん）で). Chú ý phân biệt cặp 予習（よしゅう）する (xem trước) ↔ 復習（ふくしゅう）する (ôn lại).",
+          "mistakes": [
+            {
+              "wrong": "✗ 図書館（としょかん）に 復習（ふくしゅう）します",
+              "right": "✓ 図書館（としょかん）で 復習（ふくしゅう）します",
+              "tip": "Nơi diễn ra hành động học tập phải dùng trợ từ で, không dùng に."
+            }
+          ]
+        },
+        {
+          "id": "vb27",
+          "dict": "提出（ていしゅつ）する",
+          "masu": "提出（ていしゅつ）します",
+          "group": "Nhóm 3",
+          "meaning": "Nộp (bài tập / giấy tờ)",
+          "structure": "[Người] は [Hạn chót] までに [Nơi / Người nhận] に [Bài / Giấy tờ] を 提出（ていしゅつ）します",
+          "structureHint": "Ai nộp tài liệu gì, cho ai/nơi nào, trước hạn nào.",
+          "particles": [
+            {
+              "particle": "までに",
+              "question": "Nộp trước hạn nào?",
+              "snippetJp": "金曜日（きんようび）までに",
+              "snippetHint": "trước thứ Sáu",
+              "situation": "Hạn chót nộp bài hoặc hồ sơ",
+              "example": {
+                "jp": "金曜日（きんようび）までに 宿題（しゅくだい）を 提出（ていしゅつ）して ください。",
+                "romaji": "Kinyoubi made ni shukudai o teishutsu shite kudasai.",
+                "vi": "Các em hãy nộp bài tập về nhà trước thứ Sáu nhé."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Nộp cho ai / ở nơi nào?",
+              "snippetJp": "事務室（じむしつ）に",
+              "snippetHint": "cho văn phòng",
+              "situation": "Người nhận hoặc phòng ban tiếp nhận",
+              "example": {
+                "jp": "事務室（じむしつ）に 書類（しょるい）を 提出（ていしゅつ）しました。",
+                "romaji": "Jimushitsu ni shorui o teishutsu shimashita.",
+                "vi": "Tôi đã nộp giấy tờ cho văn phòng hành chính rồi."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Nộp thứ gì?",
+              "snippetJp": "宿題（しゅくだい）を",
+              "snippetHint": "bài tập về nhà",
+              "situation": "Bài tập hoặc giấy tờ được nộp",
+              "example": {
+                "jp": "先生（せんせい）に 宿題（しゅくだい）を 提出（ていしゅつ）します。",
+                "romaji": "Sensei ni shukudai o teishutsu shimasu.",
+                "vi": "Tôi nộp bài tập về nhà cho thầy/cô."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "金曜日（きんようび）までに 先生（せんせい）に 宿題（しゅくだい）を 提出（ていしゅつ）します。",
+            "romaji": "Kinyoubi made ni sensei ni shukudai o teishutsu shimasu.",
+            "vi": "Tôi sẽ nộp bài tập về nhà cho thầy/cô trước thứ Sáu."
+          },
+          "buildSteps": [
+            {
+              "jp": "宿題（しゅくだい）を 提出（ていしゅつ）します。",
+              "romaji": "Shukudai o teishutsu shimasu.",
+              "vi": "Nộp bài tập về nhà."
+            },
+            {
+              "jp": "先生（せんせい）に 宿題（しゅくだい）を 提出（ていしゅつ）します。",
+              "romaji": "Sensei ni shukudai o teishutsu shimasu.",
+              "vi": "Nộp bài tập về nhà cho thầy/cô."
+            },
+            {
+              "jp": "金曜日（きんようび）までに 先生（せんせい）に 宿題（しゅくだい）を 提出（ていしゅつ）します。",
+              "romaji": "Kinyoubi made ni sensei ni shukudai o teishutsu shimasu.",
+              "vi": "Nộp bài tập về nhà cho thầy/cô trước thứ Sáu."
+            }
+          ],
+          "structureNote": "提出（ていしゅつ）する trang trọng hơn 出（だ）す, hay dùng trong thông báo của trường học và khi nộp hồ sơ ở 事務室（じむしつ）. Hạn chót phải dùng までに.",
+          "mistakes": [
+            {
+              "wrong": "✗ 金曜日（きんようび）まで 提出（ていしゅつ）して ください",
+              "right": "✓ 金曜日（きんようび）までに 提出（ていしゅつ）して ください",
+              "tip": "Hạn chót phải dùng までに (chậm nhất là trước lúc đó), không dùng まで."
+            }
+          ]
         }
       ]
     },
@@ -3812,6 +3908,326 @@
             }
           ],
           "structureNote": "Buổi học / giờ hẹn bị trễ gắn với に (授業に 遅れます), khác hẳn với 休（やす）む dùng を."
+        },
+        {
+          "id": "vb21",
+          "dict": "遅刻（ちこく）する",
+          "masu": "遅刻（ちこく）します",
+          "group": "Nhóm 3",
+          "meaning": "Đi muộn / Đến trễ",
+          "structure": "[Người] は [Lý do] ので [Lớp / Giờ] に 遅刻（ちこく）します",
+          "structureHint": "Ai bị đi muộn vào lớp/buổi gì, vì lý do gì.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Đi muộn vào đâu / lúc nào?",
+              "snippetJp": "授業（じゅぎょう）に",
+              "snippetHint": "giờ học",
+              "situation": "Tiết học hoặc cuộc hẹn bị trễ",
+              "example": {
+                "jp": "電車（でんしゃ）が 遅（おく）れて、授業（じゅぎょう）に 遅刻（ちこく）しました。",
+                "romaji": "Densha ga okurete, jugyou ni chikoku shimashita.",
+                "vi": "Vì tàu bị trễ nên em đã đi muộn giờ học ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đi muộn vì lý do gì?",
+              "snippetJp": "寝坊（ねぼう）で",
+              "snippetHint": "vì ngủ quên",
+              "situation": "Nêu nguyên nhân ngắn gọn",
+              "example": {
+                "jp": "すみません、10分（じゅっぷん） 遅刻（ちこく）します。",
+                "romaji": "Sumimasen, juppun chikoku shimasu.",
+                "vi": "Xin lỗi ạ, em sẽ đến muộn 10 phút."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "私（わたし）は 電車（でんしゃ）が 止（と）まったので、授業（じゅぎょう）に 10分（じゅっぷん） 遅刻（ちこく）します。",
+            "romaji": "Watashi wa densha ga tomatta node, jugyou ni juppun chikoku shimasu.",
+            "vi": "Vì tàu dừng nên em sẽ đến muộn giờ học 10 phút ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "遅刻（ちこく）します。",
+              "romaji": "Chikoku shimasu.",
+              "vi": "Sẽ đi muộn."
+            },
+            {
+              "jp": "授業（じゅぎょう）に 遅刻（ちこく）します。",
+              "romaji": "Jugyou ni chikoku shimasu.",
+              "vi": "Đi muộn giờ học."
+            },
+            {
+              "jp": "授業（じゅぎょう）に 10分（じゅっぷん） 遅刻（ちこく）します。",
+              "romaji": "Jugyou ni juppun chikoku shimasu.",
+              "vi": "Đi muộn giờ học 10 phút."
+            }
+          ],
+          "structureNote": "遅刻（ちこく）する là động từ Nhóm 3 mang nghĩa đi muộn (giờ học/giờ làm). Điểm bị muộn luôn đi với trợ từ に. Khi xin lỗi thầy cô thường nói: 遅刻（ちこく）して すみません.",
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）を 遅刻（ちこく）しました",
+              "right": "✓ 授業（じゅぎょう）に 遅刻（ちこく）しました",
+              "tip": "Tương tự 遅（おく）れる, đối tượng bị trễ đi với に, không dùng を."
+            }
+          ]
+        },
+        {
+          "id": "vb22",
+          "dict": "欠席（けっせき）する",
+          "masu": "欠席（けっせき）します",
+          "group": "Nhóm 3",
+          "meaning": "Vắng mặt / Nghỉ học (trang trọng)",
+          "structure": "[Người] は [Ngày] [Lý do] ので [Lớp] を 欠席（けっせき）します",
+          "structureHint": "Ai xin vắng mặt buổi học nào, vào ngày nào, vì lý do gì.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai vắng mặt?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Người báo vắng mặt",
+              "example": {
+                "jp": "私（わたし）は 今日（きょう） 欠席（けっせき）します。",
+                "romaji": "Watashi wa kyou kesseki shimasu.",
+                "vi": "Hôm nay em xin vắng mặt ạ."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Vắng mặt buổi nào?",
+              "snippetJp": "明日（あした）の 授業（じゅぎょう）を",
+              "snippetHint": "giờ học ngày mai",
+              "situation": "Tiết học / buổi họp vắng mặt",
+              "example": {
+                "jp": "用事（ようじ）が あるので、明日（あした）の 授業（じゅぎょう）を 欠席（けっせき）します。",
+                "romaji": "Youji ga aru node, ashita no jugyou o kesseki shimasu.",
+                "vi": "Vì có việc bận nên ngày mai em xin vắng mặt buổi học ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "熱（ねつ）が あるので、今日（きょう）の 授業（じゅぎょう）を 欠席（けっせき）しても いいですか。",
+            "romaji": "Netsu ga aru node, kyou no jugyou o kesseki shite mo ii desu ka.",
+            "vi": "Vì em bị sốt nên hôm nay em xin phép vắng mặt buổi học được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "授業（じゅぎょう）を 欠席（けっせき）します。",
+              "romaji": "Jugyou o kesseki shimasu.",
+              "vi": "Vắng mặt buổi học."
+            },
+            {
+              "jp": "今日（きょう）の 授業（じゅぎょう）を 欠席（けっせき）しても いいですか。",
+              "romaji": "Kyou no jugyou o kesseki shite mo ii desu ka.",
+              "vi": "Hôm nay em xin vắng mặt buổi học được không ạ?"
+            },
+            {
+              "jp": "熱（ねつ）が あるので、今日（きょう）の 授業（じゅぎょう）を 欠席（けっせき）しても いいですか。",
+              "romaji": "Netsu ga aru node, kyou no jugyou o kesseki shite mo ii desu ka.",
+              "vi": "Vì em bị sốt nên hôm nay em xin phép vắng mặt buổi học được không ạ?"
+            }
+          ],
+          "structureNote": "欠席（けっせき）する trang trọng hơn 休（やす）む, rất hay dùng trong email hoặc đơn xin nghỉ gửi văn phòng/giáo viên. Buổi học vắng mặt dùng を (hoặc không cần nêu buổi học nếu đã rõ).",
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）に 欠席（けっせき）します",
+              "right": "✓ 授業（じゅぎょう）を 欠席（けっせき）します",
+              "tip": "Khác với 出席（しゅっせき）する dùng に, 欠席（けっせき）する đi với を (như 休（やす）む)."
+            }
+          ]
+        },
+        {
+          "id": "vb23",
+          "dict": "連絡（れんらく）する",
+          "masu": "連絡（れんらく）します",
+          "group": "Nhóm 3",
+          "meaning": "Liên lạc / Báo tin",
+          "structure": "[Người] は [Thời điểm] に [Người / Nơi nhận] に [Phương tiện] で 連絡（れんらく）します",
+          "structureHint": "Ai báo tin cho ai, khi nào, qua kênh nào.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Báo tin cho ai / nơi nào?",
+              "snippetJp": "学校（がっこう）に",
+              "snippetHint": "cho nhà trường",
+              "situation": "Người hoặc cơ quan nhận tin",
+              "example": {
+                "jp": "休（やす）む 前（まえ）に 必（かなら）ず 学校（がっこう）に 連絡（れんらく）して ください。",
+                "romaji": "Yasumu mae ni kanarazu gakkou ni renraku shite kudasai.",
+                "vi": "Trước khi nghỉ nhất định phải liên lạc báo cho nhà trường nhé."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Liên lạc bằng gì?",
+              "snippetJp": "電話（でんわ）で",
+              "snippetHint": "bằng điện thoại",
+              "situation": "Phương tiện liên lạc",
+              "example": {
+                "jp": "朝（あさ） 8時（はちじ）までに 電話（でんわ）で 連絡（れんらく）します。",
+                "romaji": "Asa hachiji made ni denwa de renraku shimasu.",
+                "vi": "Em sẽ liên lạc bằng điện thoại trước 8 giờ sáng ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "休（やす）む ときは 朝（あさ） 学校（がっこう）に 電話（でんわ）で 連絡（れんらく）して ください。",
+            "romaji": "Yasumu toki wa asa gakkou ni denwa de renraku shite kudasai.",
+            "vi": "Khi nghỉ học hãy gọi điện báo cho nhà trường vào buổi sáng nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "学校（がっこう）に 連絡（れんらく）します。",
+              "romaji": "Gakkou ni renraku shimasu.",
+              "vi": "Liên lạc cho nhà trường."
+            },
+            {
+              "jp": "学校（がっこう）に 電話（でんわ）で 連絡（れんらく）します。",
+              "romaji": "Gakkou ni denwa de renraku shimasu.",
+              "vi": "Liên lạc cho nhà trường bằng điện thoại."
+            },
+            {
+              "jp": "休（やす）む ときは 朝（あさ） 学校（がっこう）に 電話（でんわ）で 連絡（れんらく）して ください。",
+              "romaji": "Yasumu toki wa asa gakkou ni denwa de renraku shite kudasai.",
+              "vi": "Khi nghỉ học hãy gọi điện báo cho nhà trường vào buổi sáng nhé."
+            }
+          ],
+          "structureNote": "Người nhận liên lạc đi với に (先生（せんせい）に 連絡（れんらく）する), cách thức liên lạc đi với で (メールで / 電話（でんわ）で).",
+          "mistakes": [
+            {
+              "wrong": "✗ 先生（せんせい）を 連絡（れんらく）しました",
+              "right": "✓ 先生（せんせい）に 連絡（れんらく）しました",
+              "tip": "Người nhận tin báo luôn đi với trợ từ に (hoặc へ), không dùng を."
+            }
+          ]
+        },
+        {
+          "id": "vb26",
+          "dict": "出席（しゅっせき）する",
+          "masu": "出席（しゅっせき）します",
+          "group": "Nhóm 3",
+          "meaning": "Có mặt / Tham dự (giờ học / lễ)",
+          "structure": "[Người] は [Tần suất / Thời gian] [Lớp / Buổi lễ] に 出席（しゅっせき）します",
+          "structureHint": "Ai có mặt tham dự buổi học hoặc sự kiện nào.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai tham dự?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Người tham dự",
+              "example": {
+                "jp": "私（わたし）は 毎日（まいにち） 出席（しゅっせき）します。",
+                "romaji": "Watashi wa mainichi shusseki shimasu.",
+                "vi": "Tôi đi học đầy đủ mỗi ngày."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Tham dự buổi nào?",
+              "snippetJp": "授業（じゅぎょう）に",
+              "snippetHint": "giờ học",
+              "situation": "Buổi học / lễ hội / cuộc họp",
+              "example": {
+                "jp": "毎日（まいにち） 授業（じゅぎょう）に 出席（しゅっせき）します。",
+                "romaji": "Mainichi jugyou ni shusseki shimasu.",
+                "vi": "Tôi tham dự đầy đủ các tiết học mỗi ngày."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "留学生（りゅうがくせい）は 毎日（まいにち） 授業（じゅぎょう）に 出席（しゅっせき）しなければ なりません。",
+            "romaji": "Ryuugakusei wa mainichi jugyou ni shusseki shinakereba narimasen.",
+            "vi": "Du học sinh phải đi học có mặt ở lớp mỗi ngày."
+          },
+          "buildSteps": [
+            {
+              "jp": "授業（じゅぎょう）に 出席（しゅっせき）します。",
+              "romaji": "Jugyou ni shusseki shimasu.",
+              "vi": "Tham dự giờ học."
+            },
+            {
+              "jp": "毎日（まいにち） 授業（じゅぎょう）に 出席（しゅっせき）します。",
+              "romaji": "Mainichi jugyou ni shusseki shimasu.",
+              "vi": "Tham dự giờ học mỗi ngày."
+            }
+          ],
+          "structureNote": "出席（しゅっせき）する luôn đi với trợ từ に trước sự kiện hoặc giờ học tham dự (ngược lại với 欠席（けっせき）する dùng を). Danh từ ghép hay gặp: 出席率（しゅっせきりつ） (tỷ lệ chuyên cần).",
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）を 出席（しゅっせき）します",
+              "right": "✓ 授業（じゅぎょう）に 出席（しゅっせき）します",
+              "tip": "出席（しゅっせき）する là tự động từ, nơi/buổi tham dự dùng に."
+            }
+          ]
+        },
+        {
+          "id": "vb28",
+          "dict": "早退（そうたい）する",
+          "masu": "早退（そうたい）します",
+          "group": "Nhóm 3",
+          "meaning": "Về sớm / Xin về trước khi hết giờ",
+          "structure": "[Người] は [Lý do] ので [Giờ] に 早退（そうたい）します",
+          "structureHint": "Ai xin về sớm vì lý do gì, vào lúc mấy giờ.",
+          "particles": [
+            {
+              "particle": "は",
+              "question": "Ai xin về sớm?",
+              "snippetJp": "私（わたし）は",
+              "snippetHint": "tôi/em",
+              "situation": "Học sinh / nhân viên xin về trước giờ",
+              "example": {
+                "jp": "私（わたし）は 今日（きょう） 午後（ごご） 早退（そうたい）します。",
+                "romaji": "Watashi wa kyou gogo soutai shimasu.",
+                "vi": "Hôm nay buổi chiều em xin về sớm ạ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Về sớm lúc mấy giờ?",
+              "snippetJp": "11時（じゅういちじ）に",
+              "snippetHint": "lúc 11 giờ",
+              "situation": "Thời điểm rời lớp sớm",
+              "example": {
+                "jp": "病院（びょういん）へ 行（い）くので、11時（じゅういちじ）に 早退（そうたい）しても いいですか。",
+                "romaji": "Byouin e iku node, juuichiji ni soutai shite mo ii desu ka.",
+                "vi": "Vì em phải đi bệnh viện nên 11 giờ em xin về sớm được không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "頭（あたま）が 痛（いた）いので、今日（きょう）は 早退（そうたい）しても いいですか。",
+            "romaji": "Atama ga itai node, kyou wa soutai shite mo ii desu ka.",
+            "vi": "Vì em bị đau đầu nên hôm nay em xin phép về sớm được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "早退（そうたい）します。",
+              "romaji": "Soutai shimasu.",
+              "vi": "Xin về sớm."
+            },
+            {
+              "jp": "今日（きょう）は 早退（そうたい）しても いいですか。",
+              "romaji": "Kyou wa soutai shite mo ii desu ka.",
+              "vi": "Hôm nay em xin về sớm được không ạ?"
+            },
+            {
+              "jp": "頭（あたま）が 痛（いた）いので、今日（きょう）は 早退（そうたい）しても いいですか。",
+              "romaji": "Atama ga itai node, kyou wa soutai shite mo ii desu ka.",
+              "vi": "Vì em bị đau đầu nên hôm nay em xin phép về sớm được không ạ?"
+            }
+          ],
+          "structureNote": "早退（そうたい）する dùng khi đã vào học (hoặc vào ca làm) rồi nhưng xin về trước giờ tan học vì ốm hoặc có việc gấp. Luôn xin phép bằng 〜ても いいですか.",
+          "mistakes": [
+            {
+              "wrong": "✗ 早（はや）く 帰（かえ）るを します",
+              "right": "✓ 早退（そうたい）しても いいですか",
+              "tip": "Xin phép về sớm giữa buổi dùng trực tiếp động từ 早退（そうたい）する."
+            }
+          ]
         }
       ]
     },

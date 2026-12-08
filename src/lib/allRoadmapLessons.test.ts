@@ -75,7 +75,7 @@ describe('All 11 roadmap lessons (l01..l11)', () => {
 
       for (const v of lesson.vocab) {
         expect(v.pos).toBeTruthy()
-        expect(v.posCategory === 'noun' || v.posCategory === 'adj' || v.posCategory === 'verb').toBe(true)
+        expect(v.posCategory === 'noun' || v.posCategory === 'adj').toBe(true)
         if (v.dialogueRef) {
           expect(lineIndex.has(`${v.dialogueRef.dialogueId}:${v.dialogueRef.lineId}`)).toBe(true)
         }

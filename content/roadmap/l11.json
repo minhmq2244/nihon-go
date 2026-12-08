@@ -225,69 +225,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l11_v09",
-      "group": "Văn nói tự nhiên & rút gọn N4",
-      "jp": "寝坊（ねぼう）する",
-      "kana": "ねぼうする",
-      "romaji": "nebou suru",
-      "meaning": "Ngủ quên / Dậy muộn",
-      "formality": "both",
-      "usageNote": "Cặp từ hay đi chung: 寝坊（ねぼう）して遅刻（ちこく）する (ngủ quên nên đi trễ).",
-      "example": {
-        "jp": "先週（せんしゅう） 寝坊（ねぼう）して、危（あぶ）うく 遅刻（ちこく）しそうに なっちゃった。",
-        "romaji": "Senshuu nebou shite, abunaku chikoku shisou ni nacchatta.",
-        "vi": "Tuần trước tớ ngủ quên, suýt nữa thì trễ giờ mất tiêu."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-03"
-      },
-      "pos": "Động từ (Nhóm 3)",
-      "posCategory": "verb"
-    },
-    {
-      "id": "l11_v10",
-      "group": "Văn nói tự nhiên & rút gọn N4",
-      "jp": "遠慮（えんりょ）する",
-      "kana": "えんりょする",
-      "romaji": "enryo suru",
-      "meaning": "Ngại ngùng / Khách sáo",
-      "formality": "both",
-      "usageNote": "Người Nhật rất hay động viên: 遠慮（えんりょ）しないで (đừng ngại nhé!).",
-      "example": {
-        "jp": "遠慮（えんりょ）しないで、分（わ）からない ときは 聞（き）けば いいんだよ。",
-        "romaji": "Enryo shinaide, wakaranai toki wa kikeba ii n da yo.",
-        "vi": "Đừng ngại, lúc nào không hiểu thì cứ hỏi thẳng là được mà."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-13"
-      },
-      "pos": "Động từ (Nhóm 3)",
-      "posCategory": "verb"
-    },
-    {
-      "id": "l11_v11",
-      "group": "Văn nói tự nhiên & rút gọn N4",
-      "jp": "任（まか）せる",
-      "kana": "まかせる",
-      "romaji": "makaseru",
-      "meaning": "Giao phó / Để cho (ai) lo",
-      "formality": "both",
-      "usageNote": "Câu nói gọn cực hay: 任（まか）せて! (cứ để tôi lo!), 任（まか）せた! (nhờ cậu đấy!).",
-      "example": {
-        "jp": "おっけー、任（まか）せた。じゃあ 今夜（こんや） 9時（くじ）に 連絡（れんらく）するね。",
-        "romaji": "Okkee, makaseta. Jaa konya kuji ni renraku suru ne.",
-        "vi": "Ok, chốt nhé. Vậy tối nay 9 giờ tớ liên lạc lại nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-11"
-      },
-      "pos": "Động từ (Nhóm 2)",
-      "posCategory": "verb"
-    },
-    {
       "id": "l11_v12",
       "group": "Hồi đáp nhanh (Aizuchi) & xác nhận lại",
       "jp": "なるほど",
@@ -412,27 +349,6 @@
       },
       "pos": "Liên từ",
       "posCategory": "noun"
-    },
-    {
-      "id": "l11_v18",
-      "group": "Hồi đáp nhanh (Aizuchi) & xác nhận lại",
-      "jp": "見直（みなお）す",
-      "kana": "みなおす",
-      "romaji": "minaosu",
-      "meaning": "Xem lại / Kiểm tra lại cho kỹ",
-      "formality": "both",
-      "usageNote": "Động từ ghép với 〜直（なお）す mang nghĩa 'làm lại từ đầu cho chuẩn hơn'.",
-      "example": {
-        "jp": "今夜（こんや） もう一度（いちど） 原稿（げんこう）を 見直（みなお）して みるよ。",
-        "romaji": "Konya mou ichido genkou o minaoshite miru yo.",
-        "vi": "Tối nay tớ sẽ thử đọc soát lại bài phát biểu một lần nữa."
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-14"
-      },
-      "pos": "Động từ (Nhóm 1)",
-      "posCategory": "verb"
     },
     {
       "id": "l11_v19",
@@ -708,27 +624,6 @@
       "posCategory": "adj"
     },
     {
-      "id": "l11_v32",
-      "group": "Kể chuyện, nối ý & nêu ý kiến dài",
-      "jp": "期待（きたい）する",
-      "kana": "きたいする",
-      "romaji": "kitai suru",
-      "meaning": "Kỳ vọng / Mong đợi",
-      "formality": "both",
-      "usageNote": "Có thể dùng dạng khả năng 期待（きたい）できる (có thể kỳ vọng / rất hứa hẹn).",
-      "example": {
-        "jp": "来月（らいげつ）は 晴（は）れが 多（おお）い みたいだから、お祭（まつ）りも 期待（きたい）できるね。",
-        "romaji": "Raigetsu wa hare ga ooi mitai da kara, omatsuri mo kitai dekiru ne.",
-        "vi": "Nghe bảo tháng sau trời nắng nhiều, lễ hội đáng mong đợi ghê nhỉ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-13"
-      },
-      "pos": "Động từ (Nhóm 3)",
-      "posCategory": "verb"
-    },
-    {
       "id": "l11_v33",
       "group": "Từ vựng cầu nối N3 trong đời sống",
       "jp": "〜に よると",
@@ -813,27 +708,6 @@
       "posCategory": "noun"
     },
     {
-      "id": "l11_v37",
-      "group": "Từ vựng cầu nối N3 trong đời sống",
-      "jp": "体調（たいちょう）を 崩（くず）す",
-      "kana": "たいちょうをくずす",
-      "romaji": "taichou o kuzusu",
-      "meaning": "Bị ốm / Sức khỏe suy giảm",
-      "formality": "polite",
-      "usageNote": "Cách nói lịch sự hơn 風邪（かぜ）をひく・病気（びょうき）になる khi trình bày với thầy cô và sếp.",
-      "example": {
-        "jp": "体調（たいちょう）を 崩（くず）して しまった ため、明日（あした）までの 提出（ていしゅつ）が 難（むずか）しいです。",
-        "romaji": "Taichou o kuzushite shimatta tame, ashita made no teishutsu ga muzukashii desu.",
-        "vi": "Vì em bị ốm mất rồi nên khó có thể nộp kịp trước ngày mai ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-06"
-      },
-      "pos": "Động từ (Nhóm 1)",
-      "posCategory": "verb"
-    },
-    {
       "id": "l11_v38",
       "group": "Từ vựng cầu nối N3 trong đời sống",
       "jp": "切（き）り替（か）え",
@@ -916,48 +790,6 @@
       },
       "pos": "Tính từ な",
       "posCategory": "adj"
-    },
-    {
-      "id": "l11_v42",
-      "group": "Từ vựng cầu nối N3 trong đời sống",
-      "jp": "意識（いしき）する",
-      "kana": "いしきする",
-      "romaji": "ishiki suru",
-      "meaning": "Ý thức / Chú tâm đến",
-      "formality": "both",
-      "usageNote": "Từ khóa học tập N3: chủ động để ý sửa lỗi hoặc rèn phản xạ.",
-      "example": {
-        "jp": "相手（あいて）との 距離（きょり）に 合（あ）わせて 言葉（ことば）を 選（えら）ぶ ように 意識（いしき）しています。",
-        "romaji": "Aite to no kyori ni awasete kotoba o erabu you ni ishiki shite imasu.",
-        "vi": "Tôi luôn ý thức chọn từ ngữ phù hợp với khoảng cách giữa mình và người nghe."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-14"
-      },
-      "pos": "Động từ (Nhóm 3)",
-      "posCategory": "verb"
-    },
-    {
-      "id": "l11_v43",
-      "group": "Xử lý tình huống khẩn & bất ngờ",
-      "jp": "落（お）ち着（つ）く",
-      "kana": "おちつく",
-      "romaji": "ochitsuku",
-      "meaning": "Bình tĩnh lại / Ổn định",
-      "formality": "both",
-      "usageNote": "Khi gặp sự cố mất đồ hay tai nạn, câu đầu tiên nhân viên hay nói với bạn là 落（お）ち着（つ）いて ください (hãy bình tĩnh).",
-      "example": {
-        "jp": "どう なさいましたか。落（お）ち着（つ）いて 話（はな）して ください。",
-        "romaji": "Dou nasaimashita ka. Ochitsuite hanashite kudasai.",
-        "vi": "Có chuyện gì thế ạ? Anh cứ bình tĩnh nói từ từ nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-02"
-      },
-      "pos": "Động từ (Nhóm 1)",
-      "posCategory": "verb"
     },
     {
       "id": "l11_v44",
@@ -1126,27 +958,6 @@
       },
       "pos": "Liên từ",
       "posCategory": "noun"
-    },
-    {
-      "id": "l11_v52",
-      "group": "Xử lý tình huống khẩn & bất ngờ",
-      "jp": "届（とど）く",
-      "kana": "とどく",
-      "romaji": "todoku",
-      "meaning": "Được gửi tới / Đã đến nơi (tự động từ)",
-      "formality": "both",
-      "usageNote": "Phân biệt với 届（とど）ける (tha động từ: người nhặt được giao nộp tới đồn cảnh sát/quầy ga).",
-      "example": {
-        "jp": "忘（わす）れ物（もの）センターに 無事（ぶじ） 届（とど）いて いましたよ。",
-        "romaji": "Wasuremono sentaa ni buji todoite imashita yo.",
-        "vi": "Đồ thất lạc đã được chuyển tới trung tâm an toàn rồi đấy ạ."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-10"
-      },
-      "pos": "Động từ (Nhóm 1)",
-      "posCategory": "verb"
     },
     {
       "id": "l11_v53",
@@ -2149,6 +1960,201 @@
             }
           ],
           "structureNote": "Trong văn nói, 予約（よやく）しておく rút gọn thành 予約しとく (đặt trước sẵn đi) và 予約しとかなきゃ (phải đặt trước sẵn thôi)."
+        },
+        {
+          "id": "l11_vb19",
+          "dict": "寝坊（ねぼう）する",
+          "masu": "寝坊（ねぼう）します",
+          "group": "Nhóm 3",
+          "meaning": "Ngủ quên / Dậy muộn",
+          "particles": [
+            {
+              "particle": "て",
+              "question": "Ngủ quên rồi dẫn đến chuyện gì?",
+              "snippetJp": "寝坊（ねぼう）して",
+              "snippetHint": "ngủ quên nên...",
+              "situation": "Kể chuyện lỡ ngủ quên suýt trễ học hoặc trễ làm",
+              "example": {
+                "jp": "先週（せんしゅう） 寝坊（ねぼう）して、危（あぶ）うく 遅刻（ちこく）しそうに なっちゃった。",
+                "romaji": "Senshuu nebou shite, abunaku chikoku shisou ni nacchatta.",
+                "vi": "Tuần trước tớ ngủ quên, suýt nữa thì trễ giờ mất tiêu."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Ngủ quên vì nguyên nhân gì?",
+              "snippetJp": "夜更（よふ）かしで",
+              "snippetHint": "do thức khuya",
+              "situation": "Giải thích lý do ngủ quên với bạn bè",
+              "example": {
+                "jp": "夜更（よふ）かしで 寝坊（ねぼう）しちゃったから、朝（あさ）ごはん 抜（ぬ）きで 来（き）た。",
+                "romaji": "Yofukashi de nebou shichatta kara, asagohan nuki de kita.",
+                "vi": "Vì thức khuya nên ngủ quên mất, tớ phải nhịn ăn sáng chạy đến đây."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "アラームを かけ忘（わす）れて 寝坊（ねぼう）しちゃった けど、全力（ぜんりょく）で 走（はし）ったから ギリギリ 間（ま）に合（あ）ったよ。",
+            "romaji": "Araamu o kakewasurete nebou shichatta kedo, zenryoku de hashitta kara girigiri maniatta yo.",
+            "vi": "Tớ quên đặt báo thức nên ngủ quên mất, nhưng chạy hết tốc lực nên vẫn kịp sát nút."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 朝（あさ）を 寝坊（ねぼう）しました",
+              "right": "✓ 朝（あさ） 寝坊（ねぼう）しました / 朝（あさ）に 寝坊（ねぼう）しました",
+              "tip": "寝坊（ねぼう）する là tự động từ chỉ hành vi ngủ quá giờ, không dùng trợ từ を."
+            }
+          ],
+          "structure": "[Người] は [Thời điểm] [Lý do] で 寝坊（ねぼう）します（〜ちゃう）",
+          "structureHint": "Rất hay dùng với 〜てしまう rút gọn thành 〜ちゃった trong văn nói khi kể chuyện suýt trễ.",
+          "buildSteps": [
+            {
+              "jp": "寝坊（ねぼう）しちゃった。",
+              "romaji": "Nebou shichatta.",
+              "vi": "Lỡ ngủ quên mất tiêu rồi."
+            },
+            {
+              "jp": "アラームを かけ忘（わす）れて 寝坊（ねぼう）しちゃった。",
+              "romaji": "Araamu o kakewasurete nebou shichatta.",
+              "vi": "Quên đặt báo thức nên tớ lỡ ngủ quên mất."
+            },
+            {
+              "jp": "アラームを かけ忘（わす）れて 寝坊（ねぼう）しちゃった けど、全力（ぜんりょく）で 走（はし）ったから ギリギリ 間（ま）に合（あ）ったよ。",
+              "romaji": "Araamu o kakewasurete nebou shichatta kedo, zenryoku de hashitta kara girigiri maniatta yo.",
+              "vi": "Tớ quên đặt báo thức nên ngủ quên mất, nhưng chạy hết tốc lực nên vẫn kịp sát nút."
+            }
+          ],
+          "structureNote": "Trong văn nói thân mật, 「寝坊（ねぼう）して しまった」 rút gọn mượt thành 「寝坊（ねぼう）しちゃった」. Khi xin lỗi thầy cô hoặc sếp vì ngủ quên, nên nói lịch sự là 「起（お）きるのが 遅（おく）れて しまい」 hoặc 「寝坊（ねぼう）して しまい 申（もう）し訳（わけ）ありません」."
+        },
+        {
+          "id": "l11_vb20",
+          "dict": "遠慮（えんりょ）する",
+          "masu": "遠慮（えんりょ）します",
+          "group": "Nhóm 3",
+          "meaning": "Ngại ngùng / Khách sáo / Kiêng dè",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Ngại với ai / giữ ý trước việc gì?",
+              "snippetJp": "相手（あいて）に",
+              "snippetHint": "ngại với đối phương",
+              "situation": "Khuyên bạn bè hoặc đàn em đừng giữ kẽ quá khi hỏi bài",
+              "example": {
+                "jp": "先輩（せんぱい）に 遠慮（えんりょ）しないで、どんどん 質問（しつもん）して いいんだよ。",
+                "romaji": "Senpai ni enryo shinaide, dondon shitsumon shite ii n da yo.",
+                "vi": "Đừng ngại đàn anh, cậu cứ thoải mái hỏi nhiều vào là được mà."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Từ chối khéo cái gì?",
+              "snippetJp": "お酒（さけ）を",
+              "snippetHint": "từ chối khéo rượu bia",
+              "situation": "Từ chối lịch sự lời mời ăn uống hoặc nhận quà",
+              "example": {
+                "jp": "今日（きょう）は 車（くるま）なので、お酒（さけ）は 遠慮（えんりょ）して おきます。",
+                "romaji": "Kyou wa kuruma na node, osake wa enryo shite okimasu.",
+                "vi": "Hôm nay tôi đi ô tô nên xin phép kiếu rượu bia nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "遠慮（えんりょ）しないで、聞（き）き取（と）れない ときは 「もう 一回（いっかい） 言（い）って」って 聞（き）けば いいんだよ。",
+            "romaji": "Enryo shinaide, kikitorenai toki wa 'mou ikkai itte' tte kikeba ii n da yo.",
+            "vi": "Đừng khách sáo, lúc nào không nghe rõ thì cứ hỏi thẳng là 'nói lại một lần nữa đi' là được mà."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 遠慮（えんりょ）な ことが ありません",
+              "right": "✓ 遠慮（えんりょ）しないで ください / ご遠慮（えんりょ） ください",
+              "tip": "遠慮（えんりょ） là danh từ / động từ Nhóm 3 (không phải tính từ な). Nhớ cặp: 遠慮（えんりょ）しないで (đừng ngại) vs ご遠慮（えんりょ）ください (xin vui lòng tránh/không làm...)."
+            }
+          ],
+          "structure": "[Người] は [Đối phương] に 遠慮（えんりょ）しないで、[Hành động]",
+          "structureHint": "Câu động viên quen thuộc của bạn bè Nhật: 遠慮（えんりょ）しないで (đừng khách sáo nhé).",
+          "buildSteps": [
+            {
+              "jp": "遠慮（えんりょ）しないで 聞（き）けば いいんだよ。",
+              "romaji": "Enryo shinaide kikeba ii n da yo.",
+              "vi": "Đừng ngại, cứ hỏi là được mà."
+            },
+            {
+              "jp": "聞（き）き取（と）れない ときは 遠慮（えんりょ）しないで 聞（き）けば いいんだよ。",
+              "romaji": "Kikitorenai toki wa enryo shinaide kikeba ii n da yo.",
+              "vi": "Lúc không nghe kịp thì đừng ngại cứ hỏi là được mà."
+            },
+            {
+              "jp": "遠慮（えんりょ）しないで、聞（き）き取（と）れない ときは 「もう 一回（いっかい） 言（い）って」って 聞（き）けば いいんだよ。",
+              "romaji": "Enryo shinaide, kikitorenai toki wa 'mou ikkai itte' tte kikeba ii n da yo.",
+              "vi": "Đừng khách sáo, lúc nào không nghe rõ thì cứ hỏi thẳng là 'nói lại một lần nữa đi' là được mà."
+            }
+          ],
+          "structureNote": "Cần phân biệt hai sắc thái ngược nhau: 「遠慮（えんりょ）しないで」(đừng ngại, cứ tự nhiên) dùng thân mật; còn bảng biển công cộng ghi 「撮影（さつえい）は ご遠慮（えんりょ）ください」 lại là cách nói lịch sự mang nghĩa 'xin vui lòng KHÔNG chụp ảnh'."
+        },
+        {
+          "id": "l11_vb21",
+          "dict": "任（まか）せる",
+          "masu": "任（まか）せます",
+          "group": "Nhóm 2",
+          "meaning": "Giao phó / Để cho (ai) lo",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Giao phó cho ai?",
+              "snippetJp": "私（わたし）に",
+              "snippetHint": "giao cho tôi / để tôi lo",
+              "situation": "Nhận phần việc về mình trong nhóm bạn hoặc nơi làm việc",
+              "example": {
+                "jp": "予約（よやく）の ことは 私（わたし）に 任（まか）せて おいて！",
+                "romaji": "Yoyaku no koto wa watashi ni makasete oite!",
+                "vi": "Chuyện đặt phòng cứ để tớ lo sẵn cho!"
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Giao phó việc gì?",
+              "snippetJp": "まとめを",
+              "snippetHint": "phần tóm tắt",
+              "situation": "Nhờ bạn đảm nhận một đầu việc cụ thể",
+              "example": {
+                "jp": "スライドの まとめを 田中（たなか）さんに 任（まか）せました。",
+                "romaji": "Suraido no matome o Tanaka-san ni makasemashita.",
+                "vi": "Tôi đã giao phần tổng kết slide cho bạn Tanaka rồi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "ホテルの 予約（よやく）は 僕（ぼく）に 任（まか）せといて！ 今夜（こんや） 9時（くじ）までに 連絡（れんらく）するね。",
+            "romaji": "Hoteru no yoyaku wa boku ni makasetoite! Konya kuji made ni renraku suru ne.",
+            "vi": "Việc đặt khách sạn cứ để tớ lo cho! Tối nay trước 9 giờ tớ sẽ báo lại nhé."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 私（わたし）を 任（まか）せて ください",
+              "right": "✓ 私（わたし）に 任（まか）せて ください",
+              "tip": "Người được giao trách nhiệm luôn đi với trợ từ に: [Ai đó] に 任（まか）せる."
+            }
+          ],
+          "structure": "[Người] は [Việc] を [Ai đó] に 任（まか）せます",
+          "structureHint": "Rút gọn văn nói cực hay dùng: 任（まか）せといて (cứ để tôi lo sẵn) hoặc 任（まか）せた (nhờ cậu nhé).",
+          "buildSteps": [
+            {
+              "jp": "僕（ぼく）に 任（まか）せといて！",
+              "romaji": "Boku ni makasetoite!",
+              "vi": "Cứ để tớ lo sẵn cho!"
+            },
+            {
+              "jp": "ホテルの 予約（よやく）は 僕（ぼく）に 任（まか）せといて！",
+              "romaji": "Hoteru no yoyaku wa boku ni makasetoite!",
+              "vi": "Việc đặt khách sạn cứ để tớ lo sẵn cho!"
+            },
+            {
+              "jp": "ホテルの 予約（よやく）は 僕（ぼく）に 任（まか）せといて！ 今夜（こんや） 9時（くじ）までに 連絡（れんらく）するね。",
+              "romaji": "Hoteru no yoyaku wa boku ni makasetoite! Konya kuji made ni renraku suru ne.",
+              "vi": "Việc đặt khách sạn cứ để tớ lo sẵn cho! Tối nay trước 9 giờ tớ sẽ báo lại nhé."
+            }
+          ],
+          "structureNote": "任（まか）せる là động từ Nhóm 2. Phân biệt hai câu ngắn cực tự nhiên: 「任（まか）せて！」 (cứ để tôi lo!), 「任（まか）せといて！」 (rút gọn của 任（まか）せて おいて: cứ yên tâm giao trước cho tôi), và 「任（まか）せた！」 (nhờ cậu cả đấy!)."
         }
       ]
     },
@@ -2537,6 +2543,136 @@
             }
           ],
           "structureNote": "間違（まちが）う (Nhóm 1) và 間違（まちが）える (Nhóm 2) đều nghĩa là làm nhầm, dùng với を; trong giao tiếp hiện đại 間違える dùng rất phổ biến."
+        },
+        {
+          "id": "l11_vb22",
+          "dict": "見直（みなお）す",
+          "masu": "見直（みなお）します",
+          "group": "Nhóm 1",
+          "meaning": "Xem lại / Kiểm tra rà soát lại cho kỹ",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Rà soát lại cái gì?",
+              "snippetJp": "原稿（げんこう）を",
+              "snippetHint": "bản thảo bài nói",
+              "situation": "Kiểm tra lại bài viết, kế hoạch hoặc câu trả lời sau khi góp ý",
+              "example": {
+                "jp": "今夜（こんや） もう一度（いちど） 原稿（げんこう）を 見直（みなお）して みます。",
+                "romaji": "Konya mou ichido genkou o minaoshite mimasu.",
+                "vi": "Tối nay tôi sẽ thử đọc soát lại bản thảo một lần nữa."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Xem lại dựa trên cái gì / ở đâu?",
+              "snippetJp": "メモで",
+              "snippetHint": "dựa theo ghi chú",
+              "situation": "Kiểm tra lại theo danh sách hoặc ghi chú",
+              "example": {
+                "jp": "テストの 前（まえ）に ノートで 間違（まちが）えた ところを 見直（みなお）します。",
+                "romaji": "Tesuto no mae ni nooto de machigaeta tokoro o minaoshimasu.",
+                "vi": "Trước kỳ thi tôi xem lại những chỗ từng làm sai trong vở ghi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "時間（じかん）が なくても、提出（ていしゅつ）する 前（まえ）に もう一度（いちど） 漢字（かんじ）の ミスを 見直（みなお）した 方（ほう）が いいですよ。",
+            "romaji": "Jikan ga nakute mo, teishutsu suru mae ni mou ichido kanji no misu o minaoshita hou ga ii desu yo.",
+            "vi": "Dù không có nhiều thời gian, trước khi nộp vẫn nên rà soát lại lỗi chữ Hán một lần nữa đấy."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 原稿（げんこう）が 見直（みなお）します",
+              "right": "✓ 原稿（げんこう）を 見直（みなお）します",
+              "tip": "見直（みなお）す là tha động từ Nhóm 1, đối tượng được kiểm tra lại đi với を."
+            }
+          ],
+          "structure": "[Tôi] は [Tài liệu / Kế hoạch] を もう一度（いちど） 見直（みなお）します",
+          "structureHint": "Động từ ghép với 〜直（なお）す mang nghĩa 'làm lại / xem lại cho chuẩn chỉnh hơn'.",
+          "buildSteps": [
+            {
+              "jp": "もう一度（いちど） 見直（みなお）した 方（ほう）が いいですよ。",
+              "romaji": "Mou ichido minaoshita hou ga ii desu yo.",
+              "vi": "Nên xem rà soát lại một lần nữa đấy."
+            },
+            {
+              "jp": "提出（ていしゅつ）する 前（まえ）に もう一度（いちど） 漢字（かんじ）の ミスを 見直（みなお）した 方（ほう）が いいですよ。",
+              "romaji": "Teishutsu suru mae ni mou ichido kanji no misu o minaoshita hou ga ii desu yo.",
+              "vi": "Trước khi nộp vẫn nên rà soát lại lỗi chữ Hán một lần nữa đấy."
+            },
+            {
+              "jp": "時間（じかん）が なくても、提出（ていしゅつ）する 前（まえ）に もう一度（いちど） 漢字（かんじ）の ミスを 見直（みなお）した 方（ほう）が いいですよ。",
+              "romaji": "Jikan ga nakute mo, teishutsu suru mae ni mou ichido kanji no misu o minaoshita hou ga ii desu yo.",
+              "vi": "Dù không có nhiều thời gian, trước khi nộp vẫn nên rà soát lại lỗi chữ Hán một lần nữa đấy."
+            }
+          ],
+          "structureNote": "Mẫu ghép 「V-ます + 直（なお）す」 (Nhóm 1) rất hay dùng ở N4–N3: 見直（みなお）す (xem lại), 書（か）き直（なお）す (viết lại), 言（い）い直（なお）す (nói lại cho đúng)."
+        },
+        {
+          "id": "l11_vb23",
+          "dict": "体調（たいちょう）を 崩（くず）す",
+          "masu": "体調（たいちょう）を 崩（くず）します",
+          "group": "Nhóm 1",
+          "meaning": "Bị ốm / Sức khỏe suy giảm",
+          "particles": [
+            {
+              "particle": "で",
+              "question": "Suy giảm sức khỏe vì nguyên nhân gì?",
+              "snippetJp": "寒暖差（かんだんさ）で",
+              "snippetHint": "do chênh lệch nhiệt độ",
+              "situation": "Giải thích lý do bị ốm khi xin gia hạn bài tập hoặc xin nghỉ",
+              "example": {
+                "jp": "季節（きせつ）の 変（か）わり目（め）の 寒暖差（かんだんさ）で 体調（たいちょう）を 崩（くず）して しまいました。",
+                "romaji": "Kisetsu no kawarime no kandansa de taichou o kuzushite shimaimashita.",
+                "vi": "Do thời tiết giao mùa chênh lệch nhiệt độ nên em bị đổ bệnh mất rồi."
+              }
+            },
+            {
+              "particle": "て",
+              "question": "Bị ốm rồi dẫn đến hệ quả gì?",
+              "snippetJp": "体調（たいちょう）を 崩（くず）して",
+              "snippetHint": "bị ốm nên...",
+              "situation": "Trình bày lịch sự với thầy cô để xin lùi hạn nộp bài",
+              "example": {
+                "jp": "体調（たいちょう）を 崩（くず）して しまった ため、明日（あした）までの 提出（ていしゅつ）が 難（むずか）しいです。",
+                "romaji": "Taichou o kuzushite shimatta tame, ashita made no teishutsu ga muzukashii desu.",
+                "vi": "Vì em bị ốm mất rồi nên việc nộp bài trước ngày mai hơi khó ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "せっかく 準備（じゅんび）して いた のに、昨日（きのう）から 体調（たいちょう）を 崩（くず）して しまって 参加（さんか）できない んです。",
+            "romaji": "Sekkaku junbi shite ita no ni, kinou kara taichou o kuzushite shimatte sanka dekinai n desu.",
+            "vi": "Cất công chuẩn bị từ trước thế mà từ hôm qua em lại đổ bệnh mất nên không tham gia được ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 体調（たいちょう）が 崩（くず）します",
+              "right": "✓ 体調（たいちょう）を 崩（くず）します",
+              "tip": "崩（くず）す là tha động từ Nhóm 1, bắt buộc dùng trợ từ を trong cụm 体調（たいちょう）を 崩（くず）す."
+            }
+          ],
+          "structure": "[Tôi] は [Nguyên nhân] で 体調（たいちょう）を 崩（くず）して しまいました",
+          "structureHint": "Cách nói lịch sự chuẩn N4–N3 thay cho 風邪（かぜ）を ひく khi báo với thầy cô hoặc cấp trên.",
+          "buildSteps": [
+            {
+              "jp": "体調（たいちょう）を 崩（くず）して しまって 参加（さんか）できない んです。",
+              "romaji": "Taichou o kuzushite shimatte sanka dekinai n desu.",
+              "vi": "Em bị ốm mất rồi nên không thể tham gia được ạ."
+            },
+            {
+              "jp": "昨日（きのう）から 体調（たいちょう）を 崩（くず）して しまって 参加（さんか）できない んです。",
+              "romaji": "Kinou kara taichou o kuzushite shimatte sanka dekinai n desu.",
+              "vi": "Từ hôm qua em bị ốm mất rồi nên không thể tham gia được ạ."
+            },
+            {
+              "jp": "せっかく 準備（じゅんび）して いた のに、昨日（きのう）から 体調（たいちょう）を 崩（くず）して しまって 参加（さんか）できない んです。",
+              "romaji": "Sekkaku junbi shite ita no ni, kinou kara taichou o kuzushite shimatte sanka dekinai n desu.",
+              "vi": "Cất công chuẩn bị từ trước thế mà từ hôm qua em lại đổ bệnh mất nên không tham gia được ạ."
+            }
+          ],
+          "structureNote": "Cả cụm 体調（たいちょう）を 崩（くず）す dùng làm một động từ Nhóm 1 (chia thể て là 崩（くず）して). Khi nói chuyện với thầy cô/sếp, kết hợp với 「〜て しまった ため」 hoặc 「〜んです」 nghe rất lịch sự và thuyết phục."
         }
       ]
     },
@@ -2872,6 +3008,71 @@
             }
           ],
           "structureNote": "変（か）わる là tự động từ Nhóm 1 (đi với が); còn 変（か）える là tha động từ Nhóm 2 (ai đó chủ động thay đổi, đi với を)."
+        },
+        {
+          "id": "l11_vb24",
+          "dict": "期待（きたい）する",
+          "masu": "期待（きたい）します",
+          "group": "Nhóm 3",
+          "meaning": "Kỳ vọng / Mong đợi",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Kỳ vọng vào điều gì / ai?",
+              "snippetJp": "今後（こんご）の 成長（せいちょう）に",
+              "snippetHint": "vào sự tiến bộ sắp tới",
+              "situation": "Nói về sự kỳ vọng vào kết quả, thành tích hoặc sự kiện",
+              "example": {
+                "jp": "これからの 活躍（かつやく）に 期待（きたい）して いますよ。",
+                "romaji": "Korekara no katsuyaku ni kitai shite imasu yo.",
+                "vi": "Thầy rất kỳ vọng vào sự thể hiện của em sắp tới đấy."
+              }
+            },
+            {
+              "particle": "も",
+              "question": "Cả điều gì cũng đáng mong đợi?",
+              "snippetJp": "お祭（まつ）りも",
+              "snippetHint": "cả lễ hội nữa",
+              "situation": "Dự đoán thời tiết tốt nên sự kiện sẽ rất đáng mong chờ",
+              "example": {
+                "jp": "天気（てんき）が よさそうだから、お祭（まつ）りも 期待（きたい）できるね。",
+                "romaji": "Tenki ga yosasou da kara, omatsuri mo kitai dekiru ne.",
+                "vi": "Trông thời tiết có vẻ đẹp đấy, lễ hội cũng đáng mong đợi ghê."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "天気（てんき） 予報（よほう）に よると 来月（らいげつ）は 晴（は）れが 多（おお）い みたいだから、お祭（まつ）りも 期待（きたい）できるね。",
+            "romaji": "Tenki yohou ni yoru to raigetsu wa hare ga ooi mitai da kara, omatsuri mo kitai dekiru ne.",
+            "vi": "Theo dự báo thời tiết thì có vẻ tháng sau nắng nhiều, nên lễ hội cũng đáng mong đợi ghê nhỉ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 結果（けっか）を 期待（きたい）して います",
+              "right": "✓ 結果（けっか）に 期待（きたい）して います",
+              "tip": "Đối tượng mình đặt kỳ vọng vào thường dùng trợ từ に (cũng có thể dùng を khi là danh từ sự việc như 成功（せいこう）を 期待（きたい）する, nhưng に phổ biến nhất cho người và sự kiện)."
+            }
+          ],
+          "structure": "[Tôi] は [Sự kiện / Thành tích] に 期待（きたい）します（〜できる）",
+          "structureHint": "Hay dùng ở dạng khả năng 期待（きたい）できる (đáng mong đợi / có thể kỳ vọng) hoặc 期待（きたい）して いる.",
+          "buildSteps": [
+            {
+              "jp": "お祭（まつ）りも 期待（きたい）できるね。",
+              "romaji": "Omatsuri mo kitai dekiru ne.",
+              "vi": "Lễ hội cũng đáng mong đợi ghê nhỉ."
+            },
+            {
+              "jp": "来月（らいげつ）は 晴（は）れが 多（おお）い みたいだから、お祭（まつ）りも 期待（きたい）できるね。",
+              "romaji": "Raigetsu wa hare ga ooi mitai da kara, omatsuri mo kitai dekiru ne.",
+              "vi": "Có vẻ tháng sau trời nắng nhiều nên lễ hội cũng đáng mong đợi ghê nhỉ."
+            },
+            {
+              "jp": "天気（てんき） 予報（よほう）に よると 来月（らいげつ）は 晴（は）れが 多（おお）い みたいだから、お祭（まつ）りも 期待（きたい）できるね。",
+              "romaji": "Tenki yohou ni yoru to raigetsu wa hare ga ooi mitai da kara, omatsuri mo kitai dekiru ne.",
+              "vi": "Theo dự báo thời tiết thì có vẻ tháng sau nắng nhiều, nên lễ hội cũng đáng mong đợi ghê nhỉ."
+            }
+          ],
+          "structureNote": "期待（きたい）する (Nhóm 3) thường đi kèm mẫu dự đoán 「〜みたいだ・〜らしい」 ở mệnh đề trước để suy ra triển vọng tốt đẹp; dạng khả năng là 期待（きたい）できる."
         }
       ]
     },
@@ -3201,7 +3402,7 @@
               "vi": "Hít thở sâu bình tĩnh lại xong thì tôi đã nhớ ra điều mình muốn nói."
             }
           ],
-          "structureNote": "落（お）ち着（つ）く là tự động từ (đi với が), chia thể て là 落ち着いて (có い). Mẫu 「落ち着いて〜してください」 rất hay nghe từ nhân viên ga/cảnh sát."
+          "structureNote": "落（お）ち着（つ）く là tự động từ (đi với が), chia thể て là 落（お）ち着（つ）いて (có い). Mẫu 「落（お）ち着（つ）いて〜して ください」 rất hay nghe từ nhân viên ga/cảnh sát."
         },
         {
           "id": "l11_vb18",
@@ -3279,6 +3480,71 @@
             }
           ],
           "structureNote": "受（う）け取（と）る là động từ ghép Nhóm 1 (khả năng là 受け取れる). Danh từ hóa là お受（う）け取（と）り (việc nhận lại đồ)."
+        },
+        {
+          "id": "l11_vb25",
+          "dict": "意識（いしき）する",
+          "masu": "意識（いしき）します",
+          "group": "Nhóm 3",
+          "meaning": "Ý thức / Chú tâm đến",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Chú ý / ý thức điều gì?",
+              "snippetJp": "相手（あいて）との 距離（きょり）を",
+              "snippetHint": "khoảng cách quan hệ với đối phương",
+              "situation": "Chủ động điều chỉnh cách xưng hô phù hợp với người đối diện",
+              "example": {
+                "jp": "相手（あいて）との 距離（きょり）を 意識（いしき）して 話（はな）します。",
+                "romaji": "Aite to no kyori o ishiki shite hanashimasu.",
+                "vi": "Tôi ý thức khoảng cách với người đối diện để nói chuyện."
+              }
+            },
+            {
+              "particle": "ように",
+              "question": "Chú tâm làm sao để...?",
+              "snippetJp": "つける ように",
+              "snippetHint": "để ý gắn thêm...",
+              "situation": "Rèn thói quen nói tiếng Nhật tự nhiên, lịch sự đúng ngữ cảnh",
+              "example": {
+                "jp": "まず 「〜んです」を つける ように 意識（いしき）して みます。",
+                "romaji": "Mazu '~n desu' o tsukeru you ni ishiki shite mimasu.",
+                "vi": "Trước tiên tôi sẽ thử để ý gắn đuôi '~n desu' vào câu."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "相手（あいて）に 合（あ）わせて 丁寧（ていねい）な 言葉（ことば）を 選（えら）ぶ ように 意識（いしき）しながら 話（はな）して います。",
+            "romaji": "Aite ni awasete teinei na kotoba o erabu you ni ishiki shinagara hanashite imasu.",
+            "vi": "Tôi vừa nói chuyện vừa chú tâm chọn từ ngữ lịch sự phù hợp với từng đối tượng ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 敬語（けいご）に 意識（いしき）します",
+              "right": "✓ 敬語（けいご）を 意識（いしき）します",
+              "tip": "意識（いしき）する là tha động từ Nhóm 3, đối tượng cần để tâm luôn đi với trợ từ を."
+            }
+          ],
+          "structure": "[Tôi] は [Mục tiêu] を（〜ように）意識（いしき）します",
+          "structureHint": "Từ vựng N3 đắt giá chỉ việc chủ động để ý sửa thói quen và nâng phản xạ giao tiếp.",
+          "buildSteps": [
+            {
+              "jp": "意識（いしき）しながら 話（はな）して います。",
+              "romaji": "Ishiki shinagara hanashite imasu.",
+              "vi": "Tôi vừa chú tâm vừa nói chuyện ạ."
+            },
+            {
+              "jp": "丁寧（ていねい）な 言葉（ことば）を 選（えら）ぶ ように 意識（いしき）しながら 話（はな）して います。",
+              "romaji": "Teinei na kotoba o erabu you ni ishiki shinagara hanashite imasu.",
+              "vi": "Tôi vừa chú tâm chọn từ ngữ lịch sự vừa nói chuyện ạ."
+            },
+            {
+              "jp": "相手（あいて）に 合（あ）わせて 丁寧（ていねい）な 言葉（ことば）を 選（えら）ぶ ように 意識（いしき）しながら 話（はな）して います。",
+              "romaji": "Aite ni awasete teinei na kotoba o erabu you ni ishiki shinagara hanashite imasu.",
+              "vi": "Tôi vừa nói chuyện vừa chú tâm chọn từ ngữ lịch sự phù hợp với từng đối tượng ạ."
+            }
+          ],
+          "structureNote": "Rất hay kết hợp với 「V-る ように 意識（いしき）する」 (chủ ý làm sao để...) hoặc 「意識（いしき）しながら」 (vừa để ý vừa làm), giúp diễn đạt phương pháp rèn luyện bản thân rất tự nhiên ở trình độ N3."
         }
       ]
     }

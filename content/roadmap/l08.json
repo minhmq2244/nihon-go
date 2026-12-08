@@ -434,27 +434,6 @@
       }
     },
     {
-      "id": "l08_v19",
-      "group": "Sự cố phòng trọ & Sửa chữa",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "故障（こしょう）",
-      "kana": "こしょう",
-      "romaji": "koshou",
-      "meaning": "Hỏng hóc (máy móc, thiết bị)",
-      "formality": "both",
-      "usageNote": "Dùng cho điều hòa, máy nước nóng, máy giặt, ổ khóa: エアコンが 故障（こしょう）しました.",
-      "example": {
-        "jp": "エアコンが 故障（こしょう）して いて、冷房（れいぼう）が つきません。",
-        "romaji": "Eakon ga koshou shite ite, reibou ga tsukimasen.",
-        "vi": "Điều hòa đang bị hỏng, chế độ làm lạnh không bật được."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-06"
-      }
-    },
-    {
       "id": "l08_v20",
       "group": "Sự cố phòng trọ & Sửa chữa",
       "pos": "Danh từ",
@@ -473,27 +452,6 @@
       "dialogueRef": {
         "dialogueId": "d04",
         "lineId": "d04-02"
-      }
-    },
-    {
-      "id": "l08_v21",
-      "group": "Sự cố phòng trọ & Sửa chữa",
-      "pos": "Động từ Nhóm 1",
-      "posCategory": "verb",
-      "jp": "詰（つ）まる",
-      "kana": "つまる",
-      "romaji": "tsumaru",
-      "meaning": "Bị tắc, nghẽn (cống, bồn cầu)",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 1. Trạng thái bị tắc: 排水口（はいすいこう）が 詰（つ）まって います.",
-      "example": {
-        "jp": "お風呂（ふろ）の 排水口（はいすいこう）が 詰（つ）まって、水（みず）が 流（なが）れません。",
-        "romaji": "Ofuro no haisuikou ga tsumatte, mizu ga nagaremasen.",
-        "vi": "Cống thoát nước nhà tắm bị tắc nên nước không chảy xuống được."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-04"
       }
     },
     {
@@ -557,27 +515,6 @@
       "dialogueRef": {
         "dialogueId": "d04",
         "lineId": "d04-12"
-      }
-    },
-    {
-      "id": "l08_v25",
-      "group": "Sự cố phòng trọ & Sửa chữa",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "修理（しゅうり）",
-      "kana": "しゅうり",
-      "romaji": "shuuri",
-      "meaning": "Sự sửa chữa",
-      "formality": "both",
-      "usageNote": "Danh động từ: 修理（しゅうり）する / 修理（しゅうり）を お願（ねが）いする.",
-      "example": {
-        "jp": "なるべく 早（はや）く 修理（しゅうり）に 来（き）て いただけますか。",
-        "romaji": "Narubeku hayaku shuuri ni kite itadakemasu ka.",
-        "vi": "Anh/chị có thể cho người đến sửa càng sớm càng tốt được không ạ?"
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-10"
       }
     },
     {
@@ -893,216 +830,6 @@
       "dialogueRef": {
         "dialogueId": "d05",
         "lineId": "d05-12"
-      }
-    },
-    {
-      "id": "l08_v41",
-      "group": "Hóa đơn & Hợp đồng thuê nhà",
-      "pos": "Danh từ",
-      "posCategory": "noun",
-      "jp": "退去（たいきょ）",
-      "kana": "たいきょ",
-      "romaji": "taikyo",
-      "meaning": "Trả phòng / Chuyển ra khỏi nhà thuê",
-      "formality": "both",
-      "usageNote": "Thường phải báo trước ít nhất 1 tháng trước khi 退去.",
-      "example": {
-        "jp": "退去（たいきょ）する 1か月（いっかげつ） 前（まえ）までに 管理会社（かんりがいしゃ）へ 連絡（れんらく）します。",
-        "romaji": "Taikyo suru ikkagetsu mae made ni kanrigaisha e renraku shimasu.",
-        "vi": "Phải liên lạc cho công ty quản lý ít nhất 1 tháng trước khi trả phòng."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-13"
-      }
-    },
-    {
-      "id": "l08_v42",
-      "group": "Hóa đơn & Hợp đồng thuê nhà",
-      "pos": "Cụm động từ",
-      "posCategory": "noun",
-      "jp": "ルールを 守（まも）る",
-      "kana": "るーるを まもる",
-      "romaji": "ruuru o mamoru",
-      "meaning": "Tuân thủ quy định / nội quy",
-      "formality": "both",
-      "usageNote": "Cụm hay nghe trong lời dặn của quản lý/giáo viên khi ở ký túc xá hoặc chung cư.",
-      "example": {
-        "jp": "みんなが 快適（かいてき）に 住（す）めるように、ルールを 守（まも）りましょう。",
-        "romaji": "Minna ga kaiteki ni sumeru you ni, ruuru o mamorimashou.",
-        "vi": "Hãy tuân thủ nội quy để mọi người cùng sống thoải mái nhé."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-14"
-      }
-    },
-    {
-      "id": "l08_v43",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "分別（ぶんべつ）する",
-      "kana": "ぶんべつする",
-      "romaji": "bunbetsu suru",
-      "meaning": "Phân loại (rác)",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 3. Cụm cố định: ゴミを 分別（ぶんべつ）する.",
-      "example": {
-        "jp": "ゴミは 種類（しゅるい）ごとに きちんと 分別（ぶんべつ）しなければ なりません。",
-        "romaji": "Gomi wa shurui goto ni kichinto bunbetsu shinakereba narimasen.",
-        "vi": "Rác phải được phân loại cẩn thận theo từng loại."
-      },
-      "dialogueRef": {
-        "dialogueId": "d02",
-        "lineId": "d02-04"
-      }
-    },
-    {
-      "id": "l08_v44",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 1",
-      "posCategory": "verb",
-      "jp": "縛（しば）る",
-      "kana": "しばる",
-      "romaji": "shibaru",
-      "meaning": "Buộc, thắt chặt (miệng túi rác / bó bìa)",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 1. Phải buộc chặt miệng túi rác để không bị đổ ra ngoài.",
-      "example": {
-        "jp": "ゴミ袋（ごみぶくろ）の 口（くち）を しっかり 縛（しば）って 出（だ）しました。",
-        "romaji": "Gomibukuro no kuchi o shikkari shibatte dashimashita.",
-        "vi": "Tôi đã buộc chặt miệng túi rác rồi mới mang ra ngoài."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-03"
-      }
-    },
-    {
-      "id": "l08_v45",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "漏（も）れる",
-      "kana": "もれる",
-      "romaji": "moreru",
-      "meaning": "Bị rò rỉ (nước, gas, ánh sáng)",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 2 (tự động từ): 水（みず）が 漏（も）れる, ガスが 漏（も）れる.",
-      "example": {
-        "jp": "洗面所（せんめんじょ）の パイプから 水（みず）が 漏（も）れて います。",
-        "romaji": "Senmenjo no paipu kara mizu ga morete imasu.",
-        "vi": "Nước đang bị rò từ ống dẫn ở bồn rửa mặt."
-      },
-      "dialogueRef": {
-        "dialogueId": "d04",
-        "lineId": "d04-03"
-      }
-    },
-    {
-      "id": "l08_v46",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "壊（こわ）れる",
-      "kana": "こわれる",
-      "romaji": "kowareru",
-      "meaning": "Bị hỏng, bị vỡ (tự động từ)",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 2. Phân biệt với 壊（こわ）す (làm hỏng - tha động từ).",
-      "example": {
-        "jp": "先月（せんげつ） 直（なお）した ばかりなのに、また 鍵（かぎ）が 壊（こわ）れました。",
-        "romaji": "Sengetsu naoshita bakari nanoni, mata kagi ga kowaremashita.",
-        "vi": "Dù mới sửa tháng trước mà ổ khóa lại hỏng nữa rồi."
-      },
-      "dialogueRef": {
-        "dialogueId": "d06",
-        "lineId": "d06-11"
-      }
-    },
-    {
-      "id": "l08_v47",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 2",
-      "posCategory": "verb",
-      "jp": "気（き）をつける",
-      "kana": "きをつける",
-      "romaji": "ki o tsukeru",
-      "meaning": "Chú ý, cẩn thận",
-      "formality": "both",
-      "usageNote": "Động từ Nhóm 2. Điểm cần chú ý đi với trợ từ に: 音（おと）に 気（き）をつける.",
-      "example": {
-        "jp": "これからは 夜（よる）の 音（おと）に 気（き）を つけます。",
-        "romaji": "Korekara wa yoru no oto ni ki o tsukemasu.",
-        "vi": "Từ nay về sau tôi sẽ chú ý giữ yên tĩnh vào buổi tối."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-12"
-      }
-    },
-    {
-      "id": "l08_v48",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Cụm động từ",
-      "posCategory": "noun",
-      "jp": "迷惑（めいわく）を かける",
-      "kana": "めいわくをかける",
-      "romaji": "meiwaku o kakeru",
-      "meaning": "Làm phiền, gây rắc rối cho người khác",
-      "formality": "both",
-      "usageNote": "Câu xin lỗi rất chuẩn Nhật với hàng xóm/quản lý: ご迷惑（めいわく）をおかけして すみません.",
-      "example": {
-        "jp": "ご近所（きんじょ）に 迷惑（めいわく）を かけないように します。",
-        "romaji": "Gokinjo ni meiwaku o kakenai you ni shimasu.",
-        "vi": "Tôi sẽ cố gắng không làm phiền đến hàng xóm xung quanh."
-      },
-      "dialogueRef": {
-        "dialogueId": "d03",
-        "lineId": "d03-10"
-      }
-    },
-    {
-      "id": "l08_v49",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "挨拶（あいさつ）する",
-      "kana": "あいさつする",
-      "romaji": "aisatsu suru",
-      "meaning": "Chào hỏi",
-      "formality": "both",
-      "usageNote": "Văn hóa Nhật rất coi trọng chào hỏi nhẹ khi gặp hàng xóm ở hành lang hoặc thang máy.",
-      "example": {
-        "jp": "引（ひ）っ越（こ）しの とき、近所（きんじょ）の 人（ひと）に 挨拶（あいさつ）しました。",
-        "romaji": "Hikkoshi no toki, kinjo no hito ni aisatsu shimashita.",
-        "vi": "Lúc chuyển nhà tôi đã sang chào hỏi mọi người xung quanh."
-      },
-      "dialogueRef": {
-        "dialogueId": "d01",
-        "lineId": "d01-02"
-      }
-    },
-    {
-      "id": "l08_v50",
-      "group": "Động từ & Hành động sinh hoạt",
-      "pos": "Động từ Nhóm 3",
-      "posCategory": "verb",
-      "jp": "留守（るす）にする",
-      "kana": "るすにする",
-      "romaji": "rusu ni suru",
-      "meaning": "Vắng nhà (đi vắng một thời gian)",
-      "formality": "both",
-      "usageNote": "Dùng khi báo quản lý về việc về Việt Nam nghỉ lễ hoặc đi xa nhiều ngày.",
-      "example": {
-        "jp": "来月（らいげつ） 2週間（にしゅうかん） 部屋（へや）を 留守（るす）に します。",
-        "romaji": "Raigetsu nishuukan heya o rusu ni shimasu.",
-        "vi": "Tháng sau tôi sẽ vắng nhà 2 tuần."
-      },
-      "dialogueRef": {
-        "dialogueId": "d05",
-        "lineId": "d05-10"
       }
     },
     {
@@ -2170,6 +1897,136 @@
               "tip": "Cụm xin lỗi lịch sự cố định khi để ai chờ là お待（ま）たせ しました / お待（ま）たせ して すみません."
             }
           ]
+        },
+        {
+          "id": "l08_vb19",
+          "dict": "修理（しゅうり）する",
+          "masu": "修理（しゅうり）します",
+          "group": "Nhóm 3",
+          "meaning": "Sửa chữa (thiết bị, đồ đạc hỏng)",
+          "structure": "[Thợ / Công ty] に [Thiết bị] を 修理（しゅうり）して もらいます",
+          "structureHint": "Nhờ hoặc yêu cầu bên quản lý/thợ sửa chữa thiết bị nào trong phòng.",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Sửa thiết bị nào?",
+              "snippetJp": "エアコンを",
+              "snippetHint": "điều hòa",
+              "situation": "Báo hỏng điều hòa, bình nóng lạnh hoặc ổ khóa để nhờ sửa",
+              "example": {
+                "jp": "業者（ぎょうしゃ）に エアコンを 修理（しゅうり）して もらいました。",
+                "romaji": "Gyousha ni eakon o shuuri shite moraimashita.",
+                "vi": "Tôi đã nhờ thợ chuyên môn sửa điều hòa giúp."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Nhờ ai sửa / Đưa đi sửa ở đâu?",
+              "snippetJp": "管理会社（かんりがいしゃ）に",
+              "snippetHint": "nhờ công ty quản lý",
+              "situation": "Liên hệ công ty quản lý hoặc cho thợ vào phòng sửa chữa",
+              "example": {
+                "jp": "管理会社（かんりがいしゃ）に 給湯器（きゅうとうき）を 修理（しゅうり）させて くださいと 頼（たの）みました。",
+                "romaji": "Kanrigaisha ni kyuutouki o shuuri sasete kudasai to tanomimashita.",
+                "vi": "Tôi đã nhờ công ty quản lý cử người sửa bình nước nóng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "明日（あした）の 午後（ごご）に 業者（ぎょうしゃ）に 排水口（はいすいこう）を 修理（しゅうり）させて いただけますか。",
+            "romaji": "Ashita no gogo ni gyousha ni haisuikou o shuuri sasete itadakemasu ka.",
+            "vi": "Chiều mai tôi có thể nhờ thợ đến sửa lỗ thoát nước được không ạ?"
+          },
+          "buildSteps": [
+            {
+              "jp": "排水口（はいすいこう）を 修理（しゅうり）します。",
+              "romaji": "Haisuikou o shuuri shimasu.",
+              "vi": "Sửa lỗ thoát nước."
+            },
+            {
+              "jp": "業者（ぎょうしゃ）に 排水口（はいすいこう）を 修理（しゅうり）させて いただけますか。",
+              "romaji": "Gyousha ni haisuikou o shuuri sasete itadakemasu ka.",
+              "vi": "Tôi có thể cho thợ sửa lỗ thoát nước được không ạ?"
+            },
+            {
+              "jp": "明日（あした）の 午後（ごご）に 業者（ぎょうしゃ）に 排水口（はいすいこう）を 修理（しゅうり）させて いただけますか。",
+              "romaji": "Ashita no gogo ni gyousha ni haisuikou o shuuri sasete itadakemasu ka.",
+              "vi": "Chiều mai tôi có thể nhờ thợ đến sửa lỗ thoát nước được không ạ?"
+            }
+          ],
+          "structureNote": "修理（しゅうり）する (Nhóm 3) có thể sai khiến là 修理（しゅうり）させる. Trong thuê nhà, khi người thuê không tự sửa được sẽ nói 修理（しゅうり）して いただけますか.",
+          "mistakes": [
+            {
+              "wrong": "✗ エアコンが 修理（しゅうり）します",
+              "right": "✓ エアコンを 修理（しゅうり）します",
+              "tip": "修理（しゅうり）する là tha động từ nên đồ vật được sửa đi với trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb20",
+          "dict": "留守（るす）にする",
+          "masu": "留守（るす）にします",
+          "group": "Nhóm 3",
+          "meaning": "Vắng nhà, đi khỏi nhà (trong một khoảng thời gian)",
+          "structure": "[Ai] は [Khoảng thời gian] [Nhà / Phòng] を 留守（るす）にします",
+          "structureHint": "Báo với quản lý khi đi vắng dài ngày (về nước, du lịch).",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Vắng mặt khỏi nơi nào?",
+              "snippetJp": "部屋（へや）を",
+              "snippetHint": "phòng trọ",
+              "situation": "Báo quản lý trước khi về quê hoặc đi công tác nhiều ngày",
+              "example": {
+                "jp": "来月（らいげつ） 2週間（にしゅうかん） 部屋（へや）を 留守（るす）に します。",
+                "romaji": "Raigetsu nishuukan heya o rusu ni shimasu.",
+                "vi": "Tháng sau tôi sẽ vắng nhà 2 tuần."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Vắng nhà vì việc gì?",
+              "snippetJp": "帰国（きこく）で",
+              "snippetHint": "vì về nước",
+              "situation": "Giải thích lý do vắng mặt khi xin phép hoặc báo lại quản lý",
+              "example": {
+                "jp": "帰国（きこく）で 長（なが）く 留守（るす）に する ときは、管理人（かんりにん）に 伝（つた）えます。",
+                "romaji": "Kikoku de nagaku rusu ni suru toki wa, kanrinin ni tsutaemasu.",
+                "vi": "Khi về nước vắng nhà lâu ngày thì báo với bác quản lý."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "夏休（なつやす）みに 1か月（いっかげつ） 部屋（へや）を 留守（るす）に させて いただきます。",
+            "romaji": "Natsuyasumi ni ikkagetsu heya o rusu ni sasete itadakimasu.",
+            "vi": "Kỳ nghỉ hè xin phép cho tôi vắng phòng trong 1 tháng ạ."
+          },
+          "buildSteps": [
+            {
+              "jp": "部屋（へや）を 留守（るす）にします。",
+              "romaji": "Heya o rusu ni shimasu.",
+              "vi": "Tôi vắng phòng."
+            },
+            {
+              "jp": "1か月（いっかげつ） 部屋（へや）を 留守（るす）に させて いただきます。",
+              "romaji": "Ikkagetsu heya o rusu ni sasete itadakimasu.",
+              "vi": "Xin phép cho tôi vắng phòng 1 tháng ạ."
+            },
+            {
+              "jp": "夏休（なつやす）みに 1か月（いっかげつ） 部屋（へや）を 留守（るす）に させて いただきます。",
+              "romaji": "Natsuyasumi ni ikkagetsu heya o rusu ni sasete itadakimasu.",
+              "vi": "Kỳ nghỉ hè xin phép cho tôi vắng phòng trong 1 tháng ạ."
+            }
+          ],
+          "structureNote": "Cụm 留守（るす）にする (Nhóm 3) dùng を trước nơi chốn để trống (家（いえ）を 留守（るす）にする / 部屋（へや）を 留守（るす）にする).",
+          "mistakes": [
+            {
+              "wrong": "✗ 部屋（へや）に 留守（るす）をします",
+              "right": "✓ 部屋（へや）を 留守（るす）にします",
+              "tip": "Cấu trúc cố định là [Địa điểm] を 留守（るす）に する (dùng を và に, không dùng 留守（るす）をする)."
+            }
+          ]
         }
       ]
     },
@@ -2816,6 +2673,201 @@
               "tip": "届く là tự động từ, dùng が."
             }
           ]
+        },
+        {
+          "id": "l08_vb21",
+          "dict": "故障（こしょう）する",
+          "masu": "故障（こしょう）します",
+          "group": "Nhóm 3",
+          "meaning": "Bị hỏng hóc, gặp sự cố (máy móc, thiết bị)",
+          "structure": "[Thiết bị] が [Tình huống] 故障（こしょう）している のに [Kết quả]",
+          "structureHint": "Thiết bị nào bị hỏng ngoài mong đợi dù mới dùng hoặc đã báo.",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Thiết bị nào bị hỏng?",
+              "snippetJp": "エアコンが",
+              "snippetHint": "điều hòa",
+              "situation": "Điều hòa, máy giặt, bình nóng lạnh hoặc khóa cửa bị trục trặc",
+              "example": {
+                "jp": "エアコンが 故障（こしょう）して いて、冷房（れいぼう）が つきません。",
+                "romaji": "Eakon ga koshou shite ite, reibou ga tsukimasen.",
+                "vi": "Điều hòa đang bị hỏng nên chế độ làm lạnh không bật lên được."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Hỏng ở bộ phận nào / vì sao?",
+              "snippetJp": "停電（ていでん）で",
+              "snippetHint": "do mất điện",
+              "situation": "Nêu nguyên nhân hoặc vị trí xảy ra sự cố máy móc",
+              "example": {
+                "jp": "昨日（きのう）の 雷（かみなり）で インターホンが 故障（こしょう）した ようです。",
+                "romaji": "Kinou no kaminari de intaahon ga koshou shita you desu.",
+                "vi": "Do sét hôm qua nên hình như chuông cửa nội bộ bị hỏng rồi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "先月（せんげつ） 引（ひ）っ越（こ）した ばかりなのに、給湯器（きゅうとうき）が もう 故障（こしょう）して しまいました。",
+            "romaji": "Sengetsu hikkoshita bakari nanoni, kyuutouki ga mou koshou shite shimaimashita.",
+            "vi": "Tháng trước vừa mới chuyển vào ở thế mà bình nước nóng đã bị hỏng mất rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "給湯器（きゅうとうき）が 故障（こしょう）しました。",
+              "romaji": "Kyuutouki ga koshou shimashita.",
+              "vi": "Bình nước nóng bị hỏng rồi."
+            },
+            {
+              "jp": "給湯器（きゅうとうき）が もう 故障（こしょう）して しまいました。",
+              "romaji": "Kyuutouki ga mou koshou shite shimaimashita.",
+              "vi": "Bình nước nóng đã bị hỏng mất rồi."
+            },
+            {
+              "jp": "先月（せんげつ） 引（ひ）っ越（こ）した ばかりなのに、給湯器（きゅうとうき）が もう 故障（こしょう）して しまいました。",
+              "romaji": "Sengetsu hikkoshita bakari nanoni, kyuutouki ga mou koshou shite shimaimashita.",
+              "vi": "Tháng trước vừa mới chuyển vào ở thế mà bình nước nóng đã bị hỏng mất rồi."
+            }
+          ],
+          "structureNote": "故障（こしょう）する (Nhóm 3) dùng riêng cho máy móc, thiết bị điện, hệ thống cơ khí (không dùng cho đồ thủy tinh vỡ hay bàn ghế gãy — những thứ đó dùng 壊（こわ）れる).",
+          "mistakes": [
+            {
+              "wrong": "✗ コップが 故障（こしょう）しました",
+              "right": "✓ コップが 割（わ）れました / 壊（こわ）れました",
+              "tip": "故障（こしょう）する chỉ dùng cho máy móc, thiết bị điện như điều hòa, máy giặt, thang máy."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb22",
+          "dict": "詰（つ）まる",
+          "masu": "詰（つ）まります",
+          "group": "Nhóm 1",
+          "meaning": "Bị tắc, bị nghẽn (cống, bồn rửa, bồn cầu)",
+          "structure": "[Nơi] の [Đường ống / Lỗ thoát] が 詰（つ）まっている のに [Kết quả]",
+          "structureHint": "Đường thoát nước nào bị tắc khiến nước không chảy xuống được.",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Cái gì bị tắc?",
+              "snippetJp": "排水口（はいすいこう）が",
+              "snippetHint": "lỗ thoát nước",
+              "situation": "Tắc lỗ thoát nước phòng tắm, bồn rửa bát hoặc bồn cầu",
+              "example": {
+                "jp": "お風呂（ふろ）の 排水口（はいすいこう）が 詰（つ）まって、水（みず）が 流（なが）れません。",
+                "romaji": "Ofuro no haisuikou ga tsumatte, mizu ga nagaremasen.",
+                "vi": "Lỗ thoát nước nhà tắm bị tắc nên nước không chảy xuống được."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Bị tắc vì vật gì?",
+              "snippetJp": "髪（かみ）の毛（け）で",
+              "snippetHint": "vì tóc rụng",
+              "situation": "Giải thích vật gây tắc nghẽn đường ống",
+              "example": {
+                "jp": "ゴミで パイプが 詰（つ）まって いる みたいです。",
+                "romaji": "Gomi de paipu ga tsumatte iru mitai desu.",
+                "vi": "Hình như đường ống bị tắc do rác."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "毎日（まいにち） 掃除（そうじ）して いるのに、キッチン（きっちん）の 排水口（はいすいこう）が また 詰（つ）まって しまいました。",
+            "romaji": "Mainichi souji shite iru noni, kicchin no haisuikou ga mata tsumatte shimaimashita.",
+            "vi": "Dù ngày nào cũng dọn dẹp thế mà lỗ thoát nước bếp lại bị tắc mất rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "排水口（はいすいこう）が 詰（つ）まりました。",
+              "romaji": "Haisuikou ga tsumarimashita.",
+              "vi": "Lỗ thoát nước bị tắc rồi."
+            },
+            {
+              "jp": "キッチン（きっちん）の 排水口（はいすいこう）が また 詰（つ）まって しまいました。",
+              "romaji": "Kicchin no haisuikou ga mata tsumatte shimaimashita.",
+              "vi": "Lỗ thoát nước bếp lại bị tắc mất rồi."
+            },
+            {
+              "jp": "毎日（まいにち） 掃除（そうじ）して いるのに、キッチン（きっちん）の 排水口（はいすいこう）が また 詰（つ）まって しまいました。",
+              "romaji": "Mainichi souji shite iru noni, kicchin no haisuikou ga mata tsumatte shimaimashita.",
+              "vi": "Dù ngày nào cũng dọn dẹp thế mà lỗ thoát nước bếp lại bị tắc mất rồi."
+            }
+          ],
+          "structureNote": "詰（つ）まる là tự động từ Nhóm 1 (thể て là 詰（つ）まって). Tình trạng đang bị tắc nói là 詰（つ）まっています.",
+          "mistakes": [
+            {
+              "wrong": "✗ 排水口（はいすいこう）を 詰（つ）まりました",
+              "right": "✓ 排水口（はいすいこう）が 詰（つ）まりました",
+              "tip": "詰（つ）まる là tự động từ diễn tả hiện tượng tự tắc nghẽn nên dùng trợ từ が."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb23",
+          "dict": "壊（こわ）れる",
+          "masu": "壊（こわ）れます",
+          "group": "Nhóm 2",
+          "meaning": "Bị hỏng, bị vỡ, bị gãy (tự động từ)",
+          "structure": "[Đồ vật] が [Tình huống] 壊（こわ）れた のに [Kết quả]",
+          "structureHint": "Đồ vật nào bị hỏng bất ngờ dù mới sửa hoặc dùng cẩn thận.",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Đồ vật nào bị hỏng?",
+              "snippetJp": "鍵（かぎ）が",
+              "snippetHint": "ổ khóa",
+              "situation": "Ổ khóa, cửa, vòi nước hoặc nội thất trong phòng bị hỏng",
+              "example": {
+                "jp": "玄関（げんかん）の 鍵（かぎ）が 壊（こわ）れて、開（あ）かなく なりました。",
+                "romaji": "Genkan no kagi ga kowarete, akanaku narimashita.",
+                "vi": "Ổ khóa cửa chính bị hỏng nên không mở ra được nữa."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Hỏng vì nguyên nhân gì?",
+              "snippetJp": "強風（きょうふう）で",
+              "snippetHint": "do gió mạnh",
+              "situation": "Tác nhân bên ngoài làm hỏng đồ ở ban công hoặc cửa sổ",
+              "example": {
+                "jp": "強風（きょうふう）で ベランダの 物干（ものほ）し竿（ざお）が 壊（こわ）れました。",
+                "romaji": "Kyoufuu de beranda no monohoshizao ga kowaremashita.",
+                "vi": "Vì gió mạnh nên sào phơi đồ ngoài ban công bị gãy rồi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "先月（せんげつ） 直（なお）した ばかりなのに、また ドアの 鍵（かぎ）が 壊（こわ）れて しまいました。",
+            "romaji": "Sengetsu naoshita bakari nanoni, mata doa no kagi ga kowarete shimaimashita.",
+            "vi": "Tháng trước vừa mới sửa xong thế mà khóa cửa lại bị hỏng mất rồi."
+          },
+          "buildSteps": [
+            {
+              "jp": "鍵（かぎ）が 壊（こわ）れました。",
+              "romaji": "Kagi ga kowaremashita.",
+              "vi": "Khóa bị hỏng rồi."
+            },
+            {
+              "jp": "また ドアの 鍵（かぎ）が 壊（こわ）れて しまいました。",
+              "romaji": "Mata doa no kagi ga kowarete shimaimashita.",
+              "vi": "Khóa cửa lại bị hỏng mất rồi."
+            },
+            {
+              "jp": "先月（せんげつ） 直（なお）した ばかりなのに、また ドアの 鍵（かぎ）が 壊（こわ）れて しまいました。",
+              "romaji": "Sengetsu naoshita bakari nanoni, mata doa no kagi ga kowarete shimaimashita.",
+              "vi": "Tháng trước vừa mới sửa xong thế mà khóa cửa lại bị hỏng mất rồi."
+            }
+          ],
+          "structureNote": "壊（こわ）れる (Nhóm 2) là tự động từ dùng trợ từ が (trạng thái đang hỏng: 壊（こわ）れています). Khác với 壊（こわ）す (Nhóm 1, tha động từ: làm hỏng cái gì).",
+          "mistakes": [
+            {
+              "wrong": "✗ エアコンを 壊（こわ）れました",
+              "right": "✓ エアコンが 壊（こわ）れました",
+              "tip": "Báo đồ bị hỏng cho quản lý luôn dùng tự động từ が 壊（こわ）れました để tránh hiểu nhầm là mình cố tình đập hỏng."
+            }
+          ]
         }
       ]
     },
@@ -3175,6 +3227,136 @@
               "tip": "縛る là Nhóm 1 (る đứng sau あ): 縛らない → 縛らなくてもいいです."
             }
           ]
+        },
+        {
+          "id": "l08_vb24",
+          "dict": "退去（たいきょ）する",
+          "masu": "退去（たいきょ）します",
+          "group": "Nhóm 3",
+          "meaning": "Trả phòng, chuyển đi (khỏi nhà thuê / ký túc xá)",
+          "structure": "[Ai] は [Nơi ở] を 退去（たいきょ）する [Thời hạn] までに [Thủ tục]",
+          "structureHint": "Quy định phải báo trước hoặc dọn sạch phòng trước khi trả phòng.",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Trả phòng / Rời khỏi chỗ nào?",
+              "snippetJp": "アパートを",
+              "snippetHint": "căn hộ trọ",
+              "situation": "Chuyển khỏi căn hộ hoặc ký túc xá khi hết hạn hợp đồng",
+              "example": {
+                "jp": "来月（らいげつ）の 末（まつ）に この アパートを 退去（たいきょ）する ことに なりました。",
+                "romaji": "Raigetsu no matsu ni kono apaato o taikyo suru koto ni narimashita.",
+                "vi": "Cuối tháng sau tôi sẽ trả căn hộ trọ này để chuyển đi."
+              }
+            },
+            {
+              "particle": "までに",
+              "question": "Phải báo trước hạn nào?",
+              "snippetJp": "1か月（いっかげつ） 前（まえ）までに",
+              "snippetHint": "trước ít nhất 1 tháng",
+              "situation": "Nghĩa vụ báo công ty quản lý theo hợp đồng thuê nhà",
+              "example": {
+                "jp": "退去（たいきょ）する 1か月（いっかげつ） 前（まえ）までに 管理会社（かんりがいしゃ）へ 連絡（れんらく）しなければ なりません。",
+                "romaji": "Taikyo suru ikkagetsu mae made ni kanrigaisha e renraku shinakereba narimasen.",
+                "vi": "Phải liên hệ với công ty quản lý trước khi trả phòng ít nhất 1 tháng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "部屋（へや）を 退去（たいきょ）する ときは、荷物（にもつ）を 全部（ぜんぶ） 出（だ）して 掃除（そうじ）しなければ なりません。",
+            "romaji": "Heya o taikyo suru toki wa, nimotsu o zenbu dashite souji shinakereba narimasen.",
+            "vi": "Khi trả phòng, bắt buộc phải dọn hết đồ đạc ra ngoài và lau dọn sạch sẽ."
+          },
+          "buildSteps": [
+            {
+              "jp": "部屋（へや）を 退去（たいきょ）します。",
+              "romaji": "Heya o taikyo shimasu.",
+              "vi": "Trả phòng."
+            },
+            {
+              "jp": "部屋（へや）を 退去（たいきょ）する ときは、掃除（そうじ）しなければ なりません。",
+              "romaji": "Heya o taikyo suru toki wa, souji shinakereba narimasen.",
+              "vi": "Khi trả phòng thì phải dọn dẹp."
+            },
+            {
+              "jp": "部屋（へや）を 退去（たいきょ）する ときは、荷物（にもつ）を 全部（ぜんぶ） 出（だ）して 掃除（そうじ）しなければ なりません。",
+              "romaji": "Heya o taikyo suru toki wa, nimotsu o zenbu dashite souji shinakereba narimasen.",
+              "vi": "Khi trả phòng, bắt buộc phải dọn hết đồ đạc ra ngoài và lau dọn sạch sẽ."
+            }
+          ],
+          "structureNote": "退去（たいきょ）する (Nhóm 3) dùng trợ từ を với nơi ở mình rời đi (部屋（へや）を 退去（たいきょ）する). Thường gắn với quy định báo trước 1–2 tháng.",
+          "mistakes": [
+            {
+              "wrong": "✗ 部屋（へや）に 退去（たいきょ）します",
+              "right": "✓ 部屋（へや）を 退去（たいきょ）します",
+              "tip": "Rời khỏi nơi ở luôn dùng trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb25",
+          "dict": "挨拶（あいさつ）する",
+          "masu": "挨拶（あいさつ）します",
+          "group": "Nhóm 3",
+          "meaning": "Chào hỏi (hàng xóm, bác quản lý)",
+          "structure": "[Ai] は [Thời điểm] に [Đối tượng] に 挨拶（あいさつ）します",
+          "structureHint": "Chào hỏi hàng xóm khi mới chuyển đến hoặc khi gặp ngoài hành lang.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Chào hỏi ai?",
+              "snippetJp": "隣（となり）の 人（ひと）に",
+              "snippetHint": "với hàng xóm bên cạnh",
+              "situation": "Chào ra mắt hàng xóm khi chuyển nhà hoặc chào bác quản lý buổi sáng",
+              "example": {
+                "jp": "引（ひ）っ越（こ）しの とき、近所（きんじょ）の 人（ひと）に 挨拶（あいさつ）しました。",
+                "romaji": "Hikkoshi no toki, kinjo no hito ni aisatsu shimashita.",
+                "vi": "Khi chuyển nhà tôi đã chào hỏi hàng xóm xung quanh."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Chào ở đâu / bằng cách nào?",
+              "snippetJp": "玄関（げんかん）で",
+              "snippetHint": "ở cửa ra vào",
+              "situation": "Gặp hàng xóm ở hành lang, thang máy hoặc sảnh tòa nhà",
+              "example": {
+                "jp": "エレベーターで 会（あ）ったら、必（かなら）ず 挨拶（あいさつ）しなければ なりませんか。",
+                "romaji": "Erebeetaa de attara, kanarazu aisatsu shinakereba narimasen ka.",
+                "vi": "Nếu gặp nhau trong thang máy thì nhất định phải chào hỏi ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "引（ひ）っ越（こ）したら すぐ 大家（おおや）さんに 挨拶（あいさつ）しなくても いいですが、会（あ）ったら 挨拶（あいさつ）しましょう。",
+            "romaji": "Hikkoshitara sugu ooyasan ni aisatsu shinakute mo ii desu ga, attara aisatsu shimashou.",
+            "vi": "Sau khi chuyển đến không nhất thiết phải sang chào chủ nhà ngay, nhưng nếu gặp thì hãy chào hỏi nhé."
+          },
+          "buildSteps": [
+            {
+              "jp": "大家（おおや）さんに 挨拶（あいさつ）します。",
+              "romaji": "Ooyasan ni aisatsu shimasu.",
+              "vi": "Chào hỏi chủ nhà."
+            },
+            {
+              "jp": "すぐ 大家（おおや）さんに 挨拶（あいさつ）しなくても いいです。",
+              "romaji": "Sugu ooyasan ni aisatsu shinakute mo ii desu.",
+              "vi": "Không cần chào chủ nhà ngay cũng được."
+            },
+            {
+              "jp": "引（ひ）っ越（こ）したら すぐ 大家（おおや）さんに 挨拶（あいさつ）しなくても いいですが、会（あ）ったら 挨拶（あいさつ）しましょう。",
+              "romaji": "Hikkoshitara sugu ooyasan ni aisatsu shinakute mo ii desu ga, attara aisatsu shimashou.",
+              "vi": "Sau khi chuyển đến không nhất thiết phải sang chào chủ nhà ngay, nhưng nếu gặp thì hãy chào hỏi nhé."
+            }
+          ],
+          "structureNote": "挨拶（あいさつ）する (Nhóm 3) dùng trợ từ に (hoặc へ) cho người mình chào.",
+          "mistakes": [
+            {
+              "wrong": "✗ 隣（となり）の 人（ひと）を 挨拶（あいさつ）しました",
+              "right": "✓ 隣（となり）の 人（ひと）に 挨拶（あいさつ）しました",
+              "tip": "Người được chào luôn đi với trợ từ に (hoặc へ), không dùng を."
+            }
+          ]
         }
       ]
     },
@@ -3455,6 +3637,124 @@
               "wrong": "✗ ルールに 守（まも）ります",
               "right": "✓ ルールを 守（まも）ります",
               "tip": "Luật/quy định được tuân thủ dùng trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb26",
+          "dict": "気（き）をつける",
+          "masu": "気（き）をつけます",
+          "group": "Nhóm 2",
+          "meaning": "Chú ý, cẩn thận, giữ ý",
+          "structure": "[Ai] は [Điều cần chú ý] に 気（き）をつける ように 言（い）われました",
+          "structureHint": "Được nhắc nhở phải cẩn thận về tiếng ồn, giờ đổ rác hay khóa cửa.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Chú ý điều gì?",
+              "snippetJp": "夜（よる）の 騒音（そうおん）に",
+              "snippetHint": "tiếng ồn ban đêm",
+              "situation": "Giữ ý tiếng bước chân, máy giặt đêm khuya hoặc mang theo chìa khóa",
+              "example": {
+                "jp": "これからは 夜（よる）の 音（おと）に 気（き）を つけます。",
+                "romaji": "Kore kara wa yoru no oto ni ki o tsukemasu.",
+                "vi": "Từ giờ trở đi tôi sẽ chú ý tiếng ồn vào ban đêm."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "管理人（かんりにん）さんに、オートロックなので 鍵（かぎ）に 気（き）を つける ように 言（い）われました。",
+            "romaji": "Kanrinin-san ni, ootorokku nanode kagi ni ki o tsukeru you ni iwaremashita.",
+            "vi": "Bác quản lý đã dặn tôi rằng vì là cửa khóa tự động nên phải chú ý mang theo chìa khóa."
+          },
+          "buildSteps": [
+            {
+              "jp": "鍵（かぎ）に 気（き）を つけます。",
+              "romaji": "Kagi ni ki o tsukemasu.",
+              "vi": "Chú ý chìa khóa."
+            },
+            {
+              "jp": "鍵（かぎ）に 気（き）を つける ように 言（い）われました。",
+              "romaji": "Kagi ni ki o tsukeru you ni iwaremashita.",
+              "vi": "Tôi được dặn là phải chú ý chìa khóa."
+            },
+            {
+              "jp": "管理人（かんりにん）さんに、オートロックなので 鍵（かぎ）に 気（き）を つける ように 言（い）われました。",
+              "romaji": "Kanrinin-san ni, ootorokku nanode kagi ni ki o tsukeru you ni iwaremashita.",
+              "vi": "Bác quản lý đã dặn tôi rằng vì là cửa khóa tự động nên phải chú ý mang theo chìa khóa."
+            }
+          ],
+          "structureNote": "気（き）をつける là cụm động từ Nhóm 2. Đối tượng cần chú ý luôn đi với trợ từ に (音（おと）に 気（き）をつける, 鍵（かぎ）に 気（き）をつける).",
+          "mistakes": [
+            {
+              "wrong": "✗ 騒音（そうおん）を 気（き）を つけて ください",
+              "right": "✓ 騒音（そうおん）に 気（き）を つけて ください",
+              "tip": "Không lặp hai lần を: đối tượng cần chú ý dùng に."
+            }
+          ]
+        },
+        {
+          "id": "l08_vb27",
+          "dict": "迷惑（めいわく）をかける",
+          "masu": "迷惑（めいわく）をかけます",
+          "group": "Nhóm 2",
+          "meaning": "Làm phiền, gây rắc rối cho người khác",
+          "structure": "[Ai] は [Người xung quanh] に 迷惑（めいわく）を かけない ように [Hành động]",
+          "structureHint": "Cố gắng không gây phiền hà cho hàng xóm khi sinh hoạt chung.",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Gây phiền cho ai?",
+              "snippetJp": "ご近所（きんじょ）に",
+              "snippetHint": "cho hàng xóm",
+              "situation": "Nhắc bản thân giữ trật tự hoặc xin lỗi khi đã lỡ làm ồn",
+              "example": {
+                "jp": "ご近所（きんじょ）に 迷惑（めいわく）を かけない ように します。",
+                "romaji": "Gokinjo ni meiwaku o kakenai you ni shimasu.",
+                "vi": "Tôi sẽ cố gắng không gây phiền hà cho hàng xóm."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Làm phiền bằng việc gì?",
+              "snippetJp": "足音（あしおと）で",
+              "snippetHint": "bằng tiếng bước chân",
+              "situation": "Nêu cụ thể hành vi gây ảnh hưởng tới người tầng dưới/bên cạnh",
+              "example": {
+                "jp": "深夜（しんや）の 洗濯（せんたく）で 下（した）の 部屋（へや）の 人（ひと）に 迷惑（めいわく）を かけて しまいました。",
+                "romaji": "Shinya no sentaku de shita no heya no hito ni meiwaku o kakete shimaimashita.",
+                "vi": "Tôi lỡ giặt đồ đêm khuya làm phiền người ở phòng tầng dưới mất rồi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "管理会社（かんりがいしゃ）から、近所（きんじょ）に 迷惑（めいわく）を かけない ように 静（しず）かに 生活（せいかつ）する ように 言（い）われました。",
+            "romaji": "Kanrigaisha kara, kinjo ni meiwaku o kakenai you ni shizuka ni seikatsu suru you ni iwaremashita.",
+            "vi": "Công ty quản lý dặn tôi phải sinh hoạt yên tĩnh để không làm phiền hàng xóm."
+          },
+          "buildSteps": [
+            {
+              "jp": "近所（きんじょ）に 迷惑（めいわく）を かけません。",
+              "romaji": "Kinjo ni meiwaku o kakemasen.",
+              "vi": "Không làm phiền hàng xóm."
+            },
+            {
+              "jp": "近所（きんじょ）に 迷惑（めいわく）を かけない ように 言（い）われました。",
+              "romaji": "Kinjo ni meiwaku o kakenai you ni iwaremashita.",
+              "vi": "Tôi được dặn đừng làm phiền hàng xóm."
+            },
+            {
+              "jp": "管理会社（かんりがいしゃ）から、近所（きんじょ）に 迷惑（めいわく）を かけない ように 静（しず）かに 生活（せいかつ）する ように 言（い）われました。",
+              "romaji": "Kanrigaisha kara, kinjo ni meiwaku o kakenai you ni shizuka ni seikatsu suru you ni iwaremashita.",
+              "vi": "Công ty quản lý dặn tôi phải sinh hoạt yên tĩnh để không làm phiền hàng xóm."
+            }
+          ],
+          "structureNote": "迷惑（めいわく）をかける (Nhóm 2) là cụm cố định rất quan trọng trong văn hóa sống chung ở Nhật. Người bị làm phiền luôn đi với に.",
+          "mistakes": [
+            {
+              "wrong": "✗ 隣（となり）の 人（ひと）を 迷惑（めいわく）しました",
+              "right": "✓ 隣（となり）の 人（ひと）に 迷惑（めいわく）を かけました",
+              "tip": "Phải dùng đủ cụm [Ai] に 迷惑（めいわく）を かける."
             }
           ]
         }
