@@ -179,13 +179,13 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
                   tabIndex={0}
                   onClick={() => {
                     if (jpHidden) setPeeked((p) => ({ ...p, [line.id]: true }))
-                    player.playFrom(i, true)
+                    player.playFrom(i)
                   }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
                       if (jpHidden) setPeeked((p) => ({ ...p, [line.id]: true }))
-                      player.playFrom(i, true)
+                      player.playFrom(i)
                     }
                   }}
                   className={cx(
@@ -196,7 +196,7 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
                     active && (isUserTurn ? 'ring-2 ring-ok shadow-md' : 'ring-2 ring-accent shadow-md'),
                     !active && isHighlighted && 'ring-2 ring-warn',
                   )}
-                  title="Bấm để nghe câu này"
+                  title="Bấm để phát tiếp từ câu này"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className={cx('text-[11px] font-bold', mine ? 'text-accent' : 'text-violet')}>

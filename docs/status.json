@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất phím tắt ngầm ArrowLeft / ArrowRight / Space cho Phần 8 Flashcard, kiểm thử Playwright & push lên GitHub"
+  "task": "Đã sửa và kiểm thử phát nối tiếp từ câu được bấm trong Phần Nghe & Hội thoại, sẵn sàng trên GitHub"
 }

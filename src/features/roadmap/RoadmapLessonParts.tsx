@@ -1003,13 +1003,13 @@ export function PartListening({ lesson }: { lesson: RoadmapLesson }) {
               >
                 <button
                   type="button"
-                  onClick={() => player.playFrom(i, true)}
+                  onClick={() => player.playFrom(i)}
                   className={cx(
                     'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition cursor-pointer',
                     active ? 'bg-accent text-white' : 'bg-muted text-sub hover:text-accent',
                   )}
-                  title="Nghe câu này"
-                  aria-label={`Nghe câu ${i + 1}`}
+                  title="Phát tiếp từ câu này"
+                  aria-label={`Phát tiếp từ câu ${i + 1}`}
                 >
                   <Volume2 size={16} />
                 </button>
