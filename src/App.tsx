@@ -16,6 +16,7 @@ import { Review } from './pages/Review'
 import { StudyPlan } from './pages/StudyPlan'
 import { LearningPath } from './pages/LearningPath'
 import { LearningLesson } from './pages/LearningLesson'
+import { CountersPage } from './pages/Counters'
 import { Loading } from './components/ui'
 import { japaneseVoices, onVoicesChanged, unlockSpeechOnFirstTap } from './lib/speech'
 
@@ -60,6 +61,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="units" element={<Units />} />
+          <Route path="counters" element={<CountersPage />} />
           <Route path="tong-on" element={<Navigate to="/review" replace />} />
           <Route path="kanji" element={<KanjiReviewPage />} />
           <Route path="u/:id" element={<Navigate to="ly-thuyet" replace />} />

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronUp, Eye, EyeOff, Info, MessageCircle, Search, Volume2, X } from 'lucide-react'
-import type { RoadmapEx3, RoadmapLesson, RoadmapVerbPattern } from '../../types'
+import type { RoadmapEx3, RoadmapLesson, RoadmapPosCategory, RoadmapVerbPattern, RoadmapVocabItem } from '../../types'
 import { roadmapLessonPath } from '../../lib/roadmapLesson'
 import { useSettings } from '../../store/settings'
 import { RoadmapPlayerBar, useRoadmapPlayer } from '../../components/RoadmapAudioControls'
@@ -112,19 +112,60 @@ export function PartOverview({ lesson }: { lesson: RoadmapLesson }) {
   )
 }
 
+function inferPosCategory(v: RoadmapVocabItem): RoadmapPosCategory {
+  if (v.posCategory) return v.posCategory
+  if (v.pos && /tính từ/i.test(v.pos)) return 'adj'
+  if (v.pos && /động từ/i.test(v.pos)) return 'verb'
+  return 'noun'
+}
+
+function inferPosLabel(v: RoadmapVocabItem): string {
+  if (v.pos) return v.pos
+  const cat = inferPosCategory(v)
+  if (cat === 'adj') return 'Tính từ'
+  if (cat === 'verb') return 'Động từ'
+  return 'Danh từ'
+}
+
+const stripFuri = (s: string) => s.replace(/（[^）]+）/g, '').trim()
+
 export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
   const hideWord = useSettings((s) => s.hideWord)
   const hideMean = useSettings((s) => s.hideMean)
+  const [posTab, setPosTab] = useState<RoadmapPosCategory>('noun')
   const [group, setGroup] = useState('all')
   const [query, setQuery] = useState('')
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
+  const [activeVerb, setActiveVerb] = useState<RoadmapVerbPattern | null>(null)
 
-  const groups = useMemo(() => ['all', ...Array.from(new Set(lesson.vocab.map((v) => v.group)))], [lesson.vocab])
+  const nounItems = useMemo(() => lesson.vocab.filter((v) => inferPosCategory(v) === 'noun'), [lesson.vocab])
+  const adjItems = useMemo(() => lesson.vocab.filter((v) => inferPosCategory(v) === 'adj'), [lesson.vocab])
 
-  const filtered = useMemo(() => {
+  const verbItems = useMemo(() => {
+    const grammarVerbs = lesson.grammarGroups.flatMap((g) => g.verbs ?? [])
+    const seen = new Set(grammarVerbs.flatMap((vb) => [stripFuri(vb.masu), stripFuri(vb.dict)]))
+    const extraVocabVerbs: RoadmapVerbPattern[] = lesson.vocab
+      .filter((v) => inferPosCategory(v) === 'verb' && !seen.has(stripFuri(v.jp)))
+      .map((v) => ({
+        id: `v_${v.id}`,
+        dict: v.jp,
+        masu: v.jp,
+        group: /N1|Nhóm 1/i.test(v.pos ?? '') ? 'Nhóm 1' : /N2|Nhóm 2/i.test(v.pos ?? '') ? 'Nhóm 2' : 'Nhóm 3',
+        meaning: v.meaning,
+        particles: [],
+        fullExample: v.example,
+        mistakes: [],
+      }))
+    return [...grammarVerbs, ...extraVocabVerbs]
+  }, [lesson.grammarGroups, lesson.vocab])
+
+  const activeList = posTab === 'noun' ? nounItems : adjItems
+  const groups = useMemo(() => ['all', ...Array.from(new Set(activeList.map((v) => v.group)))], [activeList])
+
+  const filteredVocab = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return lesson.vocab.filter((v) => {
+    return activeList.filter((v) => {
       if (group !== 'all' && v.group !== group) return false
       if (!q) return true
       return (
@@ -134,12 +175,68 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
         v.meaning.toLowerCase().includes(q)
       )
     })
-  }, [lesson.vocab, group, query])
+  }, [activeList, group, query])
+
+  const filteredVerbs = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return verbItems
+    return verbItems.filter(
+      (vb) =>
+        vb.dict.toLowerCase().includes(q) ||
+        vb.masu.toLowerCase().includes(q) ||
+        vb.meaning.toLowerCase().includes(q) ||
+        (vb.structureHint ?? '').toLowerCase().includes(q),
+    )
+  }, [verbItems, query])
 
   const toggleNote = (id: string) => setOpenNotes((prev) => ({ ...prev, [id]: !prev[id] }))
 
+  const switchTab = (tab: RoadmapPosCategory) => {
+    setPosTab(tab)
+    setGroup('all')
+  }
+
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
+        <button
+          type="button"
+          onClick={() => switchTab('noun')}
+          className={cx(
+            'rounded-xl border px-3.5 py-2 text-xs font-extrabold transition cursor-pointer',
+            posTab === 'noun'
+              ? 'border-accent bg-accent text-white shadow-xs'
+              : 'border-line bg-surface text-ink hover:border-accent/50',
+          )}
+        >
+          Danh từ &amp; Cụm ({nounItems.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => switchTab('adj')}
+          className={cx(
+            'rounded-xl border px-3.5 py-2 text-xs font-extrabold transition cursor-pointer',
+            posTab === 'adj'
+              ? 'border-accent bg-accent text-white shadow-xs'
+              : 'border-line bg-surface text-ink hover:border-accent/50',
+          )}
+        >
+          Tính từ ({adjItems.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => switchTab('verb')}
+          className={cx(
+            'rounded-xl border px-3.5 py-2 text-xs font-extrabold transition cursor-pointer',
+            posTab === 'verb'
+              ? 'border-accent bg-accent text-white shadow-xs'
+              : 'border-line bg-surface text-ink hover:border-accent/50',
+          )}
+        >
+          Động từ ({verbItems.length})
+        </button>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="relative min-w-56 flex-1">
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sub" />
@@ -147,103 +244,199 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm từ vựng, kana, romaji hoặc nghĩa..."
+            placeholder={
+              posTab === 'verb' ? 'Tìm động từ, nghĩa hoặc cấu trúc...' : 'Tìm từ vựng, kana, romaji hoặc nghĩa...'
+            }
             className="w-full rounded-xl border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-accent"
           />
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {groups.map((g) => (
-            <Chip key={g} active={group === g} onClick={() => setGroup(g)} className="px-3 py-1 text-xs">
-              {g === 'all' ? `Tất cả (${lesson.vocab.length})` : g}
-            </Chip>
-          ))}
-        </div>
+        {posTab !== 'verb' && groups.length > 2 && (
+          <div className="flex flex-wrap gap-1.5">
+            {groups.map((g) => (
+              <Chip key={g} active={group === g} onClick={() => setGroup(g)} className="px-3 py-1 text-xs">
+                {g === 'all' ? `Tất cả (${activeList.length})` : g}
+              </Chip>
+            ))}
+          </div>
+        )}
       </div>
 
-      <Card className="overflow-hidden p-0">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-line bg-muted/60 text-xs font-bold uppercase tracking-wider text-sub">
-                <th className="w-[24%] px-4 py-3">Từ vựng</th>
-                <th className="w-[22%] px-4 py-3">Nghĩa</th>
-                <th className="w-[42%] px-4 py-3">Ví dụ</th>
-                <th className="w-[12%] px-4 py-3 text-right">Hội thoại</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {filtered.map((v) => {
-                const noteShown = !!openNotes[v.id]
-                return (
-                  <tr key={v.id} className="align-top transition hover:bg-accent-soft/15">
+      {posTab === 'verb' ? (
+        <Card className="overflow-hidden p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-line bg-muted/60 text-xs font-bold uppercase tracking-wider text-sub">
+                  <th className="w-[24%] px-4 py-3">Động từ</th>
+                  <th className="w-[24%] px-4 py-3">Trợ từ &amp; Cấu trúc</th>
+                  <th className="w-[40%] px-4 py-3">Câu đầy đủ</th>
+                  <th className="w-[12%] px-4 py-3 text-right">Cấu trúc</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {filteredVerbs.map((vb) => (
+                  <tr key={vb.id} className="align-top transition hover:bg-accent-soft/15">
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
-                        <SpeakButton text={v.jp} className="mt-0.5 shrink-0" />
+                        <SpeakButton text={vb.masu} className="mt-0.5 shrink-0" />
                         <div className="min-w-0">
                           {!hideWord ? (
                             <p className="text-base font-extrabold text-ink">
-                              <Jp text={v.jp} />
+                              <Jp text={vb.masu} />
                             </p>
                           ) : (
                             <p className="text-xs italic text-sub">[Che từ]</p>
                           )}
-                          {showRomaji && !hideWord && <p className="font-mono text-xs text-sub">{v.romaji}</p>}
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-sub">
-                              {v.formality === 'polite' ? 'Lịch sự' : v.formality === 'casual' ? 'Thân mật' : 'Thông dụng'}
+                          {!hideWord && vb.dict !== vb.masu && (
+                            <p className="text-xs text-sub">
+                              Từ điển: <Jp text={vb.dict} />
+                            </p>
+                          )}
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
+                            <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
+                              Động từ · {vb.group}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleNote(v.id)}
-                              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-accent hover:underline cursor-pointer"
-                            >
-                              <Info size={11} /> {noteShown ? 'Ẩn chú' : 'Ghi chú'}
-                            </button>
                           </div>
-                          {noteShown && <p className="mt-1.5 text-xs leading-relaxed text-sub">{v.usageNote}</p>}
+                          {!hideMean && <p className="mt-1 text-xs font-bold text-ink">{vb.meaning}</p>}
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      {!hideMean ? (
-                        <p className="font-bold text-ink">{v.meaning}</p>
-                      ) : (
-                        <p className="text-xs italic text-sub">[Che nghĩa]</p>
-                      )}
+                      <div className="flex flex-wrap gap-1">
+                        {vb.particles.map((pt, i) => (
+                          <span key={i} className="rounded bg-accent-soft px-1.5 py-0.5 text-[11px] font-bold text-accent">
+                            {pt.particle}
+                          </span>
+                        ))}
+                      </div>
+                      {vb.structureHint && <p className="mt-1.5 text-xs leading-relaxed text-sub">{vb.structureHint}</p>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
-                        <SpeakButton text={v.example.jp} className="mt-0.5 shrink-0" />
+                        <SpeakButton text={vb.fullExample.jp} className="mt-0.5 shrink-0" />
                         <div className="min-w-0 space-y-0.5">
                           {!hideWord ? (
                             <p className="font-medium text-ink">
-                              <Jp text={v.example.jp} />
+                              <Jp text={vb.fullExample.jp} />
                             </p>
                           ) : (
                             <p className="text-xs italic text-sub">[Che câu Nhật]</p>
                           )}
-                          {showRomaji && !hideWord && <p className="font-mono text-[11px] text-sub">{v.example.romaji}</p>}
-                          {!hideMean && <p className="text-xs text-sub">{v.example.vi}</p>}
+                          {showRomaji && !hideWord && <p className="font-mono text-[11px] text-sub">{vb.fullExample.romaji}</p>}
+                          {!hideMean && <p className="text-xs text-sub">{vb.fullExample.vi}</p>}
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-right">
-                      {v.dialogueRef && (
-                        <Link
-                          to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${v.dialogueRef.dialogueId}&line=${v.dialogueRef.lineId}`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-accent hover:border-accent whitespace-nowrap"
-                        >
-                          <MessageCircle size={12} /> Xem
-                        </Link>
-                      )}
+                      <Button size="sm" onClick={() => setActiveVerb(vb)}>
+                        Cấu trúc
+                      </Button>
                     </td>
                   </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      ) : (
+        <Card className="overflow-hidden p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-line bg-muted/60 text-xs font-bold uppercase tracking-wider text-sub">
+                  <th className="w-[26%] px-4 py-3">Từ vựng</th>
+                  <th className="w-[20%] px-4 py-3">Nghĩa</th>
+                  <th className="w-[42%] px-4 py-3">Ví dụ</th>
+                  <th className="w-[12%] px-4 py-3 text-right">Hội thoại</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {filteredVocab.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="px-4 py-8 text-center text-sm text-sub">
+                      Chưa có từ nào trong mục này hoặc không khớp từ khóa tìm kiếm.
+                    </td>
+                  </tr>
+                ) : (
+                  filteredVocab.map((v) => {
+                    const noteShown = !!openNotes[v.id]
+                    return (
+                      <tr key={v.id} className="align-top transition hover:bg-accent-soft/15">
+                        <td className="px-4 py-3">
+                          <div className="flex items-start gap-2">
+                            <SpeakButton text={v.jp} className="mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              {!hideWord ? (
+                                <p className="text-base font-extrabold text-ink">
+                                  <Jp text={v.jp} />
+                                </p>
+                              ) : (
+                                <p className="text-xs italic text-sub">[Che từ]</p>
+                              )}
+                              {showRomaji && !hideWord && <p className="font-mono text-xs text-sub">{v.romaji}</p>}
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                                <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
+                                  {inferPosLabel(v)}
+                                </span>
+                                <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-sub">
+                                  {v.formality === 'polite' ? 'Lịch sự' : v.formality === 'casual' ? 'Thân mật' : 'Thông dụng'}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleNote(v.id)}
+                                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-accent hover:underline cursor-pointer"
+                                >
+                                  <Info size={11} /> {noteShown ? 'Ẩn chú' : 'Ghi chú'}
+                                </button>
+                              </div>
+                              {noteShown && <p className="mt-1.5 text-xs leading-relaxed text-sub">{v.usageNote}</p>}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">
+                          {!hideMean ? (
+                            <p className="font-bold text-ink">{v.meaning}</p>
+                          ) : (
+                            <p className="text-xs italic text-sub">[Che nghĩa]</p>
+                          )}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-start gap-2">
+                            <SpeakButton text={v.example.jp} className="mt-0.5 shrink-0" />
+                            <div className="min-w-0 space-y-0.5">
+                              {!hideWord ? (
+                                <p className="font-medium text-ink">
+                                  <Jp text={v.example.jp} />
+                                </p>
+                              ) : (
+                                <p className="text-xs italic text-sub">[Che câu Nhật]</p>
+                              )}
+                              {showRomaji && !hideWord && <p className="font-mono text-[11px] text-sub">{v.example.romaji}</p>}
+                              {!hideMean && <p className="text-xs text-sub">{v.example.vi}</p>}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          {v.dialogueRef && (
+                            <Link
+                              to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${v.dialogueRef.dialogueId}&line=${v.dialogueRef.lineId}`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-accent hover:border-accent whitespace-nowrap"
+                            >
+                              <MessageCircle size={12} /> Xem
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    )
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {activeVerb && <VerbDetailModal verb={activeVerb} showRomaji={showRomaji} onClose={() => setActiveVerb(null)} />}
     </div>
   )
 }
@@ -338,24 +531,103 @@ function VerbDetailModal({ verb, showRomaji, onClose }: { verb: RoadmapVerbPatte
         </div>
 
         <div className="mt-4 space-y-4">
-          <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-accent">Trợ từ &amp; Tình huống kết hợp</p>
-            {verb.particles.map((pt, idx) => (
-              <div key={idx} className="rounded-xl border border-line bg-muted/30 p-3 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-md bg-accent px-2 py-0.5 font-bold text-white">{pt.particle}</span>
-                  <span className="font-bold text-ink">{pt.question}</span>
-                  <span className="text-sub">· {pt.situation}</span>
-                </div>
-                <ExLine ex={pt.example} showRomaji={showRomaji} />
+          {verb.structure ? (
+            <>
+              <div className="rounded-2xl border border-accent/25 bg-accent-soft/30 px-4 py-3 space-y-1">
+                <p className="text-sm font-extrabold text-ink sm:text-base">
+                  <Jp text={verb.structure} />
+                </p>
+                {verb.structureHint && <p className="text-xs font-semibold text-sub">→ {verb.structureHint}</p>}
               </div>
-            ))}
-          </div>
 
-          <div>
-            <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-sub">Câu ghép hoàn chỉnh</p>
-            <ExLine ex={verb.fullExample} showRomaji={showRomaji} />
-          </div>
+              {verb.particles.length > 0 && (
+                <div className="overflow-x-auto rounded-xl border border-line">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-line bg-muted/50 text-xs font-bold text-sub">
+                        <th className="w-[18%] px-3 py-2">Trợ từ</th>
+                        <th className="w-[34%] px-3 py-2">Trả lời câu hỏi</th>
+                        <th className="w-[48%] px-3 py-2">Ví dụ</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {verb.particles.map((pt, idx) => {
+                        const snippet = pt.snippetJp ?? pt.example.jp
+                        return (
+                          <tr key={idx} className="align-middle">
+                            <td className="px-3 py-2 font-extrabold text-accent">{pt.particle}</td>
+                            <td className="px-3 py-2 text-xs font-medium text-ink">{pt.question}</td>
+                            <td className="px-3 py-2">
+                              <div className="flex items-center gap-2">
+                                <SpeakButton text={snippet} className="shrink-0" />
+                                <span className="font-semibold text-ink">
+                                  <Jp text={snippet} />
+                                </span>
+                                {pt.snippetHint && <span className="text-xs text-sub">({pt.snippetHint})</span>}
+                              </div>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
+                <p className="text-xs font-extrabold text-ink">Câu đầy đủ</p>
+                <ExLine ex={verb.fullExample} showRomaji={showRomaji} />
+              </div>
+
+              {verb.buildSteps && verb.buildSteps.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-extrabold text-ink">Ghép từ ngắn đến dài</p>
+                  <ol className="space-y-1.5">
+                    {verb.buildSteps.map((step, idx) => (
+                      <li key={idx} className="flex items-start gap-2 rounded-xl border border-line bg-muted/20 px-3 py-2 text-sm">
+                        <span className="mt-0.5 text-xs font-bold text-sub">{idx + 1}.</span>
+                        <SpeakButton text={step.jp} className="mt-0.5 shrink-0" />
+                        <div className="min-w-0 flex-1">
+                          <span className="font-semibold text-ink">
+                            <Jp text={step.jp} />
+                          </span>{' '}
+                          <span className="text-xs text-sub">({step.vi})</span>
+                          {showRomaji && step.romaji && <p className="font-mono text-[11px] text-sub">{step.romaji}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {verb.structureNote && (
+                <div className="rounded-xl bg-muted/40 px-3.5 py-2.5 text-xs leading-relaxed text-ink">
+                  <strong>Lưu ý:</strong> {verb.structureNote}
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent">Trợ từ &amp; Tình huống kết hợp</p>
+                {verb.particles.map((pt, idx) => (
+                  <div key={idx} className="rounded-xl border border-line bg-muted/30 p-3 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="rounded-md bg-accent px-2 py-0.5 font-bold text-white">{pt.particle}</span>
+                      <span className="font-bold text-ink">{pt.question}</span>
+                      <span className="text-sub">· {pt.situation}</span>
+                    </div>
+                    <ExLine ex={pt.example} showRomaji={showRomaji} />
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-sub">Câu ghép hoàn chỉnh</p>
+                <ExLine ex={verb.fullExample} showRomaji={showRomaji} />
+              </div>
+            </>
+          )}
 
           {verb.mistakes.length > 0 && (
             <div className="rounded-xl border border-bad/25 bg-bad-soft/30 p-3 text-xs space-y-1">

@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Đã bổ sung trọn bộ Đếm số, Lượng từ, Từ để hỏi (どこの・だれの・何の...), 〜時（とき） vào Bài 1–4 và kiểm thử đạt chuẩn"
+  "task": "Hoàn tất trang Số đếm & Hỏi (/counters) trên Sidebar và kiểm thử Desktop/Mobile đạt chuẩn"
 }

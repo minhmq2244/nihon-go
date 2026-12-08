@@ -473,9 +473,13 @@ export interface RoadmapCurriculum {
   lessons: RoadmapLessonMeta[]
 }
 
+export type RoadmapPosCategory = 'noun' | 'adj' | 'verb'
+
 export interface RoadmapVocabItem {
   id: string
   group: string
+  pos?: string
+  posCategory?: RoadmapPosCategory
   jp: string
   kana: string
   romaji: string
@@ -500,8 +504,16 @@ export interface RoadmapKanjiItem {
 export interface RoadmapVerbParticleUse {
   particle: string
   question: string
+  snippetJp?: string
+  snippetHint?: string
   situation: string
   example: RoadmapEx3
+}
+
+export interface RoadmapVerbBuildStep {
+  jp: string
+  romaji?: string
+  vi: string
 }
 
 export interface RoadmapVerbPattern {
@@ -510,8 +522,12 @@ export interface RoadmapVerbPattern {
   masu: string
   group: 'Nhóm 1' | 'Nhóm 2' | 'Nhóm 3'
   meaning: string
+  structure?: string
+  structureHint?: string
   particles: RoadmapVerbParticleUse[]
   fullExample: RoadmapEx3
+  buildSteps?: RoadmapVerbBuildStep[]
+  structureNote?: string
   mistakes: { wrong: string; right: string; tip: string }[]
 }
 
