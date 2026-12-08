@@ -3,8 +3,6 @@ import { toBase, toReading, toSpeechForm } from './furigana'
 import { norm } from './normalize'
 import { useSettings } from '../store/settings'
 
-let voicesCache: SpeechSynthesisVoice[] = []
-
 export function voiceScore(v: SpeechSynthesisVoice): number {
   const name = v.name.toLowerCase()
   let score = 0
@@ -14,10 +12,11 @@ export function voiceScore(v: SpeechSynthesisVoice): number {
   // High quality Japanese voices
   if (/google\s*日本語/i.test(name)) score += 95
   if (/nanami/i.test(name)) score += 90 // Microsoft Nanami is high quality female voice
-  if (/keita/i.test(name)) score += 85  // Microsoft Keita is high quality male voice
-  if (/kyoko/i.test(name)) score += 80  // Apple Kyoko
-  if (/otoya/i.test(name)) score += 75  // Apple Otoya
-  if (/ayumi|haruka|sayaka|ichir[oo]|naoki/i.test(name)) score += 70
+  if (/keita/i.test(name)) score += 85 // Microsoft Keita is high quality male voice
+  if (/kyoko/i.test(name)) score += 80 // Apple Kyoko
+  if (/otoya/i.test(name)) score += 75 // Apple Otoya
+  // Legacy local desktop voices (Haruka/Ayumi/Sayaka/Ichiro/Naoki): fallback tier below Natural/Google/Apple voices
+  if (/ayumi|haruka|sayaka|ichir[oo]|naoki/i.test(name)) score += 15
   if (/premium|enhanced/i.test(name)) score += 60
   if (v.lang === 'ja-JP' || v.lang === 'ja_JP') score += 20
   return score
@@ -41,8 +40,10 @@ export function friendlyVoiceName(v: SpeechSynthesisVoice): string {
 
 export function japaneseVoices(): SpeechSynthesisVoice[] {
   if (typeof speechSynthesis === 'undefined') return []
-  voicesCache = speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))
-  return voicesCache.sort((a, b) => voiceScore(b) - voiceScore(a))
+  return speechSynthesis
+    .getVoices()
+    .filter((v) => /^ja/i.test(v.lang))
+    .sort((a, b) => voiceScore(b) - voiceScore(a))
 }
 
 export function onVoicesChanged(cb: () => void): () => void {
@@ -83,11 +84,46 @@ export function unlockSpeechOnFirstTap(): () => void {
   return () => events.forEach((e) => document.removeEventListener(e, unlock))
 }
 
-function pickVoice(role: 'A' | 'B'): SpeechSynthesisVoice | undefined {
-  const voices = voicesCache.length ? voicesCache : japaneseVoices()
+const VOICE_COOLDOWN_MS = 15_000
+const failedVoiceUntil = new Map<string, number>()
+
+export function cooldownVoice(voiceURI: string, durationMs = VOICE_COOLDOWN_MS, now = Date.now()) {
+  if (voiceURI) failedVoiceUntil.set(voiceURI, now + durationMs)
+}
+
+export function resetVoiceCooldowns() {
+  failedVoiceUntil.clear()
+}
+
+export function pickVoiceForRole(
+  role: 'A' | 'B',
+  voicesInput?: SpeechSynthesisVoice[],
+  now = Date.now(),
+  excludeURI?: string,
+): SpeechSynthesisVoice | undefined {
+  const allVoices = voicesInput ?? japaneseVoices()
+  if (allVoices.length === 0) return undefined
+
+  const healthy = allVoices.filter((v) => v.voiceURI !== excludeURI && (failedVoiceUntil.get(v.voiceURI) ?? 0) <= now)
+  const pool = healthy.length > 0 ? healthy : allVoices.filter((v) => v.voiceURI !== excludeURI)
+  if (pool.length === 0) return allVoices[0]
+
   const { voiceA, voiceB } = useSettings.getState()
   const wanted = role === 'A' ? voiceA : voiceB
-  return voices.find((v) => v.voiceURI === wanted) ?? (role === 'B' ? voices[1] ?? voices[0] : voices[0])
+  const matched = wanted ? pool.find((v) => v.voiceURI === wanted) : undefined
+  if (matched) return matched
+
+  if (role === 'B') {
+    // Only use a second voice for Role B when it is also a high-quality voice (Natural/Google/Apple);
+    // never silently fall back to legacy desktop voices (like Haruka/Ayumi) when a quality voice exists.
+    const secondGood = pool.find((v, i) => i > 0 && voiceScore(v) >= 95)
+    if (secondGood) return secondGood
+  }
+  return pool[0]
+}
+
+function pickVoice(role: 'A' | 'B', excludeURI?: string): SpeechSynthesisVoice | undefined {
+  return pickVoiceForRole(role, japaneseVoices(), Date.now(), excludeURI)
 }
 
 /**
@@ -210,7 +246,6 @@ export function computeTurnGapMs(prevRaw: string, nextRaw?: string, sameSpeaker 
 }
 
 let seq = 0
-let skipVoice = false // the chosen voice failed on this device: let the browser pick its default Japanese voice
 let lastCut = 0 // when playing speech was last cancelled
 
 /** Cancel whatever is playing; true if speech was playing just now. */
@@ -218,7 +253,7 @@ function cut(): boolean {
   const busy = speechSynthesis.speaking || speechSynthesis.pending
   if (busy) lastCut = Date.now()
   speechSynthesis.cancel()
-  return busy || Date.now() - lastCut < 100
+  return busy || Date.now() - lastCut < 120
 }
 
 export function stopSpeaking() {
@@ -236,9 +271,15 @@ function speakUtterance(
     if (my !== seq) return resolve()
     const u = new SpeechSynthesisUtterance(spoken)
     u.lang = 'ja-JP'
-    const voices = voicesCache.length ? voicesCache : japaneseVoices()
-    const v = opts.voiceURI ? voices.find((x) => x.voiceURI === opts.voiceURI) : pickVoice(opts.role ?? 'A')
-    if (v && !skipVoice) u.voice = v
+    const role = opts.role ?? 'A'
+    const voices = japaneseVoices()
+    const now = Date.now()
+    const wanted = opts.voiceURI ? voices.find((x) => x.voiceURI === opts.voiceURI) : undefined
+    const v =
+      wanted && (failedVoiceUntil.get(wanted.voiceURI) ?? 0) <= now
+        ? wanted
+        : pickVoice(role)
+    if (v) u.voice = v
     u.rate = opts.rate
     u.pitch = opts.pitch
     let settled = false
@@ -250,11 +291,15 @@ function speakUtterance(
     }
     u.onend = done
     u.onerror = (e) => {
-      // Android can list a voice whose data is not installed: retry once with the default voice.
+      // A voice may fail transiently (e.g. online voice timeout or uninstalled data):
+      // cool down only that voice briefly and fall back to the next healthy voice once.
       if (u.voice && my === seq && !['interrupted', 'canceled'].includes(e.error)) {
-        skipVoice = true
+        const failedURI = u.voice.voiceURI
+        cooldownVoice(failedURI)
+        const fallbackVoice = pickVoice(role, failedURI)
         const again = new SpeechSynthesisUtterance(spoken)
         again.lang = 'ja-JP'
+        if (fallbackVoice) again.voice = fallbackVoice
         again.rate = u.rate
         again.pitch = u.pitch
         again.onend = again.onerror = done
@@ -263,9 +308,8 @@ function speakUtterance(
     }
     // Some browsers never fire onend (background tabs, missing voices): don't block the caller forever.
     const guard = setTimeout(done, 2000 + (spoken.length * 350) / u.rate)
-    // Chrome sometimes drops an utterance queued right after cancelling one that was playing, so wait a
-    // moment then. Otherwise speak now: Safari on iPad only plays speech started inside the tap itself.
-    if (waitAfterCut) setTimeout(() => (my === seq ? speechSynthesis.speak(u) : done()), 30)
+    // Chrome/Edge sometimes drop or error an utterance queued right after cancelling one that was playing.
+    if (waitAfterCut) setTimeout(() => (my === seq ? speechSynthesis.speak(u) : done()), 60)
     else speechSynthesis.speak(u)
   })
 }

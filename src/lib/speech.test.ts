@@ -1,6 +1,15 @@
-import { describe, expect, it } from 'vitest'
-import { computeTurnGapMs, speechText, splitSpeechChunks } from './speech'
+import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  computeTurnGapMs,
+  cooldownVoice,
+  pickVoiceForRole,
+  resetVoiceCooldowns,
+  speechText,
+  splitSpeechChunks,
+  voiceScore,
+} from './speech'
 import { toSpeechForm } from './furigana'
+import { useSettings } from '../store/settings'
 
 describe('toSpeechForm & speechText — Japanese TTS normalization', () => {
   it('fixes the numeric-drop bug and preserves numbers before counters', () => {
@@ -96,5 +105,44 @@ describe('computeTurnGapMs — dynamic conversational turn-taking pacing', () =>
   it('uses standard natural gap after questions vs regular statements', () => {
     expect(computeTurnGapMs('お名前（なまえ）は 何（なん）ですか？', 'ナムです。')).toBe(340)
     expect(computeTurnGapMs('ここが図書館（としょかん）です。', '広（ひろ）いですね。')).toBe(300)
+  })
+})
+
+function mockVoice(name: string, lang = 'ja-JP'): SpeechSynthesisVoice {
+  return { name, voiceURI: name, lang, default: false, localService: !/online|natural/i.test(name) } as SpeechSynthesisVoice
+}
+
+describe('pickVoiceForRole & temporary cooldown resilience', () => {
+  beforeEach(() => {
+    resetVoiceCooldowns()
+    useSettings.getState().set({ voiceA: '', voiceB: '' })
+  })
+
+  it('does not downgrade Role B to a clunky desktop voice when only 1 natural voice exists', () => {
+    const keita = mockVoice('Microsoft Keita Online (Natural) - Japanese (Japan)')
+    const haruka = mockVoice('Microsoft Haruka Desktop - Japanese')
+    const sorted = [keita, haruka].sort((a, b) => voiceScore(b) - voiceScore(a))
+
+    expect(pickVoiceForRole('A', sorted)?.name).toBe(keita.name)
+    expect(pickVoiceForRole('B', sorted)?.name).toBe(keita.name)
+  })
+
+  it('picks distinct high-quality Role B voice when multiple natural voices exist', () => {
+    const keita = mockVoice('Microsoft Keita Online (Natural) - Japanese (Japan)')
+    const nanami = mockVoice('Microsoft Nanami Online (Natural) - Japanese (Japan)')
+    const sorted = [keita, nanami].sort((a, b) => voiceScore(b) - voiceScore(a))
+
+    expect(pickVoiceForRole('A', sorted)?.name).toBe(nanami.name)
+    expect(pickVoiceForRole('B', sorted)?.name).toBe(keita.name)
+  })
+
+  it('cools down a failing voice only temporarily and recovers after expiry', () => {
+    const keita = mockVoice('Microsoft Keita Online (Natural) - Japanese (Japan)')
+    const ichiro = mockVoice('Microsoft Ichiro - Japanese')
+    const sorted = [keita, ichiro].sort((a, b) => voiceScore(b) - voiceScore(a))
+
+    cooldownVoice(keita.voiceURI, 15_000, 1_000)
+    expect(pickVoiceForRole('A', sorted, 5_000)?.name).toBe(ichiro.name)
+    expect(pickVoiceForRole('A', sorted, 17_000)?.name).toBe(keita.name)
   })
 })
