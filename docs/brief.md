@@ -127,3 +127,23 @@
 4. **Từ vựng chuyển sang bảng 4 cột gọn & giảm mật độ chữ toàn giao diện:**
    - Từ vựng chuyển từ 32 thẻ Card lớn sang **bảng 4 cột gọn**: `Từ & Cách đọc (🔊) | Nghĩa | Ví dụ (🔊) | Hội thoại` (ghi chú dùng `usageNote` thu gọn vào nút/popover nhỏ xem khi cần).
    - Rút gọn toàn bộ mô tả dài ở Header bài học, `PartOverview`, `PartShadowing`, `PartReference`, `PartSummary`, `/units`, `/learning-path` xuống còn **1 dòng súc tích**.
+
+
+---
+
+# PHẦN BỔ SUNG #2 — NÂNG CẤP GIAO DIỆN HỘI THOẠI DẠNG CHAT TRÁI–PHẢI
+
+- **Mã tác vụ:** NIHON-APP-2026-DIALOGUE-CHAT-UI
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/in-your-own-words` & `/grill-me`
+- **Ngày lập:** 07/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
+
+## Yêu cầu Nâng cấp Phần 6 (`PartDialogue`)
+1. **Bố cục bong bóng chat trái–phải tự nhiên:**
+   - Tự động đặt vai bạn chọn đóng vai (mặc định Học viên / Vai `A`) nằm bên **PHẢI** (nền nhấn dịu, bo góc kiểu tin nhắn `rounded-br-sm`), đối phương nằm bên **TRÁI** (nền trắng/surface viền mảnh, `rounded-bl-sm`), kèm avatar chữ cái đầu và màu phân biệt rõ ràng.
+2. **Tương tác luyện phản xạ ngay trên bóng chat:**
+   - Bấm trực tiếp vào bất kỳ bóng chat nào để nghe lại câu đó.
+   - Bổ sung công tắc **`Ẩn chữ Nhật lượt của tôi`** (khi bật, các bóng bên phải tạm ẩn chữ Nhật & Romaji, giữ gợi ý tiếng Việt để người học tự nói; bấm vào bóng chat để hé xem/nghe khi bí).
+3. **Khung chat, thanh điều khiển dính (`sticky`) & auto-scroll:**
+   - Thanh điều khiển phát (`RoadmapPlayerBar` + chọn vai + ẩn dịch/chữ của tôi) cố định dính (`sticky`) phía trên khung chat để bấm Tạm dừng / Lặp / Xong lượt bất kỳ lúc nào.
+   - Khi phát tuần tự hoặc chuyển đoạn từ từ vựng (`?line=...`), tự động cuộn mượt (`scrollIntoView`) đưa bóng chat đang đọc vào tầm nhìn.

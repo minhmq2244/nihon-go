@@ -79,3 +79,15 @@
    - Cắt ngắn mọi đoạn dẫn dài nhiều câu xuống 1 dòng súc tích, giữ nguyên toàn bộ dữ liệu Bài 1 (`l01.json`) và chức năng.
 4. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Cập nhật test liên quan và chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` + kiểm tra trực tiếp trên Playwright (Desktop & Tablet 768px).
+
+
+---
+
+# PHẦN BỔ SUNG #2 — KẾ HOẠCH NÂNG CẤP HỘI THOẠI DẠNG CHAT TRÁI–PHẢI
+
+1. **Đợt 1 — Thiết kế lại `PartDialogue` (`src/features/roadmap/RoadmapPracticeParts.tsx`):**
+   - Tách component `ChatBubble` trái/phải tự đảo phía theo `roleMode` (`mine = line.speaker === (roleMode === 'B' ? 'B' : 'A')`).
+   - Thêm avatar tròn 2 màu, hiệu ứng nổi bật lượt đang phát (`ring-2 ring-accent`), trạng thái *"Lượt của bạn — hãy nói to!"* (`ring-ok`), công tắc `Ẩn chữ Nhật lượt của tôi` + bấm bóng chat để hé/nghe.
+   - Đặt thanh phát sticky phía trên luồng chat nền dịu (`bg-muted/30 rounded-3xl`) và `useEffect` cuộn mượt tới dòng `player.cur` hoặc `?line=...`.
+2. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và kiểm tra trực tiếp trên Playwright (`1280×800` & `768×1024`) xác minh bóng trái/phải, đảo vai, ẩn chữ Nhật lượt của tôi, không lỗi console & không tràn ngang.

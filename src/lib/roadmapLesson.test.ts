@@ -76,17 +76,21 @@ describe('new communication roadmap & Bai 1 content', () => {
     }
   })
 
-  it('keeps bundled grammar groups with verbs + particles + examples and specific Dekiru references', () => {
-    expect(l01.grammarGroups.length).toBeGreaterThanOrEqual(4)
+  it('keeps full school vocab, kanji, grammar groups, verbs, listening tracks and shadowing challenges', () => {
+    expect(l01.vocab.length).toBeGreaterThanOrEqual(55)
+    expect(l01.kanji.length).toBeGreaterThanOrEqual(24)
+    expect(l01.grammarGroups.length).toBeGreaterThanOrEqual(5)
     const verbs = l01.grammarGroups.flatMap((g) => g.verbs ?? [])
-    expect(verbs.length).toBeGreaterThanOrEqual(10)
+    expect(verbs.length).toBeGreaterThanOrEqual(20)
     for (const vb of verbs) {
       expect(vb.particles.length).toBeGreaterThanOrEqual(1)
       expect(vb.fullExample.jp).toBeTruthy()
       expect(vb.fullExample.vi).toBeTruthy()
     }
+    expect(l01.listeningTracks.length).toBeGreaterThanOrEqual(7)
+    expect(l01.listeningTracks.reduce((sum, t) => sum + t.lines.length, 0)).toBeGreaterThanOrEqual(35)
     expect(l01.shadowing.learnSteps).toHaveLength(4)
-    expect(l01.shadowing.challenges.length).toBeGreaterThanOrEqual(5)
+    expect(l01.shadowing.challenges.length).toBeGreaterThanOrEqual(7)
     expect(l01.oldReferences.map((r) => r.sourceUnitId)).toEqual(['b01', 'b02', 'b03', 'b07', 'b10'])
   })
 

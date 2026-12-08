@@ -443,6 +443,16 @@ export function PartGrammar({ lesson }: { lesson: RoadmapLesson }) {
                 ))}
               </ul>
             )}
+            {(g.basicExamples.length > 1 || g.realExamples.length > 1) && (
+              <div className="space-y-2 border-t border-line/70 pt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent">Ví dụ &amp; mẫu câu mở rộng ({g.basicExamples.length + g.realExamples.length - 2})</p>
+                <div className="grid gap-2 md:grid-cols-2">
+                  {[...g.basicExamples.slice(1), ...g.realExamples.slice(1)].map((ex, idx) => (
+                    <ExLine key={idx} ex={ex} showRomaji={showRomaji} />
+                  ))}
+                </div>
+              </div>
+            )}
             {g.mistakes.length > 0 && (
               <div className="grid gap-2 md:grid-cols-2">
                 {g.mistakes.map((m, idx) => (

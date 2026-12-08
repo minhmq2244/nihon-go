@@ -1,0 +1,2905 @@
+{
+  "meta": {
+    "id": "l06",
+    "num": 6,
+    "stage": "B",
+    "stageLabel": "Giai đoạn B · Konbini & Mua sắm",
+    "title": "Dịch vụ Konbini & Mua sắm mở rộng",
+    "subtitle": "Gửi/nhận bưu kiện, in tài liệu/mua vé máy tự động, đổi trả hàng lỗi/nhầm cỡ",
+    "goalSentence": "Sau bài này, bạn có thể xử lý các dịch vụ tại konbini như nhận/gửi hàng, dùng máy in và trao đổi đổi trả hàng.",
+    "estimatedSessions": 10,
+    "ready": true,
+    "grammarFocus": [
+      "Cụm câu điều kiện N4 trọn gói (〜たら / 〜ば / 〜と / 〜なら)",
+      "Cho–nhận hành động (〜てあげる / 〜てもらう / 〜てくれる)",
+      "Mục đích (〜ために / 〜ように)"
+    ],
+    "dekiruRefs": []
+  },
+  "dialogueMap": [
+    {
+      "num": 1,
+      "id": "d01",
+      "title": "Siêu thị giờ vàng: So sánh giá & săn tem giảm giá",
+      "focus": "Tìm quầy thực phẩm tươi sống, so sánh giá theo gram và săn tem giảm nửa giá (半額・見切り品・消費期限)"
+    },
+    {
+      "num": 2,
+      "id": "d02",
+      "title": "Nhà thuốc (ドラッグストア): Chọn thuốc dị ứng & mỹ phẩm",
+      "focus": "Hỏi dược sĩ về thuốc dị ứng phấn hoa không buồn ngủ, đọc tác dụng phụ và tìm loại không mùi (無香料)"
+    },
+    {
+      "num": 3,
+      "id": "d03",
+      "title": "Cửa hàng 100 yên & Siêu thị điện máy: Bảo hành & Miễn thuế",
+      "focus": "Hỏi đồ dùng gia đình ở 百均, kiểm tra tương thích sạc, làm thủ tục miễn thuế (免税) và xem giấy bảo hành"
+    },
+    {
+      "num": 4,
+      "id": "d04",
+      "title": "Cửa hàng quần áo: Xin thử đồ, hỏi size & kiểm tra tồn kho",
+      "focus": "Xin vào phòng thử đồ (試着室), hỏi size L, kiểm tra chất liệu và nhờ nhân viên tìm màu khác trong kho"
+    },
+    {
+      "num": 5,
+      "id": "d05",
+      "title": "Quầy chăm sóc khách hàng: Đổi trả hàng lỗi & thiếu phụ kiện",
+      "focus": "Báo sản phẩm bị xước, thiếu đồ hoặc hỏng (不良品), xuất trình hóa đơn để đổi hàng hoặc hoàn tiền"
+    },
+    {
+      "num": 6,
+      "id": "d06",
+      "title": "Dịch vụ mở rộng tại quầy: Gửi bưu kiện, in tài liệu & biên lai",
+      "focus": "Gửi đồ qua 宅配便, dùng máy in đa năng (コピー機), xin biên lai (領収書) và xác nhận hoàn tất giao dịch"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l06_v01",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "スーパー",
+      "kana": "すーぱー",
+      "romaji": "suupaa",
+      "meaning": "Siêu thị",
+      "formality": "both",
+      "usageNote": "Viết tắt của スーパーマーケット. Giá thường rẻ hơn konbini, hay có giờ vàng giảm giá buổi tối.",
+      "example": {
+        "jp": "学校（がっこう）の 帰（かえ）りに 駅（えき）の 近（ちか）くの スーパーへ 寄（よ）ります。",
+        "romaji": "Gakkou no kaeri ni eki no chikaku no suupaa e yorimasu.",
+        "vi": "Trên đường đi học về tôi ghé siêu thị gần ga."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-01" }
+    },
+    {
+      "id": "l06_v02",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "生鮮食品（せいせんしょくひん）",
+      "kana": "せいせんしょくひん",
+      "romaji": "seisen shokuhin",
+      "meaning": "Thực phẩm tươi sống",
+      "formality": "both",
+      "usageNote": "Gồm rau củ, thịt, cá tươi. Thường nằm ở tầng trệt hoặc khu vực đầu tiên của siêu thị.",
+      "example": {
+        "jp": "生鮮食品（せいせんしょくひん）は 1階（いっかい）の 入口（いりぐち）の そばに 並（なら）んで います。",
+        "romaji": "Seisen shokuhin wa ikkai no iriguchi no soba ni narande imasu.",
+        "vi": "Thực phẩm tươi sống được bày ngay gần lối vào tầng 1."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-03" }
+    },
+    {
+      "id": "l06_v03",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "野菜（やさい）",
+      "kana": "やさい",
+      "romaji": "yasai",
+      "meaning": "Rau củ",
+      "formality": "both",
+      "usageNote": "Thường bán theo túi hoặc từng củ ở Nhật, có ghi rõ xuất xứ tỉnh nào (国産・〜産).",
+      "example": {
+        "jp": "今日（きょう）は 新鮮（しんせん）な 野菜（やさい）が 安（やす）いですよ。",
+        "romaji": "Kyou wa shinsen na yasai ga yasui desu yo.",
+        "vi": "Hôm nay rau củ tươi đang rẻ đấy ạ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-04" }
+    },
+    {
+      "id": "l06_v04",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "特売（とくばい）",
+      "kana": "とくばい",
+      "romaji": "tokubai",
+      "meaning": "Bán giá đặc biệt / Khuyến mãi",
+      "formality": "both",
+      "usageNote": "Hay thấy trên tờ rơi チラシ hoặc biển đỏ lớn: 本日（ほんじつ）の 特売品（とくばいひん）.",
+      "example": {
+        "jp": "この キャベツは 本日（ほんじつ）の 特売（とくばい）で 98円（えん）です。",
+        "romaji": "Kono kyabetsu wa honjitsu no tokubai de kyuujuuhachien desu.",
+        "vi": "Bắp cải này đang khuyến mãi hôm nay chỉ 98 yên thôi."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
+    },
+    {
+      "id": "l06_v05",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "半額（はんがく）",
+      "kana": "はんがく",
+      "romaji": "hangaku",
+      "meaning": "Giảm nửa giá (50%)",
+      "formality": "both",
+      "usageNote": "Tem đỏ/vàng dán lên hộp cơm, thịt cá hoặc đồ ăn sẵn vào buổi tối (thường từ 19h–20h).",
+      "example": {
+        "jp": "夜（よる） 8時（はちじ）を 過（す）ぎると、お惣菜（そうざい）が 半額（はんがく）に なります。",
+        "romaji": "Yoru hachiji o sugiru to, osouzai ga hangaku ni narimasu.",
+        "vi": "Hễ qua 8 giờ tối là đồ ăn chế biến sẵn được giảm nửa giá."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-06" }
+    },
+    {
+      "id": "l06_v06",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "見切（みき）り品（ひん）",
+      "kana": "みきりひん",
+      "romaji": "mikirihin",
+      "meaning": "Hàng xả giảm giá cuối ngày",
+      "formality": "both",
+      "usageNote": "Góc bán thực phẩm sắp đến hạn hoặc rau quả hơi dập nhẹ với giá rất rẻ.",
+      "example": {
+        "jp": "見切（みき）り品（ひん）コーナーで バナナを 半額（はんがく）で 買（か）えました。",
+        "romaji": "Mikirihin koonaa de banana o hangaku de kaemashita.",
+        "vi": "Tôi đã mua được chuối nửa giá ở quầy hàng xả cuối ngày."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-07" }
+    },
+    {
+      "id": "l06_v07",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "消費期限（しょうひきげん）",
+      "kana": "しょうひきげん",
+      "romaji": "shouhikigen",
+      "meaning": "Hạn sử dụng an toàn",
+      "formality": "both",
+      "usageNote": "Dùng cho đồ tươi sống, thịt cá, cơm hộp dễ hỏng; quá ngày này không nên ăn.",
+      "example": {
+        "jp": "消費期限（しょうひきげん）が 明日（あした）までなら、今夜（こんや） 食（た）べられますね。",
+        "romaji": "Shouhikigen ga ashita made nara, konya taberaremasu ne.",
+        "vi": "Nếu hạn sử dụng tới ngày mai thì tối nay ăn vẫn ổn nhỉ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-08" }
+    },
+    {
+      "id": "l06_v08",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "グラム",
+      "kana": "ぐらむ",
+      "romaji": "guramu",
+      "meaning": "Gram (đơn vị khối lượng)",
+      "formality": "both",
+      "usageNote": "Ở siêu thị Nhật thịt cá thường ghi giá theo mỗi 100g: 100g（ひゃくぐらむ）あたり 128円（えん）.",
+      "example": {
+        "jp": "この 豚肉（ぶたにく）は 100グラム あたり 138円（えん）です。",
+        "romaji": "Kono butaniku wa hyakuguramu atari hyakusanjuuhachien desu.",
+        "vi": "Thịt heo này giá 138 yên mỗi 100 gram."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-10" }
+    },
+    {
+      "id": "l06_v09",
+      "group": "Siêu thị & Tem giảm giá",
+      "jp": "量（りょう）",
+      "kana": "りょう",
+      "romaji": "ryou",
+      "meaning": "Số lượng / Khối lượng",
+      "formality": "both",
+      "usageNote": "Dùng để so sánh độ nhiều ít của gói hàng khi tính giá tiết kiệm.",
+      "example": {
+        "jp": "小（ちい）さい パックより 大（おお）きい パックの ほうが 量（りょう）が 多（おお）くて 得（とく）です。",
+        "romaji": "Chiisai pakku yori ookii pakku no hou ga ryou ga ookute toku desu.",
+        "vi": "So với gói nhỏ thì gói lớn có lượng nhiều hơn nên lợi hơn."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-11" }
+    },
+    {
+      "id": "l06_v10",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "薬局（やっきょく）",
+      "kana": "やっきょく",
+      "romaji": "yakkyoku",
+      "meaning": "Hiệu thuốc / Nhà thuốc",
+      "formality": "both",
+      "usageNote": "Nơi bán thuốc không kê đơn hoặc nhận đơn thuốc từ bệnh viện (調剤薬局).",
+      "example": {
+        "jp": "駅前（えきまえ）の 薬局（やっきょく）で 目薬（めぐすり）を 買（か）って きます。",
+        "romaji": "Ekimae no yakkyoku de megusuri o katte kimasu.",
+        "vi": "Tôi ghé hiệu thuốc trước ga mua thuốc nhỏ mắt."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-01" }
+    },
+    {
+      "id": "l06_v11",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "ドラッグストア",
+      "kana": "どらっぐすとあ",
+      "romaji": "doraggu sutoa",
+      "meaning": "Cửa hàng dược mỹ phẩm & đồ gia dụng",
+      "formality": "both",
+      "usageNote": "Chuỗi như Matsumoto Kiyoshi, Welcia, Sugi... bán thuốc, mỹ phẩm, dầu gội và cả đồ ăn nhẹ giá rẻ.",
+      "example": {
+        "jp": "日用品（にちようひん）と 化粧品（けしょうひん）は ドラッグストアの ほうが 安（やす）いです。",
+        "romaji": "Nichiyouhin to keshouhin wa doraggu sutoa no hou ga yasui desu.",
+        "vi": "Đồ dùng hằng ngày và mỹ phẩm thì ở cửa hàng dược mỹ phẩm rẻ hơn."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-02" }
+    },
+    {
+      "id": "l06_v12",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "花粉症（かふんしょう）",
+      "kana": "かふんしょう",
+      "romaji": "kafunshou",
+      "meaning": "Dị ứng phấn hoa",
+      "formality": "both",
+      "usageNote": "Bệnh theo mùa rất phổ biến ở Nhật vào mùa xuân (tháng 2–4), gây hắt hơi, ngứa mắt, sổ mũi.",
+      "example": {
+        "jp": "春（はる）に なると 花粉症（かふんしょう）の 薬（くすり）を 探（さが）す 人（ひと）が 増（ふ）えます。",
+        "romaji": "Haru ni naru to kafunshou no kusuri o sagasu hito ga fuemasu.",
+        "vi": "Hễ sang xuân là số người tìm thuốc dị ứng phấn hoa tăng lên."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-03" }
+    },
+    {
+      "id": "l06_v13",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "薬剤師（やくざいし）",
+      "kana": "やくざいし",
+      "romaji": "yakuzaishi",
+      "meaning": "Dược sĩ",
+      "formality": "both",
+      "usageNote": "Người mặc áo blouse trắng ở quầy thuốc, có thể tư vấn chọn thuốc phù hợp và giải thích tác dụng phụ.",
+      "example": {
+        "jp": "薬（くすり）を 選（えら）ぶ ときは 薬剤師（やくざいし）に 相談（そうだん）した ほうが 安心（あんしん）です。",
+        "romaji": "Kusuri o erabu toki wa yakuzaishi ni soudan shita hou ga anshin desu.",
+        "vi": "Khi chọn thuốc, hỏi tư vấn từ dược sĩ sẽ yên tâm hơn."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-04" }
+    },
+    {
+      "id": "l06_v14",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "副作用（ふくさよう）",
+      "kana": "ふくさよう",
+      "romaji": "fukusayou",
+      "meaning": "Tác dụng phụ",
+      "formality": "both",
+      "usageNote": "Thuật ngữ quan trọng khi mua thuốc uống: buồn ngủ, khô miệng, đau dạ dày...",
+      "example": {
+        "jp": "この 薬（くすり）は 副作用（ふくさよう）が ありますかと 薬剤師（やくざいし）に 聞（き）きました。",
+        "romaji": "Kono kusuri wa fukusayou ga arimasu ka to yakuzaishi ni kikimashita.",
+        "vi": "Tôi đã hỏi dược sĩ xem thuốc này có tác dụng phụ không."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-05" }
+    },
+    {
+      "id": "l06_v15",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "眠気（ねむけ）",
+      "kana": "ねむけ",
+      "romaji": "nemuke",
+      "meaning": "Cơn buồn ngủ",
+      "formality": "both",
+      "usageNote": "Cụm hay gặp trên vỏ hộp thuốc: 「眠気（ねむけ）が 出（で）にくい」(ít gây buồn ngủ).",
+      "example": {
+        "jp": "授業（じゅぎょう）が あるので、眠気（ねむけ）が 出（で）にくい タイプを 下（くだ）さい。",
+        "romaji": "Jugyou ga aru node, nemuke ga denikui taipu o kudasai.",
+        "vi": "Vì tôi có tiết học nên cho tôi loại ít gây buồn ngủ ạ."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-06" }
+    },
+    {
+      "id": "l06_v16",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "無香料（むこうりょう）",
+      "kana": "むこうりょう",
+      "romaji": "mukouryou",
+      "meaning": "Không mùi hương / Không hương liệu",
+      "formality": "both",
+      "usageNote": "Nhãn phổ biến trên kem dưỡng, sữa rửa mặt, xịt khử mùi cho người nhạy cảm mùi.",
+      "example": {
+        "jp": "強（つよ）い 匂（にお）いが 苦手（にがて）なら、無香料（むこうりょう）の クリームが おすすめです。",
+        "romaji": "Tsuyoi nioi ga nigate nara, mukouryou no kuriimu ga osusume desu.",
+        "vi": "Nếu bạn không hợp mùi nồng thì tôi gợi ý kem dưỡng không mùi hương."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-09" }
+    },
+    {
+      "id": "l06_v17",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "成分（せいぶん）",
+      "kana": "せいぶん",
+      "romaji": "seibun",
+      "meaning": "Thành phần",
+      "formality": "both",
+      "usageNote": "Dùng cho cả thành phần thuốc, mỹ phẩm lẫn thực phẩm (アレルギー成分: thành phần gây dị ứng).",
+      "example": {
+        "jp": "肌（はだ）に 合（あ）うかどうか、裏（うら）の 成分（せいぶん）を 確認（かくにん）して みます。",
+        "romaji": "Hada ni au ka dou ka, ura no seibun o kakunin shite mimasu.",
+        "vi": "Tôi kiểm tra thử thành phần ở mặt sau xem có hợp da không."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-10" }
+    },
+    {
+      "id": "l06_v18",
+      "group": "Nhà thuốc, Dị ứng & Mỹ phẩm",
+      "jp": "塗（ぬ）り薬（ぐすり）",
+      "kana": "ぬりぐすり",
+      "romaji": "nurigusuri",
+      "meaning": "Thuốc bôi ngoài da",
+      "formality": "both",
+      "usageNote": "Đối lập với 飲（の）み薬（ぐすり） (thuốc uống). Dùng khi bị ngứa, mẩn đỏ hoặc vết cắn.",
+      "example": {
+        "jp": "かゆみを 抑（おさ）える ために 塗（ぬ）り薬（ぐすり）を 1本（いっぽん） 買（か）いました。",
+        "romaji": "Kayumi o osaeru tame ni nurigusuri o ippon kaimashita.",
+        "vi": "Để giảm ngứa nên tôi đã mua một tuýp thuốc bôi."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-11" }
+    },
+    {
+      "id": "l06_v19",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "百均（ひゃっきん）",
+      "kana": "ひゃっきん",
+      "romaji": "hyakkin",
+      "meaning": "Cửa hàng đồng giá 100 yên",
+      "formality": "casual",
+      "usageNote": "Cách gọi thân mật của 100円（えん）ショップ (Daiso, Seria, Can Do). Có món đặc biệt giá 200–500 yên.",
+      "example": {
+        "jp": "生活（せいかつ）用品（ようひん）を そろえる ために まず 百均（ひゃっきん）へ 行（い）きました。",
+        "romaji": "Seikatsu youhin o soroeru tame ni mazu hyakkin e ikimashita.",
+        "vi": "Để sắm đủ đồ sinh hoạt, trước hết tôi đi cửa hàng 100 yên."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-01" }
+    },
+    {
+      "id": "l06_v20",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "家電（かでん）量販店（りょうはんてん）",
+      "kana": "かでんりょうはんてん",
+      "romaji": "kaden ryouhanten",
+      "meaning": "Siêu thị điện máy",
+      "formality": "both",
+      "usageNote": "Như Bic Camera, Yodobashi Camera, Yamada Denki. Có khu miễn thuế và nhiều hàng điện tử chính hãng.",
+      "example": {
+        "jp": "しっかりした 製品（せいひん）が ほしいなら 家電（かでん）量販店（りょうはんてん）が 安心（あんしん）です。",
+        "romaji": "Shikkari shita seihin ga hoshii nara kaden ryouhanten ga anshin desu.",
+        "vi": "Nếu muốn sản phẩm chất lượng chắc chắn thì mua ở siêu thị điện máy sẽ yên tâm hơn."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-03" }
+    },
+    {
+      "id": "l06_v21",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "充電器（じゅうでんき）",
+      "kana": "じゅうでんき",
+      "romaji": "juudenki",
+      "meaning": "Cục sạc / Bộ sạc",
+      "formality": "both",
+      "usageNote": "Gồm cả củ sạc và pin dự phòng (モバイルバッテリー).",
+      "example": {
+        "jp": "急速（きゅうそく） 充電（じゅうでん）に 対応（たいおう）した 充電器（じゅうでんき）を 探（さが）して います。",
+        "romaji": "Kyuusoku juuden ni taiou shita juudenki o sagashite imasu.",
+        "vi": "Tôi đang tìm cục sạc hỗ trợ sạc nhanh."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-04" }
+    },
+    {
+      "id": "l06_v22",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "対応（たいおう）",
+      "kana": "たいおう",
+      "romaji": "taiou",
+      "meaning": "Tương thích / Hỗ trợ xử lý",
+      "formality": "both",
+      "usageNote": "Dùng cho thiết bị (〜に対応: tương thích với...) hoặc thái độ xử lý của cửa hàng (丁寧な対応).",
+      "example": {
+        "jp": "この ケーブルは 私（わたし）の スマホに 対応（たいおう）して いますか。",
+        "romaji": "Kono keeburu wa watashi no sumaho ni taiou shite imasu ka.",
+        "vi": "Sợi cáp này có tương thích với điện thoại của tôi không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-05" }
+    },
+    {
+      "id": "l06_v23",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "免税（めんぜい）",
+      "kana": "めんぜい",
+      "romaji": "menzei",
+      "meaning": "Miễn thuế (Tax-free)",
+      "formality": "both",
+      "usageNote": "Lưu ý: du học sinh cư trú trên 6 tháng tại Nhật thường không thuộc diện miễn thuế du lịch.",
+      "example": {
+        "jp": "免税（めんぜい）の 手続（てつづ）きを するには 5000円（えん） 以上（いじょう） 買（か）う 必要（ひつよう）が あります。",
+        "romaji": "Menzei no tetsuzuki o suru ni wa gosenen ijou kau hitsuyou ga arimasu.",
+        "vi": "Để làm thủ tục miễn thuế cần mua từ 5000 yên trở lên."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-07" }
+    },
+    {
+      "id": "l06_v24",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "パスポート",
+      "kana": "ぱすぽーと",
+      "romaji": "pasupooto",
+      "meaning": "Hộ chiếu",
+      "formality": "both",
+      "usageNote": "Bắt buộc phải xuất trình bản gốc (không dùng ảnh chụp) khi làm thủ tục miễn thuế.",
+      "example": {
+        "jp": "免税（めんぜい） カウンターでは パスポートの 原本（げんぽん）を 見（み）せて もらいます。",
+        "romaji": "Menzei kauntaa de wa pasupooto no genpon o misete moraimasu.",
+        "vi": "Ở quầy miễn thuế, nhân viên yêu cầu cho xem hộ chiếu bản gốc."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-08" }
+    },
+    {
+      "id": "l06_v25",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "保証書（ほしょうしょ）",
+      "kana": "ほしょうしょ",
+      "romaji": "hoshousho",
+      "meaning": "Giấy bảo hành",
+      "formality": "both",
+      "usageNote": "Cần giữ kèm hóa đơn để sửa chữa hoặc đổi trả miễn phí trong thời gian bảo hành (thường 1 năm).",
+      "example": {
+        "jp": "保証書（ほしょうしょ）と レシートを 一緒（いっしょ）に 保管（ほかん）して ください。",
+        "romaji": "Hoshousho to reshiito o issho ni hokan shite kudasai.",
+        "vi": "Xin hãy cất giữ giấy bảo hành cùng với hóa đơn nhé."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-10" }
+    },
+    {
+      "id": "l06_v26",
+      "group": "Điện máy, 100 yên & Miễn thuế",
+      "jp": "取扱（とりあつかい）説明書（せつめいしょ）",
+      "kana": "とりあつかいせつめいしょ",
+      "romaji": "toriatsukai setsumeisho",
+      "meaning": "Sách hướng dẫn sử dụng",
+      "formality": "both",
+      "usageNote": "Thường gọi tắt là 取説（とりせつ）. Nên kiểm tra xem có trong hộp không trước khi dùng.",
+      "example": {
+        "jp": "箱（はこ）の 中（なか）に 取扱（とりあつかい）説明書（せつめいしょ）が 入（はい）って います。",
+        "romaji": "Hako no naka ni toriatsukai setsumeisho ga haitte imasu.",
+        "vi": "Bên trong hộp có sẵn sách hướng dẫn sử dụng ạ."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-12" }
+    },
+    {
+      "id": "l06_v27",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "試着（しちゃく）",
+      "kana": "しちゃく",
+      "romaji": "shichaku",
+      "meaning": "Mặc thử (quần áo)",
+      "formality": "both",
+      "usageNote": "Mẫu câu chuẩn xin thử đồ: 「試着（しちゃく）しても いいですか」 (Tôi mặc thử được không ạ?).",
+      "example": {
+        "jp": "すみません、この ジャケットを 試着（しちゃく）して みても いいですか。",
+        "romaji": "Sumimasen, kono jaketto o shichaku shite mite mo ii desu ka.",
+        "vi": "Xin lỗi, tôi mặc thử chiếc áo khoác này xem sao được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-03" }
+    },
+    {
+      "id": "l06_v28",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "試着室（しちゃくしつ）",
+      "kana": "しちゃくしつ",
+      "romaji": "shichakushitsu",
+      "meaning": "Phòng thử đồ",
+      "formality": "both",
+      "usageNote": "Thường phải cởi giày trước khi bước lên thảm trong phòng thử đồ tại Nhật (nếu có biển báo).",
+      "example": {
+        "jp": "試着室（しちゃくしつ）は あちらの 右奥（みぎおく）に ございます。",
+        "romaji": "Shichakushitsu wa achira no migioku ni gozaimasu.",
+        "vi": "Phòng thử đồ nằm ở góc trong bên phải đằng kia ạ."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-03" }
+    },
+    {
+      "id": "l06_v29",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "L（える）サイズ",
+      "kana": "えるさいず",
+      "romaji": "eru saizu",
+      "meaning": "Cỡ L (Large)",
+      "formality": "both",
+      "usageNote": "Các cỡ phổ biến ở Nhật: S (エス), M (エム), L (エル), LL/XL (エルエル/エックスエル).",
+      "example": {
+        "jp": "M（エム）が 少（すこ）し 小（ちい）さいので、L（える）サイズを 出（だ）して もらえますか。",
+        "romaji": "Emu ga sukoshi chiisai node, eru saizu o dashite moraemasu ka.",
+        "vi": "Cỡ M hơi nhỏ một chút nên bạn lấy giúp tôi cỡ L được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-06" }
+    },
+    {
+      "id": "l06_v30",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "きつい",
+      "kana": "きつい",
+      "romaji": "kitsui",
+      "meaning": "Chật / Bó sát (quần áo, giày)",
+      "formality": "both",
+      "usageNote": "Tính từ đuôi い dùng khi mặc áo/quần/giày bị chật. Trái nghĩa với ゆるい (rộng/lỏng).",
+      "example": {
+        "jp": "肩（かた）の 辺（あた）りが ちょっと きついので、もう 1（ひと）つ 上（うえ）の サイズに します。",
+        "romaji": "Kata no atari ga chotto kitsui node, mou hitotsu ue no saizu ni shimasu.",
+        "vi": "Phần vai hơi chật một chút nên tôi đổi lên một cỡ lớn hơn."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-06" }
+    },
+    {
+      "id": "l06_v31",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "在庫（ざいこ）",
+      "kana": "ざいこ",
+      "romaji": "zaiko",
+      "meaning": "Hàng tồn kho",
+      "formality": "both",
+      "usageNote": "Khi trên sào hết size mình cần, hãy hỏi: 「在庫（ざいこ）は ありますか」.",
+      "example": {
+        "jp": "棚（たな）に 並（なら）んで いなくても、裏（うら）に 在庫（ざいこ）が 残（のこ）って いる ことが あります。",
+        "romaji": "Tana ni narande inakutemo, ura ni zaiko ga nokotte iru koto ga arimasu.",
+        "vi": "Dù không bày trên kệ thì trong kho sau vẫn có thể còn hàng."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-07" }
+    },
+    {
+      "id": "l06_v32",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "色違（いろちが）い",
+      "kana": "いろちがい",
+      "romaji": "irochigai",
+      "meaning": "Màu khác (cùng mẫu)",
+      "formality": "both",
+      "usageNote": "Cũng có thể nói サイズ違（ちが）い (khác cỡ cùng mẫu).",
+      "example": {
+        "jp": "この シャツの 色違（いろちが）いで、黒（くろ）や 紺（こん）は ありますか。",
+        "romaji": "Kono shatsu no irochigai de, kuro ya kon wa arimasu ka.",
+        "vi": "Áo sơ mi này có màu khác như đen hay xanh than không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-09" }
+    },
+    {
+      "id": "l06_v33",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "素材（そざい）",
+      "kana": "そざい",
+      "romaji": "sozai",
+      "meaning": "Chất liệu",
+      "formality": "both",
+      "usageNote": "Gặp trên tem mác quần áo: 綿（めん）100% (cotton), ポリエステル (polyester).",
+      "example": {
+        "jp": "この セーターは 軽（かる）い 素材（そざい）なのに、とても 暖（あたた）かいです。",
+        "romaji": "Kono seetaa wa karui sozai na noni, totemo atatakai desu.",
+        "vi": "Chiếc áo len này tuy chất liệu nhẹ nhưng mặc rất ấm."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-10" }
+    },
+    {
+      "id": "l06_v34",
+      "group": "Quần áo, Thử đồ & Tồn kho",
+      "jp": "ぴったり",
+      "kana": "ぴったり",
+      "romaji": "pittari",
+      "meaning": "Vừa vặn / Vừa khít",
+      "formality": "both",
+      "usageNote": "Phó từ chỉ sự vừa vặn hoàn hảo về kích cỡ hoặc số tiền (ぴったり 500円).",
+      "example": {
+        "jp": "L（える）サイズに したら、丈（たけ）も 身幅（みはば）も ぴったりでした。",
+        "romaji": "Eru saizu ni shitara, take mo mihaba mo pittari deshita.",
+        "vi": "Đổi sang cỡ L xong thì cả chiều dài lẫn bề ngang đều vừa vặn."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-12" }
+    },
+    {
+      "id": "l06_v35",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "不良品（ふりょうひん）",
+      "kana": "ふりょうひん",
+      "romaji": "furyouhin",
+      "meaning": "Hàng lỗi / Sản phẩm bị lỗi",
+      "formality": "both",
+      "usageNote": "Sản phẩm bị hỏng từ nhà sản xuất (nút hỏng, không lên nguồn, rách...). Luôn được đổi/hoàn tiền.",
+      "example": {
+        "jp": "不良品（ふりょうひん）でしたら、すぐに 新（あたら）しい 商品（しょうひん）と 交換（こうかん）いたします。",
+        "romaji": "Furyouhin deshitara, sugu ni atarashii shouhin to koukan itashimasu.",
+        "vi": "Nếu là hàng lỗi thì chúng tôi sẽ đổi ngay sang sản phẩm mới cho quý khách."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-03" }
+    },
+    {
+      "id": "l06_v36",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "傷（きず）",
+      "kana": "きず",
+      "romaji": "kizu",
+      "meaning": "Vết xước / Vết rách nhỏ",
+      "formality": "both",
+      "usageNote": "Dùng cho cả vết trầy xước trên đồ vật lẫn vết thương nhẹ ngoài da.",
+      "example": {
+        "jp": "家（いえ）に 帰（かえ）って 開（あ）けたら、画面（がめん）に 小（ちい）さい 傷（きず）が ありました。",
+        "romaji": "Ie ni kaette aketara, gamen ni chiisai kizu ga arimashita.",
+        "vi": "Về nhà mở ra thì thấy trên màn hình có một vết xước nhỏ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-04" }
+    },
+    {
+      "id": "l06_v37",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "足（た）りない",
+      "kana": "たりない",
+      "romaji": "tarinai",
+      "meaning": "Thiếu / Không đủ",
+      "formality": "both",
+      "usageNote": "Dạng phủ định của 足（た）りる (đủ). Đi với trợ từ が: 「部品（ぶひん）が 1（ひと）つ 足（た）りない」.",
+      "example": {
+        "jp": "中（なか）の 部品（ぶひん）が 1（ひと）つ 足（た）りないんですが、確認（かくにん）して いただけますか。",
+        "romaji": "Naka no buhin ga hitotsu tarinain desu ga, kakunin shite itadakemasu ka.",
+        "vi": "Bên trong bị thiếu một linh kiện, bạn kiểm tra giúp tôi được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-05" }
+    },
+    {
+      "id": "l06_v38",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "壊（こわ）れる",
+      "kana": "こわれる",
+      "romaji": "kowareru",
+      "meaning": "Bị hỏng / Bị vỡ",
+      "formality": "both",
+      "usageNote": "Tự động từ đi với が (khác với 壊（こわ）す là làm hỏng - đi với を).",
+      "example": {
+        "jp": "昨日（きのう） 買（か）った ばかりなのに、ファスナーが 壊（こわ）れて しまいました。",
+        "romaji": "Kinou katta bakari na noni, fasunaa ga kowarete shimaimashita.",
+        "vi": "Mới mua hôm qua thôi mà khóa kéo đã bị hỏng mất rồi."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-06" }
+    },
+    {
+      "id": "l06_v39",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "交換（こうかん）",
+      "kana": "こうかん",
+      "romaji": "koukan",
+      "meaning": "Đổi hàng (sang sản phẩm khác)",
+      "formality": "both",
+      "usageNote": "Dùng khi đổi sang món mới cùng loại hoặc đổi sang cỡ/màu khác: 「交換（こうかん）して もらえますか」.",
+      "example": {
+        "jp": "サイズを 間違（まちが）えた 場合（ばあい）は、タグを 切（き）らなければ 交換（こうかん）が できます。",
+        "romaji": "Saizu o machigaeta baai wa, tagu o kiranakereba koukan ga dekimasu.",
+        "vi": "Trường hợp mua nhầm cỡ, nếu chưa cắt tem mác thì có thể đổi được."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-07" }
+    },
+    {
+      "id": "l06_v40",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "返品（へんぴん）",
+      "kana": "へんぴん",
+      "romaji": "henpin",
+      "meaning": "Trả lại hàng",
+      "formality": "both",
+      "usageNote": "Một số cửa hàng không nhận trả hàng vì lý do cá nhân (Khách tự đổi ý), nhưng hàng lỗi luôn được trả.",
+      "example": {
+        "jp": "在庫（ざいこ）が なければ、返品（へんぴん）を お願（ねが）いしたいのですが。",
+        "romaji": "Zaiko ga nakereba, henpin o onegai shitai no desu ga.",
+        "vi": "Nếu hết hàng tồn kho thì cho tôi xin trả lại hàng được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-08" }
+    },
+    {
+      "id": "l06_v41",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "返金（へんきん）",
+      "kana": "へんきん",
+      "romaji": "henkin",
+      "meaning": "Hoàn tiền",
+      "formality": "both",
+      "usageNote": "Nếu thanh toán bằng thẻ/QR, tiền thường hoàn về phương thức đã trả (có thể mất vài ngày).",
+      "example": {
+        "jp": "お支払（しはら）いされた カードの 方（ほう）へ 返金（へんきん）させて いただきます。",
+        "romaji": "Oshiharai sareta kaado no hou e henkin sasete itadakimasu.",
+        "vi": "Chúng tôi xin phép hoàn tiền về thẻ mà quý khách đã thanh toán ạ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-09" }
+    },
+    {
+      "id": "l06_v42",
+      "group": "Đổi trả, Hàng lỗi & Sự cố",
+      "jp": "レシート",
+      "kana": "れしーと",
+      "romaji": "reshiito",
+      "meaning": "Hóa đơn mua hàng (biên lai máy tính tiền)",
+      "formality": "both",
+      "usageNote": "Tờ giấy in từ máy POS ở quầy thu ngân. Luôn giữ lại ít nhất vài ngày phòng trường hợp đổi trả.",
+      "example": {
+        "jp": "交換（こうかん）を する ためには、購入（こうにゅう）時（じ）の レシートが 必要（ひつよう）です。",
+        "romaji": "Koukan o suru tame ni wa, kounyuuji no reshiito ga hitsuyou desu.",
+        "vi": "Để đổi hàng thì cần có hóa đơn lúc mua hàng."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-10" }
+    },
+    {
+      "id": "l06_v43",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "サービスカウンター",
+      "kana": "さーびすかうんたー",
+      "romaji": "saabisu kauntaa",
+      "meaning": "Quầy chăm sóc khách hàng / Dịch vụ",
+      "formality": "both",
+      "usageNote": "Quầy riêng trong siêu thị lớn dùng để gửi bưu kiện, gói quà, đổi trả hàng hoặc xin biên lai.",
+      "example": {
+        "jp": "交換（こうかん）の 手続（てつづ）きは 入口（いりぐち） 横（よこ）の サービスカウンターで 行（おこな）います。",
+        "romaji": "Koukan no tetsuzuki wa iriguchi yoko no saabisu kauntaa de okonaimasu.",
+        "vi": "Thủ tục đổi hàng thực hiện tại quầy dịch vụ ngay cạnh lối vào ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-01" }
+    },
+    {
+      "id": "l06_v44",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "宅配便（たくはいびん）",
+      "kana": "たくはいびん",
+      "romaji": "takuhaibin",
+      "meaning": "Dịch vụ chuyển phát tận nhà",
+      "formality": "both",
+      "usageNote": "Có thể gửi hoặc nhận hàng tại hầu hết konbini (Yamato Kuroneko, Sagawa, Yu-Pack).",
+      "example": {
+        "jp": "実家（じっか）に 荷物（にもつ）を 送（おく）る ために コンビニの 宅配便（たくはいびん）を 使（つか）います。",
+        "romaji": "Jikka ni nimotsu o okuru tame ni konbini no takuhaibin o tsukaimasu.",
+        "vi": "Để gửi đồ về nhà, tôi sử dụng dịch vụ chuyển phát ở konbini."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-03" }
+    },
+    {
+      "id": "l06_v45",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "荷造（にづく）り",
+      "kana": "にづくり",
+      "romaji": "nizukuri",
+      "meaning": "Đóng gói hành lý / bưu kiện",
+      "formality": "both",
+      "usageNote": "Thường phải tự đóng thùng và dán băng keo trước khi mang bưu kiện ra quầy gửi.",
+      "example": {
+        "jp": "家（いえ）で 荷造（にづく）りを 済（す）ませて おけば、レジでの 手続（てつづ）きが 速（はや）いです。",
+        "romaji": "Ie de nizukuri o sumasete okeba, reji de no tetsuzuki ga hayai desu.",
+        "vi": "Nếu đóng gói sẵn ở nhà thì thủ tục ở quầy thu ngân sẽ rất nhanh."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-04" }
+    },
+    {
+      "id": "l06_v46",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "伝票（でんぴょう）",
+      "kana": "でんぴょう",
+      "romaji": "denpyou",
+      "meaning": "Phiếu gửi hàng / Chứng từ",
+      "formality": "both",
+      "usageNote": "Có hai loại: 発払（はつばら）い (người gửi trả phí) và 着払（ちゃくばら）い (người nhận trả phí).",
+      "example": {
+        "jp": "こちらの 伝票（でんぴょう）に お届（とど）け先（さき）の 住所（じゅうしょ）を 記入（きにゅう）して 下（くだ）さい。",
+        "romaji": "Kochira no denpyou ni otodokesaki no juusho o kinyuu shite kudasai.",
+        "vi": "Xin vui lòng điền địa chỉ người nhận vào phiếu gửi hàng này ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-05" }
+    },
+    {
+      "id": "l06_v47",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "コピー機（き）",
+      "kana": "こぴーき",
+      "romaji": "kopiiki",
+      "meaning": "Máy in / Máy photocopy đa năng",
+      "formality": "both",
+      "usageNote": "Máy マルチコピー機 ở konbini có thể photo, in PDF từ điện thoại, scan, và in giấy tờ hành chính.",
+      "example": {
+        "jp": "コンビニの コピー機（き）で 履歴書（りれきしょ）を 印刷（いんさつ）して きました。",
+        "romaji": "Konbini no kopiiki de rirekisho o insatsu shite kimashita.",
+        "vi": "Tôi đã ra máy in ở konbini để in sơ yếu lý lịch."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-08" }
+    },
+    {
+      "id": "l06_v48",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "領収書（りょうしゅうしょ）",
+      "kana": "りょうしゅうしょ",
+      "romaji": "ryoushuusho",
+      "meaning": "Biên lai thanh toán (ghi tên người/công ty)",
+      "formality": "both",
+      "usageNote": "Khác với レシート, biên lai này dùng để thanh toán lại chi phí với trường học hoặc công ty.",
+      "example": {
+        "jp": "学校（がっこう）に 提出（ていしゅつ）する ために 領収書（りょうしゅうしょ）を 発行（はっこう）して もらいました。",
+        "romaji": "Gakkou ni teishutsu suru tame ni ryoushuusho o hakkou shite moraimashita.",
+        "vi": "Để nộp cho trường nên tôi đã nhờ xuất biên lai thanh toán."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-11" }
+    },
+    {
+      "id": "l06_v49",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "申（もう）し訳（わけ）ございません",
+      "kana": "もうしわけございません",
+      "romaji": "moushiwake gozaimasen",
+      "meaning": "Thành thật xin lỗi quý khách",
+      "formality": "polite",
+      "usageNote": "Kính ngữ trang trọng nhất nhân viên cửa hàng dùng khi hết hàng hoặc xảy ra lỗi sản phẩm.",
+      "example": {
+        "jp": "大変（たいへん） 申（もう）し訳（わけ）ございません。ただいま 在庫（ざいこ）を 切（き）らして おります。",
+        "romaji": "Taihen moushiwake gozaimasen. Tadaima zaiko o kirashite orimasu.",
+        "vi": "Chúng tôi thành thật xin lỗi quý khách. Hiện tại sản phẩm đang tạm hết hàng ạ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-06" }
+    },
+    {
+      "id": "l06_v50",
+      "group": "Xác nhận & Dịch vụ tại quầy",
+      "jp": "少々（しょうしょう）お待（ま）ちください",
+      "kana": "しょうしょうおまちください",
+      "romaji": "shoushou omachi kudasai",
+      "meaning": "Xin quý khách vui lòng chờ một lát",
+      "formality": "polite",
+      "usageNote": "Câu quen thuộc của nhân viên khi kiểm tra kho, đo kích thước bưu kiện hoặc xuất hóa đơn.",
+      "example": {
+        "jp": "サイズを 測（はか）りますので、少々（しょうしょう） お待（ま）ち ください。",
+        "romaji": "Saizu o hakarimasu node, shoushou omachi kudasai.",
+        "vi": "Để tôi đo kích thước bưu kiện nên xin quý khách chờ một lát ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-06" }
+    }
+  ],
+  "kanji": [
+    {
+      "id": "l06_k01",
+      "char": "薬",
+      "hanviet": "DƯỢC",
+      "on": "ヤク",
+      "kun": "くすり",
+      "meaning": "Thuốc",
+      "compounds": [
+        { "jp": "薬局（やっきょく）", "romaji": "yakkyoku", "meaning": "Hiệu thuốc" },
+        { "jp": "薬剤師（やくざいし）", "romaji": "yakuzaishi", "meaning": "Dược sĩ" },
+        { "jp": "塗（ぬ）り薬（ぐすり）", "romaji": "nurigusuri", "meaning": "Thuốc bôi" }
+      ],
+      "note": "Thấy ở biển hiệu hiệu thuốc và trên bao bì thuốc uống/bôi."
+    },
+    {
+      "id": "l06_k02",
+      "char": "品",
+      "hanviet": "PHẨM",
+      "on": "ヒン",
+      "kun": "しな",
+      "meaning": "Hàng hóa / Sản phẩm",
+      "compounds": [
+        { "jp": "不良品（ふりょうひん）", "romaji": "furyouhin", "meaning": "Hàng lỗi" },
+        { "jp": "見切（みき）り品（ひん）", "romaji": "mikirihin", "meaning": "Hàng xả cuối ngày" },
+        { "jp": "生鮮食品（せいせんしょくひん）", "romaji": "seisen shokuhin", "meaning": "Thực phẩm tươi sống" }
+      ]
+    },
+    {
+      "id": "l06_k03",
+      "char": "量",
+      "hanviet": "LƯỢNG",
+      "on": "リョウ",
+      "kun": "はか-る",
+      "meaning": "Số lượng / Đo lường",
+      "compounds": [
+        { "jp": "量（りょう）", "romaji": "ryou", "meaning": "Khối lượng / Lượng" },
+        { "jp": "家電（かでん）量販店（りょうはんてん）", "romaji": "kaden ryouhanten", "meaning": "Siêu thị điện máy" },
+        { "jp": "増量（ぞうりょう）", "romaji": "zouryou", "meaning": "Tăng thêm dung lượng" }
+      ]
+    },
+    {
+      "id": "l06_k04",
+      "char": "無",
+      "hanviet": "VÔ",
+      "on": "ム・ブ",
+      "kun": "な-い",
+      "meaning": "Không có",
+      "compounds": [
+        { "jp": "無香料（むこうりょう）", "romaji": "mukouryou", "meaning": "Không hương liệu" },
+        { "jp": "無料（むりょう）", "romaji": "muryou", "meaning": "Miễn phí" },
+        { "jp": "無添加（むてんか）", "romaji": "mutenka", "meaning": "Không chất phụ gia" }
+      ],
+      "note": "Chữ cực kỳ hay gặp trên tem nhãn thực phẩm và mỹ phẩm."
+    },
+    {
+      "id": "l06_k05",
+      "char": "料",
+      "hanviet": "LIỆU",
+      "on": "リョウ",
+      "kun": "—",
+      "meaning": "Nguyên liệu / Phí",
+      "compounds": [
+        { "jp": "送料（そうりょう）", "romaji": "souryou", "meaning": "Phí vận chuyển" },
+        { "jp": "無料（むりょう）", "romaji": "muryou", "meaning": "Miễn phí" },
+        { "jp": "無香料（むこうりょう）", "romaji": "mukouryou", "meaning": "Không mùi hương" }
+      ]
+    },
+    {
+      "id": "l06_k06",
+      "char": "保",
+      "hanviet": "BẢO",
+      "on": "ホ",
+      "kun": "たも-つ",
+      "meaning": "Bảo vệ / Giữ gìn",
+      "compounds": [
+        { "jp": "保証書（ほしょうしょ）", "romaji": "hoshousho", "meaning": "Giấy bảo hành" },
+        { "jp": "保管（ほかん）", "romaji": "hokan", "meaning": "Bảo quản / Cất giữ" },
+        { "jp": "保険証（ほけんしょう）", "romaji": "hokenshou", "meaning": "Thẻ bảo hiểm" }
+      ]
+    },
+    {
+      "id": "l06_k07",
+      "char": "証",
+      "hanviet": "CHỨNG",
+      "on": "ショウ",
+      "kun": "あかし",
+      "meaning": "Chứng nhận / Bằng chứng",
+      "compounds": [
+        { "jp": "保証書（ほしょうしょ）", "romaji": "hoshousho", "meaning": "Giấy bảo hành" },
+        { "jp": "身分（みぶん）証明書（しょうめいしょ）", "romaji": "mibun shoumeisho", "meaning": "Giấy tờ tùy thân" },
+        { "jp": "在留（ざいりゅう）カード確認（かくにん）証（しょう）", "romaji": "zairyuu kaado kakuninshou", "meaning": "Chứng nhận thẻ lưu trú" }
+      ]
+    },
+    {
+      "id": "l06_k08",
+      "char": "免",
+      "hanviet": "MIỄN",
+      "on": "メン",
+      "kun": "まぬか-れる",
+      "meaning": "Miễn trừ",
+      "compounds": [
+        { "jp": "免税（めんぜい）", "romaji": "menzei", "meaning": "Miễn thuế" },
+        { "jp": "免税店（めんぜいてん）", "romaji": "menzeiten", "meaning": "Cửa hàng miễn thuế" },
+        { "jp": "免許証（めんきょしょう）", "romaji": "menkyoshou", "meaning": "Giấy phép / Bằng lái" }
+      ]
+    },
+    {
+      "id": "l06_k09",
+      "char": "税",
+      "hanviet": "THUẾ",
+      "on": "ゼイ",
+      "kun": "—",
+      "meaning": "Thuế",
+      "compounds": [
+        { "jp": "免税（めんぜい）", "romaji": "menzei", "meaning": "Miễn thuế" },
+        { "jp": "税込（ぜいこみ）", "romaji": "zeikomi", "meaning": "Đã gồm thuế" },
+        { "jp": "消費税（しょうひぜい）", "romaji": "shouhizei", "meaning": "Thuế tiêu dùng" }
+      ]
+    },
+    {
+      "id": "l06_k10",
+      "char": "試",
+      "hanviet": "THÍ",
+      "on": "シ",
+      "kun": "ため-す・こころ-みる",
+      "meaning": "Thử nghiệm / Thử",
+      "compounds": [
+        { "jp": "試着（しちゃく）", "romaji": "shichaku", "meaning": "Mặc thử" },
+        { "jp": "試着室（しちゃくしつ）", "romaji": "shichakushitsu", "meaning": "Phòng thử đồ" },
+        { "jp": "試食（ししょく）", "romaji": "shishoku", "meaning": "Ăn thử ở siêu thị" }
+      ]
+    },
+    {
+      "id": "l06_k11",
+      "char": "着",
+      "hanviet": "TRƯỚC",
+      "on": "チャク",
+      "kun": "き-る・つ-く",
+      "meaning": "Mặc / Đến nơi",
+      "compounds": [
+        { "jp": "試着（しちゃく）", "romaji": "shichaku", "meaning": "Mặc thử" },
+        { "jp": "着払（ちゃくばら）い", "romaji": "chakubarai", "meaning": "Người nhận trả phí ship" },
+        { "jp": "到着（とうちゃく）", "romaji": "touchaku", "meaning": "Đến nơi (giao hàng)" }
+      ]
+    },
+    {
+      "id": "l06_k12",
+      "char": "在",
+      "hanviet": "TẠI",
+      "on": "ザイ",
+      "kun": "あ-る",
+      "meaning": "Tồn tại / Đang ở",
+      "compounds": [
+        { "jp": "在庫（ざいこ）", "romaji": "zaiko", "meaning": "Hàng tồn kho" },
+        { "jp": "現在（げんざい）", "romaji": "genzai", "meaning": "Hiện tại" },
+        { "jp": "在留（ざいりゅう）", "romaji": "zairyuu", "meaning": "Lưu trú tại Nhật" }
+      ]
+    },
+    {
+      "id": "l06_k13",
+      "char": "庫",
+      "hanviet": "KHỐ",
+      "on": "コ・ク",
+      "kun": "くら",
+      "meaning": "Kho chứa",
+      "compounds": [
+        { "jp": "在庫（ざいこ）", "romaji": "zaiko", "meaning": "Hàng trong kho" },
+        { "jp": "冷蔵庫（れいぞうこ）", "romaji": "reizouko", "meaning": "Tủ lạnh" },
+        { "jp": "車庫（しゃこ）", "romaji": "shako", "meaning": "Nhà xe" }
+      ]
+    },
+    {
+      "id": "l06_k14",
+      "char": "返",
+      "hanviet": "PHẢN",
+      "on": "ヘン",
+      "kun": "かえ-す・かえ-る",
+      "meaning": "Trả lại",
+      "compounds": [
+        { "jp": "返品（へんぴん）", "romaji": "henpin", "meaning": "Trả lại hàng" },
+        { "jp": "返金（へんきん）", "romaji": "henkin", "meaning": "Hoàn tiền" },
+        { "jp": "返事（へんじ）", "romaji": "henji", "meaning": "Hồi âm / Trả lời" }
+      ],
+      "note": "Biển ở quầy CSKH thường ghi: 「返品（へんぴん）・交換（こうかん）承（うけたまわ）ります」."
+    },
+    {
+      "id": "l06_k15",
+      "char": "換",
+      "hanviet": "HOÁN",
+      "on": "カン",
+      "kun": "か-える・か-わる",
+      "meaning": "Đổi / Thay thế",
+      "compounds": [
+        { "jp": "交換（こうかん）", "romaji": "koukan", "meaning": "Đổi hàng" },
+        { "jp": "乗（の）り換（か）え", "romaji": "norikae", "meaning": "Đổi tuyến tàu" },
+        { "jp": "両替（りょうがえ）", "romaji": "ryougae", "meaning": "Đổi tiền (chữ 替 đồng nghĩa)" }
+      ]
+    },
+    {
+      "id": "l06_k16",
+      "char": "交",
+      "hanviet": "GIAO",
+      "on": "コウ",
+      "kun": "まじ-わる・か-わす",
+      "meaning": "Giao nhau / Trao đổi",
+      "compounds": [
+        { "jp": "交換（こうかん）", "romaji": "koukan", "meaning": "Trao đổi / Đổi hàng" },
+        { "jp": "交通費（こうつうひ）", "romaji": "koutsuuhi", "meaning": "Phí đi lại" },
+        { "jp": "交番（こうばん）", "romaji": "kouban", "meaning": "Đồn cảnh sát khu vực" }
+      ]
+    },
+    {
+      "id": "l06_k17",
+      "char": "不",
+      "hanviet": "BẤT",
+      "on": "フ・ブ",
+      "kun": "—",
+      "meaning": "Không / Chẳng",
+      "compounds": [
+        { "jp": "不良品（ふりょうひん）", "romaji": "furyouhin", "meaning": "Hàng lỗi" },
+        { "jp": "不便（ふべん）", "romaji": "fuben", "meaning": "Bất tiện" },
+        { "jp": "不足（ふそく）", "romaji": "fusoku", "meaning": "Thiếu hụt" }
+      ]
+    },
+    {
+      "id": "l06_k18",
+      "char": "良",
+      "hanviet": "LƯƠNG",
+      "on": "リョウ",
+      "kun": "よ-い",
+      "meaning": "Tốt / Lành",
+      "compounds": [
+        { "jp": "不良品（ふりょうひん）", "romaji": "furyouhin", "meaning": "Hàng lỗi (không tốt)" },
+        { "jp": "良好（りょうこう）", "romaji": "ryoukou", "meaning": "Tình trạng tốt" },
+        { "jp": "良質（りょうしつ）", "romaji": "ryoushitsu", "meaning": "Chất lượng tốt" }
+      ]
+    },
+    {
+      "id": "l06_k19",
+      "char": "傷",
+      "hanviet": "THƯƠNG",
+      "on": "ショウ",
+      "kun": "きず・いた-む",
+      "meaning": "Vết xước / Hư hại",
+      "compounds": [
+        { "jp": "傷（きず）", "romaji": "kizu", "meaning": "Vết xước" },
+        { "jp": "傷物（きずもの）", "romaji": "kizumono", "meaning": "Đồ bị trầy xước" },
+        { "jp": "軽傷（けいしょう）", "romaji": "keishou", "meaning": "Vết thương nhẹ" }
+      ]
+    },
+    {
+      "id": "l06_k20",
+      "char": "領",
+      "hanviet": "LĨNH",
+      "on": "リョウ",
+      "kun": "—",
+      "meaning": "Thu nhận / Quản lý",
+      "compounds": [
+        { "jp": "領収書（りょうしゅうしょ）", "romaji": "ryoushuusho", "meaning": "Biên lai thu tiền" },
+        { "jp": "領事館（りょうじかん）", "romaji": "ryoujikan", "meaning": "Lãnh sự quán" },
+        { "jp": "受領（じゅりょう）", "romaji": "juryou", "meaning": "Tiếp nhận" }
+      ]
+    },
+    {
+      "id": "l06_k21",
+      "char": "配",
+      "hanviet": "PHỐI",
+      "on": "ハイ",
+      "kun": "くば-る",
+      "meaning": "Phân phát / Giao gửi",
+      "compounds": [
+        { "jp": "宅配便（たくはいびん）", "romaji": "takuhaibin", "meaning": "Chuyển phát tận nhà" },
+        { "jp": "配達（はいたつ）", "romaji": "haitatsu", "meaning": "Giao hàng tận nơi" },
+        { "jp": "心配（しんぱい）", "romaji": "shinpai", "meaning": "Lo lắng" }
+      ]
+    }
+  ],
+  "grammarGroups": [
+    {
+      "id": "g01",
+      "title": "Cụm 1 · So sánh lựa chọn & Chốt chọn (〜より〜のほうが〜 / 〜にする / 〜てしまう)",
+      "formality": "Lịch sự với nhân viên (〜に します) · Tự nhiên khi bàn với bạn bè",
+      "summary": "So sánh hai món hàng về giá cả, lượng, chất liệu rồi chốt chọn phương án hợp lý; hoặc diễn tả việc lỡ tay mua/làm hỏng đồ.",
+      "formula": "A より B のほうが [Tính chất]｜A と B と どちらが〜ですか｜[Danh từ] に する｜V-て ＋ しまう",
+      "usage": "Dùng liên tục khi đứng trước kệ siêu thị hoặc quầy áo: so sánh hai loại rồi nói 「こちらに します」 (Tôi chọn cái này). Khi lỡ mua quá nhiều hay đồ lỡ bị hỏng dùng 「〜て しまいました」 (〜ちゃう trong văn nói).",
+      "conjugationNotes": [
+        "Trong câu hỏi chọn 1 trong 2 dùng どちらが (lịch sự) hoặc どっちが (thân mật).",
+        "〜にする gắn trực tiếp sau danh từ để chốt lựa chọn: 「L（える）サイズに します」.",
+        "〜てしまう chia như động từ Nhóm 1 (しまいます / しまった). Trong giao tiếp thân mật rút gọn thành 〜ちゃう / 〜じゃう."
+      ],
+      "basicExamples": [
+        {
+          "jp": "100円（えん）ショップより 家電（かでん）量販店（りょうはんてん）の ほうが 保証（ほしょう）が しっかりして います。",
+          "romaji": "Hyakuen shoppu yori kaden ryouhanten no hou ga hoshou ga shikkari shite imasu.",
+          "vi": "So với cửa hàng 100 yên thì siêu thị điện máy bảo hành chắc chắn hơn."
+        },
+        {
+          "jp": "M（えむ）と L（える）と どちらの ほうが 着（き）やすいですか。— L（える）に します。",
+          "romaji": "Emu to eru to dochira no hou ga kiyasui desu ka. — Eru ni shimasu.",
+          "vi": "Giữa cỡ M và cỡ L, cái nào dễ mặc hơn ạ? — Tôi chọn cỡ L ạ."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "昨日（きのう） 買（か）った ばかりなのに、もう 壊（こわ）れて しまいました。",
+          "romaji": "Kinou katta bakari na noni, mou kowarete shimaimashita.",
+          "vi": "Mới mua hôm qua thôi mà đã bị hỏng mất rồi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ L（える）サイズを します (khi muốn nói chọn mua cỡ L)",
+          "right": "✓ L（える）サイズに します",
+          "tip": "Chốt chọn một phương án giữa nhiều lựa chọn bắt buộc dùng trợ từ に."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜にする vs 〜に決（き）める",
+          "diff": "「〜にする」 là cách nói nhanh tự nhiên khi gọi món/chốt mua ở cửa hàng; 「〜に決（き）める」 nhấn mạnh quá trình cân nhắc kỹ trước khi quyết định."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l06_vb01",
+          "dict": "選（えら）ぶ",
+          "masu": "選（えら）びます",
+          "group": "Nhóm 1",
+          "meaning": "Chọn lựa",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Chọn cái gì?",
+              "situation": "Chọn thuốc không gây buồn ngủ hoặc chọn rau tươi",
+              "example": {
+                "jp": "眠気（ねむけ）が 出（で）にくい 薬（くすり）を 選（えら）びます。",
+                "romaji": "Nemuke ga denikui kusuri o erabimasu.",
+                "vi": "Tôi chọn loại thuốc ít gây buồn ngủ."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Chọn từ tập nào?",
+              "situation": "Chọn một món từ trong quầy hàng giảm giá",
+              "example": {
+                "jp": "この 棚（たな）の 中（なか）から 1（ひと）つ 選（えら）んで 下（くだ）さい。",
+                "romaji": "Kono tana no naka kara hitotsu erande kudasai.",
+                "vi": "Xin hãy chọn một cái từ trong kệ này."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "値段（ねだん）と 量（りょう）を 見（み）て、大（おお）きい パックを 選（えら）びました。",
+            "romaji": "Nedan to ryou o mite, ookii pakku o erabimashita.",
+            "vi": "Xem giá và khối lượng xong, tôi đã chọn gói lớn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 薬（くすり）に 選（えら）びます",
+              "right": "✓ 薬（くすり）を 選（えら）びます",
+              "tip": "Đối tượng được chọn đi với を (chỉ khi dùng 決める・する mới dùng に)."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb02",
+          "dict": "比（くら）べる",
+          "masu": "比（くら）べます",
+          "group": "Nhóm 2",
+          "meaning": "So sánh",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "So sánh điểm gì?",
+              "situation": "So sánh giá mỗi 100g hoặc thành phần thuốc",
+              "example": {
+                "jp": "2（ふた）つの 製品（せいひん）の 成分（せいぶん）を 比（くら）べます。",
+                "romaji": "Futatsu no seihin no seibun o kurabemasu.",
+                "vi": "Tôi so sánh thành phần của hai sản phẩm."
+              }
+            },
+            {
+              "particle": "と",
+              "question": "So sánh với cái gì?",
+              "situation": "So sánh giá giữa siêu thị và cửa hàng 100 yên",
+              "example": {
+                "jp": "百均（ひゃっきん）と 値段（ねだん）を 比（くら）べて みます。",
+                "romaji": "Hyakkin to nedan o kurabete mimasu.",
+                "vi": "Tôi thử so sánh giá với cửa hàng 100 yên xem sao."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "100グラム あたりの 値段（ねだん）を 比（くら）べると、こちらの ほうが 安（やす）いです。",
+            "romaji": "Hyakuguramu atari no nedan o kuraberu to, kochira no hou ga yasui desu.",
+            "vi": "Hễ so sánh giá mỗi 100g thì bên này rẻ hơn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 2（ふた）つが 比（くら）べます",
+              "right": "✓ 2（ふた）つを 比（くら）べます",
+              "tip": "Đem hai món ra so sánh dùng を."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb03",
+          "dict": "迷（まよ）う",
+          "masu": "迷（まよ）います",
+          "group": "Nhóm 1",
+          "meaning": "Phân vân / Đắn đo",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Phân vân trước việc gì?",
+              "situation": "Phân vân không biết mua cỡ nào hoặc màu nào",
+              "example": {
+                "jp": "色（いろ）選（えら）びに ちょっと 迷（まよ）って います。",
+                "romaji": "Iro erabi ni chotto mayotte imasu.",
+                "vi": "Tôi đang hơi phân vân khi chọn màu."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Phân vân ở chỗ nào?",
+              "situation": "Đứng phân vân trước quầy mỹ phẩm",
+              "example": {
+                "jp": "化粧品（けしょうひん） コーナーで どれに するか 迷（まよ）います。",
+                "romaji": "Keshouhin koonaa de dore ni suru ka mayoimasu.",
+                "vi": "Tôi phân vân ở quầy mỹ phẩm không biết chọn loại nào."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "黒（くろ）と 白（しろ）と どちらに しようか 迷（まよ）って しまいます。",
+            "romaji": "Kuro to shiro to dochira ni shiyou ka mayotte shimaimasu.",
+            "vi": "Giữa màu đen và trắng, tôi cứ phân vân mãi không biết chọn cái nào."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ どれを 迷（まよ）います",
+              "right": "✓ どれに するか 迷（まよ）います",
+              "tip": "Khi nói phân vân không biết chọn gì, ghép câu hỏi gián tiếp 「どれにするか」."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb04",
+          "dict": "決（き）める",
+          "masu": "決（き）めます",
+          "group": "Nhóm 2",
+          "meaning": "Quyết định / Chốt chọn",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Chốt lấy phương án nào?",
+              "situation": "Thử đồ xong và chốt mua bộ màu xanh",
+              "example": {
+                "jp": "試着（しちゃく）してから、この L（える）サイズに 決（き）めました。",
+                "romaji": "Shichaku shite kara, kono eru saizu ni kimemashita.",
+                "vi": "Mặc thử xong, tôi đã quyết định chọn cỡ L này."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Quyết định vấn đề gì?",
+              "situation": "Quyết định đổi hàng hay hoàn tiền",
+              "example": {
+                "jp": "返品（へんぴん）するか 交換（こうかん）するかを 決（き）めます。",
+                "romaji": "Henpin suru ka koukan suru ka o kimemasu.",
+                "vi": "Tôi quyết định xem nên trả hàng hay đổi hàng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "素材（そざい）が 軽（かる）くて ぴったりだったので、これに 決（き）めました。",
+            "romaji": "Sozai ga karukute pittari datta node, kore ni kimemashita.",
+            "vi": "Vì chất liệu nhẹ và mặc vừa khít nên tôi quyết định chọn cái này."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ これに 決（き）まった (khi muốn nói tôi tự chọn lấy)",
+              "right": "✓ これに 決（き）めました",
+              "tip": "Mình chủ động chọn lấy dùng 決（き）める; 決（き）まる là tự động từ (được ấn định sẵn)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "title": "Cụm 2 · Tính chất, Thử nghiệm & Mục đích (〜やすい / 〜にくい / 〜てみる / 〜ために / 〜ように)",
+      "formality": "Lịch sự trong hội thoại cửa hàng & giải thích mục đích",
+      "summary": "Nhận xét thuốc dễ uống/dễ bôi hay khó dùng, xin mặc thử/dùng thử với 〜てみる và diễn đạt mục đích mua sắm với 〜ために / 〜ように.",
+      "formula": "V-ます（bỏ ます）＋ やすい・にくい｜V-て ＋ みる｜V-る・Nの ＋ ために｜V-る・V-ない ＋ ように",
+      "usage": "Dùng 「〜ために」 cho hành động chủ động có ý chí (書類（しょるい）を 出（だ）す ために 領収書（りょうしゅうしょ）を もらう); dùng 「〜ように」 cho trạng thái mục tiêu không hoàn toàn do ý chí kiểm soát (眠（ねむ）く ならない ように, 忘（わす）れない ように).",
+      "conjugationNotes": [
+        "〜やすい / 〜にくい chia như tính từ đuôi い: 飲（の）みやすい 薬（くすり）, 壊（こわ）れにくい 商品（しょうひん）.",
+        "〜てみる dùng rất lịch sự khi xin phép: 「試着（しちゃく）して みても いいですか」.",
+        "Phân biệt nhanh: động từ trước ために phải là hành động có ý chí; trước ように thường là động từ khả năng, phủ định hoặc tự động từ."
+      ],
+      "basicExamples": [
+        {
+          "jp": "この 粒（つぶ）は 小（ちい）さいので、とても 飲（の）みやすいですよ。",
+          "romaji": "Kono tsubu wa chiisai node, totemo nomiyasui desu yo.",
+          "vi": "Viên thuốc này nhỏ nên rất dễ uống đấy ạ."
+        },
+        {
+          "jp": "返品（へんぴん）できる ように、レシートを なくさないで 保管（ほかん）して おきます。",
+          "romaji": "Henpin dekiru you ni, reshiito o nakusanaide hokan shite okimasu.",
+          "vi": "Để có thể trả hàng nếu cần, tôi cất kỹ hóa đơn không làm mất."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "免税（めんぜい）の 手続（てつづ）きを する ために、パスポートを 持（も）って 来（き）ました。",
+          "romaji": "Menzei no tetsuzuki o suru tame ni, pasupooto o motte kimashita.",
+          "vi": "Tôi đã mang theo hộ chiếu để làm thủ tục miễn thuế."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 返品（へんぴん）できる ために レシートを 持（も）つ",
+          "right": "✓ 返品（へんぴん）できる ように レシートを 持（も）つ",
+          "tip": "Thể khả năng (できる) đi với ように, không đi với ために."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜ために vs 〜ように",
+          "diff": "ために gắn với hành động trực tiếp có chủ đích (「送（おく）る ために」); ように gắn với trạng thái mong muốn đạt được (「遅（おく）れない ように」「見（み）やすい ように」)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l06_vb05",
+          "dict": "試（ため）す",
+          "masu": "試（ため）します",
+          "group": "Nhóm 1",
+          "meaning": "Thử / Dùng thử",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Thử sản phẩm gì?",
+              "situation": "Thử mẫu test kem dưỡng không mùi ở nhà thuốc",
+              "example": {
+                "jp": "テスターで 無香料（むこうりょう）の クリームを 試（ため）します。",
+                "romaji": "Tesutaa de mukouryou no kuriimu o tameshimasu.",
+                "vi": "Tôi thử kem dưỡng không mùi bằng lọ mẫu thử."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Thử ở đâu / bằng gì?",
+              "situation": "Thử cỡ áo khác ở phòng thử đồ",
+              "example": {
+                "jp": "試着室（しちゃくしつ）で もう 一度（いちど） サイズを 試（ため）して みます。",
+                "romaji": "Shichakushitsu de mou ichido saizu o tameshite mimasu.",
+                "vi": "Tôi thử lại kích cỡ một lần nữa ở phòng thử đồ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "肌（はだ）に 合（あ）うかどうか 確（たし）かめる ために、まず 小（ちい）さい サイズを 試（ため）して みます。",
+            "romaji": "Hada ni au ka dou ka tashikameru tame ni, mazu chiisai saizu o tameshite mimasu.",
+            "vi": "Để kiểm tra chắc có hợp da không, trước hết tôi dùng thử cỡ nhỏ xem sao."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 肌（はだ）に 試（ため）す",
+              "right": "✓ クリームを 試（ため）す",
+              "tip": "Sản phẩm đem ra thử dùng trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb06",
+          "dict": "飲（の）む",
+          "masu": "飲（の）みます",
+          "group": "Nhóm 1",
+          "meaning": "Uống (thuốc / nước)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Uống gì?",
+              "situation": "Uống thuốc dị ứng phấn hoa",
+              "example": {
+                "jp": "食後（しょくご）に 花粉症（かふんしょう）の 薬（くすり）を 飲（の）みます。",
+                "romaji": "Shokugo ni kafunshou no kusuri o nomimasu.",
+                "vi": "Tôi uống thuốc dị ứng phấn hoa sau bữa ăn."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Uống vào lúc nào?",
+              "situation": "Uống thuốc trước khi đi ngủ",
+              "example": {
+                "jp": "寝（ね）る 前（まえ）に 1（いっ）錠（じょう） 飲（の）みます。",
+                "romaji": "Neru mae ni ichijou nomimasu.",
+                "vi": "Uống 1 viên trước khi đi ngủ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Uống cùng với gì?",
+              "situation": "Uống thuốc với nước lọc",
+              "example": {
+                "jp": "お水（みず）か お湯（ゆ）で 飲（の）んで 下（くだ）さい。",
+                "romaji": "Omizu ka oyu de nonde kudasai.",
+                "vi": "Xin hãy uống cùng với nước lọc hoặc nước ấm."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "眠気（ねむけ）が 出（で）ないように、朝（あさ） 飲（の）みやすい タイプを 買（か）いました。",
+            "romaji": "Nemuke ga denai you ni, asa nomiyasui taipu o kaimashita.",
+            "vi": "Để không bị buồn ngủ, tôi đã mua loại dễ uống vào buổi sáng."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 薬（くすり）を 食（た）べます",
+              "right": "✓ 薬（くすり）を 飲（の）みます",
+              "tip": "Thuốc viên hay thuốc bột trong tiếng Nhật đều dùng động từ 飲（の）む, không dùng 食（た）べる."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb07",
+          "dict": "塗（ぬ）る",
+          "masu": "塗（ぬ）ります",
+          "group": "Nhóm 1",
+          "meaning": "Bôi / Thoa (thuốc, kem)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Bôi thuốc gì?",
+              "situation": "Thoa kem dưỡng không mùi hoặc thuốc bôi ngoài da",
+              "example": {
+                "jp": "朝晩（あさばん） 塗（ぬ）り薬（ぐすり）を 塗（ぬ）ります。",
+                "romaji": "Asaban nurigusuri o nurimasu.",
+                "vi": "Tôi bôi thuốc ngoài da vào sáng và tối."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bôi lên chỗ nào?",
+              "situation": "Thoa kem lên vùng da bị khô hoặc ngứa",
+              "example": {
+                "jp": "赤（あか）く なった ところに 薄（うす）く 塗（ぬ）って 下（くだ）さい。",
+                "romaji": "Akaku natta tokoro ni usuku nutte kudasai.",
+                "vi": "Xin hãy bôi một lớp mỏng lên chỗ bị đỏ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "ベタつきにくい ので、手（て）に 塗（ぬ）りやすくて 気（き）に入（い）って います。",
+            "romaji": "Betatsukinikui node, te ni nuriyasukute ki ni itte imasu.",
+            "vi": "Vì không bị bết dính nên rất dễ thoa lên tay, tôi ưng lắm."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 手（て）を 塗（ぬ）ります",
+              "right": "✓ 手（て）に 薬（くすり）を 塗（ぬ）ります",
+              "tip": "Bộ phận cơ thể nơi bôi thuốc lên dùng trợ từ に, loại thuốc/kem dùng を."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "title": "Cụm 3 · Điều kiện & Tương phản thực tế (〜なら / 〜たら / 〜ば / 〜と / 〜のに)",
+      "formality": "Lịch sự với nhân viên (〜でしたら / 〜なら) · Tự nhiên khi phản ánh sự cố",
+      "summary": "Chọn đúng câu điều kiện khi hỏi nhân viên về hoàn cảnh cụ thể (〜なら), kết quả sau khi kiểm tra (〜たら), điều kiện đổi trả (〜ば) và phàn nàn nhẹ khi đồ mới mua đã hỏng (〜のに).",
+      "formula": "[Thể thường/N] ＋ なら｜V-た ＋ ら｜V-えば｜V-る ＋ と｜[Thể thường]（Nな）＋ のに",
+      "usage": "Ở cửa hàng: dùng 「〜なら」 để tiếp nhận thông tin từ đối phương (「Lサイズなら 在庫が あります」); dùng 「〜たら」 khi nói việc xảy ra sau (「家（いえ）に 帰（かえ）って 開（あ）けたら 傷（きず）が ありました」); dùng 「〜ば」 nêu điều kiện quy định (「レシートが あれば 交換（こうかん）できます」); dùng 「〜のに」 diễn tả sự hụt hẫng (「高（たか）かったのに すぐ 壊（こわ）れた」).",
+      "conjugationNotes": [
+        "なら nối trực tiếp sau Danh từ và tính từ な không cần だ: 「不良品（ふりょうひん）なら」「無香料（むこうりょう）なら」.",
+        "ば của tính từ い đổi thành 〜ければ (安（やす）ければ); của động từ Nhóm 1 đổi cột う sang え + ば (あれば, 開（あ）ければ); Nhóm 2 đổi る → れば.",
+        "のに sau Danh từ và tính từ な phải thêm な: 「新品（しんぴん）なのに」「丈夫（じょうぶ）なのに」."
+      ],
+      "basicExamples": [
+        {
+          "jp": "無香料（むこうりょう）なら、こちらの 棚（たな）に 3種類（さんしゅるい） ございます。",
+          "romaji": "Mukouryou nara, kochira no tana ni sanshurui gozaimasu.",
+          "vi": "Nếu là loại không mùi hương thì ở kệ bên này có 3 loại ạ."
+        },
+        {
+          "jp": "レシートと 保証書（ほしょうしょ）が あれば、交換（こうかん）して もらえます。",
+          "romaji": "Reshiito to hoshousho ga areba, koukan shite moraemasu.",
+          "vi": "Nếu có hóa đơn và giấy bảo hành thì sẽ được đổi hàng."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "昨日（きのう） 買（か）った ばかりなのに、充電（じゅうでん）できなく なって しまいました。",
+          "romaji": "Kinou katta bakari na noni, juuden dekinaku natte shimaimashita.",
+          "vi": "Mới mua hôm qua thôi mà đã không sạc được nữa rồi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 不良品（ふりょうひん）なのに 交換（こうかん）できますか",
+          "right": "✓ 不良品（ふりょうひん）なら 交換（こうかん）できますか",
+          "tip": "Đặt giả định/điều kiện về tình huống hiện tại dùng なら; のに chỉ sự trái ngược ngoài mong đợi."
+        },
+        {
+          "wrong": "✗ 安（やす）いと 買（か）いましょう (câu rủ rê/mệnh lệnh)",
+          "right": "✓ 安（やす）かったら 買（か）いましょう",
+          "tip": "Vế sau của 〜と KHÔNG được là câu rủ rê, mệnh lệnh hay nhờ vả; khi đó phải dùng 〜たら."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜たら vs 〜ば vs 〜と vs 〜なら",
+          "diff": "〜と dùng cho quy luật tất yếu (bấm nút thì giấy ra); 〜ば nhấn mạnh điều kiện cần có (có hóa đơn thì đổi được); 〜たら linh hoạt nhất (nếu/khi xong việc gì đó); 〜なら tiếp nhận chủ đề người kia vừa nói để gợi ý."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l06_vb08",
+          "dict": "壊（こわ）れる",
+          "masu": "壊（こわ）れます",
+          "group": "Nhóm 2",
+          "meaning": "Bị hỏng / Bị vỡ",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Cái gì bị hỏng?",
+              "situation": "Khóa kéo, cục sạc hoặc nút bấm bị hỏng",
+              "example": {
+                "jp": "買（か）った ばかりの 充電器（じゅうでんき）が 壊（こわ）れました。",
+                "romaji": "Katta bakari no juudenki ga kowaremashita.",
+                "vi": "Cục sạc mới mua đã bị hỏng rồi."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Hỏng ở mức nào / nguyên nhân gì?",
+              "situation": "Hỏng trong thời gian còn bảo hành",
+              "example": {
+                "jp": "保証（ほしょう） 期間（きかん） 内（ない）で 壊（こわ）れた 場合（ばあい）は 無料（むりょう）です。",
+                "romaji": "Hoshou kikan nai de kowareta baai wa muryou desu.",
+                "vi": "Trường hợp bị hỏng trong thời hạn bảo hành thì được sửa miễn phí."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "普通（ふつう）に 使（つか）って いたのに 壊（こわ）れて しまった 場合（ばあい）は、交換（こうかん）できます。",
+            "romaji": "Futsuu ni tsukatte ita noni kowarete shimatta baai wa, koukan dekimasu.",
+            "vi": "Trường hợp dùng bình thường mà bị hỏng mất thì có thể đổi được."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 充電器（じゅうでんき）を 壊（こわ）れました",
+              "right": "✓ 充電器（じゅうでんき）が 壊（こわ）れました",
+              "tip": "壊（こわ）れる là tự động từ nên đi với が."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb09",
+          "dict": "足（た）りる",
+          "masu": "足（た）ります",
+          "group": "Nhóm 2",
+          "meaning": "Đủ (số lượng / tiền)",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Thiếu/đủ cái gì?",
+              "situation": "Kiểm tra phụ kiện trong hộp hoặc tiền lẻ",
+              "example": {
+                "jp": "ケーブルが 1（いっ）本（ぽん） 足（た）りません。",
+                "romaji": "Keeburu ga ippon tarimasen.",
+                "vi": "Bị thiếu một sợi dây cáp ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đủ với số lượng/mức nào?",
+              "situation": "Tính đủ số lượng cho một tuần hoặc đủ 5000 yên để miễn thuế",
+              "example": {
+                "jp": "これだけで 十分（じゅうぶん） 足（た）ります。",
+                "romaji": "Kore dake de juubun tarimasu.",
+                "vi": "Chỉ bấy nhiêu đây là quá đủ rồi ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "もし 部品（ぶひん）が 足（た）りなければ、サービスカウンターへ お持（も）ち 下（くだ）さい。",
+            "romaji": "Moshi buhin ga tarinakereba, saabisu kauntaa e omochi kudasai.",
+            "vi": "Nếu bị thiếu linh kiện, xin quý khách mang ra quầy dịch vụ ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 部品（ぶひん）を 足（た）りない",
+              "right": "✓ 部品（ぶひん）が 足（た）りない",
+              "tip": "足（た）りる đi với trợ từ が."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb10",
+          "dict": "着（き）る",
+          "masu": "着（き）ます",
+          "group": "Nhóm 2",
+          "meaning": "Mặc (áo, áo khoác)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Mặc món gì?",
+              "situation": "Mặc thử áo sơ mi hoặc áo khoác",
+              "example": {
+                "jp": "L（える）サイズの ジャケットを 着（き）て みます。",
+                "romaji": "Eru saizu no jaketto o kite mimasu.",
+                "vi": "Tôi mặc thử áo khoác cỡ L xem sao."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Mặc ở đâu / trong tình huống nào?",
+              "situation": "Thử mặc áo ở phòng thử đồ",
+              "example": {
+                "jp": "試着室（しちゃくしつ）で ゆっくり 着（き）て 下（くだ）さい。",
+                "romaji": "Shichakushitsu de yukkuri kite kudasai.",
+                "vi": "Xin mời quý khách mặc thử thong thả trong phòng thử đồ ạ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "実際（じっさい）に 着（き）て みたら、思（おも）ったより 軽（かる）くて ぴったりでした。",
+            "romaji": "Jissai ni kite mitara, omotta yori karukute pittari deshita.",
+            "vi": "Khi mặc thử thực tế rồi mới thấy nhẹ hơn mình tưởng và rất vừa vặn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ ズボンを 着（き）ます",
+              "right": "✓ ズボンを 履（は）きます",
+              "tip": "Áo phần trên dùng 着（き）る; quần, váy, tất, giày dùng 履（は）く."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb11",
+          "dict": "開（あ）ける",
+          "masu": "開（あ）けます",
+          "group": "Nhóm 2",
+          "meaning": "Mở (hộp / bao bì / nắp)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Mở cái gì?",
+              "situation": "Mở hộp sản phẩm điện tử kiểm tra bên trong",
+              "example": {
+                "jp": "箱（はこ）を 開（あ）けたら、傷（きず）が 見（み）つかりました。",
+                "romaji": "Hako o aketara, kizu ga mitsukarimashita.",
+                "vi": "Khi mở hộp ra thì tôi phát hiện có vết xước."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Mở ở đâu / bằng gì?",
+              "situation": "Mở kiểm tra tại nhà sau khi mua",
+              "example": {
+                "jp": "家（いえ）で 開（あ）けた ばかりで、まだ 使（つか）って いません。",
+                "romaji": "Ie de aketa bakari de, mada tsukatte imasen.",
+                "vi": "Tôi vừa mới mở ra ở nhà thôi, vẫn chưa hề sử dụng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "封（ふう）を 開（あ）けて しまった 後（あと）でも、不良品（ふりょうひん）なら 返品（へんぴん）できます。",
+            "romaji": "Fuu o akete shimatta ato demo, furyouhin nara henpin dekimasu.",
+            "vi": "Ngay cả sau khi đã lỡ bóc niêm phong rồi, nếu là hàng lỗi thì vẫn trả hàng được."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 電源（でんげん）を 開（あ）ける",
+              "right": "✓ 電源（でんげん）を 入（い）れる / つける",
+              "tip": "Bật nguồn điện dùng 入（い）れる hoặc つける, không dùng 開（あ）ける."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "title": "Cụm 4 · Cho–nhận hành động (〜てもらう / 〜てくれる / 〜てあげる)",
+      "formality": "Lịch sự với nhân viên (〜て いただけますか / 〜て もらえますか) · Thân mật với bạn bè",
+      "summary": "Diễn đạt việc nhờ nhân viên kiểm tra kho, đổi hàng, xuất biên lai hoặc nhận sự giúp đỡ từ bạn bè, nhân viên cửa hàng.",
+      "formula": "V-て ＋ もらう（いただく）｜V-て ＋ くれる（くださる）｜V-て ＋ あげる",
+      "usage": "Với nhân viên cửa hàng: dùng 「〜て もらえますか」 hoặc lịch sự hơn là 「〜て いただけますか」 để nhờ đổi cỡ, kiểm tra hàng hay in hóa đơn. Khi kể lại việc nhân viên làm giúp mình: 「店員（てんいん）さんが 交換（こうかん）して くれました」.",
+      "conjugationNotes": [
+        "Khi nói mình nhờ ai làm gì: 「[Người] に 〜て もらう / いただく」.",
+        "Khi người khác chủ động làm giúp mình: 「[Người] が 〜て くれる / くださる」.",
+        "Tránh nói trực tiếp 「〜て あげますか」 với người lạ hoặc cấp trên vì nghe dễ trịch thượng; hãy hỏi 「お持（も）ち しましょうか」 hoặc 「手伝（てつだ）いましょうか」."
+      ],
+      "basicExamples": [
+        {
+          "jp": "すみません、新（あたら）しい サイズを 倉庫（そうこ）から 出（だ）して もらえますか。",
+          "romaji": "Sumimasen, atarashii saizu o souko kara dashite moraemasu ka.",
+          "vi": "Xin lỗi, bạn lấy giúp tôi cỡ mới từ trong kho ra được không ạ?"
+        },
+        {
+          "jp": "店員（てんいん）さんが 丁寧（ていねい）に コピー機（き）の 使（つか）い方（かた）を 教（おし）えて くれました。",
+          "romaji": "Tenin-san ga teinei ni kopiiki no tsukaikata o oshiete kuremashita.",
+          "vi": "Nhân viên đã tận tình chỉ cho tôi cách dùng máy in."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "不良品（ふりょうひん）だったので、すぐ 新（あたら）しい ものと 交換（こうかん）して もらえました。",
+          "romaji": "Furyouhin datta node, sugu atarashii mono to koukan shite moraemashita.",
+          "vi": "Vì là hàng lỗi nên tôi đã được đổi ngay sang cái mới."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 店員（てんいん）さんに 交換（こうかん）して くれました",
+          "right": "✓ 店員（てんいん）さんが 交換（こうかん）して くれました",
+          "tip": "Chủ ngữ của 〜てくれる phải đi với が (hoặc は); trợ từ に chỉ đi với 〜てもらう."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜て もらえますか vs 〜て いただけますか",
+          "diff": "Cả hai đều là lời nhờ lịch sự; 〜ていただけますか trang trọng hơn, rất chuẩn khi nói tại quầy dịch vụ hoặc với dược sĩ."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l06_vb12",
+          "dict": "交換（こうかん）する",
+          "masu": "交換（こうかん）します",
+          "group": "Nhóm 3",
+          "meaning": "Đổi hàng / Trao đổi",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Đổi cái gì?",
+              "situation": "Đổi sản phẩm bị lỗi hoặc nhầm cỡ",
+              "example": {
+                "jp": "傷（きず）の ある 商品（しょうひん）を 交換（こうかん）して もらいます。",
+                "romaji": "Kizu no aru shouhin o koukan shite moraimasu.",
+                "vi": "Tôi nhờ đổi sản phẩm bị xước."
+              }
+            },
+            {
+              "particle": "と",
+              "question": "Đổi lấy cái nào?",
+              "situation": "Đổi sang màu khác hoặc cái mới nguyên",
+              "example": {
+                "jp": "別（べつ）の 色（いろ）と 交換（こうかん）して いただけますか。",
+                "romaji": "Betsu no iro to koukan shite itadakemasu ka.",
+                "vi": "Cho tôi đổi sang màu khác được không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "レシートを 見（み）せたら、快（こころよ）く 新（あたら）しい ものと 交換（こうかん）して くれました。",
+            "romaji": "Reshiito o misetara, kokoroyoku atarashii mono to koukan shite kuremashita.",
+            "vi": "Khi tôi đưa hóa đơn ra, họ đã vui vẻ đổi sang cái mới cho tôi."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 別（べつ）の サイズを 交換（こうかん）する (khi muốn nói đổi sang cỡ khác)",
+              "right": "✓ 別（べつ）の サイズと 交換（こうかん）する",
+              "tip": "Món cũ đang cầm dùng を (hoặc bỏ), món mới muốn đổi sang dùng と (hoặc に)."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb13",
+          "dict": "返品（へんぴん）する",
+          "masu": "返品（へんぴん）します",
+          "group": "Nhóm 3",
+          "meaning": "Trả lại hàng",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Trả lại món nào?",
+              "situation": "Trả hàng bị thiếu phụ kiện",
+              "example": {
+                "jp": "不良品（ふりょうひん）を 返品（へんぴん）して 返金（へんきん）を 受（う）けます。",
+                "romaji": "Furyouhin o henpin shite henkin o ukemasu.",
+                "vi": "Tôi trả lại hàng lỗi và nhận tiền hoàn lại."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Trả lại cho nơi nào?",
+              "situation": "Trả hàng tại quầy dịch vụ của siêu thị",
+              "example": {
+                "jp": "購入（こうにゅう）した 店（みせ）に 返品（へんぴん）します。",
+                "romaji": "Kounyuu shita mise ni henpin shimasu.",
+                "vi": "Tôi trả lại hàng cho cửa hàng đã mua."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "同（おな）じ ものの 在庫（ざいこ）が なかったので、返品（へんぴん）させて もらいました。",
+            "romaji": "Onaji mono no zaiko ga nakatta node, henpin sasete moraimashita.",
+            "vi": "Vì không còn hàng cùng loại trong kho nên tôi đã xin trả lại hàng."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ お金（かね）を 返品（へんぴん）します",
+              "right": "✓ お金（かね）を 返金（へんきん）します",
+              "tip": "Trả đồ dùng 返品（へんぴん）; trả/hoàn tiền dùng 返金（へんきん）."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb14",
+          "dict": "送（おく）る",
+          "masu": "送（おく）ります",
+          "group": "Nhóm 1",
+          "meaning": "Gửi (bưu kiện / hành lý)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Gửi cái gì?",
+              "situation": "Gửi thùng đồ hoặc vali qua konbini",
+              "example": {
+                "jp": "コンビニから 大（おお）きい 荷物（にもつ）を 送（おく）ります。",
+                "romaji": "Konbini kara ookii nimotsu o okurimasu.",
+                "vi": "Tôi gửi kiện hàng lớn từ konbini."
+              }
+            },
+            {
+              "particle": "へ / に",
+              "question": "Gửi tới đâu / cho ai?",
+              "situation": "Gửi hàng tới nhà bạn ở Tokyo",
+              "example": {
+                "jp": "東京（とうきょう）の 友達（ともだち）に 荷物（にもつ）を 送（おく）りました。",
+                "romaji": "Toukyou no tomodachi ni nimotsu o okurimashita.",
+                "vi": "Tôi đã gửi bưu kiện cho bạn ở Tokyo."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Gửi bằng dịch vụ nào?",
+              "situation": "Gửi bằng chuyển phát nhanh 宅配便",
+              "example": {
+                "jp": "宅配便（たくはいびん）で 明日（あした） 届（とど）く ように 送（おく）ります。",
+                "romaji": "Takuhaibin de ashita todoku you ni okurimasu.",
+                "vi": "Tôi gửi bằng chuyển phát nhanh để ngày mai hàng tới nơi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "友達（ともだち）が 手伝（てつだ）って くれた ので、スムーズに 荷物（にもつ）を 送（おく）れました。",
+            "romaji": "Tomodachi ga tetsudatte kureta node, sumuuzu ni nimotsu o okuremashita.",
+            "vi": "Nhờ bạn giúp đỡ nên tôi đã gửi được bưu kiện rất suôn sẻ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 友達（ともだち）を 荷物（にもつ）を 送（おく）る",
+              "right": "✓ 友達（ともだち）に 荷物（にもつ）を 送（おく）る",
+              "tip": "Người nhận bưu kiện phải đi với trợ từ に (hoặc へ)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "title": "Cụm 5 · Kính ngữ nghe hiểu tại quầy dịch vụ & thu ngân (少々お待ちください / 申し訳ございません / 〜ております)",
+      "formality": "Kính ngữ chuẩn của nhân viên Nhật (Khách chỉ cần nghe hiểu và đáp lại lịch sự)",
+      "summary": "Nắm chắc các mẫu tôn kính ngữ và khiêm nhường ngữ nhân viên siêu thị, nhà thuốc, quầy CSKH nói nhanh để phản xạ chính xác.",
+      "formula": "少々（しょうしょう） お待（ま）ち ください｜申（もう）し訳（わけ）ございません｜〜て おります｜お＋V-ます ＋ いたします",
+      "usage": "Bạn không cần tự nói kính ngữ phức tạp như nhân viên, nhưng PHẢI nghe ra ngay ý nghĩa: 「お待（ま）たせいたしました」 (Xin lỗi đã để quý khách chờ), 「お預（あず）かりいたします」 (Xin nhận hàng/tiền), 「確認（かくにん）して おります」 (Đang kiểm tra).",
+      "conjugationNotes": [
+        "〜て おります là dạng khiêm nhường của 〜て います (đang làm / đang có sẵn).",
+        "お＋V-ます＋いたします là hành động nhân viên làm cho khách: お調（しら）べいたします (Tôi đi kiểm tra ngay), ご案内（あんない）いたします (Tôi xin hướng dẫn)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "大変（たいへん） 申（もう）し訳（わけ）ございません。ただいま 在庫（ざいこ）を 確認（かくにん）して おります。",
+          "romaji": "Taihen moushiwake gozaimasen. Tadaima zaiko o kakunin shite orimasu.",
+          "vi": "Thành thật xin lỗi quý khách. Hiện tôi đang kiểm tra tồn kho ạ."
+        },
+        {
+          "jp": "お待（ま）たせいたしました。こちらが 新（あたら）しい 商品（しょうひん）に なります。",
+          "romaji": "Omatase itashimashita. Kochira ga atarashii shouhin ni narimasu.",
+          "vi": "Xin lỗi để quý khách chờ lâu. Đây là sản phẩm mới ạ."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "保証書（ほしょうしょ）に 店名（てんめい）と 日付（ひづけ）を お入（い）れいたしますね。",
+          "romaji": "Hoshousho ni tenmei to hizuke o oire itashimasu ne.",
+          "vi": "Tôi xin ghi tên cửa hàng và ngày mua vào giấy bảo hành ạ."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ Khách hàng nói: 申（もう）し訳（わけ）ございません (cho việc nhỏ như hỏi đường)",
+          "right": "✓ Khách hàng nói: すみません",
+          "tip": "Khách hàng chỉ cần dùng 「すみません」 hoặc 「お願（ねが）いします」 là tự nhiên và đúng vai vế."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "少々（しょうしょう）お待（ま）ちください vs お待（ま）たせいたしました",
+          "diff": "Câu đầu nói TRƯỚC khi đi kiểm tra (xin chờ một lát); câu sau nói SAU KHI quay lại phục vụ (xin lỗi đã để chờ)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l06_vb15",
+          "dict": "調（しら）べる",
+          "masu": "調（しら）べます",
+          "group": "Nhóm 2",
+          "meaning": "Kiểm tra / Tra cứu",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Kiểm tra thông tin gì?",
+              "situation": "Kiểm tra tồn kho hoặc thành phần dị ứng",
+              "example": {
+                "jp": "倉庫（そうこ）の 在庫（ざいこ）を お調（しら）べいたします。",
+                "romaji": "Souko no zaiko o oshirabe itashimasu.",
+                "vi": "Tôi xin đi kiểm tra tồn kho ngay ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Tra cứu bằng công cụ gì?",
+              "situation": "Tra mã vạch trên máy tính tại quầy",
+              "example": {
+                "jp": "レジの パソコンで すぐ 調（しら）べますね。",
+                "romaji": "Reji no pasokon de sugu shirabemasu ne.",
+                "vi": "Để tôi tra ngay trên máy tính ở quầy nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "他店（たてん）に 在庫（ざいこ）が あるかどうか 調（しら）べて おりますので、少々（しょうしょう） お待（ま）ち 下（くだ）さい。",
+            "romaji": "Taten ni zaiko ga aru ka dou ka shirabete orimasu node, shoushou omachi kudasai.",
+            "vi": "Tôi đang kiểm tra xem chi nhánh khác còn hàng không, xin quý khách chờ một lát ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 在庫（ざいこ）に 調（しら）べる",
+              "right": "✓ 在庫（ざいこ）を 調（しら）べる",
+              "tip": "Nội dung cần tra cứu đi với trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb16",
+          "dict": "確認（かくにん）する",
+          "masu": "確認（かくにん）します",
+          "group": "Nhóm 3",
+          "meaning": "Xác nhận / Kiểm tra lại",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Xác nhận cái gì?",
+              "situation": "Xác nhận hóa đơn, hộ chiếu hoặc tình trạng hàng lỗi",
+              "example": {
+                "jp": "レシートと 商品（しょうひん）の 状態（じょうたい）を 確認（かくにん）いたします。",
+                "romaji": "Reshiito to shouhin no joutai o kakunin itashimasu.",
+                "vi": "Tôi xin xác nhận hóa đơn và tình trạng sản phẩm ạ."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Xác nhận với ai?",
+              "situation": "Xác nhận với dược sĩ trước khi mua thuốc",
+              "example": {
+                "jp": "薬剤師（やくざいし）に 飲（の）み方（かた）を 確認（かくにん）しました。",
+                "romaji": "Yakuzaishi ni nomikata o kakunin shimashita.",
+                "vi": "Tôi đã xác nhận lại cách uống với dược sĩ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "伝票（でんぴょう）の 住所（じゅうしょ）に 間違（まちが）いが ないか 確認（かくにん）して 下（くだ）さい。",
+            "romaji": "Denpyou no juusho ni machigai ga nai ka kakunin shite kudasai.",
+            "vi": "Xin vui lòng xác nhận xem địa chỉ trên phiếu gửi hàng có sai sót gì không ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ パスポートに 確認（かくにん）する",
+              "right": "✓ パスポートを 確認（かくにん）する",
+              "tip": "Giấy tờ hoặc đồ vật được kiểm tra dùng を."
+            }
+          ]
+        },
+        {
+          "id": "l06_vb17",
+          "dict": "払（はら）う",
+          "masu": "払（はら）います",
+          "group": "Nhóm 1",
+          "meaning": "Thanh toán / Trả tiền",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Trả khoản tiền gì?",
+              "situation": "Trả phí gửi bưu kiện hoặc tiền chênh lệch khi đổi hàng",
+              "example": {
+                "jp": "宅配便（たくはいびん）の 送料（そうりょう）を 払（はら）います。",
+                "romaji": "Takuhaibin no souryou o haraimasu.",
+                "vi": "Tôi thanh toán phí gửi chuyển phát nhanh."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Trả bằng hình thức nào?",
+              "situation": "Trả bằng thẻ tín dụng, IC card hoặc tiền mặt",
+              "example": {
+                "jp": "クレジット カードで 払（はら）っても いいですか。",
+                "romaji": "Kurejitto kaado de haratte mo ii desu ka.",
+                "vi": "Tôi thanh toán bằng thẻ tín dụng được không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "カードで 払（はら）った 場合（ばあい）、返金（へんきん）に 数日（すうじつ） かかる ことが あります。",
+            "romaji": "Kaado de haratta baai, henkin ni suujitsu kakaru koto ga arimasu.",
+            "vi": "Trường hợp đã thanh toán bằng thẻ, việc hoàn tiền có thể mất vài ngày."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ カードに 払（はら）います",
+              "right": "✓ カードで 払（はら）います",
+              "tip": "Phương tiện/công cụ thanh toán đi với で."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "listeningTracks": [
+    {
+      "id": "lt01",
+      "title": "Bài nghe 1 · Từ khóa biển hiệu & tem nhãn siêu thị, nhà thuốc, quầy đổi trả",
+      "category": "word",
+      "description": "Nghe quen các cụm từ then chốt khi mua thực phẩm, hỏi thuốc, đổi cỡ áo và xử lý hàng lỗi.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "lt01-01",
+          "speaker": "A",
+          "speakerLabel": "Mẫu đọc",
+          "jp": "半額（はんがく）シールと 見切（みき）り品（ひん）の コーナーです。",
+          "romaji": "Hangaku shiiru to mikirihin no koonaa desu.",
+          "vi": "Tem giảm nửa giá và quầy hàng xả cuối ngày ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt01-02",
+          "speaker": "A",
+          "speakerLabel": "Mẫu đọc",
+          "jp": "眠気（ねむけ）が 出（で）にくい 花粉症（かふんしょう）の 薬（くすり）です。",
+          "romaji": "Nemuke ga denikui kafunshou no kusuri desu.",
+          "vi": "Thuốc dị ứng phấn hoa ít gây buồn ngủ ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt01-03",
+          "speaker": "A",
+          "speakerLabel": "Mẫu đọc",
+          "jp": "無香料（むこうりょう）の 塗（ぬ）り薬（ぐすり）を 選（えら）びました。",
+          "romaji": "Mukouryou no nurigusuri o erabimashita.",
+          "vi": "Tôi đã chọn thuốc bôi không mùi hương.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt01-04",
+          "speaker": "A",
+          "speakerLabel": "Mẫu đọc",
+          "jp": "免税（めんぜい）の 手続（てつづ）きと 保証書（ほしょうしょ）の 確認（かくにん）を します。",
+          "romaji": "Menzei no tetsuzuki to hoshousho no kakunin o shimasu.",
+          "vi": "Làm thủ tục miễn thuế và kiểm tra giấy bảo hành.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt01-05",
+          "speaker": "A",
+          "speakerLabel": "Mẫu đọc",
+          "jp": "不良品（ふりょうひん）の 交換（こうかん）と 返品（へんぴん）は サービスカウンターへ どうぞ。",
+          "romaji": "Furyouhin no koukan to henpin wa saabisu kauntaa e douzo.",
+          "vi": "Đổi trả hàng lỗi xin mời ra quầy chăm sóc khách hàng ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "lt02",
+      "title": "Bài nghe 2 · Loa thông báo giảm giá giờ vàng tại siêu thị",
+      "category": "sentence",
+      "description": "Luyện nghe thông báo qua loa siêu thị về giờ giảm giá, mặt hàng khuyến mãi và lưu ý hạn dùng.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "lt02-01",
+          "speaker": "B",
+          "speakerLabel": "Loa siêu thị",
+          "jp": "いつも ご来店（らいてん） いただき、ありがとう ございます。",
+          "romaji": "Itsumo goraiten itadaki, arigatou gozaimasu.",
+          "vi": "Xin cảm ơn quý khách đã luôn ghé mua sắm tại siêu thị.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt02-02",
+          "speaker": "B",
+          "speakerLabel": "Loa siêu thị",
+          "jp": "ただいまより 鮮魚（せんぎょ）コーナーの お刺身（さしみ）が 全品（ぜんぴん） 半額（はんがく）と なります。",
+          "romaji": "Tadaima yori sengyo koonaa no osashimi ga zenpin hangaku to narimasu.",
+          "vi": "Từ ngay bây giờ, toàn bộ sashimi tại quầy cá tươi sẽ được giảm nửa giá ạ.",
+          "pauseAfterMs": 650
+        },
+        {
+          "id": "lt02-03",
+          "speaker": "B",
+          "speakerLabel": "Loa siêu thị",
+          "jp": "生鮮食品（せいせんしょくひん）の 見切（みき）り品（ひん）は レジ 横（よこ）の 特売（とくばい） 棚（たな）に ございます。",
+          "romaji": "Seisen shokuhin no mikirihin wa reji yoko no tokubai tana ni gozaimasu.",
+          "vi": "Thực phẩm tươi sống xả giảm giá cuối ngày nằm ở kệ khuyến mãi cạnh quầy thu ngân ạ.",
+          "pauseAfterMs": 650
+        },
+        {
+          "id": "lt02-04",
+          "speaker": "B",
+          "speakerLabel": "Loa siêu thị",
+          "jp": "消費期限（しょうひきげん）が 本日（ほんじつ）までと なって おりますので、お早（はや）めに お召（め）し上（あ）がり ください。",
+          "romaji": "Shouhikigen ga honjitsu made to natte orimasu node, ohayame ni omeshiagari kudasai.",
+          "vi": "Vì hạn sử dụng đến hết hôm nay nên xin quý khách hãy dùng sớm nhé.",
+          "pauseAfterMs": 650
+        },
+        {
+          "id": "lt02-05",
+          "speaker": "B",
+          "speakerLabel": "Loa siêu thị",
+          "jp": "タイムセールは 夜（よる） 9時（くじ）まで 実施（じっし）して おります。",
+          "romaji": "Taimu seeru wa yoru kuji made jisshi shite orimasu.",
+          "vi": "Chương trình giảm giá theo khung giờ diễn ra đến 9 giờ tối ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "lt03",
+      "title": "Bài nghe 3 · Hỏi nhân viên tìm quầy, thử đồ & miễn thuế",
+      "category": "sentence",
+      "description": "Nghe các câu hỏi và trả lời ngắn khi tìm quầy gia dụng, phòng thử đồ và quầy miễn thuế.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "lt03-01",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "すみません、無香料（むこうりょう）の 化粧水（けしょうすい）は どの 棚（たな）に ありますか。",
+          "romaji": "Sumimasen, mukouryou no keshousui wa dono tana ni arimasu ka.",
+          "vi": "Xin lỗi, nước hoa hồng không mùi hương nằm ở kệ nào vậy ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt03-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "試着室（しちゃくしつ）は 階段（かいだん）の すぐ 左手（ひだりて）に ございます。",
+          "romaji": "Shichakushitsu wa kaidan no sugu hidarite ni gozaimasu.",
+          "vi": "Phòng thử đồ nằm ngay phía bên trái cầu thang ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt03-03",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "M（えむ）が ちょっと きついんですが、L（える）サイズの 在庫（ざいこ）は ありますか。",
+          "romaji": "Emu ga chotto kitsuin desu ga, eru saizu no zaiko wa arimasu ka.",
+          "vi": "Cỡ M hơi chật một chút, trong kho còn cỡ L không ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt03-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "免税（めんぜい）の お手続（てつづ）きなら、2階（にかい）の 専用（せんよう） カウンターへ お進（すす）み ください。",
+          "romaji": "Menzei no otetsuzuki nara, nikai no senyou kauntaa e osusumi kudasai.",
+          "vi": "Nếu làm thủ tục miễn thuế, xin quý khách đi tới quầy chuyên dụng ở tầng 2 ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt03-05",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "ただいま 在庫（ざいこ）を お調（しら）べいたしますので、少々（しょうしょう） お待（ま）ち ください。",
+          "romaji": "Tadaima zaiko o oshirabe itashimasu node, shoushou omachi kudasai.",
+          "vi": "Tôi xin đi kiểm tra tồn kho ngay, xin quý khách chờ một lát ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "lt04",
+      "title": "Bài nghe 4 · Hội thoại: Hỏi dược sĩ chọn thuốc dị ứng phấn hoa",
+      "category": "dialogue",
+      "description": "Nghe cách trao đổi triệu chứng với dược sĩ để chọn thuốc ít tác dụng phụ buồn ngủ.",
+      "defaultGapMs": 500,
+      "lines": [
+        {
+          "id": "lt04-01",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "すみません、花粉症（かふんしょう）の 薬（くすり）を 探（さが）して いるんですが。",
+          "romaji": "Sumimasen, kafunshou no kusuri o sagashite irun desu ga.",
+          "vi": "Xin lỗi, tôi đang tìm thuốc dị ứng phấn hoa ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt04-02",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "はい。くしゃみや 鼻水（はなみず）など、どんな 症状（しょうじょう）が 出（で）て いますか。",
+          "romaji": "Hai. Kushami ya hanamizu nado, donna shoujou ga dete imasu ka.",
+          "vi": "Vâng. Bạn đang có triệu chứng gì như hắt hơi hay sổ mũi ạ?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt04-03",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "鼻水（はなみず）が 止（と）まらないんです。副作用（ふくさよう）で 眠（ねむ）く なりますか。",
+          "romaji": "Hanamizu ga tomaranain desu. Fukusayou de nemuku narimasu ka.",
+          "vi": "Nước mũi cứ chảy không ngừng ạ. Tác dụng phụ có gây buồn ngủ không ạ?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt04-04",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "日中（にっちゅう） お仕事（しごと）や 授業（じゅぎょう）が あるなら、眠気（ねむけ）が 出（で）にくい こちらが いいですよ。",
+          "romaji": "Nicchuu oshigoto ya jugyou ga aru nara, nemuke ga denikui kochira ga ii desu yo.",
+          "vi": "Nếu ban ngày có việc hay tiết học thì loại ít gây buồn ngủ này rất hợp đấy ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt04-05",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "わかりました。1日（いちにち） 1回（いっかい）で 飲（の）みやすそう なので、これに します。",
+          "romaji": "Wakarimashita. Ichinichi ikkai de nomiyasasou na node, kore ni shimasu.",
+          "vi": "Tôi hiểu rồi. Ngày uống 1 lần có vẻ dễ uống nên tôi lấy loại này ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "lt05",
+      "title": "Bài nghe 5 · So sánh chất lượng & Điều kiện đổi trả tại cửa hàng",
+      "category": "sentence",
+      "description": "Luyện nghe các mẫu câu N4 thực tế: 〜のほうが, 〜なら, 〜ば, 〜のに trong tình huống mua sắm.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "lt05-01",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "百均（ひゃっきん）より 電機屋（でんきや）の 充電器（じゅうでんき）の ほうが 長持（ながも）ち しますよ。",
+          "romaji": "Hyakkin yori denkiya no juudenki no hou ga nagamochi shimasu yo.",
+          "vi": "So với hàng 100 yên thì cục sạc ở tiệm điện dùng bền hơn nhiều đấy.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt05-02",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "保証書（ほしょうしょ）と レシートが あれば、1年（いちねん） 以内（いない）は 無料（むりょう）で 交換（こうかん）できます。",
+          "romaji": "Hoshousho to reshiito ga areba, ichinen inai wa muryou de koukan dekimasu.",
+          "vi": "Nếu có giấy bảo hành và hóa đơn thì trong 1 năm có thể đổi miễn phí.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt05-03",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "高（たか）い 素材（そざい）を 選（えら）んだのに、もう 糸（いと）が ほつれて しまいました。",
+          "romaji": "Takai sozai o eranda noni, mou ito ga hotsurete shimaimashita.",
+          "vi": "Chọn chất liệu đắt tiền thế mà chỉ mới chút đã bị bung chỉ mất rồi.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt05-04",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "黒（くろ）の L（える）サイズなら、ただいま 倉庫（そうこ）に 2着（にちゃく） 残（のこ）って おります。",
+          "romaji": "Kuro no eru saizu nara, tadaima souko ni nichaku nokotte orimasu.",
+          "vi": "Nếu là cỡ L màu đen thì hiện trong kho vẫn còn 2 chiếc ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "lt05-05",
+          "speaker": "A",
+          "speakerLabel": "Khách",
+          "jp": "色違（いろちが）いに 交換（こうかん）して もらう ために、タグを 切（き）らないで 持（も）って 行（い）きました。",
+          "romaji": "Irochigai ni koukan shite morau tame ni, tagu o kiranaide motte ikimashita.",
+          "vi": "Để nhờ đổi sang màu khác, tôi đã giữ nguyên không cắt mác rồi mang đi.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "lt06",
+      "title": "Bài nghe 6 · Hội thoại: Xin đổi hàng bị hỏng tại quầy dịch vụ",
+      "category": "dialogue",
+      "description": "Nghe cách trình bày sản phẩm lỗi, xuất trình hóa đơn và tiếp nhận xử lý đổi hàng từ nhân viên.",
+      "defaultGapMs": 500,
+      "lines": [
+        {
+          "id": "lt06-01",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "すみません、昨日（きのう） ここで 買（か）った 充電器（じゅうでんき）が 壊（こわ）れて いるんですが。",
+          "romaji": "Sumimasen, kinou koko de katta juudenki ga kowarete irun desu ga.",
+          "vi": "Xin lỗi, cục sạc tôi mua ở đây hôm qua bị hỏng ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt06-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "大変（たいへん） 申（もう）し訳（わけ）ございません。レシートと 保証書（ほしょうしょ）を お持（も）ちですか。",
+          "romaji": "Taihen moushiwake gozaimasen. Reshiito to hoshousho o omochi desu ka.",
+          "vi": "Thành thật xin lỗi quý khách. Quý khách có mang theo hóa đơn và giấy bảo hành không ạ?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt06-03",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "はい、こちらです。箱（はこ）を 開（あ）けたら ケーブルも 1本（いっぽん） 足（た）りませんでした。",
+          "romaji": "Hai, kochira desu. Hako o aketara keeburu mo ippon tarimasen deshita.",
+          "vi": "Vâng, đây ạ. Lúc mở hộp ra thì còn bị thiếu một sợi dây cáp nữa ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt06-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "確認（かくにん）いたしました。不良品（ふりょうひん）ですので、新（あたら）しい 商品（しょうひん）と 交換（こうかん）いたします。",
+          "romaji": "Kakunin itashimashita. Furyouhin desu node, atarashii shouhin to koukan itashimasu.",
+          "vi": "Tôi đã xác nhận rồi ạ. Vì là hàng lỗi nên chúng tôi xin đổi sang sản phẩm mới cho quý khách.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt06-05",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "ありがとう ございます。今度（こんど）は その場（ば）で 中身（なかみ）を 確（たし）かめて も いいですか。",
+          "romaji": "Arigatou gozaimasu. Kondo wa sono ba de nakami o tashikamete mo ii desu ka.",
+          "vi": "Cảm ơn bạn. Lần này tôi kiểm tra bên trong ngay tại chỗ được không ạ?",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "lt07",
+      "title": "Bài nghe 7 · Hội thoại: Gửi bưu kiện & Xin biên lai tại quầy dịch vụ",
+      "category": "dialogue",
+      "description": "Nghe quy trình điền phiếu gửi hàng, cân đo kích thước bưu kiện và nhận biên lai thanh toán.",
+      "defaultGapMs": 500,
+      "lines": [
+        {
+          "id": "lt07-01",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "すみません、宅配便（たくはいびん）で この 荷物（にもつ）を 送（おく）りたいんですが。",
+          "romaji": "Sumimasen, takuhaibin de kono nimotsu o okuritain desu ga.",
+          "vi": "Xin lỗi, tôi muốn gửi kiện hàng này qua dịch vụ chuyển phát nhanh ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt07-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "かしこまりました。まず、こちらの 伝票（でんぴょう）に お届（とど）け先（さき）を ご記入（きにゅう） ください。",
+          "romaji": "Kashikomarimashita. Mazu, kochira no denpyou ni otodokesaki o gokinyuu kudasai.",
+          "vi": "Vâng ạ. Trước hết xin quý khách điền địa chỉ nhận vào phiếu gửi này ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt07-03",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "書（か）けました。送料（そうりょう）は いくらに なりますか。",
+          "romaji": "Kakemashita. Souryou wa ikura ni narimasu ka.",
+          "vi": "Tôi viết xong rồi ạ. Phí vận chuyển hết bao nhiêu vậy ạ?",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt07-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "サイズを 測（はか）りますので 少々（しょうしょう） お待（ま）ち ください。……はい、940円（えん）です。",
+          "romaji": "Saizu o hakarimasu node shoushou omachi kudasai. ...Hai, kyuuhyakuyonjuuen desu.",
+          "vi": "Để tôi đo kích thước nên xin chờ một lát ạ. ...Dạ là 940 yên ạ.",
+          "pauseAfterMs": 500
+        },
+        {
+          "id": "lt07-05",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "交通費（こうつうひ）と 一緒（いっしょ）に 出（だ）すので、領収書（りょうしゅうしょ）も お願（ねが）いできますか。",
+          "romaji": "Koutsuuhi to issho ni dasu node, ryoushuusho mo onegai dekimasu ka.",
+          "vi": "Vì nộp cùng chứng từ nên cho tôi xin thêm biên lai được không ạ?",
+          "pauseAfterMs": 500
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d01",
+      "num": 1,
+      "title": "Siêu thị giờ vàng: So sánh giá & săn tem giảm giá",
+      "situation": "Khoảng 8 giờ tối, bạn cùng bạn cùng phòng đi siêu thị gần ga để mua rau củ, thịt và đồ ăn tối giá tiết kiệm.",
+      "knowledgeFocus": "So sánh bằng 〜より〜のほうが, đọc giá theo 100g, phân biệt 特売・半額・見切り品 và kiểm tra 消費期限.",
+      "durationSecHint": 48,
+      "roleLabels": { "A": "Minh", "B": "Nam (Bạn cùng phòng) / Nhân viên" },
+      "refTags": [],
+      "lines": [
+        { "id": "d01-01", "speaker": "A", "jp": "わあ、夕方（ゆうがた）の スーパーは やっぱり 活気（かっき）が あるね！", "romaji": "Waa, yuugata no suupaa wa yappari kakki ga aru ne!", "vi": "Ôi, siêu thị buổi chiều tối đúng là nhộn nhịp thật đấy!", "pauseAfterMs": 450 },
+        { "id": "d01-02", "speaker": "B", "jp": "うん、コンビニより 品揃（しなぞろ）えが 良（よ）くて 安（やす）い ものが 多（おお）いよ。", "romaji": "Un, konbini yori shinazoroe ga yokute yasui mono ga ooi yo.", "vi": "Ừ, so với konbini thì hàng phong phú hơn và nhiều đồ rẻ hơn đấy.", "pauseAfterMs": 450 },
+        { "id": "d01-03", "speaker": "A", "jp": "まず 1階（いっかい）の 生鮮食品（せいせんしょくひん） コーナーから 見（み）て いこう。", "romaji": "Mazu ikkai no seisen shokuhin koonaa kara mite ikou.", "vi": "Trước hết đi xem từ quầy thực phẩm tươi sống tầng 1 nhé.", "pauseAfterMs": 450 },
+        { "id": "d01-04", "speaker": "B", "jp": "今日（きょう）は 野菜（やさい）が 新鮮（しんせん）だね。この キャベツ、1玉（ひとたま） 98円（えん）だって！", "romaji": "Kyou wa yasai ga shinsen da ne. Kono kyabetsu, hitotama kyuujuuhachien datte!", "vi": "Hôm nay rau củ tươi ghê. Bắp cải này nghe nói 1 bắp có 98 yên kìa!", "pauseAfterMs": 450 },
+        { "id": "d01-05", "speaker": "A", "jp": "本当（ほんとう）だ、本日（ほんじつ）の 特売（とくばい） シールが 貼（は）って あるよ。", "romaji": "Hontou da, honjitsu no tokubai shiiru ga hatte aru yo.", "vi": "Thật á, có dán tem khuyến mãi hôm nay kìa.", "pauseAfterMs": 450 },
+        { "id": "d01-06", "speaker": "B", "jp": "あ！ あっちの 棚（たな）で 店員（てんいん）さんが 半額（はんがく） シールを 貼（は）り 始（はじ）めたよ！", "romaji": "A! Atchi no tana de tenin-san ga hangaku shiiru o hari hajimeta yo!", "vi": "Á! Ở kệ đằng kia nhân viên bắt đầu dán tem giảm nửa giá rồi kìa!", "pauseAfterMs": 500 },
+        { "id": "d01-07", "speaker": "A", "jp": "おお、見切（みき）り品（ひん） コーナーだね！ さっそく 行（い）って みよう。", "romaji": "Oo, mikirihin koonaa da ne! Sassoku itte miyou.", "vi": "Ồ, quầy hàng xả cuối ngày đấy! Qua xem thử ngay thôi.", "pauseAfterMs": 450 },
+        { "id": "d01-08", "speaker": "B", "jp": "でも 買（か）う 前（まえ）に 消費期限（しょうひきげん）を しっかり 確（たし）かめないとね。", "romaji": "Demo kau mae ni shouhikigen o shikkari tashikamenaito ne.", "vi": "Nhưng trước khi mua phải kiểm tra kỹ hạn sử dụng nhé.", "pauseAfterMs": 450 },
+        { "id": "d01-09", "speaker": "A", "jp": "この 鶏肉（とりにく）は 明日（あした）まで だから 大丈夫（だいじょうぶ）だよ。豚肉（ぶたにく）と どっちが 安（やす）いかな。", "romaji": "Kono toriniku wa ashita made dakara daijoubu da yo. Butaniku to dotchi ga yasui ka na.", "vi": "Thịt gà này hạn tới ngày mai nên ổn đấy. So với thịt heo thì loại nào rẻ hơn nhỉ.", "pauseAfterMs": 500 },
+        { "id": "d01-10", "speaker": "B", "jp": "豚肉（ぶたにく）は 100グラム あたり 138円（えん）で、鶏肉（とりにく）は 半額（はんがく）で 68円（えん）だよ。", "romaji": "Butaniku wa hyakuguramu atari hyakusanjuuhachien de, toriniku wa hangaku de rokujuuhachien da yo.", "vi": "Thịt heo 138 yên mỗi 100 gram, còn thịt gà giảm nửa giá còn 68 yên thôi.", "pauseAfterMs": 500 },
+        { "id": "d01-11", "speaker": "A", "jp": "じゃあ 鶏肉（とりにく）の ほうが 量（りょう）も 多（おお）くて お得（とく）だね。これに しよう！", "romaji": "Jaa toriniku no hou ga ryou mo ookute otoku da ne. Kore ni shiyou!", "vi": "Vậy thịt gà vừa nhiều lượng hơn vừa hời hơn nhỉ. Chọn cái này đi!", "pauseAfterMs": 450 },
+        { "id": "d01-12", "speaker": "B", "jp": "あ、レジ 袋（ぶくろ）は 持（も）って 来（き）た？ 節約（せつやく）の ために マイバッグに 入（い）れよう。", "romaji": "A, reji bukuro wa motte kita? Setsuyaku no tame ni mai baggu ni ireyou.", "vi": "À, cậu có mang túi đựng không? Để tiết kiệm mình bỏ vào túi vải cá nhân nhé.", "pauseAfterMs": 450 },
+        { "id": "d01-13", "speaker": "A", "jp": "もちろん！ 今日（きょう）は 半額（はんがく）の おかげで 予算（よさん）より ずっと 安（やす）く 買（か）えたね。", "romaji": "Mochiron! Kyou wa hangaku no okage de yosan yori zutto yasuku kaeta ne.", "vi": "Tất nhiên rồi! Hôm nay nhờ giảm nửa giá mà mua rẻ hơn hẳn ngân sách dự kiến luôn.", "pauseAfterMs": 450 },
+        { "id": "d01-14", "speaker": "B", "jp": "よし、セルフレジで さっと 払（はら）って 帰（かえ）ろう。", "romaji": "Yoshi, serufu reji de satto haratte kaerou.", "vi": "Ok, qua quầy tự thanh toán trả nhanh rồi về thôi.", "pauseAfterMs": 400 }
+      ]
+    },
+    {
+      "id": "d02",
+      "num": 2,
+      "title": "Nhà thuốc (ドラッグストア): Chọn thuốc dị ứng & mỹ phẩm",
+      "situation": "Mùa xuân bị dị ứng phấn hoa sổ mũi, bạn ghé cửa hàng dược mỹ phẩm để hỏi dược sĩ chọn thuốc không gây buồn ngủ và mua kem dưỡng không mùi.",
+      "knowledgeFocus": "Hỏi dược sĩ triệu chứng, hỏi 副作用 (tác dụng phụ), chọn thuốc ít 眠気 (buồn ngủ), và mua mỹ phẩm 無香料.",
+      "durationSecHint": 50,
+      "roleLabels": { "A": "Minh (Khách hàng)", "B": "Dược sĩ / Nhân viên nhà thuốc" },
+      "refTags": [],
+      "lines": [
+        { "id": "d02-01", "speaker": "A", "jp": "すみません、薬局（やっきょく）の 相談（そうだん） カウンターは こちらで いいですか。", "romaji": "Sumimasen, yakkyoku no soudan kauntaa wa kochira de ii desu ka.", "vi": "Xin lỗi, quầy tư vấn của hiệu thuốc là ở đây đúng không ạ?", "pauseAfterMs": 450 },
+        { "id": "d02-02", "speaker": "B", "jp": "はい、ドラッグストアの お薬（くすり） コーナーへ ようこそ。いかがなさいましたか。", "romaji": "Hai, doraggu sutoa no okusuri koonaa e youkoso. Ikaga nasaimashita ka.", "vi": "Vâng, chào mừng đến quầy thuốc của cửa hàng. Quý khách gặp vấn đề gì ạ?", "pauseAfterMs": 450 },
+        { "id": "d02-03", "speaker": "A", "jp": "最近（さいきん） 花粉症（かふんしょう）が ひどくて、鼻水（はなみず）と 目（め）のかゆみが 止（と）まらないんです。", "romaji": "Saikin kafunshou ga hidokute, hanamizu to me no kayumi ga tomaranain desu.", "vi": "Dạo này tôi bị dị ứng phấn hoa nặng, sổ mũi với ngứa mắt không dứt ạ.", "pauseAfterMs": 500 },
+        { "id": "d02-04", "speaker": "B", "jp": "それは つらいですね。私（わたし）は 薬剤師（やくざいし）ですので、症状（しょうじょう）に 合（あ）う 薬（くすり）を お選（えら）びしますね。", "romaji": "Sore wa tsurai desu ne. Watashi wa yakuzaishi desu node, shoujou ni au kusuri o oerabi shimasu ne.", "vi": "Khổ thân quá. Tôi là dược sĩ nên để tôi chọn thuốc hợp với triệu chứng cho bạn nhé.", "pauseAfterMs": 500 },
+        { "id": "d02-05", "speaker": "A", "jp": "ありがとう ございます。この 飲（の）み薬（ぐすり）は 副作用（ふくさよう）が 強（つよ）いですか。", "romaji": "Arigatou gozaimasu. Kono nomigusuri wa fukusayou ga tsuyoi desu ka.", "vi": "Cảm ơn chị ạ. Thuốc uống này tác dụng phụ có mạnh không ạ?", "pauseAfterMs": 450 },
+        { "id": "d02-06", "speaker": "B", "jp": "こちらは 眠気（ねむけ）が 出（で）にくい タイプですので、授業（じゅぎょう）の 前（まえ）に 飲（の）んでも 安心（あんしん）ですよ。", "romaji": "Kochira wa nemuke ga denikui taipu desu node, jugyou no mae ni nondemo anshin desu yo.", "vi": "Loại này ít gây buồn ngủ nên uống trước giờ học cũng yên tâm đấy ạ.", "pauseAfterMs": 500 },
+        { "id": "d02-07", "speaker": "A", "jp": "よかったです！ じゃあ 眠（ねむ）く ならない ように、そちらの 薬（くすり）に します。", "romaji": "Yokatta desu! Jaa nemuku naranai you ni, sochira no kusuri ni shimasu.", "vi": "May quá! Vậy để không bị buồn ngủ, tôi chọn loại thuốc đó ạ.", "pauseAfterMs": 450 },
+        { "id": "d02-08", "speaker": "B", "jp": "かしこまりました。他（ほか）に 探（さが）して いる ものは ございますか。", "romaji": "Kashikomarimashita. Hoka ni sagashite iru mono wa gozaimasu ka.", "vi": "Vâng ạ. Bạn có đang tìm thêm món nào khác không ạ?", "pauseAfterMs": 450 },
+        { "id": "d02-09", "speaker": "A", "jp": "はい、匂（にお）いに 敏感（びんかん）なので、無香料（むこうりょう）の ハンドクリームが ほしいんですが。", "romaji": "Hai, nioi ni binkan na node, mukouryou no hando kuriimu ga hoshiin desu ga.", "vi": "Vâng, vì tôi nhạy cảm với mùi nên tôi muốn mua kem dưỡng tay không mùi hương ạ.", "pauseAfterMs": 500 },
+        { "id": "d02-10", "speaker": "B", "jp": "無香料（むこうりょう）なら、あちらの 敏感肌（びんかんはだ） コーナーに ございます。成分（せいぶん）も 優（やさ）しいですよ。", "romaji": "Mukouryou nara, achira no binkanhada koonaa ni gozaimasu. Seibun mo yasashii desu yo.", "vi": "Nếu không mùi thì ở khu cho da nhạy cảm đằng kia ạ. Thành phần cũng dịu nhẹ lắm ạ.", "pauseAfterMs": 500 },
+        { "id": "d02-11", "speaker": "A", "jp": "あ、それから 肌（はだ）が 少（すこ）し 赤（あか）い ときは 塗（ぬ）り薬（ぐすり）を 使（つか）った ほうが いいですか。", "romaji": "A, sorekara hada ga sukoshi akai toki wa nurigusuri o tsukatta hou ga ii desu ka.", "vi": "À, với lại khi da hơi đỏ lên thì dùng thuốc bôi có tốt hơn không ạ?", "pauseAfterMs": 500 },
+        { "id": "d02-12", "speaker": "B", "jp": "そうですね。かゆみが 強（つよ）ければ、こちらの 低刺激（ていしげき）の 塗（ぬ）り薬（ぐすり）を 1日（いちにち） 2回（にかい） 塗（ぬ）って ください。", "romaji": "Sou desu ne. Kayumi ga tsuyokereba, kochira no teishigeki no nurigusuri o ichinichi nikai nutte kudasai.", "vi": "Đúng rồi ạ. Nếu ngứa nhiều thì bạn bôi loại thuốc ít kích ứng này ngày 2 lần nhé.", "pauseAfterMs": 500 },
+        { "id": "d02-13", "speaker": "A", "jp": "説明（せつめい）して くれて 本当（ほんとう）に 助（たす）かりました！ 2つ（ふたつ）とも もらいます。", "romaji": "Setsumei shite kurete hontou ni tasukarimashita! Futatsu tomo moraimasu.", "vi": "Nhờ chị giải thích cặn kẽ nên đỡ quá! Tôi lấy cả hai món ạ.", "pauseAfterMs": 450 },
+        { "id": "d02-14", "speaker": "B", "jp": "お大事（だいじ）に なさってください。レジは 正面（しょうめん）に ございます。", "romaji": "Odaiji ni nasatte kudasai. Reji wa shoumen ni gozaimasu.", "vi": "Chúc bạn mau khỏe nhé. Quầy thanh toán ở ngay phía trước ạ.", "pauseAfterMs": 400 }
+      ]
+    },
+    {
+      "id": "d03",
+      "num": 3,
+      "title": "Cửa hàng 100 yên & Siêu thị điện máy: Bảo hành & Miễn thuế",
+      "situation": "Bạn đi mua đồ gia dụng nhỏ ở cửa hàng 100 yên rồi sang siêu thị điện máy chọn cục sạc nhanh, hỏi tương thích, giấy bảo hành và quy định miễn thuế.",
+      "knowledgeFocus": "So sánh 百均 vs 家電量販店, hỏi 対応 (tương thích), 免税 (miễn thuế), パスポート, 保証書 và 取扱説明書.",
+      "durationSecHint": 48,
+      "roleLabels": { "A": "Minh (Khách hàng)", "B": "Nhân viên siêu thị điện máy" },
+      "refTags": [],
+      "lines": [
+        { "id": "d03-01", "speaker": "A", "jp": "さっき 百均（ひゃっきん）で 皿（さら）や ハンガーを 買（か）ったけど、充電器（じゅうでんき）は こっちで 買（か）おうっと。", "romaji": "Sakki hyakkin de sara ya hangaa o katta kedo, juudenki wa kotchi de kaoutto.", "vi": "Lúc nãy ở cửa hàng 100 yên mình mua đĩa với móc áo rồi, còn cục sạc thì mua ở đây vậy.", "pauseAfterMs": 450 },
+        { "id": "d03-02", "speaker": "A", "jp": "すみません、店員（てんいん）さん。スマホの 充電器（じゅうでんき）を 探（さが）して いるんですが。", "romaji": "Sumimasen, tenin-san. Sumaho no juudenki o sagashite irun desu ga.", "vi": "Xin lỗi anh nhân viên. Tôi đang tìm cục sạc điện thoại ạ.", "pauseAfterMs": 450 },
+        { "id": "d03-03", "speaker": "B", "jp": "いらっしゃいませ。家電（かでん）量販店（りょうはんてん）ですので、純正品（じゅんせいひん）から 急速（きゅうそく）タイプまで そろって おります。", "romaji": "Irasshaimase. Kaden ryouhanten desu node, junseihin kara kyuusoku taipu made sorotte orimasu.", "vi": "Xin chào quý khách. Vì là siêu thị điện máy nên từ hàng chính hãng đến loại sạc nhanh đều có đủ ạ.", "pauseAfterMs": 500 },
+        { "id": "d03-04", "speaker": "A", "jp": "100円（えん）のものより 壊（こわ）れにくい 充電器（じゅうでんき）が ほしいんです。これは どうですか。", "romaji": "Hyakuen no mono yori kowarenikui juudenki ga hoshiin desu. Kore wa dou desu ka.", "vi": "Tôi muốn loại cục sạc khó hỏng hơn đồ 100 yên. Cái này thế nào ạ?", "pauseAfterMs": 450 },
+        { "id": "d03-05", "speaker": "B", "jp": "はい、こちらは 最新（さいしん）の スマホにも 対応（たいおう）して いて、とても 丈夫（じょうぶ）ですよ。", "romaji": "Hai, kochira wa saishin no sumaho ni mo taiou shite ite, totemo joubu desu yo.", "vi": "Vâng, cái này tương thích với cả điện thoại đời mới nhất và rất bền đấy ạ.", "pauseAfterMs": 450 },
+        { "id": "d03-06", "speaker": "A", "jp": "いいですね！ ところで、私（わたし）は 留学生（りゅうがくせい）なんですが、免税（めんぜい）に なりますか。", "romaji": "Ii desu ne! Tokorode, watashi wa ryuugakusei nan desu ga, menzei ni narimasu ka.", "vi": "Hay quá! Nhân tiện, tôi là du học sinh thì có được miễn thuế không ạ?", "pauseAfterMs": 450 },
+        { "id": "d03-07", "speaker": "B", "jp": "申（もう）し訳（わけ）ございません。日本（にほん）に 6（ろっ）か月（かげつ） 以上（いじょう） お住（す）まいの 場合（ばあい）、免税（めんぜい）の 対象（たいしょう）外（がい）と なります。", "romaji": "Moushiwake gozaimasen. Nihon ni rokkagetsu ijou osumai no baai, menzei no taishougai to narimasu.", "vi": "Thành thật xin lỗi quý khách. Nếu cư trú tại Nhật trên 6 tháng thì không thuộc diện miễn thuế ạ.", "pauseAfterMs": 500 },
+        { "id": "d03-08", "speaker": "A", "jp": "あ、そうなんですね。短期（たんき） 滞在（たいざい）の 観光客（かんこうきゃく）なら パスポートで 免税（めんぜい）できるんですね。", "romaji": "A, sou nan desu ne. Tanki taizai no kankoukyaku nara pasupooto de menzei dekirun desu ne.", "vi": "À, ra vậy. Khách du lịch lưu trú ngắn hạn thì mới dùng hộ chiếu miễn thuế được đúng không ạ.", "pauseAfterMs": 500 },
+        { "id": "d03-09", "speaker": "B", "jp": "その 通（とお）りです。その 代（か）わり、ポイントカードを 作（つく）れば 10パーセント 還元（かんげん）されますよ。", "romaji": "Sono toori desu. Sono kawari, pointo kaado o tsukureba juppaasento kangen saremasu yo.", "vi": "Đúng rồi ạ. Bù lại, nếu làm thẻ tích điểm thì sẽ được hoàn 10% điểm đấy ạ.", "pauseAfterMs": 500 },
+        { "id": "d03-10", "speaker": "A", "jp": "それは お得（とく）ですね！ それから、この 充電器（じゅうでんき）には 保証書（ほしょうしょ）が 付（つ）いて いますか。", "romaji": "Sore wa otoku desu ne! Sorekara, kono juudenki ni wa hoshousho ga tsuite imasu ka.", "vi": "Thế thì hời quá! Với lại, cục sạc này có kèm giấy bảo hành không ạ?", "pauseAfterMs": 450 },
+        { "id": "d03-11", "speaker": "B", "jp": "はい、1年間（いちねんかん）の メーカー 保証（ほしょう）が あります。レシートと 一緒（いっしょ）に 保管（ほかん）して ください。", "romaji": "Hai, ichinenkan no meekaa hoshou ga arimasu. Reshiito to issho ni hokan shite kudasai.", "vi": "Có ạ, có bảo hành chính hãng 1 năm. Xin hãy cất giữ cùng với hóa đơn nhé.", "pauseAfterMs": 500 },
+        { "id": "d03-12", "speaker": "A", "jp": "中（なか）に 日本語（にほんご）の 取扱（とりあつかい）説明書（せつめいしょ）も 入（はい）って いますか。", "romaji": "Naka ni nihongo no toriatsukai setsumeisho mo haitte imasu ka.", "vi": "Bên trong có sách hướng dẫn sử dụng bằng tiếng Nhật luôn không ạ?", "pauseAfterMs": 450 },
+        { "id": "d03-13", "speaker": "B", "jp": "はい、入（はい）って おります。使（つか）い方（かた）が わかりやすいように 図（ず）も 付（つ）いて いますよ。", "romaji": "Hai, haitte orimasu. Tsukaikata ga wakariyasui you ni zu mo tsuite imasu yo.", "vi": "Có ạ. Có cả hình minh họa để quý khách dễ hiểu cách sử dụng đấy ạ.", "pauseAfterMs": 450 },
+        { "id": "d03-14", "speaker": "A", "jp": "安心（あんしん）しました。じゃあ これに します！", "romaji": "Anshin shimashita. Jaa kore ni shimasu!", "vi": "Yên tâm rồi ạ. Vậy tôi lấy cái này nhé!", "pauseAfterMs": 400 }
+      ]
+    },
+    {
+      "id": "d04",
+      "num": 4,
+      "title": "Cửa hàng quần áo: Xin thử đồ, hỏi size & kiểm tra tồn kho",
+      "situation": "Bạn đi mua áo khoác mặc đi học, xin vào phòng thử đồ thử cỡ M nhưng thấy hơi chật nên nhờ nhân viên tìm cỡ L và hỏi màu khác trong kho.",
+      "knowledgeFocus": "Xin thử đồ với 〜てみてもいいですか, phòng thử đồ 試着室, nói chật きつい / vừa ぴったり, hỏi 在庫 và 色違い.",
+      "durationSecHint": 48,
+      "roleLabels": { "A": "Minh (Khách hàng)", "B": "Nhân viên cửa hàng quần áo" },
+      "refTags": [],
+      "lines": [
+        { "id": "d04-01", "speaker": "A", "jp": "すみません、今（いま） ちょっと よろしいですか。", "romaji": "Sumimasen, ima chotto yoroshii desu ka.", "vi": "Xin lỗi, bây giờ cho tôi hỏi một chút được không ạ?", "pauseAfterMs": 400 },
+        { "id": "d04-02", "speaker": "B", "jp": "はい、いらっしゃいませ。何（なに）か お手伝（てつだ）い しましょうか。", "romaji": "Hai, irasshaimase. Nanika otetsudai shimashou ka.", "vi": "Vâng, xin chào quý khách. Tôi có thể giúp gì cho quý khách ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-03", "speaker": "A", "jp": "この ジャケットを 試着（しちゃく）して みても いいですか。試着室（しちゃくしつ）は どこですか。", "romaji": "Kono jaketto o shichaku shite mite mo ii desu ka. Shichakushitsu wa doko desu ka.", "vi": "Tôi mặc thử chiếc áo khoác này được không ạ? Phòng thử đồ ở đâu ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-04", "speaker": "B", "jp": "もちろんです。試着室（しちゃくしつ）は 奥（おく）の 左側（ひだりがわ）です。靴（くつ）を 脱（ぬ）いで お入（はい）り ください。", "romaji": "Mochiron desu. Shichakushitsu wa oku no hidarigawa desu. Kutsu o nuide ohairi kudasai.", "vi": "Tất nhiên rồi ạ. Phòng thử đồ ở phía trong bên trái. Xin vui lòng cởi giày trước khi bước vào ạ.", "pauseAfterMs": 500 },
+        { "id": "d04-05", "speaker": "B", "jp": "（数分後（すうふんご））いかがでしたか。サイズ感（かん）は どうでしたか。", "romaji": "(Suufungo) Ikaga deshita ka. Saizukan wa dou deshita ka.", "vi": "(Vài phút sau) Quý khách thấy thế nào ạ? Độ vừa vặn của cỡ áo ra sao ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-06", "speaker": "A", "jp": "M（えむ）サイズだと 肩（かた）が 少（すこ）し きついんです。L（える）サイズは ありますか。", "romaji": "Emu saizu da to kata ga sukoshi kitsuin desu. Eru saizu wa arimasu ka.", "vi": "Cỡ M thì phần vai hơi chật một chút ạ. Có cỡ L không ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-07", "speaker": "B", "jp": "少々（しょうしょう） お待（ま）ち ください。棚（たな）に ないので、裏（うら）の 在庫（ざいこ）を 調（しら）べて まいります。", "romaji": "Shoushou omachi kudasai. Tana ni nai node, ura no zaiko o shirabete mairimasu.", "vi": "Xin quý khách chờ một lát. Vì trên kệ không còn nên tôi vào kho kiểm tra ngay ạ.", "pauseAfterMs": 500 },
+        { "id": "d04-08", "speaker": "B", "jp": "お待（ま）たせいたしました！ 黒（くろ）の L（える）サイズが 1着（いっちゃく） だけ 残（のこ）って おりました。", "romaji": "Omatase itashimashita! Kuro no eru saizu ga itchaku dake nokotte orimashita.", "vi": "Xin lỗi để quý khách chờ! Cỡ L màu đen vẫn còn đúng 1 chiếc trong kho ạ.", "pauseAfterMs": 500 },
+        { "id": "d04-09", "speaker": "A", "jp": "よかった！ あと、すみません、色違（いろちが）いで ベージュも ありますか。", "romaji": "Yokatta! Ato, sumimasen, irochigai de beeju mo arimasu ka.", "vi": "May quá! Với lại xin lỗi, mẫu này có màu khác là màu be không ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-10", "speaker": "B", "jp": "すみません、ベージュは 売（う）り切（き）れです。ちなみに 黒（くろ）は 軽（かる）い 素材（そざい）で 洗濯（せんたく）も しやすいですよ。", "romaji": "Sumimasen, beeju wa urikire desu. Chinami ni kuro wa karui sozai de sentaku mo shiyasui desu yo.", "vi": "Xin lỗi, màu be đã bán hết rồi ạ. Nhân tiện, màu đen chất liệu nhẹ và cũng dễ giặt lắm ạ.", "pauseAfterMs": 500 },
+        { "id": "d04-11", "speaker": "A", "jp": "そうなんですね。じゃあ L（える）サイズも 着（き）て みても いいですか。", "romaji": "Sou nan desu ne. Jaa eru saizu mo kite mite mo ii desu ka.", "vi": "Thế ạ. Vậy cho tôi mặc thử luôn cỡ L xem sao được không ạ?", "pauseAfterMs": 450 },
+        { "id": "d04-12", "speaker": "B", "jp": "はい、どうぞ！（試着後（しちゃくご））お似合（にあ）いですね！ 丈（たけ）も ぴったりですよ。", "romaji": "Hai, douzo! (Shichakugo) Oniai desu ne! Take mo pittari desu yo.", "vi": "Vâng, mời quý khách ạ! (Sau khi thử) Rất hợp đấy ạ! Chiều dài cũng vừa khít luôn ạ.", "pauseAfterMs": 450 },
+        { "id": "d04-13", "speaker": "A", "jp": "本当（ほんとう）に 着（き）やすいです！ じゃあ この 黒（くろ）の L（える）サイズに 決（き）めます。", "romaji": "Hontou ni kiyasui desu! Jaa kono kuro no eru saizu ni kimemasu.", "vi": "Mặc dễ chịu thật đấy! Vậy tôi quyết định lấy chiếc màu đen cỡ L này ạ.", "pauseAfterMs": 450 },
+        { "id": "d04-14", "speaker": "B", "jp": "ありがとう ございます。お会計（かいけい）は 1階（いっかい）の レジへ お願（ねが）いいたします。", "romaji": "Arigatou gozaimasu. Okaikei wa ikkai no reji e onegai itashimasu.", "vi": "Xin cảm ơn quý khách. Mời quý khách ra quầy thanh toán ở tầng 1 ạ.", "pauseAfterMs": 400 }
+      ]
+    },
+    {
+      "id": "d05",
+      "num": 5,
+      "title": "Quầy chăm sóc khách hàng: Đổi trả hàng lỗi & thiếu phụ kiện",
+      "situation": "Hôm qua bạn mua một hộp tai nghe/quạt mini nhưng về nhà mở ra thấy có vết xước, thiếu dây và không hoạt động nên mang hóa đơn ra quầy đổi trả.",
+      "knowledgeFocus": "Báo sự cố bằng 〜たら / 〜のに / 〜てしまう, phân biệt 交換・返品・返金, nghe kính ngữ 申し訳ございません.",
+      "durationSecHint": 52,
+      "roleLabels": { "A": "Minh (Khách hàng)", "B": "Nhân viên quầy CSKH" },
+      "refTags": [],
+      "lines": [
+        { "id": "d05-01", "speaker": "A", "jp": "すみません、昨日（きのう） こちらで 買（か）った 商品（しょうひん）の ことで 相談（そうだん）が あるんですが。", "romaji": "Sumimasen, kinou kochira de katta shouhin no koto de soudan ga arun desu ga.", "vi": "Xin lỗi, tôi có việc muốn trao đổi về sản phẩm đã mua ở đây hôm qua ạ.", "pauseAfterMs": 450 },
+        { "id": "d05-02", "speaker": "B", "jp": "はい、いらっしゃいませ。どのような ご用件（ようけん）でしょうか。", "romaji": "Hai, irasshaimase. Dono you na goyouken deshou ka.", "vi": "Vâng, xin chào quý khách. Quý khách có yêu cầu gì thế ạ?", "pauseAfterMs": 450 },
+        { "id": "d05-03", "speaker": "A", "jp": "この 製品（せいひん）、不良品（ふりょうひん）みたいなんです。", "romaji": "Kono seihin, furyouhin mitai nan desu.", "vi": "Sản phẩm này hình như bị lỗi ạ.", "pauseAfterMs": 450 },
+        { "id": "d05-04", "speaker": "A", "jp": "家（いえ）に 帰（かえ）って 箱（はこ）を 開（あ）けたら、本体（ほんたい）に 大（おお）きい 傷（きず）が ありました。", "romaji": "Ie ni kaette hako o aketara, hontai ni ookii kizu ga arimashita.", "vi": "Về nhà mở hộp ra thì thấy trên thân máy có một vết xước lớn.", "pauseAfterMs": 500 },
+        { "id": "d05-05", "speaker": "A", "jp": "それに、付属（ふぞく）の ケーブルも 1本（いっぽん） 足（た）りなくて、電源（でんげん）も 入（はい）らないんです。", "romaji": "Sore ni, fuzoku no keeburu mo ippon tarinakute, dengen mo hairanain desu.", "vi": "Hơn nữa, dây cáp đi kèm cũng bị thiếu 1 sợi và bật nguồn không lên ạ.", "pauseAfterMs": 500 },
+        { "id": "d05-06", "speaker": "B", "jp": "大変（たいへん） 申（もう）し訳（わけ）ございません！ 買（か）った ばかりなのに 壊（こわ）れて いたのですね。", "romaji": "Taihen moushiwake gozaimasen! Katta bakari na noni kowarete ita no desu ne.", "vi": "Thành thật xin lỗi quý khách! Mới mua thôi mà đã bị hỏng như vậy ạ.", "pauseAfterMs": 500 },
+        { "id": "d05-07", "speaker": "A", "jp": "はい。新（あたら）しい ものと 交換（こうかん）して もらえますか。", "romaji": "Hai. Atarashii mono to koukan shite moraemasu ka.", "vi": "Vâng. Cho tôi đổi sang cái mới được không ạ?", "pauseAfterMs": 450 },
+        { "id": "d05-08", "speaker": "B", "jp": "もちろんでございます。もし 同（おな）じ ものが なければ、返品（へんぴん）も 承（うけたまわ）ります。", "romaji": "Mochiron de gozaimasu. Moshi onaji mono ga nakereba, henpin mo uketamawarimasu.", "vi": "Tất nhiên rồi ạ. Nếu không còn hàng cùng loại, chúng tôi cũng nhận trả lại hàng ạ.", "pauseAfterMs": 500 },
+        { "id": "d05-09", "speaker": "A", "jp": "その 場合（ばあい）、返金（へんきん）は 現金（げんきん）ですか、カードですか。", "romaji": "Sono baai, henkin wa genkin desu ka, kaado desu ka.", "vi": "Trong trường hợp đó thì hoàn tiền bằng tiền mặt hay qua thẻ ạ?", "pauseAfterMs": 450 },
+        { "id": "d05-10", "speaker": "B", "jp": "お支払（しはら）い いただいた 方法（ほうほう）での 返金（へんきん）に なります。レシートを お持（も）ちですか。", "romaji": "Oshiharai itadaita houhou de no henkin ni narimasu. Reshiito o omochi desu ka.", "vi": "Sẽ hoàn tiền theo đúng phương thức quý khách đã thanh toán ạ. Quý khách có mang hóa đơn không ạ?", "pauseAfterMs": 500 },
+        { "id": "d05-11", "speaker": "A", "jp": "はい、レシートも 保証書（ほしょうしょ）も 全部（ぜんぶ） 持（も）って 来（き）ました。どうぞ。", "romaji": "Hai, reshiito mo hoshousho mo zenbu motte kimashita. Douzo.", "vi": "Có ạ, tôi mang cả hóa đơn lẫn giấy bảo hành đến đây rồi. Xin gửi bạn.", "pauseAfterMs": 450 },
+        { "id": "d05-12", "speaker": "B", "jp": "ありがとう ございます。幸（さいわ）い 倉庫（そうこ）に 新品（しんぴん）が ございました。今（いま） 中（なか）を 一緒（いっしょ）に 確認（かくにん）しましょう。", "romaji": "Arigatou gozaimasu. Saiwai souko ni shinpin ga gozaimashita. Ima naka o issho ni kakunin shimashou.", "vi": "Cảm ơn quý khách. May quá trong kho vẫn còn hàng mới nguyên. Bây giờ mình cùng kiểm tra bên trong nhé.", "pauseAfterMs": 500 },
+        { "id": "d05-13", "speaker": "A", "jp": "はい、傷（きず）も なくて ケーブルも 全部（ぜんぶ） そろって いますね！ 丁寧（ていねい）に 対応（たいおう）して くれて ありがとう ございます。", "romaji": "Hai, kizu mo nakute keeburu mo zenbu sorotte imasu ne! Teinei ni taiou shite kurete arigatou gozaimasu.", "vi": "Vâng, không có vết xước nào và dây cáp cũng đủ hết rồi ạ! Cảm ơn bạn đã hỗ trợ nhiệt tình nhé.", "pauseAfterMs": 500 },
+        { "id": "d05-14", "speaker": "B", "jp": "この たびは ご不便（ふべん）を おかけして 申（もう）し訳（わけ）ございませんでした。", "romaji": "Kono tabi wa gofuben o okake shite moushiwake gozaimasen deshita.", "vi": "Lần này đã gây bất tiện cho quý khách, chúng tôi thành thật xin lỗi ạ.", "pauseAfterMs": 450 }
+      ]
+    },
+    {
+      "id": "d06",
+      "num": 6,
+      "title": "Dịch vụ mở rộng tại quầy: Gửi bưu kiện, in tài liệu & biên lai",
+      "situation": "Bạn ghé quầy dịch vụ ở konbini/siêu thị để gửi một kiện hàng đã đóng gói sẵn về ký túc xá bạn, in tài liệu bằng máy photocopy đa năng và xin biên lai.",
+      "knowledgeFocus": "Gửi bưu kiện 宅配便, 荷造り, điền 伝票, dùng コピー機, xin 領収書 vì mục đích nộp chứng từ (〜ために).",
+      "durationSecHint": 50,
+      "roleLabels": { "A": "Minh (Khách hàng)", "B": "Nhân viên quầy dịch vụ" },
+      "refTags": [],
+      "lines": [
+        { "id": "d06-01", "speaker": "A", "jp": "すみません、サービスカウンターは こちらで 合（あ）って いますか。", "romaji": "Sumimasen, saabisu kauntaa wa kochira de atte imasu ka.", "vi": "Xin lỗi, đây là quầy dịch vụ phải không ạ?", "pauseAfterMs": 450 },
+        { "id": "d06-02", "speaker": "B", "jp": "はい、そうでございます。どのような ご用（よう）でしょうか。", "romaji": "Hai, sou de gozaimasu. Dono you na goyou deshou ka.", "vi": "Vâng, đúng rồi ạ. Quý khách cần sử dụng dịch vụ gì ạ?", "pauseAfterMs": 450 },
+        { "id": "d06-03", "speaker": "A", "jp": "友達（ともだち）に 荷物（にもつ）を 送（おく）る ために、宅配便（たくはいびん）を お願（ねが）いしたいんです。", "romaji": "Tomodachi ni nimotsu o okuru tame ni, takuhaibin o onegai shitain desu.", "vi": "Để gửi đồ cho bạn, tôi muốn nhờ dịch vụ chuyển phát tận nhà ạ.", "pauseAfterMs": 450 },
+        { "id": "d06-04", "speaker": "B", "jp": "かしこまりました。荷造（にづく）りは もう お済（す）みですか。", "romaji": "Kashikomarimashita. Nizukuri wa mou osumi desu ka.", "vi": "Vâng ạ. Quý khách đã đóng gói xong thùng hàng chưa ạ?", "pauseAfterMs": 450 },
+        { "id": "d06-05", "speaker": "A", "jp": "はい、ガムテープで しっかり 閉（し）めました。伝票（でんぴょう）を 1枚（いちまい） もらえますか。", "romaji": "Hai, gamuteepu de shikkari shimemashita. Denpyou o ichimai moraemasu ka.", "vi": "Vâng, tôi dán kín bằng băng keo rồi ạ. Cho tôi xin một tờ phiếu gửi hàng được không ạ?", "pauseAfterMs": 500 },
+        { "id": "d06-06", "speaker": "B", "jp": "はい、元払（もとばら）い用（よう）の 伝票（でんぴょう）ですね。重（おも）さと サイズを 測（はか）りますので 少々（しょうしょう） お待（ま）ち ください。", "romaji": "Hai, motobaraiyou no denpyou desu ne. Omosa to saizu o hakarimasu node shoushou omachi kudasai.", "vi": "Vâng, phiếu gửi người gửi trả phí phải không ạ. Để tôi cân và đo kích thước nên xin chờ một lát ạ.", "pauseAfterMs": 500 },
+        { "id": "d06-07", "speaker": "B", "jp": "80サイズですので、送料（そうりょう）は 1150円（えん）に なります。配達（はいたつ）は 明日（あした）の 予定（よてい）です。", "romaji": "Hachijuu saizu desu node, souryou wa senhyakugojuuen ni narimasu. Haitatsu wa ashita no yotei desu.", "vi": "Cỡ 80 nên phí vận chuyển là 1.150 yên ạ. Dự kiến giao hàng vào ngày mai ạ.", "pauseAfterMs": 500 },
+        { "id": "d06-08", "speaker": "A", "jp": "わかりました。あと、そこの コピー機（き）で 資料（しりょう）を 印刷（いんさつ）したいんですが、小銭（こぜに）が なくて……。", "romaji": "Wakarimashita. Ato, soko no kopiiki de shiryou o insatsu shitain desu ga, kozeni ga nakute...", "vi": "Tôi hiểu rồi ạ. Với lại, tôi muốn in tài liệu ở máy in đằng kia nhưng lại không có tiền lẻ...", "pauseAfterMs": 500 },
+        { "id": "d06-09", "speaker": "B", "jp": "それなら 両替（りょうがえ）いたしますよ。コピー機（き）に スマホを つなげば すぐ 印刷（いんさつ）できます。", "romaji": "Sore nara ryougae itashimasu yo. Kopiiki ni sumaho o tsunageba sugu insatsu dekimasu.", "vi": "Nếu vậy để tôi đổi tiền lẻ giúp quý khách nhé. Chỉ cần kết nối điện thoại vào máy in là in được ngay ạ.", "pauseAfterMs": 500 },
+        { "id": "d06-10", "speaker": "A", "jp": "1000円札（えんさつ）を 100円玉（えんだま）に 崩（くず）して もらえますか。助（たす）かります！", "romaji": "Senensatsu o hyakuendama ni kuzushite moraemasu ka. Tasukarimasu!", "vi": "Đổi giúp tôi tờ 1000 yên ra đồng 100 yên được không ạ. Đỡ quá đi mất!", "pauseAfterMs": 450 },
+        { "id": "d06-11", "speaker": "A", "jp": "それから、学校（がっこう）に 提出（ていしゅつ）する ために 宅配便（たくはいびん）の 領収書（りょうしゅうしょ）も 出（だ）して いただけますか。", "romaji": "Sorekara, gakkou ni teishutsu suru tame ni takuhaibin no ryoushuusho mo dashite itadakemasu ka.", "vi": "Ngoài ra, để nộp cho trường thì cho tôi xin xuất thêm biên lai của dịch vụ chuyển phát được không ạ?", "pauseAfterMs": 500 },
+        { "id": "d06-12", "speaker": "B", "jp": "はい、宛名（あてな）は お名前（なまえ）の まま で よろしいですか。", "romaji": "Hai, atena wa onamae no mama de yoroshii desu ka.", "vi": "Vâng, tên người nhận trên biên lai để nguyên tên của quý khách được không ạ?", "pauseAfterMs": 450 },
+        { "id": "d06-13", "speaker": "A", "jp": "はい、お願（ねが）いします。お金（かね）は 交通系（こうつうけい） ICカードで 払（はら）います。", "romaji": "Hai, onegaishimasu. Okane wa koutsuukei aishii kaado de haraimasu.", "vi": "Vâng, nhờ bạn ạ. Tiền tôi thanh toán bằng thẻ IC giao thông nhé.", "pauseAfterMs": 450 },
+        { "id": "d06-14", "speaker": "B", "jp": "ありがとう ございます。控（ひか）えの 伝票（でんぴょう）と 領収書（りょうしゅうしょ）を どうぞ。", "romaji": "Arigatou gozaimasu. Hikae no denpyou to ryoushuusho o douzo.", "vi": "Xin cảm ơn quý khách. Xin gửi quý khách liên giữ lại của phiếu gửi và biên lai ạ.", "pauseAfterMs": 400 }
+      ]
+    }
+  ],
+  "shadowing": {
+    "learnSteps": [
+      {
+        "step": 1,
+        "title": "Bước 1 · Nghe nắm trọn bối cảnh giao dịch",
+        "guide": "Nghe hết hội thoại để quen cách nhân viên siêu thị, dược sĩ và quầy CSKH giải thích điều kiện, bảo hành, tồn kho."
+      },
+      {
+        "step": 2,
+        "title": "Bước 2 · Nhại đuổi theo cấu trúc câu dài N4",
+        "guide": "Bật chữ Nhật + Furigana, nói đuổi theo cụm điều kiện (〜たら, 〜なら, 〜ば) và nhờ vả (〜てもらえますか)."
+      },
+      {
+        "step": 3,
+        "title": "Bước 3 · Ẩn nghĩa Việt & Tự bắt kính ngữ nhân viên",
+        "guide": "Tắt bản dịch tiếng Việt, nghe và nhận biết nhanh các câu kính ngữ 「申し訳ございません」「少々お待ちください」."
+      },
+      {
+        "step": 4,
+        "title": "Bước 4 · Thay thế tình huống thực tế (7 thử thách)",
+        "guide": "Chuyển sang tab Thử thách để tự lắp ghép mặt hàng, triệu chứng, lỗi sản phẩm và yêu cầu xử lý."
+      }
+    ],
+    "challenges": [
+      {
+        "id": "sh01",
+        "title": "Thử thách 1 · So sánh hai sản phẩm & chốt chọn ở siêu thị",
+        "dialogueId": "d01",
+        "promptVi": "Đổi hai lựa chọn ở siêu thị và lý do tiết kiệm để chốt chọn dứt khoát với 〜より〜のほうが và 〜にする.",
+        "baseJp": "[Sản phẩm A] より [Sản phẩm B] のほうが [Ưu điểm] ので、[Sản phẩm B 2] に します。",
+        "baseRomaji": "[Shouhin A] yori [Shouhin B] no hou ga [Tokuchou] node, [Shouhin B2] ni shimasu.",
+        "baseVi": "So với [Sản phẩm A] thì [Sản phẩm B] [Ưu điểm] hơn nên tôi chọn [Sản phẩm B 2].",
+        "slots": [
+          {
+            "label": "Sản phẩm A",
+            "options": [
+              { "jp": "コンビニ", "romaji": "konbini", "vi": "cửa hàng tiện lợi" },
+              { "jp": "小（ちい）さい パック", "romaji": "chiisai pakku", "vi": "gói nhỏ" },
+              { "jp": "豚肉（ぶたにく）", "romaji": "butaniku", "vi": "thịt heo" }
+            ]
+          },
+          {
+            "label": "Sản phẩm B",
+            "options": [
+              { "jp": "スーパー", "romaji": "suupaa", "vi": "siêu thị" },
+              { "jp": "大（おお）きい パック", "romaji": "ookii pakku", "vi": "gói lớn" },
+              { "jp": "半額（はんがく）の 鶏肉（とりにく）", "romaji": "hangaku no toriniku", "vi": "thịt gà nửa giá" }
+            ]
+          },
+          {
+            "label": "Ưu điểm",
+            "options": [
+              { "jp": "品揃（しなぞろ）えが 良（よ）い", "romaji": "shinazoroe ga yoi", "vi": "hàng phong phú" },
+              { "jp": "量（りょう）が 多（おお）くて 得（とく）な", "romaji": "ryou ga ookute toku na", "vi": "nhiều lượng và hời" },
+              { "jp": "100グラム あたりが 安（やす）い", "romaji": "hyakuguramu atari ga yasui", "vi": "giá mỗi 100g rẻ" }
+            ]
+          },
+          {
+            "label": "Chốt chọn",
+            "options": [
+              { "jp": "こちら", "romaji": "kochira", "vi": "cái này" },
+              { "jp": "特売品（とくばいひん）", "romaji": "tokubaihin", "vi": "món khuyến mãi" },
+              { "jp": "見切（みき）り品（ひん）", "romaji": "mikirihin", "vi": "hàng xả giảm giá" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh02",
+        "title": "Thử thách 2 · Hỏi dược sĩ chọn thuốc & tránh tác dụng phụ",
+        "dialogueId": "d02",
+        "promptVi": "Trình bày triệu chứng ở nhà thuốc và xin gợi ý loại ít tác dụng phụ.",
+        "baseJp": "[Triệu chứng] ので、[Tác dụng phụ] 薬（くすり）を 選（えら）んで もらえますか。",
+        "baseRomaji": "[Shoujou] node, [Fukusayou] kusuri o erande moraemasu ka.",
+        "baseVi": "Vì tôi bị [Triệu chứng] nên bạn chọn giúp tôi loại thuốc [Tác dụng phụ] được không ạ?",
+        "slots": [
+          {
+            "label": "Triệu chứng",
+            "options": [
+              { "jp": "花粉症（かふんしょう）が ひどい", "romaji": "kafunshou ga hidoi", "vi": "dị ứng phấn hoa nặng" },
+              { "jp": "鼻水（はなみず）が 止（と）まらない", "romaji": "hanamizu ga tomaranai", "vi": "sổ mũi không ngừng" },
+              { "jp": "肌（はだ）が かゆい", "romaji": "hada ga kayui", "vi": "ngứa da" }
+            ]
+          },
+          {
+            "label": "Điều kiện thuốc",
+            "options": [
+              { "jp": "眠気（ねむけ）が 出（で）にくい", "romaji": "nemuke ga denikui", "vi": "ít gây buồn ngủ" },
+              { "jp": "副作用（ふくさよう）が 少（すく）ない", "romaji": "fukusayou ga sukunai", "vi": "ít tác dụng phụ" },
+              { "jp": "無香料（むこうりょう）で 飲（の）みやすい", "romaji": "mukouryou de nomiyasui", "vi": "không mùi và dễ uống" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh03",
+        "title": "Thử thách 3 · Hỏi bảo hành & điều kiện miễn thuế ở siêu thị điện máy",
+        "dialogueId": "d03",
+        "promptVi": "Ghép thiết bị và loại giấy tờ để hỏi điều kiện bảo hành hoặc miễn thuế.",
+        "baseJp": "この [Thiết bị] は、[Giấy tờ] が あれば [Quyền lợi] か。",
+        "baseRomaji": "Kono [Kiki] wa, [Shorui] ga areba [Kenri] ka.",
+        "baseVi": "[Thiết bị] này nếu có [Giấy tờ] thì có được [Quyền lợi] không ạ?",
+        "slots": [
+          {
+            "label": "Thiết bị",
+            "options": [
+              { "jp": "充電器（じゅうでんき）", "romaji": "juudenki", "vi": "cục sạc" },
+              { "jp": "ドライヤー", "romaji": "doraiyaa", "vi": "máy sấy tóc" },
+              { "jp": "イヤホン", "romaji": "iyahon", "vi": "tai nghe" }
+            ]
+          },
+          {
+            "label": "Giấy tờ cần có",
+            "options": [
+              { "jp": "保証書（ほしょうしょ）と レシート", "romaji": "hoshousho to reshiito", "vi": "giấy bảo hành và hóa đơn" },
+              { "jp": "パスポートの 原本（げんぽん）", "romaji": "pasupooto no genpon", "vi": "hộ chiếu bản gốc" },
+              { "jp": "購入（こうにゅう）時（じ）の 領収書（りょうしゅうしょ）", "romaji": "kounyuuji no ryoushuusho", "vi": "biên lai lúc mua" }
+            ]
+          },
+          {
+            "label": "Quyền lợi",
+            "options": [
+              { "jp": "1年間（いちねんかん） 修理（しゅうり）できます", "romaji": "ichinenkan shuuri dekimasu", "vi": "sửa chữa trong 1 năm" },
+              { "jp": "免税（めんぜい）の 手続（てつづ）きが できます", "romaji": "menzei no tetsuzuki ga dekimasu", "vi": "làm thủ tục miễn thuế" },
+              { "jp": "新（あたら）しい ものと 交換（こうかん）できます", "romaji": "atarashii mono to koukan dekimasu", "vi": "đổi sang cái mới" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh04",
+        "title": "Thử thách 4 · Thử đồ, chê chật & hỏi tồn kho size L",
+        "dialogueId": "d04",
+        "promptVi": "Đổi trang phục, cảm giác khi thử và cỡ/màu muốn kiểm tra tồn kho.",
+        "baseJp": "この [Trang phục] は ちょっと [Cảm giác] ので、[Cỡ/Màu] の 在庫（ざいこ）を 調（しら）べて いただけますか。",
+        "baseRomaji": "Kono [Fuku] wa chotto [Kankaku] node, [Saizu] no zaiko o shirabete itadakemasu ka.",
+        "baseVi": "[Trang phục] này hơi [Cảm giác] một chút, bạn kiểm tra giúp tôi tồn kho [Cỡ/Màu] được không ạ?",
+        "slots": [
+          {
+            "label": "Trang phục",
+            "options": [
+              { "jp": "ジャケット", "romaji": "jaketto", "vi": "áo khoác" },
+              { "jp": "シャツ", "romaji": "shatsu", "vi": "áo sơ mi" },
+              { "jp": "セーター", "romaji": "seetaa", "vi": "áo len" }
+            ]
+          },
+          {
+            "label": "Cảm giác khi thử",
+            "options": [
+              { "jp": "肩（かた）が きつい", "romaji": "kata ga kitsui", "vi": "chật phần vai" },
+              { "jp": "丈（たけ）が 短（みじか）い", "romaji": "take ga mijikai", "vi": "ngắn chiều dài" },
+              { "jp": "色（いろ）が 暗（くら）い", "romaji": "iro ga kurai", "vi": "màu hơi tối" }
+            ]
+          },
+          {
+            "label": "Cỡ / Màu muốn tìm",
+            "options": [
+              { "jp": "L（える）サイズ", "romaji": "eru saizu", "vi": "cỡ L" },
+              { "jp": "色違（いろちが）いの 白（しろ）", "romaji": "irochigai no shiro", "vi": "màu trắng khác màu" },
+              { "jp": "1（ひと）つ 上（うえ）の サイズ", "romaji": "hitotsu ue no saizu", "vi": "cỡ lớn hơn một bậc" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh05",
+        "title": "Thử thách 5 · Báo hàng lỗi sau khi mở hộp (〜たら / 〜のに)",
+        "dialogueId": "d05",
+        "promptVi": "Diễn tả việc mới mua nhưng mở ra thấy sự cố để yêu cầu đổi hoặc trả hàng.",
+        "baseJp": "[Thời gian] のに、箱（はこ）を 開（あ）けたら [Sự cố] んです。[Xử lý] できますか。",
+        "baseRomaji": "[Jikan] noni, hako o aketara [Toraburu] n desu. [Taiou] dekimasu ka.",
+        "baseVi": "Dù [Thời gian], nhưng lúc mở hộp ra thì [Sự cố] ạ. Có thể [Xử lý] được không ạ?",
+        "slots": [
+          {
+            "label": "Thời gian vừa mua",
+            "options": [
+              { "jp": "昨日（きのう） 買（か）った ばかりな", "romaji": "kinou katta bakari na", "vi": "mới mua hôm qua" },
+              { "jp": "まだ 全然（ぜんぜん） 使（つか）って いない", "romaji": "mada zenzen tsukatte inai", "vi": "vẫn chưa dùng lần nào" },
+              { "jp": "新品（しんぴん）の はずな", "romaji": "shinpin no hazu na", "vi": "đáng lẽ là hàng mới" }
+            ]
+          },
+          {
+            "label": "Sự cố phát hiện",
+            "options": [
+              { "jp": "大（おお）きい 傷（きず）が あった", "romaji": "ookii kizu ga atta", "vi": "có vết xước lớn" },
+              { "jp": "ケーブルが 1本（いっぽん） 足（た）りなかった", "romaji": "keeburu ga ippon tarinakatta", "vi": "thiếu 1 sợi dây cáp" },
+              { "jp": "スイッチが 壊（こわ）れて いた", "romaji": "suitchi ga kowarete ita", "vi": "công tắc bị hỏng" }
+            ]
+          },
+          {
+            "label": "Hướng xử lý",
+            "options": [
+              { "jp": "新品（しんぴん）と 交換（こうかん）", "romaji": "shinpin to koukan", "vi": "đổi sang hàng mới" },
+              { "jp": "返品（へんぴん）して 返金（へんきん）", "romaji": "henpin shite henkin", "vi": "trả hàng và hoàn tiền" },
+              { "jp": "不足（ふそく）分（ぶん）を お願（ねが）い", "romaji": "fusokubun o onegai", "vi": "xin bổ sung phần thiếu" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh06",
+        "title": "Thử thách 6 · Nêu mục đích tại quầy dịch vụ (〜ために)",
+        "dialogueId": "d06",
+        "promptVi": "Nói rõ mục đích gửi đồ, in tài liệu hoặc lấy biên lai với mẫu 〜ために.",
+        "baseJp": "[Mục đích] ために、[Dịch vụ/Hồ sơ] を [Hành động] たいんですが。",
+        "baseRomaji": "[Mokuteki] tame ni, [Saabisu] o [Koudou] tain desu ga.",
+        "baseVi": "Để [Mục đích], tôi muốn [Hành động] [Dịch vụ/Hồ sơ] ạ.",
+        "slots": [
+          {
+            "label": "Mục đích",
+            "options": [
+              { "jp": "友達（ともだち）に 荷物（にもつ）を 送（おく）る", "romaji": "tomodachi ni nimotsu o okuru", "vi": "gửi đồ cho bạn" },
+              { "jp": "学校（がっこう）に 提出（ていしゅつ）する", "romaji": "gakkou ni teishutsu suru", "vi": "nộp cho trường học" },
+              { "jp": "資料（しりょう）を 印刷（いんさつ）する", "romaji": "shiryou o insatsu suru", "vi": "in tài liệu" }
+            ]
+          },
+          {
+            "label": "Thứ cần dùng",
+            "options": [
+              { "jp": "宅配便（たくはいびん）の 伝票（でんぴょう）", "romaji": "takuhaibin no denpyou", "vi": "phiếu gửi chuyển phát" },
+              { "jp": "領収書（りょうしゅうしょ）", "romaji": "ryoushuusho", "vi": "biên lai thanh toán" },
+              { "jp": "100円玉（えんだま）への 両替（りょうがえ）", "romaji": "hyakuendama e no ryougae", "vi": "đổi ra đồng 100 yên" }
+            ]
+          },
+          {
+            "label": "Hành động",
+            "options": [
+              { "jp": "もらい", "romaji": "morai", "vi": "xin lấy" },
+              { "jp": "発行（はっこう）して もらい", "romaji": "hakkou shite morai", "vi": "nhờ xuất" },
+              { "jp": "お願（ねが）いし", "romaji": "onegaishi", "vi": "nhờ hỗ trợ" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sh07",
+        "title": "Thử thách 7 · Hiểu & phản hồi kính ngữ của nhân viên cửa hàng",
+        "dialogueId": "d05",
+        "promptVi": "Tập nghe quen câu kính ngữ của nhân viên khi kiểm tra kho/lỗi và đáp lại lịch sự.",
+        "baseJp": "[Kính ngữ mở đầu]。ただいま [Nội dung kiểm tra] ので、少々（しょうしょう） お待（ま）ち ください。— はい、[Phản hồi của bạn]。",
+        "baseRomaji": "[Keigo]. Tadaima [Kakunin] node, shoushou omachi kudasai. — Hai, [Henji].",
+        "baseVi": "[Kính ngữ mở đầu]. Hiện tôi đang [Nội dung kiểm tra], xin quý khách chờ một lát ạ. — Vâng, [Phản hồi của bạn].",
+        "slots": [
+          {
+            "label": "Kính ngữ mở đầu",
+            "options": [
+              { "jp": "大変（たいへん） 申（もう）し訳（わけ）ございません", "romaji": "Taihen moushiwake gozaimasen", "vi": "Thành thật xin lỗi quý khách" },
+              { "jp": "かしこまりました", "romaji": "Kashikomarimashita", "vi": "Tôi hiểu rồi ạ" },
+              { "jp": "お待（ま）たせいたしました", "romaji": "Omatase itashimashita", "vi": "Xin lỗi để quý khách chờ" }
+            ]
+          },
+          {
+            "label": "Nội dung nhân viên kiểm tra",
+            "options": [
+              { "jp": "裏（うら）の 在庫（ざいこ）を お調（しら）べして おります", "romaji": "ura no zaiko o oshirabe shite orimasu", "vi": "kiểm tra tồn kho bên trong" },
+              { "jp": "レシートと 保証書（ほしょうしょ）を 確認（かくにん）して おります", "romaji": "reshiito to hoshousho o kakunin shite orimasu", "vi": "xác nhận hóa đơn và giấy bảo hành" },
+              { "jp": "荷物（にもつ）の サイズを 測（はか）って おります", "romaji": "nimotsu no saizu o hakatte orimasu", "vi": "đo kích thước kiện hàng" }
+            ]
+          },
+          {
+            "label": "Phản hồi của bạn",
+            "options": [
+              { "jp": "お願（ねが）いします", "romaji": "onegaishimasu", "vi": "nhờ bạn nhé" },
+              { "jp": "ゆっくりで 大丈夫（だいじょうぶ）です", "romaji": "yukkuri de daijoubu desu", "vi": "cứ từ từ không sao đâu ạ" },
+              { "jp": "ありがとう ございます", "romaji": "arigatou gozaimasu", "vi": "cảm ơn bạn nhiều" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "oldReferences": []
+}

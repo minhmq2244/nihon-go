@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   BookOpen,
@@ -6,6 +6,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Eye,
+  EyeOff,
   Layers,
   MicOff,
   RotateCw,
@@ -29,8 +31,11 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const showRomaji = useSettings((s) => s.showRomaji)
   const [showVi, setShowVi] = useState(true)
+  const [hideMyJp, setHideMyJp] = useState(false)
+  const [peeked, setPeeked] = useState<Record<string, boolean>>({})
   const [roleMode, setRoleMode] = useState<RolePlayMode>('all')
   const [gapMs, setGapMs] = useState(500)
+  const lineRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   const paramDialogue = searchParams.get('d')
   const highlightLine = searchParams.get('line')
@@ -49,9 +54,20 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
 
   const dialogue = lesson.dialogues[dialogueIdx] ?? lesson.dialogues[0]!
   const player = useRoadmapPlayer(dialogue.lines, { gapMs, roleMode })
+  const myRole: 'A' | 'B' = roleMode === 'B' ? 'B' : 'A'
+
+  useEffect(() => {
+    const activeLine = player.cur !== null ? dialogue.lines[player.cur]?.id : highlightLine
+    if (!activeLine) return
+    const el = lineRefs.current[activeLine]
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
+  }, [player.cur, highlightLine, dialogue.lines])
 
   const switchDialogue = (idx: number) => {
     player.stop()
+    setPeeked({})
     setDialogueIdx(idx)
     const target = lesson.dialogues[idx]
     if (target) setSearchParams({ d: target.id }, { replace: true })
@@ -83,88 +99,137 @@ export function PartDialogue({ lesson }: { lesson: RoadmapLesson }) {
         ))}
       </div>
 
-      <Card className="space-y-4 p-5">
+      <Card className="space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
           <div>
             <h3 className="text-lg font-extrabold text-ink sm:text-xl">{dialogue.title}</h3>
             <p className="mt-0.5 text-xs text-sub">{dialogue.situation}</p>
           </div>
-          <Chip active={showVi} onClick={() => setShowVi((v) => !v)} className="px-3 py-1 text-xs">
-            {showVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}
-          </Chip>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip active={showVi} onClick={() => setShowVi((v) => !v)} className="px-3 py-1 text-xs">
+              {showVi ? <Eye size={13} className="inline mr-1" /> : <EyeOff size={13} className="inline mr-1" />}
+              Dịch Việt
+            </Chip>
+            <Chip
+              active={hideMyJp}
+              onClick={() => {
+                setHideMyJp((v) => !v)
+                setPeeked({})
+              }}
+              className="px-3 py-1 text-xs"
+            >
+              {hideMyJp ? <EyeOff size={13} className="inline mr-1" /> : <Eye size={13} className="inline mr-1" />}
+              Ẩn chữ lượt tôi
+            </Chip>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-2.5">
-          <span className="flex items-center gap-1 text-xs font-bold text-sub">
-            <UserCheck size={14} className="text-accent" /> Nhập vai:
-          </span>
-          <Chip active={roleMode === 'all'} onClick={() => setRoleMode('all')} className="px-2.5 py-1 text-xs">
-            Nghe cả 2 vai
-          </Chip>
-          <Chip active={roleMode === 'A'} onClick={() => setRoleMode('A')} className="px-2.5 py-1 text-xs">
-            Vai {dialogue.roleLabels.A}
-          </Chip>
-          <Chip active={roleMode === 'B'} onClick={() => setRoleMode('B')} className="px-2.5 py-1 text-xs">
-            Vai {dialogue.roleLabels.B}
-          </Chip>
+        <div className="sticky top-28 z-10 space-y-2.5 rounded-2xl border border-line bg-surface/95 p-3 shadow-xs backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="flex items-center gap-1 text-xs font-bold text-sub">
+              <UserCheck size={14} className="text-accent" /> Đóng vai:
+            </span>
+            <Chip active={roleMode === 'all'} onClick={() => setRoleMode('all')} className="px-2.5 py-1 text-xs">
+              Nghe cả 2 vai
+            </Chip>
+            <Chip active={roleMode === 'A'} onClick={() => setRoleMode('A')} className="px-2.5 py-1 text-xs">
+              {dialogue.roleLabels.A}
+            </Chip>
+            <Chip active={roleMode === 'B'} onClick={() => setRoleMode('B')} className="px-2.5 py-1 text-xs">
+              {dialogue.roleLabels.B}
+            </Chip>
+          </div>
+
+          <RoadmapPlayerBar p={player} gapMs={gapMs} onGapChange={setGapMs} startLabel={roleMode === 'all' ? 'Phát cả đoạn' : 'Bắt đầu nhập vai'} />
         </div>
 
-        <RoadmapPlayerBar p={player} gapMs={gapMs} onGapChange={setGapMs} startLabel={roleMode === 'all' ? 'Phát cả đoạn' : 'Bắt đầu nhập vai'} />
-
-        <div className="space-y-2">
+        <div className="space-y-3 rounded-3xl border border-line bg-muted/30 p-3.5 sm:p-5">
           {dialogue.lines.map((line, i) => {
+            const mine = line.speaker === myRole
             const active = player.cur === i
             const isUserTurn = roleMode !== 'all' && line.speaker === roleMode
             const isHighlighted = highlightLine === line.id
             const label = line.speaker === 'A' ? dialogue.roleLabels.A : dialogue.roleLabels.B
+            const avatarChar = label.trim().charAt(0).toUpperCase() || line.speaker
+            const jpHidden = mine && hideMyJp && !peeked[line.id]
 
             return (
               <div
                 key={line.id}
-                className={cx(
-                  'rounded-xl border p-3 transition',
-                  active
-                    ? isUserTurn
-                      ? 'border-ok bg-ok-soft/50 ring-2 ring-ok/30'
-                      : 'border-accent bg-accent-soft/50'
-                    : isHighlighted
-                      ? 'border-warn bg-warn-soft/35'
-                      : 'border-line bg-surface',
-                )}
+                ref={(el) => {
+                  lineRefs.current[line.id] = el
+                }}
+                className={cx('flex items-end gap-2', mine ? 'justify-end' : 'justify-start')}
               >
-                <div className="flex items-start gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => player.playFrom(i, true)}
-                    className={cx(
-                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition cursor-pointer',
-                      active ? 'bg-accent text-white' : 'bg-muted text-sub hover:text-accent',
-                    )}
-                    title="Nghe lượt này"
+                {!mine && (
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-soft text-xs font-black text-violet border border-violet/25"
+                    title={label}
                   >
-                    <Volume2 size={15} />
-                  </button>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={cx(
-                          'rounded px-1.5 py-0.5 text-[11px] font-bold',
-                          line.speaker === 'A' ? 'bg-accent-soft text-accent' : 'bg-violet-soft text-violet',
-                        )}
-                      >
-                        {line.speaker} · {label}
-                      </span>
+                    {avatarChar}
+                  </span>
+                )}
+
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    if (jpHidden) setPeeked((p) => ({ ...p, [line.id]: true }))
+                    player.playFrom(i, true)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      if (jpHidden) setPeeked((p) => ({ ...p, [line.id]: true }))
+                      player.playFrom(i, true)
+                    }
+                  }}
+                  className={cx(
+                    'group max-w-[85%] sm:max-w-[78%] cursor-pointer rounded-2xl border px-4 py-3 text-left shadow-xs transition',
+                    mine
+                      ? 'rounded-br-xs border-accent/25 bg-accent-soft/80 text-ink'
+                      : 'rounded-bl-xs border-line bg-surface text-ink',
+                    active && (isUserTurn ? 'ring-2 ring-ok shadow-md' : 'ring-2 ring-accent shadow-md'),
+                    !active && isHighlighted && 'ring-2 ring-warn',
+                  )}
+                  title="Bấm để nghe câu này"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className={cx('text-[11px] font-bold', mine ? 'text-accent' : 'text-violet')}>
+                      {label}
+                    </span>
+                    <div className="flex items-center gap-1.5">
                       {active && isUserTurn && (
                         <span className="rounded-full bg-ok px-2 py-0.5 text-[10px] font-bold text-white">Lượt của bạn!</span>
                       )}
+                      <Volume2 size={14} className={cx('transition', active ? 'text-accent' : 'text-sub opacity-60 group-hover:opacity-100')} />
                     </div>
-                    <p className="text-base font-semibold leading-relaxed text-ink">
-                      <Jp text={line.jp} />
-                    </p>
-                    {showRomaji && <p className="font-mono text-xs text-sub">{line.romaji}</p>}
-                    {showVi && <p className="text-xs text-sub sm:text-sm">{line.vi}</p>}
                   </div>
+
+                  {!jpHidden ? (
+                    <>
+                      <p className="mt-1 text-base font-semibold leading-relaxed text-ink">
+                        <Jp text={line.jp} />
+                      </p>
+                      {showRomaji && <p className="font-mono text-xs text-sub">{line.romaji}</p>}
+                    </>
+                  ) : (
+                    <p className="mt-1 rounded-lg bg-surface/70 px-2.5 py-1.5 text-xs font-semibold italic text-accent">
+                      [Tự nói câu tiếng Nhật · bấm vào bóng để hé xem &amp; nghe]
+                    </p>
+                  )}
+
+                  {showVi && <p className="mt-1 text-xs text-sub sm:text-sm">{line.vi}</p>}
                 </div>
+
+                {mine && (
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-black text-white shadow-xs"
+                    title={label}
+                  >
+                    {avatarChar}
+                  </span>
+                )}
               </div>
             )
           })}
@@ -612,35 +677,56 @@ export function PartReference({ lesson }: { lesson: RoadmapLesson }) {
         Kiến thức Dekiru Bài 1–11 cũ được nhúng trực tiếp vào câu mới; bấm mở nhanh bài cũ khi cần tra lại.
       </p>
 
-      {lesson.oldReferences.map((r) => (
-        <Card key={r.id} className="space-y-2.5 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-bold text-warn">{r.sourceLabel}</span>
-              <h3 className="mt-1 text-base font-extrabold text-ink">{r.topic}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {r.dialogueId && (
-                <Link to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${r.dialogueId}`}>
-                  <Button size="sm">Nghe hội thoại</Button>
-                </Link>
-              )}
-              <Button size="sm" variant="primary" onClick={() => setOpenRef({ unitId: r.sourceUnitId, tab: r.oldTargetTab })}>
-                <BookOpen size={14} /> Mở nhanh {r.sourceLabel}
+      {lesson.oldReferences.length === 0 ? (
+        <Card className="space-y-3 p-5">
+          <p className="text-sm font-semibold text-ink">
+            Bài {lesson.meta.num} tập trung vào mẫu câu N4 thực tế — toàn bộ Dekiru Bài 1–11 cũ đã được lồng ghép xong ở Bài 1–3.
+          </p>
+          <p className="text-xs text-sub">
+            Bạn vẫn có thể tra lại ngữ pháp hoặc từ vựng nền tảng Dekiru 1–11 bất kỳ lúc nào trong Kho ôn tập.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/review">
+              <Button size="sm" variant="primary">
+                <BookOpen size={14} /> Mở Kho Dekiru 1–11
               </Button>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-2.5 rounded-xl bg-muted/45 p-3">
-            <SpeakButton text={r.newContextLine.jp} />
-            <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-ink"><Jp text={r.newContextLine.jp} /></p>
-              {showRomaji && <p className="font-mono text-xs text-sub">{r.newContextLine.romaji}</p>}
-              <p className="text-xs text-sub">{r.newContextLine.vi}</p>
-            </div>
+            </Link>
+            <Link to={roadmapLessonPath('l01', 'reference')}>
+              <Button size="sm">Xem bảng tham chiếu ở Bài 1</Button>
+            </Link>
           </div>
         </Card>
-      ))}
+      ) : (
+        lesson.oldReferences.map((r) => (
+          <Card key={r.id} className="space-y-2.5 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-bold text-warn">{r.sourceLabel}</span>
+                <h3 className="mt-1 text-base font-extrabold text-ink">{r.topic}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {r.dialogueId && (
+                  <Link to={`${roadmapLessonPath(lesson.meta.id, 'dialogue')}?d=${r.dialogueId}`}>
+                    <Button size="sm">Nghe hội thoại</Button>
+                  </Link>
+                )}
+                <Button size="sm" variant="primary" onClick={() => setOpenRef({ unitId: r.sourceUnitId, tab: r.oldTargetTab })}>
+                  <BookOpen size={14} /> Mở nhanh {r.sourceLabel}
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 rounded-xl bg-muted/45 p-3">
+              <SpeakButton text={r.newContextLine.jp} />
+              <div className="space-y-0.5">
+                <p className="text-sm font-semibold text-ink"><Jp text={r.newContextLine.jp} /></p>
+                {showRomaji && <p className="font-mono text-xs text-sub">{r.newContextLine.romaji}</p>}
+                <p className="text-xs text-sub">{r.newContextLine.vi}</p>
+              </div>
+            </div>
+          </Card>
+        ))
+      )}
 
       {openRef && <OldUnitQuickModal unitId={openRef.unitId} targetTab={openRef.tab} onClose={() => setOpenRef(null)} />}
     </div>

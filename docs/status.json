@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn thành tinh gọn UI (Kanji 4 cột, Từ vựng 4 cột, Ngữ pháp tab + Modal động từ, bỏ trạng thái) — Build, Test & Playwright PASS"
+  "task": "Đã bổ sung trọn bộ Đếm số, Lượng từ, Từ để hỏi (どこの・だれの・何の...), 〜時（とき） vào Bài 1–4 và kiểm thử đạt chuẩn"
 }

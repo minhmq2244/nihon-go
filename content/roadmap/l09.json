@@ -1,0 +1,3495 @@
+{
+  "meta": {
+    "id": "l09",
+    "num": 9,
+    "stage": "C",
+    "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+    "title": "Bệnh viện, hiệu thuốc & chăm sóc sức khỏe",
+    "subtitle": "Mô tả triệu chứng, nghe bác sĩ/dược sĩ hướng dẫn uống thuốc và xin nghỉ ốm",
+    "goalSentence": "Sau bài này, bạn có thể mô tả tình trạng sức khỏe cơ bản và hiểu hướng dẫn dùng thuốc.",
+    "estimatedSessions": 10,
+    "ready": true,
+    "grammarFocus": [
+      "Thời điểm hành động (〜たばかり / 〜ところ)",
+      "Phỏng đoán & truyền đạt (〜らしい / 〜ようだ / 〜みたいだ)",
+      "Lặp lại thói quen xấu/triệu chứng (〜てばかりいる)"
+    ],
+    "dekiruRefs": []
+  },
+  "dialogueMap": [
+    {
+      "num": 1,
+      "id": "d01",
+      "title": "Đăng ký khám tại quầy lễ tân phòng khám",
+      "focus": "保険証（ほけんしょう）, 問診票（もんしんひょう）, 初診（しょしん）, triệu chứng 熱・喉・咳・吐き気"
+    },
+    {
+      "num": 2,
+      "id": "d02",
+      "title": "Khám bác sĩ & mô tả triệu chứng kéo dài",
+      "focus": "診察（しんさつ）, アレルギー, 安静（あんせい）に, 〜てから・〜てばかりいる・〜まま"
+    },
+    {
+      "num": 3,
+      "id": "d03",
+      "title": "Lấy thuốc ở nhà thuốc & nghe dặn cách uống",
+      "focus": "処方箋（しょほうせん）, お薬（くすり）手帳（てちょう）, 食後（しょくご）, 一日（いちにち）に 三回（さんかい）, 副作用（ふくさよう）"
+    },
+    {
+      "num": 4,
+      "id": "d04",
+      "title": "Gọi điện xin nghỉ ốm & truyền đạt lời dặn bác sĩ",
+      "focus": "〜たばかり / 〜ところ, 〜らしい・〜ようだ, 〜てしまいました, 〜と言（い）われました"
+    },
+    {
+      "num": 5,
+      "id": "d05",
+      "title": "Tại bưu điện: gửi EMS quốc tế & nhận hàng theo giấy báo vắng",
+      "focus": "郵便局（ゆうびんきょく）, 国際郵便（こくさいゆうびん）, EMS, 書留（かきとめ）, 不在票（ふざいひょう）, 〜ていただけますか"
+    },
+    {
+      "num": 6,
+      "id": "d06",
+      "title": "Tại tòa thị chính: đăng ký chuyển đến & xin giấy cư trú",
+      "focus": "市役所（しやくしょ）, 転入届（てんにゅうとどけ）, 住民票（じゅうみんひょう）, マイナンバーカード, 印鑑（いんかん）, 〜ために・〜ておいてください"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l09_v01",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "保険証（ほけんしょう）",
+      "kana": "ほけんしょう",
+      "romaji": "hokenshou",
+      "meaning": "Thẻ bảo hiểm y tế",
+      "formality": "polite",
+      "usageNote": "Vật bất ly thân khi đi khám bệnh ở Nhật (giúp chỉ phải trả 30% viện phí). Hiện nay có thể dùng kèm thẻ My Number nếu đã liên kết.",
+      "example": {
+        "jp": "病院（びょういん）の 受付（うけつけ）で 保険証（ほけんしょう）を 出（だ）します。",
+        "romaji": "Byouin no uketsuke de hokenshou o dashimasu.",
+        "vi": "Tôi xuất trình thẻ bảo hiểm y tế ở quầy lễ tân bệnh viện."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-02" }
+    },
+    {
+      "id": "l09_v02",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "問診票（もんしんひょう）",
+      "kana": "もんしんひょう",
+      "romaji": "monshinhyou",
+      "meaning": "Phiếu khai thông tin triệu chứng (trước khi khám)",
+      "formality": "polite",
+      "usageNote": "Bệnh nhân đi khám lần đầu luôn phải điền phiếu này để bác sĩ nắm tiền sử bệnh, dị ứng và triệu chứng hiện tại.",
+      "example": {
+        "jp": "こちらの 問診票（もんしんひょう）に 今（いま）の 症状（しょうじょう）を 記入（きにゅう）して ください。",
+        "romaji": "Kochira no monshinhyou ni ima no shoujou o kinyuu shite kudasai.",
+        "vi": "Vui lòng điền triệu chứng hiện tại vào phiếu khai bệnh này."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-04" }
+    },
+    {
+      "id": "l09_v03",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "初診（しょしん）",
+      "kana": "しょしん",
+      "romaji": "shoshin",
+      "meaning": "Khám lần đầu (tại phòng khám/bệnh viện đó)",
+      "formality": "polite",
+      "usageNote": "Ngược với 再診（さいしん） (tái khám). Lần đầu đến khám ở một cơ sở y tế mới luôn nói 初診（しょしん）です.",
+      "example": {
+        "jp": "この クリニックは 今日（きょう）が 初診（しょしん）です。",
+        "romaji": "Kono kurinikku wa kyou ga shoshin desu.",
+        "vi": "Hôm nay là lần đầu tôi đến khám ở phòng khám này."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-01" }
+    },
+    {
+      "id": "l09_v04",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "予約（よやく）",
+      "kana": "よやく",
+      "romaji": "yoyaku",
+      "meaning": "Đặt lịch hẹn trước",
+      "formality": "both",
+      "usageNote": "Nhiều phòng khám tư ở Nhật ưu tiên người đã 予約（よやく） trên web hoặc qua điện thoại; đến trực tiếp có thể phải đợi lâu hơn.",
+      "example": {
+        "jp": "すみません、予約（よやく）は して いませんが、診（み）て いただけますか。",
+        "romaji": "Sumimasen, yoyaku wa shite imasen ga, mite itadakemasu ka.",
+        "vi": "Xin lỗi, tôi chưa đặt hẹn trước nhưng bác sĩ có thể khám giúp tôi được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-03" }
+    },
+    {
+      "id": "l09_v05",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "熱（ねつ）",
+      "kana": "ねつ",
+      "romaji": "netsu",
+      "meaning": "Cơn sốt, thân nhiệt cao",
+      "formality": "both",
+      "usageNote": "Cụm cố định: 熱（ねつ）が ある (bị sốt), 熱（ねつ）が 出（で）る (lên cơn sốt), 熱（ねつ）が 下（さ）がる (hạ sốt).",
+      "example": {
+        "jp": "今朝（けさ）から 38度（さんじゅうはちど）の 熱（ねつ）が あります。",
+        "romaji": "Kesa kara sanjuuhachido no netsu ga arimasu.",
+        "vi": "Từ sáng nay tôi bị sốt 38 độ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
+    },
+    {
+      "id": "l09_v06",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "喉（のど）",
+      "kana": "のど",
+      "romaji": "nodo",
+      "meaning": "Cổ họng",
+      "formality": "both",
+      "usageNote": "Cụm hay dùng: 喉（のど）が 痛（いた）い (đau họng), 喉（のど）が 渇（かわ）く (khát nước).",
+      "example": {
+        "jp": "昨日（きのう）から 喉（のど）が とても 痛（いた）いです。",
+        "romaji": "Kinou kara nodo ga totemo itai desu.",
+        "vi": "Từ hôm qua cổ họng tôi rất đau."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
+    },
+    {
+      "id": "l09_v07",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "咳（せき）",
+      "kana": "せき",
+      "romaji": "seki",
+      "meaning": "Ho, cơn ho",
+      "formality": "both",
+      "usageNote": "Đi với động từ 出（で）る (bị ho) hoặc する (ho): 咳（せき）が 止（と）まらない (ho không dứt).",
+      "example": {
+        "jp": "夜（よる）に なると 咳（せき）が たくさん 出（で）ます。",
+        "romaji": "Yoru ni naru to seki ga takusan demasu.",
+        "vi": "Cứ đến tối là tôi lại ho rất nhiều."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-06" }
+    },
+    {
+      "id": "l09_v08",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "吐（は）き気（け）",
+      "kana": "はきけ",
+      "romaji": "hakike",
+      "meaning": "Cảm giác buồn nôn",
+      "formality": "both",
+      "usageNote": "Nói 吐（は）き気（け）が します (tôi thấy buồn nôn) thay vì nói thẳng động từ nôn cho lịch sự khi trao đổi với bác sĩ.",
+      "example": {
+        "jp": "めまいと 吐（は）き気（け）は ありませんか。",
+        "romaji": "Memai to hakike wa arimasen ka.",
+        "vi": "Bạn có bị chóng mặt và buồn nôn không?"
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-06" }
+    },
+    {
+      "id": "l09_v09",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "頭痛（ずつう）",
+      "kana": "ずつう",
+      "romaji": "zutsuu",
+      "meaning": "Chứng đau đầu",
+      "formality": "both",
+      "usageNote": "Có thể dùng danh từ 頭痛（ずつう）が する hoặc diễn đạt 頭（あたま）が 痛（いた）い đều tự nhiên.",
+      "example": {
+        "jp": "軽（かる）い 頭痛（ずつう）が ずっと 続（つづ）いて います。",
+        "romaji": "Karui zutsuu ga zutto tsuzuite imasu.",
+        "vi": "Tôi bị đau đầu nhẹ kéo dài suốt từ lúc đó."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-07" }
+    },
+    {
+      "id": "l09_v10",
+      "group": "Đăng ký khám & Triệu chứng",
+      "jp": "腹痛（ふくつう）",
+      "kana": "ふくつう",
+      "romaji": "fukutsuu",
+      "meaning": "Chứng đau bụng",
+      "formality": "both",
+      "usageNote": "Thường in sẵn trên 問診票（もんしんひょう） để người bệnh tích chọn; khi nói chuyện có thể dùng お腹（なか）が 痛（いた）い.",
+      "example": {
+        "jp": "昨夜（さくや） 少（すこ）し 腹痛（ふくつう）も ありました。",
+        "romaji": "Sakuya sukoshi fukutsuu mo arimashita.",
+        "vi": "Đêm qua tôi cũng hơi bị đau bụng một chút."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-07" }
+    },
+    {
+      "id": "l09_v11",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "診察（しんさつ）",
+      "kana": "しんさつ",
+      "romaji": "shinsatsu",
+      "meaning": "Sự thăm khám của bác sĩ",
+      "formality": "polite",
+      "usageNote": "診察室（しんさつしつ） là phòng khám bệnh của bác sĩ; 診察（しんさつ）を 受（う）ける là được bác sĩ khám.",
+      "example": {
+        "jp": "お名前（なまえ）を 呼（よ）ばれたら 診察室（しんさつしつ）へ お入（はい）り ください。",
+        "romaji": "Onamae o yobaretara shinsatsushitsu e ohairi kudasai.",
+        "vi": "Khi được gọi tên, mời anh/chị vào phòng khám ạ."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-05" }
+    },
+    {
+      "id": "l09_v12",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "診察券（しんさつけん）",
+      "kana": "しんさつけん",
+      "romaji": "shinsatsuken",
+      "meaning": "Thẻ khám bệnh (của riêng bệnh viện/phòng khám)",
+      "formality": "polite",
+      "usageNote": "Phát cho bệnh nhân sau lần khám đầu. Từ lần tái khám trở đi phải mang cả 保険証（ほけんしょう） lẫn 診察券（しんさつけん）.",
+      "example": {
+        "jp": "次回（じかい）から 診察券（しんさつけん）も 忘（わす）れずに 持（も）って 来（き）て ください。",
+        "romaji": "Jikai kara shinsatsuken mo wasurezu ni motte kite kudasai.",
+        "vi": "Từ lần sau nhớ mang theo cả thẻ khám bệnh nữa nhé."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-14" }
+    },
+    {
+      "id": "l09_v13",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "体温計（たいおんけい）",
+      "kana": "たいおんけい",
+      "romaji": "taionkei",
+      "meaning": "Nhiệt kế đo thân nhiệt",
+      "formality": "both",
+      "usageNote": "Động từ đi kèm là 計（はか）る: 体温計（たいおんけい）で 熱（ねつ）を 計（はか）る (đo sốt bằng nhiệt kế).",
+      "example": {
+        "jp": "こちらの 体温計（たいおんけい）で 熱（ねつ）を 計（はか）って お待（ま）ち ください。",
+        "romaji": "Kochira no taionkei de netsu o hakatte omachi kudasai.",
+        "vi": "Anh/chị vui lòng đo nhiệt độ bằng nhiệt kế này rồi ngồi chờ ạ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-08" }
+    },
+    {
+      "id": "l09_v14",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "アレルギー",
+      "kana": "あれるぎー",
+      "romaji": "arerugii",
+      "meaning": "Dị ứng (thuốc, thức ăn, phấn hoa)",
+      "formality": "both",
+      "usageNote": "Bác sĩ và dược sĩ luôn hỏi 薬（くすり）の アレルギーは ありますか trước khi kê đơn.",
+      "example": {
+        "jp": "薬（くすり）や 食（た）べ物（もの）の アレルギーは ありません。",
+        "romaji": "Kusuri ya tabemono no arerugii wa arimasen.",
+        "vi": "Tôi không bị dị ứng thuốc hay đồ ăn nào ạ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-12" }
+    },
+    {
+      "id": "l09_v15",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "症状（しょうじょう）",
+      "kana": "しょうじょう",
+      "romaji": "shoujou",
+      "meaning": "Triệu chứng bệnh",
+      "formality": "polite",
+      "usageNote": "Dùng khi mô tả tổng hợp các dấu hiệu mệt mỏi cho bác sĩ hoặc dược sĩ nghe.",
+      "example": {
+        "jp": "ほかに 気（き）に なる 症状（しょうじょう）は ありますか。",
+        "romaji": "Hoka ni ki ni naru shoujou wa arimasu ka.",
+        "vi": "Ngoài ra bạn còn thấy triệu chứng nào đáng lo ngại nữa không?"
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-03" }
+    },
+    {
+      "id": "l09_v16",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "安静（あんせい）に",
+      "kana": "あんせいに",
+      "romaji": "ansei ni",
+      "meaning": "Nghỉ ngơi yên tĩnh, hạn chế vận động",
+      "formality": "polite",
+      "usageNote": "Câu dặn kinh điển của bác sĩ Nhật: 数日（すうじつ）は 安静（あんせい）に して いて ください.",
+      "example": {
+        "jp": "今日（きょう）は 学校（がっこう）を 休（やす）んで、家（いえ）で 安静（あんせい）に して いた ほうが いいです。",
+        "romaji": "Kyou wa gakkou o yasunde, ie de ansei ni shite ita hou ga ii desu.",
+        "vi": "Hôm nay bạn nên nghỉ học và nằm nghỉ yên tĩnh ở nhà."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-11" }
+    },
+    {
+      "id": "l09_v17",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "無理（むり）をする",
+      "kana": "むりをする",
+      "romaji": "muri o suru",
+      "meaning": "Cố quá sức, gắng gượng",
+      "formality": "both",
+      "usageNote": "Hay dùng ở dạng phủ định khuyên nhủ: 無理（むり）を しない ように / 無理（むり）を しないで ください (đừng cố quá sức).",
+      "example": {
+        "jp": "熱（ねつ）が 下（さ）がるまで 無理（むり）を しない ように して ください。",
+        "romaji": "Netsu ga sagaru made muri o shinai you ni shite kudasai.",
+        "vi": "Cho tới khi hạ sốt thì đừng cố làm việc quá sức nhé."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-11" }
+    },
+    {
+      "id": "l09_v18",
+      "group": "Khám bác sĩ & Dặn dò",
+      "jp": "お大事（だいじ）に",
+      "kana": "おだいじに",
+      "romaji": "odaiji ni",
+      "meaning": "Chúc bạn mau khỏe (lời chào hỏi thăm người ốm)",
+      "formality": "polite",
+      "usageNote": "Bác sĩ, y tá, dược sĩ hoặc bạn bè dùng khi tạm biệt người đang ốm. Đáp lại bằng ありがとうございます.",
+      "example": {
+        "jp": "ゆっくり 休（やす）んで くださいね。お大事（だいじ）に。",
+        "romaji": "Yukkuri yasunde kudasai ne. Odaiji ni.",
+        "vi": "Bạn nhớ nghỉ ngơi thư thả nhé. Chúc mau khỏe."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-14" }
+    },
+    {
+      "id": "l09_v19",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "薬局（やっきょく）",
+      "kana": "やっきょく",
+      "romaji": "yakkyoku",
+      "meaning": "Hiệu thuốc / Nhà thuốc kê đơn",
+      "formality": "both",
+      "usageNote": "Ở Nhật thường khám ở phòng khám rồi cầm đơn sang 薬局（やっきょく） (調剤薬局) gần đó để lấy thuốc.",
+      "example": {
+        "jp": "病院（びょういん）の 隣（となり）の 薬局（やっきょく）へ 処方箋（しょほうせん）を 持（も）って 行（い）きました。",
+        "romaji": "Byouin no tonari no yakkyoku e shohousen o motte ikimashita.",
+        "vi": "Tôi đã mang đơn thuốc sang hiệu thuốc bên cạnh bệnh viện."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-01" }
+    },
+    {
+      "id": "l09_v20",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "処方箋（しょほうせん）",
+      "kana": "しょほうせん",
+      "romaji": "shohousen",
+      "meaning": "Đơn thuốc bác sĩ kê",
+      "formality": "polite",
+      "usageNote": "Đơn thuốc thường chỉ có hạn hiệu lực trong vòng 4 ngày kể từ ngày khám, cần mang đi lấy thuốc sớm.",
+      "example": {
+        "jp": "こんにちは、処方箋（しょほうせん）を お願（ねが）い します。",
+        "romaji": "Konnichiwa, shohousen o onegai shimasu.",
+        "vi": "Xin chào, cho tôi gửi đơn thuốc này ạ."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-01" }
+    },
+    {
+      "id": "l09_v21",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "お薬（くすり）手帳（てちょう）",
+      "kana": "おくすりてちょう",
+      "romaji": "okusuri techou",
+      "meaning": "Sổ tay theo dõi đơn thuốc cá nhân",
+      "formality": "polite",
+      "usageNote": "Dùng để dán nhãn các loại thuốc từng uống giúp bác sĩ/dược sĩ tránh kê trùng thuốc. Nếu chưa có sẽ được cấp miễn phí tại nhà thuốc.",
+      "example": {
+        "jp": "お薬（くすり）手帳（てちょう）は お持（も）ち ですか。",
+        "romaji": "Okusuri techou wa omochi desu ka.",
+        "vi": "Anh/chị có mang theo sổ tay thuốc không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-02" }
+    },
+    {
+      "id": "l09_v22",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "食後（しょくご）",
+      "kana": "しょくご",
+      "romaji": "shokugo",
+      "meaning": "Sau bữa ăn",
+      "formality": "both",
+      "usageNote": "Thường uống thuốc trong vòng 30 phút sau ăn để bảo vệ dạ dày.",
+      "example": {
+        "jp": "この 薬（くすり）は 毎食後（まいしょくご） 30分（さんじゅっぷん） 以内（いない）に 飲（の）んで ください。",
+        "romaji": "Kono kusuri wa maishokugo sanjuppun inai ni nonde kudasai.",
+        "vi": "Thuốc này vui lòng uống trong vòng 30 phút sau mỗi bữa ăn."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-05" }
+    },
+    {
+      "id": "l09_v23",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "食前（しょくぜん）",
+      "kana": "しょくぜん",
+      "romaji": "shokuzen",
+      "meaning": "Trước bữa ăn",
+      "formality": "both",
+      "usageNote": "Thường là trước khi ăn khoảng 30 phút (trái nghĩa với 食後). Một số thuốc Đông y Nhật dùng lúc 食前.",
+      "example": {
+        "jp": "朝（あさ）ごはんを 食（た）べない とき、食前（しょくぜん）に 飲（の）んでも いいですか。",
+        "romaji": "Asagohan o tabenai toki, shokuzen ni nonde mo ii desu ka.",
+        "vi": "Khi không ăn sáng thì tôi uống trước bữa ăn có được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-06" }
+    },
+    {
+      "id": "l09_v24",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "一日（いちにち）に 三回（さんかい）",
+      "kana": "いちにちにさんかい",
+      "romaji": "ichinichi ni sankai",
+      "meaning": "Một ngày ba lần",
+      "formality": "both",
+      "usageNote": "Cấu trúc chỉ tần suất: [Khoảng thời gian] に [Số lần]. Ví dụ: 1日（いちにち）に 2回（にかい） (ngày 2 lần).",
+      "example": {
+        "jp": "一日（いちにち）に 三回（さんかい）、朝（あさ）・昼（ひる）・夜（よる）に 一錠（いちじょう）ずつ 飲（の）みます。",
+        "romaji": "Ichinichi ni sankai, asa, hiru, yoru ni ichijou zutsu nomimasu.",
+        "vi": "Ngày uống 3 lần, mỗi lần 1 viên vào sáng, trưa, tối."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-05" }
+    },
+    {
+      "id": "l09_v25",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "副作用（ふくさよう）",
+      "kana": "ふくさよう",
+      "romaji": "fukusayou",
+      "meaning": "Tác dụng phụ của thuốc",
+      "formality": "polite",
+      "usageNote": "Nếu xuất hiện phát ban, khó thở hay đau bụng dữ dội sau uống thuốc cần ngưng thuốc và liên hệ bác sĩ/dược sĩ ngay.",
+      "example": {
+        "jp": "この 咳止（せきど）めの 薬（くすり）は 副作用（ふくさよう）が 出（で）る ことが あります。",
+        "romaji": "Kono sekidome no kusuri wa fukusayou ga deru koto ga arimasu.",
+        "vi": "Thuốc trị ho này có thể xuất hiện tác dụng phụ."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-08" }
+    },
+    {
+      "id": "l09_v26",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "眠気（ねむけ）",
+      "kana": "ねむけ",
+      "romaji": "nemuke",
+      "meaning": "Cơn buồn ngủ",
+      "formality": "both",
+      "usageNote": "Cụm hay gặp trên bao bì thuốc cảm: 眠気（ねむけ）が 出（で）る ことが あります (có thể gây buồn ngủ).",
+      "example": {
+        "jp": "飲（の）んだ あと 眠気（ねむけ）が 出（で）る ので、自転車（じてんしゃ）に 乗（の）らないで ください。",
+        "romaji": "Nonda ato nemuke ga deru node, jitensha ni noranaide kudasai.",
+        "vi": "Vì sau khi uống có thể gây buồn ngủ nên xin đừng đi xe đạp."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-08" }
+    },
+    {
+      "id": "l09_v27",
+      "group": "Nhà thuốc & Đơn thuốc",
+      "jp": "飲（の）み薬（ぐすり）",
+      "kana": "のみぐすり",
+      "romaji": "nomigusuri",
+      "meaning": "Thuốc uống (phân biệt với thuốc bôi 塗り薬)",
+      "formality": "both",
+      "usageNote": "Ngoài 飲（の）み薬（ぐすり） còn có 塗（ぬ）り薬（ぐすり） (thuốc bôi) và 目薬（めぐすり） (thuốc nhỏ mắt).",
+      "example": {
+        "jp": "今回（こんかい）は 4日分（よっかぶん）の 飲（の）み薬（ぐすり）が 出（で）て います。",
+        "romaji": "Konkai wa yokkabun no nomigusuri ga dete imasu.",
+        "vi": "Lần này bác sĩ kê cho bạn thuốc uống trong 4 ngày."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-04" }
+    },
+    {
+      "id": "l09_v28",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "郵便局（ゆうびんきょく）",
+      "kana": "ゆうびんきょく",
+      "romaji": "yuubinkyoku",
+      "meaning": "Bưu điện",
+      "formality": "both",
+      "usageNote": "Bưu điện Nhật thường mở cửa quầy bưu chính 9:00–17:00 ngày thường (một số bưu cục lớn mở đến tối và cuối tuần).",
+      "example": {
+        "jp": "午後（ごご）から 郵便局（ゆうびんきょく）へ 荷物（にもつ）を 出（だ）しに 行（い）きます。",
+        "romaji": "Gogo kara yuubinkyoku e nimotsu o dashi ni ikimasu.",
+        "vi": "Chiều nay tôi sẽ ra bưu điện để gửi đồ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-01" }
+    },
+    {
+      "id": "l09_v29",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "国際郵便（こくさいゆうびん）",
+      "kana": "こくさいゆうびん",
+      "romaji": "kokusai yuubin",
+      "meaning": "Bưu phẩm / Thư gửi quốc tế",
+      "formality": "polite",
+      "usageNote": "Bao gồm các gói dịch vụ như EMS, đường hàng không (航空便), đường biển (船便). Hiện nay phải khai báo nhãn điện tử trước khi gửi.",
+      "example": {
+        "jp": "ベトナムまで 国際郵便（こくさいゆうびん）で 荷物（にもつ）を 送（おく）りたい のですが。",
+        "romaji": "Betonamu made kokusai yuubin de nimotsu o okuritai nodesu ga.",
+        "vi": "Tôi muốn gửi bưu kiện về Việt Nam bằng đường bưu điện quốc tế ạ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-01" }
+    },
+    {
+      "id": "l09_v30",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "EMS（イーエムエス）",
+      "kana": "いーえむえす",
+      "romaji": "ii-emu-esu",
+      "meaning": "Chuyển phát nhanh quốc tế EMS",
+      "formality": "both",
+      "usageNote": "Dịch vụ gửi quốc tế nhanh nhất của bưu điện Nhật, có mã theo dõi (追跡番号) và bảo hiểm kèm theo.",
+      "example": {
+        "jp": "お急（いそ）ぎでしたら、EMS（イーエムエス）が 一番（いちばん） 早（はや）いですよ。",
+        "romaji": "Oisogi deshitara, EMS ga ichiban hayai desu yo.",
+        "vi": "Nếu anh/chị cần gấp thì gửi EMS là nhanh nhất đấy ạ."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-02" }
+    },
+    {
+      "id": "l09_v31",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "航空便（こうくうびん）",
+      "kana": "こうくうびん",
+      "romaji": "koukuubin",
+      "meaning": "Thư/bưu kiện đường hàng không",
+      "formality": "both",
+      "usageNote": "Chậm hơn EMS một chút nhưng cước phí rẻ hơn khi gửi thư từ hoặc bưu kiện nhỏ dưới 2kg.",
+      "example": {
+        "jp": "航空便（こうくうびん）だと 1週間（いっしゅうかん）から 10日（とおか）ほど かかります。",
+        "romaji": "Koukuubin da to isshuukan kara tooka hodo kakarimasu.",
+        "vi": "Nếu gửi đường hàng không thì mất khoảng 1 tuần đến 10 ngày."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-02" }
+    },
+    {
+      "id": "l09_v32",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "船便（ふなびん）",
+      "kana": "ふなびん",
+      "romaji": "funabin",
+      "meaning": "Bưu kiện đường biển (tàu thủy)",
+      "formality": "both",
+      "usageNote": "Rẻ nhất cho đồ nặng như quần áo, sách vở, nhưng thời gian vận chuyển thường từ 1 đến 3 tháng.",
+      "example": {
+        "jp": "船便（ふなびん）は 安（やす）いですが、1か月（いっかげつ）から 2か月（にかげつ） かかります。",
+        "romaji": "Funabin wa yasui desu ga, ikkagetsu kara nikagetsu kakarimasu.",
+        "vi": "Đường biển thì rẻ nhưng mất từ 1 đến 2 tháng."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-04" }
+    },
+    {
+      "id": "l09_v33",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "書留（かきとめ）",
+      "kana": "かきとめ",
+      "romaji": "kakitome",
+      "meaning": "Thư bảo đảm (ký nhận trực tiếp)",
+      "formality": "polite",
+      "usageNote": "Dùng khi gửi giấy tờ quan trọng như thẻ cư trú, hộ chiếu, hồ sơ xin học bổng; có 簡易書留（かんいかきとめ） rẻ hơn.",
+      "example": {
+        "jp": "大切（たいせつ）な 書類（しょるい）なので、書留（かきとめ）で 送（おく）って ください。",
+        "romaji": "Taisetsu na shorui nanode, kakitome de okutte kudasai.",
+        "vi": "Vì là giấy tờ quan trọng nên xin hãy gửi dạng thư bảo đảm."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-07" }
+    },
+    {
+      "id": "l09_v34",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "不在票（ふざいひょう）",
+      "kana": "ふざいひょう",
+      "romaji": "fuzaihyou",
+      "meaning": "Giấy báo phát hàng khi chủ nhà vắng mặt",
+      "formality": "both",
+      "usageNote": "Tên chính thức là ご不在連絡票（ふざいれんらくひょう）. Khi thấy giấy này trong hòm thư cần hẹn giao lại trong vòng 7 ngày.",
+      "example": {
+        "jp": "昨日（きのう） 部屋（へや）に いなかったので、ポストに 不在票（ふざいひょう）が 入（はい）って いました。",
+        "romaji": "Kinou heya ni inakatta node, posuto ni fuzaihyou ga haitte imashita.",
+        "vi": "Hôm qua tôi không ở phòng nên có giấy báo vắng mặt bỏ trong hòm thư."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-09" }
+    },
+    {
+      "id": "l09_v35",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "再配達（さいはいたつ）",
+      "kana": "さいはいたつ",
+      "romaji": "saihaitatsu",
+      "meaning": "Yêu cầu giao hàng lại",
+      "formality": "polite",
+      "usageNote": "Có thể quét mã QR trên 不在票（ふざいひょう） để chọn khung giờ 再配達（さいはいたつ） miễn phí trên điện thoại.",
+      "example": {
+        "jp": "明日（あした）の 夕方（ゆうがた）に 再配達（さいはいたつ）を お願（ねが）い できますか。",
+        "romaji": "Ashita no yuugata ni saihaitatsu o onegai dekimasu ka.",
+        "vi": "Tôi có thể nhờ giao lại vào chiều mai được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-10" }
+    },
+    {
+      "id": "l09_v36",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "切手（きって）",
+      "kana": "きって",
+      "romaji": "kitte",
+      "meaning": "Tem thư",
+      "formality": "both",
+      "usageNote": "Mua được ở cả bưu điện lẫn quầy thu ngân konbini. Dùng 貼（は）る (dán tem).",
+      "example": {
+        "jp": "この 封筒（ふうとう）に 切手（きって）を 貼（は）って 出（だ）します。",
+        "romaji": "Kono fuutou ni kitte o hatte dashimasu.",
+        "vi": "Tôi dán tem vào phong bì này rồi gửi đi."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-08" }
+    },
+    {
+      "id": "l09_v37",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "住所（じゅうしょ）",
+      "kana": "じゅうしょ",
+      "romaji": "juusho",
+      "meaning": "Địa chỉ (nhà riêng / nơi nhận)",
+      "formality": "both",
+      "usageNote": "Cần ghi chính xác mã bưu điện (郵便番号（ゆうびんばんごう）) và số phòng khi gửi bưu phẩm hoặc khai giấy tờ.",
+      "example": {
+        "jp": "送（おく）り先（さき）の 住所（じゅうしょ）は 英語（えいご）で 書（か）いても いいですか。",
+        "romaji": "Okurisaki no juusho wa eigo de kaite mo ii desu ka.",
+        "vi": "Địa chỉ người nhận viết bằng tiếng Anh có được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-05" }
+    },
+    {
+      "id": "l09_v38",
+      "group": "Bưu điện & Giao nhận",
+      "jp": "宛名（あてな）",
+      "kana": "あてな",
+      "romaji": "atena",
+      "meaning": "Tên người nhận (trên bưu phẩm/hóa đơn)",
+      "formality": "polite",
+      "usageNote": "Khi gửi hồ sơ cho công ty/trường dùng hậu tố 様（さま） (cá nhân) hoặc 御中（おんちゅう） (phòng ban/tổ chức).",
+      "example": {
+        "jp": "宛名（あてな）と 電話番号（でんわばんごう）を 間違（まちが）えない ように 書（か）いて ください。",
+        "romaji": "Atena to denwabangou o machigaenai you ni kaite kudasai.",
+        "vi": "Hãy viết tên người nhận và số điện thoại cẩn thận đừng để nhầm nhé."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-05" }
+    },
+    {
+      "id": "l09_v39",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "市役所（しやくしょ）",
+      "kana": "しやくしょ",
+      "romaji": "shiyakusho",
+      "meaning": "Tòa thị chính thành phố (Ủy ban thành phố)",
+      "formality": "polite",
+      "usageNote": "Các thành phố ở Nhật (ngoài 23 quận trung tâm Tokyo) dùng tên gọi 市役所（しやくしょ）.",
+      "example": {
+        "jp": "引（ひ）っ越（こ）してから 14日（じゅうよっか） 以内（いない）に 市役所（しやくしょ）へ 行（い）かなければ なりません。",
+        "romaji": "Hikkoshite kara juuyokka inai ni shiyakusho e ikanakereba narimasen.",
+        "vi": "Sau khi chuyển nhà, trong vòng 14 ngày phải đến tòa thị chính làm thủ tục."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-01" }
+    },
+    {
+      "id": "l09_v40",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "区役所（くやくしょ）",
+      "kana": "くやくしょ",
+      "romaji": "kuyakusho",
+      "meaning": "Ủy ban quận (ở Tokyo, Osaka, Kyoto...)",
+      "formality": "polite",
+      "usageNote": "Nếu bạn sống trong 23 quận Tokyo hoặc các thành phố chia quận lớn thì đến 区役所（くやくしょ）.",
+      "example": {
+        "jp": "区役所（くやくしょ）で 国民健康保険（こくみんけんこうほけん）の 手続（てつづ）きを しました。",
+        "romaji": "Kuyakusho de kokumin kenkou hoken no tetsuzuki o shimashita.",
+        "vi": "Tôi đã làm thủ tục bảo hiểm y tế quốc dân ở ủy ban quận."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-01" }
+    },
+    {
+      "id": "l09_v41",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "窓口（まどぐち）",
+      "kana": "まどぐち",
+      "romaji": "madoguchi",
+      "meaning": "Quầy giao dịch / Cửa tiếp nhận hồ sơ",
+      "formality": "polite",
+      "usageNote": "Mỗi bộ phận ở tòa thị chính hay bưu điện đều có số 窓口（まどぐち） riêng (ví dụ: 3番（さんばん） 窓口（まどぐち）).",
+      "example": {
+        "jp": "住民課（じゅうみんか）の 3番（さんばん） 窓口（まどぐち）へ お進（すす）み ください。",
+        "romaji": "Juuminka no sanban madoguchi e osusumi kudasai.",
+        "vi": "Mời quý khách tiến tới quầy số 3 của phòng dân cư ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-01" }
+    },
+    {
+      "id": "l09_v42",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "番号札（ばんごうふだ）",
+      "kana": "ばんごうふだ",
+      "romaji": "bangoufuda",
+      "meaning": "Phiếu số thứ tự",
+      "formality": "both",
+      "usageNote": "Bước vào tòa thị chính hay ngân hàng, hãy bấm máy lấy 番号札（ばんごうふだ） rồi ngồi đợi màn hình gọi số.",
+      "example": {
+        "jp": "番号札（ばんごうふだ）を 取（と）って、ロビーの 椅子（いす）で お待（ま）ち ください。",
+        "romaji": "Bangoufuda o totte, robii no isu de omachi kudasai.",
+        "vi": "Xin hãy lấy phiếu số thứ tự rồi ngồi đợi ở ghế sảnh ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-13" }
+    },
+    {
+      "id": "l09_v43",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "転入届（てんにゅうとどけ）",
+      "kana": "てんにゅうとどけ",
+      "romaji": "tennyuutodoke",
+      "meaning": "Đơn đăng ký chuyển đến (địa chỉ mới)",
+      "formality": "polite",
+      "usageNote": "Khi mới sang Nhật hoặc chuyển từ thành phố khác đến, phải nộp 転入届（てんにゅうとどけ） trong vòng 14 ngày. Nếu chuyển đi nơi khác thì nộp 転出届（てんしゅつとどけ）.",
+      "example": {
+        "jp": "新（あたら）しい 部屋（へや）に 引（ひ）っ越（こ）した ばかりなので、転入届（てんにゅうとどけ）を 出（だ）します。",
+        "romaji": "Atarashii heya ni hikkoshita bakari nanode, tennyuutodoke o dashimasu.",
+        "vi": "Vì tôi mới chuyển tới phòng mới nên tôi đến nộp đơn đăng ký chuyển đến."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-02" }
+    },
+    {
+      "id": "l09_v44",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "住民票（じゅうみんひょう）",
+      "kana": "じゅうみんひょう",
+      "romaji": "juuminhyou",
+      "meaning": "Giấy xác nhận cư trú",
+      "formality": "polite",
+      "usageNote": "Cần thiết khi mở tài khoản ngân hàng, làm hồ sơ nhập học, thi bằng lái hoặc xin việc baito. Phí cấp thường 200–300 yên/bản.",
+      "example": {
+        "jp": "銀行口座（ぎんこうこうざ）を 作（つく）る ために、住民票（じゅうみんひょう）を 1通（いっつう） お願（ねが）い します。",
+        "romaji": "Ginkou kouza o tsukuru tame ni, juuminhyou o ittsuu onegai shimasu.",
+        "vi": "Để mở tài khoản ngân hàng, cho tôi xin 1 bản giấy xác nhận cư trú ạ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-06" }
+    },
+    {
+      "id": "l09_v45",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "マイナンバーカード",
+      "kana": "まいなんばーかーど",
+      "romaji": "mainambaa kaado",
+      "meaning": "Thẻ định danh cá nhân My Number",
+      "formality": "both",
+      "usageNote": "Dùng làm thẻ căn cước, in 住民票（じゅうみんひょう） ở konbini và tích hợp thay thế 保険証（ほけんしょう）.",
+      "example": {
+        "jp": "マイナンバーカードは スマホから 申請（しんせい）する ことが できます。",
+        "romaji": "Mainambaa kaado wa sumaho kara shinsei suru koto ga dekimasu.",
+        "vi": "Thẻ My Number có thể đăng ký xin cấp qua điện thoại thông minh."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-09" }
+    },
+    {
+      "id": "l09_v46",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "在留（ざいりゅう）カード",
+      "kana": "ざいりゅうかーど",
+      "romaji": "zairyuu kaado",
+      "meaning": "Thẻ lưu trú (của người nước ngoài tại Nhật)",
+      "formality": "polite",
+      "usageNote": "Luôn phải mang theo người theo luật Nhật Bản. Khi chuyển địa chỉ, mặt sau thẻ sẽ được in địa chỉ mới tại 市役所/区役所.",
+      "example": {
+        "jp": "受付（うけつけ）で パスポートと 在留（ざいりゅう）カードを 見（み）せて ください。",
+        "romaji": "Uketsuke de pasupooto to zairyuu kaado o misete kudasai.",
+        "vi": "Vui lòng xuất trình hộ chiếu và thẻ lưu trú ở quầy tiếp nhận."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-03" }
+    },
+    {
+      "id": "l09_v47",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "印鑑（いんかん）",
+      "kana": "いんかん",
+      "romaji": "inkan",
+      "meaning": "Con dấu cá nhân",
+      "formality": "both",
+      "usageNote": "Dù nhiều thủ tục đã bỏ yêu cầu đóng dấu, một số ngân hàng, ký hợp đồng thuê nhà hoặc nhận bưu phẩm vẫn dùng 印鑑（いんかん） (cũng gọi là はんこ).",
+      "example": {
+        "jp": "銀行（ぎんこう）の 手続（てつづ）きには 印鑑（いんかん）が 必要（ひつよう）な 場合（ばあい）が あります。",
+        "romaji": "Ginkou no tetsuzuki niwa inkan ga hitsuyou na baai ga arimasu.",
+        "vi": "Khi làm thủ tục ngân hàng có trường hợp cần đến con dấu."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-04" }
+    },
+    {
+      "id": "l09_v48",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "記入（きにゅう）する",
+      "kana": "きにゅうする",
+      "romaji": "kinyuu suru",
+      "meaning": "Điền thông tin (vào mẫu đơn, phiếu)",
+      "formality": "polite",
+      "usageNote": "Trang trọng hơn 書（か）く khi nói về việc điền đơn từ hành chính hoặc phiếu khám bệnh.",
+      "example": {
+        "jp": "黒（くろ）の ボールペンで 太枠（ふとわく）の 中（なか）に 記入（きにゅう）して ください。",
+        "romaji": "Kuro no boorupen de futowaku no naka ni kinyuu shite kudasai.",
+        "vi": "Xin vui lòng điền vào trong khung viền đậm bằng bút bi đen."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-05" }
+    },
+    {
+      "id": "l09_v49",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "手続（てつづ）き",
+      "kana": "てつづき",
+      "romaji": "tetsuzuki",
+      "meaning": "Thủ tục (hành chính, giấy tờ)",
+      "formality": "polite",
+      "usageNote": "Hay dùng với する: 手続（てつづ）きを する (làm thủ tục), 手続（てつづ）きが 終（お）わる (xong thủ tục).",
+      "example": {
+        "jp": "今日（きょう）の うちに 住所変更（じゅうしょへんこう）の 手続（てつづ）きを 済（す）ませて おきます。",
+        "romaji": "Kyou no uchi ni juusho henkou no tetsuzuki o sumasete okimasu.",
+        "vi": "Trong hôm nay tôi sẽ làm xong trước thủ tục đổi địa chỉ."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-10" }
+    },
+    {
+      "id": "l09_v50",
+      "group": "Hành chính tại Kuyakusho / Shiyakusho",
+      "jp": "発行（はっこう）する",
+      "kana": "はっこうする",
+      "romaji": "hakkou suru",
+      "meaning": "Cấp phát (giấy tờ, thẻ, hóa đơn)",
+      "formality": "polite",
+      "usageNote": "Dùng cho việc cơ quan chức năng cấp 住民票（じゅうみんひょう）, thẻ khám bệnh hoặc chứng nhận.",
+      "example": {
+        "jp": "住民票（じゅうみんひょう）を 発行（はっこう）して いただくのに 15分（じゅうごふん）ほど かかります。",
+        "romaji": "Juuminhyou o hakkou shite itadaku noni juugofun hodo kakarimasu.",
+        "vi": "Để được cấp giấy xác nhận cư trú thì mất khoảng 15 phút."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-06" }
+    }
+  ],
+  "kanji": [
+    {
+      "id": "l09_k01",
+      "char": "病",
+      "hanviet": "BỆNH",
+      "on": "ビョウ",
+      "kun": "や(む) / やまい",
+      "meaning": "Bệnh tật, ốm",
+      "compounds": [
+        { "jp": "病院（びょういん）", "romaji": "byouin", "meaning": "Bệnh viện" },
+        { "jp": "病気（びょうき）", "romaji": "byouki", "meaning": "Bệnh tật, ốm" },
+        { "jp": "急病（きゅうびょう）", "romaji": "kyuubyou", "meaning": "Bệnh đột ngột" }
+      ],
+      "note": "Bộ Nạch (疒) bên ngoài chỉ bệnh tật, gặp nhiều ở phòng khám và tên các chứng bệnh."
+    },
+    {
+      "id": "l09_k02",
+      "char": "院",
+      "hanviet": "VIỆN",
+      "on": "イン",
+      "kun": "—",
+      "meaning": "Viện, cơ sở lớn",
+      "compounds": [
+        { "jp": "病院（びょういん）", "romaji": "byouin", "meaning": "Bệnh viện" },
+        { "jp": "入院（にゅういん）", "romaji": "nyuuin", "meaning": "Nhập viện" },
+        { "jp": "退院（たいいん）", "romaji": "taiin", "meaning": "Xuất viện" }
+      ]
+    },
+    {
+      "id": "l09_k03",
+      "char": "薬",
+      "hanviet": "DƯỢC",
+      "on": "ヤク",
+      "kun": "くすり",
+      "meaning": "Thuốc, dược phẩm",
+      "compounds": [
+        { "jp": "薬局（やっきょく）", "romaji": "yakkyoku", "meaning": "Nhà thuốc" },
+        { "jp": "飲（の）み薬（ぐすり）", "romaji": "nomigusuri", "meaning": "Thuốc uống" },
+        { "jp": "目薬（めぐすり）", "romaji": "megusuri", "meaning": "Thuốc nhỏ mắt" }
+      ],
+      "note": "Chú ý biến âm trong 薬局（やっきょく） và 飲（の）み薬（ぐすり）."
+    },
+    {
+      "id": "l09_k04",
+      "char": "熱",
+      "hanviet": "NHIỆT",
+      "on": "ネツ",
+      "kun": "あつ(い)",
+      "meaning": "Sốt, nóng",
+      "compounds": [
+        { "jp": "熱（ねつ）", "romaji": "netsu", "meaning": "Cơn sốt" },
+        { "jp": "発熱（はつねつ）", "romaji": "hatsunetsu", "meaning": "Phát sốt (trên bảng y tế)" },
+        { "jp": "解熱剤（げねつざい）", "romaji": "genetsuzai", "meaning": "Thuốc hạ sốt" }
+      ]
+    },
+    {
+      "id": "l09_k05",
+      "char": "痛",
+      "hanviet": "THỐNG",
+      "on": "ツウ",
+      "kun": "いた(い)",
+      "meaning": "Đau nhức",
+      "compounds": [
+        { "jp": "痛（いた）い", "romaji": "itai", "meaning": "Đau" },
+        { "jp": "頭痛（ずつう）", "romaji": "zutsuu", "meaning": "Đau đầu" },
+        { "jp": "腹痛（ふくつう）", "romaji": "fukutsuu", "meaning": "Đau bụng" }
+      ]
+    },
+    {
+      "id": "l09_k06",
+      "char": "咳",
+      "hanviet": "KHÁI",
+      "on": "ガイ",
+      "kun": "せき",
+      "meaning": "Ho",
+      "compounds": [
+        { "jp": "咳（せき）", "romaji": "seki", "meaning": "Cơn ho" },
+        { "jp": "咳止（せきど）め", "romaji": "sekidome", "meaning": "Thuốc giảm ho" },
+        { "jp": "空咳（からぜき）", "romaji": "karazeki", "meaning": "Ho khan" }
+      ]
+    },
+    {
+      "id": "l09_k07",
+      "char": "診",
+      "hanviet": "CHẨN",
+      "on": "シン",
+      "kun": "み(る)",
+      "meaning": "Khám bệnh, chẩn đoán",
+      "compounds": [
+        { "jp": "診察（しんさつ）", "romaji": "shinsatsu", "meaning": "Khám bệnh" },
+        { "jp": "問診票（もんしんひょう）", "romaji": "monshinhyou", "meaning": "Phiếu hỏi bệnh" },
+        { "jp": "初診（しょしん）", "romaji": "shoshin", "meaning": "Khám lần đầu" }
+      ]
+    },
+    {
+      "id": "l09_k08",
+      "char": "処",
+      "hanviet": "XỬ",
+      "on": "ショ",
+      "kun": "—",
+      "meaning": "Xử lý, nơi chốn",
+      "compounds": [
+        { "jp": "処方箋（しょほうせん）", "romaji": "shohousen", "meaning": "Đơn thuốc" },
+        { "jp": "処置（しょち）", "romaji": "shochi", "meaning": "Biện pháp xử trí" },
+        { "jp": "対処（たいしょ）", "romaji": "taisho", "meaning": "Đối phó, xử lý" }
+      ]
+    },
+    {
+      "id": "l09_k09",
+      "char": "方",
+      "hanviet": "PHƯƠNG",
+      "on": "ホウ",
+      "kun": "かた",
+      "meaning": "Cách thức, phương hướng, vị",
+      "compounds": [
+        { "jp": "処方箋（しょほうせん）", "romaji": "shohousen", "meaning": "Đơn thuốc" },
+        { "jp": "飲（の）み方（かた）", "romaji": "nomikata", "meaning": "Cách uống thuốc" },
+        { "jp": "書（か）き方（かた）", "romaji": "kakikata", "meaning": "Cách viết/điền" }
+      ]
+    },
+    {
+      "id": "l09_k10",
+      "char": "保",
+      "hanviet": "BẢO",
+      "on": "ホ",
+      "kun": "たも(つ)",
+      "meaning": "Giữ gìn, bảo vệ",
+      "compounds": [
+        { "jp": "保険（ほけん）", "romaji": "hoken", "meaning": "Bảo hiểm" },
+        { "jp": "保険証（ほけんしょう）", "romaji": "hokenshou", "meaning": "Thẻ bảo hiểm" },
+        { "jp": "保存（ほぞん）", "romaji": "hozon", "meaning": "Bảo quản, lưu giữ" }
+      ]
+    },
+    {
+      "id": "l09_k11",
+      "char": "険",
+      "hanviet": "HIỂM",
+      "on": "ケン",
+      "kun": "けわ(しい)",
+      "meaning": "Hiểm trở, bảo hiểm",
+      "compounds": [
+        { "jp": "保険（ほけん）", "romaji": "hoken", "meaning": "Bảo hiểm" },
+        { "jp": "危険（きけん）", "romaji": "kiken", "meaning": "Nguy hiểm" },
+        { "jp": "健康保険（けんこうほけん）", "romaji": "kenkou hoken", "meaning": "Bảo hiểm sức khỏe" }
+      ]
+    },
+    {
+      "id": "l09_k12",
+      "char": "証",
+      "hanviet": "CHỨNG",
+      "on": "ショウ",
+      "kun": "あかし",
+      "meaning": "Chứng nhận, bằng chứng",
+      "compounds": [
+        { "jp": "保険証（ほけんしょう）", "romaji": "hokenshou", "meaning": "Thẻ bảo hiểm" },
+        { "jp": "証明書（しょうめいしょ）", "romaji": "shoumeisho", "meaning": "Giấy chứng nhận" },
+        { "jp": "学生証（がくせいしょう）", "romaji": "gakuseishou", "meaning": "Thẻ học sinh/sinh viên" }
+      ]
+    },
+    {
+      "id": "l09_k13",
+      "char": "郵",
+      "hanviet": "BƯU",
+      "on": "ユウ",
+      "kun": "—",
+      "meaning": "Bưu chính",
+      "compounds": [
+        { "jp": "郵便局（ゆうびんきょく）", "romaji": "yuubinkyoku", "meaning": "Bưu điện" },
+        { "jp": "郵便番号（ゆうびんばんごう）", "romaji": "yuubin bangou", "meaning": "Mã bưu điện" },
+        { "jp": "郵送（ゆうそう）", "romaji": "yuusou", "meaning": "Gửi qua đường bưu điện" }
+      ]
+    },
+    {
+      "id": "l09_k14",
+      "char": "便",
+      "hanviet": "TIỆN",
+      "on": "ビン / ベン",
+      "kun": "たよ(り)",
+      "meaning": "Chuyến gửi, thuận tiện",
+      "compounds": [
+        { "jp": "国際郵便（こくさいゆうびん）", "romaji": "kokusai yuubin", "meaning": "Bưu phẩm quốc tế" },
+        { "jp": "航空便（こうくうびん）", "romaji": "koukuubin", "meaning": "Đường hàng không" },
+        { "jp": "船便（ふなびん）", "romaji": "funabin", "meaning": "Đường biển" }
+      ]
+    },
+    {
+      "id": "l09_k15",
+      "char": "局",
+      "hanviet": "CỤC",
+      "on": "キョク",
+      "kun": "—",
+      "meaning": "Cục, trạm, phòng",
+      "compounds": [
+        { "jp": "郵便局（ゆうびんきょく）", "romaji": "yuubinkyoku", "meaning": "Bưu điện" },
+        { "jp": "薬局（やっきょく）", "romaji": "yakkyoku", "meaning": "Nhà thuốc" },
+        { "jp": "結局（けっきょく）", "romaji": "kekkyoku", "meaning": "Rốt cuộc" }
+      ],
+      "note": "Chú ý âm ngắt khi ghép với 薬: 薬局（やっきょく）."
+    },
+    {
+      "id": "l09_k16",
+      "char": "届",
+      "hanviet": "GIỚI",
+      "on": "—",
+      "kun": "とど(く) / とど(ける)",
+      "meaning": "Đơn khai báo, gửi tới",
+      "compounds": [
+        { "jp": "転入届（てんにゅうとどけ）", "romaji": "tennyuutodoke", "meaning": "Đơn chuyển đến" },
+        { "jp": "転出届（てんしゅつとどけ）", "romaji": "tenshutsutodoke", "meaning": "Đơn chuyển đi" },
+        { "jp": "届（とど）く", "romaji": "todoku", "meaning": "Được giao đến" }
+      ]
+    },
+    {
+      "id": "l09_k17",
+      "char": "住",
+      "hanviet": "TRÚ",
+      "on": "ジュウ",
+      "kun": "す(む)",
+      "meaning": "Cư trú, sinh sống",
+      "compounds": [
+        { "jp": "住所（じゅうしょ）", "romaji": "juusho", "meaning": "Địa chỉ" },
+        { "jp": "住民票（じゅうみんひょう）", "romaji": "juuminhyou", "meaning": "Giấy xác nhận cư trú" },
+        { "jp": "住（す）む", "romaji": "sumu", "meaning": "Sống ở" }
+      ]
+    },
+    {
+      "id": "l09_k18",
+      "char": "民",
+      "hanviet": "DÂN",
+      "on": "ミン",
+      "kun": "たみ",
+      "meaning": "Người dân, công dân",
+      "compounds": [
+        { "jp": "住民票（じゅうみんひょう）", "romaji": "juuminhyou", "meaning": "Giấy cư trú" },
+        { "jp": "国民健康保険（こくみんけんこうほけん）", "romaji": "kokumin kenkou hoken", "meaning": "Bảo hiểm y tế quốc dân" },
+        { "jp": "市民（しみん）", "romaji": "shimin", "meaning": "Người dân thành phố" }
+      ]
+    },
+    {
+      "id": "l09_k19",
+      "char": "票",
+      "hanviet": "PHIẾU",
+      "on": "ヒョウ",
+      "kun": "—",
+      "meaning": "Phiếu, biên nhận, giấy chứng từ",
+      "compounds": [
+        { "jp": "問診票（もんしんひょう）", "romaji": "monshinhyou", "meaning": "Phiếu khai bệnh" },
+        { "jp": "不在票（ふざいひょう）", "romaji": "fuzaihyou", "meaning": "Giấy báo vắng mặt" },
+        { "jp": "住民票（じゅうみんひょう）", "romaji": "juuminhyou", "meaning": "Giấy xác nhận cư trú" }
+      ],
+      "note": "Một chữ xuất hiện ở cả 3 nơi quan trọng: Bệnh viện, Bưu điện và Tòa thị chính!"
+    },
+    {
+      "id": "l09_k20",
+      "char": "書",
+      "hanviet": "THƯ",
+      "on": "ショ",
+      "kun": "か(く)",
+      "meaning": "Viết, văn bản",
+      "compounds": [
+        { "jp": "書類（しょるい）", "romaji": "shorui", "meaning": "Hồ sơ, giấy tờ" },
+        { "jp": "書留（かきとめ）", "romaji": "kakitome", "meaning": "Thư bảo đảm" },
+        { "jp": "領収書（りょうしゅうしょ）", "romaji": "ryoushuusho", "meaning": "Biên lai, hóa đơn" }
+      ]
+    },
+    {
+      "id": "l09_k21",
+      "char": "印",
+      "hanviet": "ẤN",
+      "on": "イン",
+      "kun": "しるし",
+      "meaning": "Con dấu, dấu hiệu",
+      "compounds": [
+        { "jp": "印鑑（いんかん）", "romaji": "inkan", "meaning": "Con dấu cá nhân" },
+        { "jp": "印刷（いんさつ）", "romaji": "insatsu", "meaning": "In ấn" },
+        { "jp": "矢印（やじるし）", "romaji": "yajirushi", "meaning": "Dấu mũi tên chỉ dẫn" }
+      ]
+    },
+    {
+      "id": "l09_k22",
+      "char": "役",
+      "hanviet": "DỊCH",
+      "on": "ヤク / エキ",
+      "kun": "—",
+      "meaning": "Vai trò, cơ quan công quyền",
+      "compounds": [
+        { "jp": "市役所（しやくしょ）", "romaji": "shiyakusho", "meaning": "Tòa thị chính" },
+        { "jp": "区役所（くやくしょ）", "romaji": "kuyakusho", "meaning": "Ủy ban quận" },
+        { "jp": "役立（やくだ）つ", "romaji": "yakudatsu", "meaning": "Có ích" }
+      ]
+    }
+  ],
+  "grammarGroups": [
+    {
+      "id": "l09_g01",
+      "title": "Cụm 1 · Lời khuyên & Yêu cầu của bác sĩ/dược sĩ (〜ほうがいい / 〜ように / 〜なければなりません)",
+      "formality": "Lịch sự (〜たほうがいいです / 〜ないようにしてください / 〜なければなりません)",
+      "summary": "Nhận biết chính xác mức độ lời dặn ở phòng khám và nhà thuốc: việc nên làm để nhanh khỏi (〜たほうがいい), việc cần tránh để không nặng thêm (〜ないように), và quy tắc uống thuốc bắt buộc (〜なければなりません).",
+      "formula": "[V-た] ほうが いいです (Nên làm)｜[V-ない] ほうが いいです (Không nên làm)｜[V-ない] ように して ください (Cố gắng đừng...)｜[V-ない(bỏ い)] ければ なりません (Phải...)",
+      "usage": "Bác sĩ dùng 〜たほうがいい và 〜ないように để khuyên nghỉ ngơi, giữ ấm; dược sĩ dùng 〜なければなりません để nhấn mạnh liều lượng hoặc thời điểm bắt buộc như phải uống sau bữa ăn.",
+      "conjugationNotes": [
+        "Động từ thể た dùng với ほうがいい (với lời khuyên nên làm), thể ない dùng với ほうがいい (khuyên không nên làm).",
+        "〜ようにする diễn đạt nỗ lực duy trì thói quen/trạng thái: 無理（むり）を しない ように します."
+      ],
+      "basicExamples": [
+        {
+          "jp": "熱（ねつ）が ある ときは、家（いえ）で ゆっくり 休（やす）んだ ほうが いいです。",
+          "romaji": "Netsu ga aru toki wa, ie de yukkuri yasunda hou ga ii desu.",
+          "vi": "Khi bị sốt thì bạn nên nghỉ ngơi thư thả ở nhà."
+        },
+        {
+          "jp": "体（からだ）を 冷（ひ）やさない ように 気（き）を つけて ください。",
+          "romaji": "Karada o hiyasanai you ni ki o tsukete kudasai.",
+          "vi": "Xin hãy chú ý đừng để cơ thể bị nhiễm lạnh nhé."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "この 薬（くすり）は 胃（い）に 強（つよ）い ので、必（かなら）ず 食後（しょくご）に 飲（の）まなければ なりません。",
+          "romaji": "Kono kusuri wa i ni tsuyoi node, kanarazu shokugo ni nomanakereba narimasen.",
+          "vi": "Thuốc này mạnh với dạ dày nên nhất định phải uống sau bữa ăn."
+        },
+        {
+          "jp": "薬（くすり）を 飲（の）んだ あとは、自転車（じてんしゃ）に 乗（の）らない ほうが いいですよ。",
+          "romaji": "Kusuri o nonda ato wa, jitensha ni noranai hou ga ii desu yo.",
+          "vi": "Sau khi uống thuốc thì không nên đi xe đạp đâu nhé."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 熱（ねつ）が ある ので、薬（くすり）を 飲（の）む ほうが いいです。",
+          "right": "✓ 熱（ねつ）が ある ので、薬（くすり）を 飲（の）んだ ほうが いいです。",
+          "tip": "Khuyên nên làm trong câu điều kiện hiện tại/tương lai vẫn dùng thể た (V-た ほうがいい), không dùng thể từ điển V-る."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜たほうが いいです vs 〜なければ なりません",
+          "diff": "〜たほうがいい mang tính lời khuyên lựa chọn tốt nhất; 〜なければなりません mang tính quy tắc bắt buộc không thể bỏ qua."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l09_vb01",
+          "dict": "飲（の）む",
+          "masu": "飲（の）みます",
+          "group": "Nhóm 1",
+          "meaning": "Uống (thuốc, nước)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Uống cái gì?",
+              "situation": "Hỏi cách uống thuốc theo đơn tại nhà thuốc",
+              "example": {
+                "jp": "一日（いちにち）に 三回（さんかい）、この 薬（くすり）を 飲（の）んで ください。",
+                "romaji": "Ichinichi ni sankai, kono kusuri o nonde kudasai.",
+                "vi": "Hãy uống thuốc này một ngày ba lần."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Uống vào lúc nào?",
+              "situation": "Nghe dược sĩ dặn thời điểm uống thuốc (sau ăn/trước ăn)",
+              "example": {
+                "jp": "食後（しょくご）に 温（あたた）かい 水（みず）で 飲（の）まなければ なりません。",
+                "romaji": "Shokugo ni atatakai mizu de nomanakereba narimasen.",
+                "vi": "Phải uống bằng nước ấm sau bữa ăn."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Uống cùng với gì?",
+              "situation": "Lưu ý uống thuốc bằng nước lọc thay vì trà hay cà phê",
+              "example": {
+                "jp": "お茶（ちゃ）ではなく、水（みず）で 飲（の）んだ ほうが いいです。",
+                "romaji": "Ocha dewa naku, mizu de nonda hou ga ii desu.",
+                "vi": "Nên uống bằng nước lọc chứ không phải bằng trà."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "薬（くすり）を 飲（の）み忘（わす）れない ように、食卓（しょくたく）の 上（うえ）に 置（お）いて おきます。",
+            "romaji": "Kusuri o nomiwasurenai you ni, shokutaku no ue ni oite okimasu.",
+            "vi": "Để không quên uống thuốc, tôi để sẵn trên bàn ăn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 薬（くすり）を 食（た）べます",
+              "right": "✓ 薬（くすり）を 飲（の）みます",
+              "tip": "Ở tiếng Nhật, mọi loại thuốc uống (viên, bột, siro) đều dùng động từ 飲（の）みます, không dùng 食（た）べます."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb02",
+          "dict": "休（やす）む",
+          "masu": "休（やす）みます",
+          "group": "Nhóm 1",
+          "meaning": "Nghỉ ngơi; nghỉ học / nghỉ làm",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Xin nghỉ buổi học / ca làm nào?",
+              "situation": "Gọi điện báo với giáo viên hoặc quản lý baito xin nghỉ ốm",
+              "example": {
+                "jp": "熱（ねつ）が 下（さ）がらない ので、今日（きょう）の 授業（じゅぎょう）を 休（やす）みます。",
+                "romaji": "Netsu ga sagaranai node, kyou no jugyou o yasumimasu.",
+                "vi": "Vì chưa hạ sốt nên hôm nay em xin nghỉ buổi học ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Nghỉ ngơi ở đâu?",
+              "situation": "Bác sĩ khuyên nghỉ tại nhà hoặc phòng ký túc xá",
+              "example": {
+                "jp": "今日（きょう）は 部屋（へや）で 安静（あんせい）に 休（やす）んだ ほうが いいですよ。",
+                "romaji": "Kyou wa heya de ansei ni yasunda hou ga ii desu yo.",
+                "vi": "Hôm nay bạn nên nghỉ ngơi yên tĩnh ở trong phòng nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "無理（むり）を して 悪化（あっか）しない ように、今日（きょう）と 明日（あした）は アルバイトを 休（やす）んだ ほうが いいです。",
+            "romaji": "Muri o shite akka shinai you ni, kyou to ashita wa arubaito o yasunda hou ga ii desu.",
+            "vi": "Để không bị nặng thêm vì cố quá sức, hôm nay và ngày mai bạn nên xin nghỉ làm thêm."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）に 休（やす）みます",
+              "right": "✓ 授業（じゅぎょう）を 休（やす）みます",
+              "tip": "休む đi với trợ từ を khi nói nghỉ học, nghỉ làm hoặc nghỉ phép (会社を休む)."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb03",
+          "dict": "冷（ひ）やす",
+          "masu": "冷（ひ）やします",
+          "group": "Nhóm 1",
+          "meaning": "Làm lạnh; chườm lạnh; để bị nhiễm lạnh",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Làm lạnh / giữ ấm bộ phận nào?",
+              "situation": "Bác sĩ dặn không để cơ thể bị lạnh hoặc chườm lạnh chỗ sưng",
+              "example": {
+                "jp": "おなかを 冷（ひ）やさない ように、暖（あたた）かく して 寝（ね）て ください。",
+                "romaji": "Onaka o hiyasanai you ni, atatakaku shite nete kudasai.",
+                "vi": "Để bụng không bị lạnh, hãy mặc ấm khi ngủ nhé."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Chườm lạnh bằng gì?",
+              "situation": "Hạ sốt hoặc giảm sưng bằng khăn lạnh/túi chườm",
+              "example": {
+                "jp": "おでこを 冷（つめ）たい タオルで 冷（ひ）やして います。",
+                "romaji": "Odeko o tsumetai taoru de hiyashite imasu.",
+                "vi": "Tôi đang chườm mát trán bằng khăn lạnh."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "風邪（かぜ）を ひいて いる ときは、体（からだ）を 冷（ひ）やさない ように 気（き）を つけなければ なりません。",
+            "romaji": "Kaze o hiite iru toki wa, karada o hiyasanai you ni ki o tsukenakereba narimasen.",
+            "vi": "Khi đang bị cảm thì phải chú ý không để cơ thể bị nhiễm lạnh."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 体（からだ）が 冷（ひ）やさないで",
+              "right": "✓ 体（からだ）を 冷（ひ）やさないで",
+              "tip": "冷（ひ）やす là tha động từ (đi với を); tự động từ là 冷（ひ）える (体（からだ）が 冷（ひ）える)."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb04",
+          "dict": "無理（むり）をする",
+          "masu": "無理（むり）をします",
+          "group": "Nhóm 3",
+          "meaning": "Cố quá sức, làm quá khả năng",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Làm quá sức (cụm cố định)?",
+              "situation": "Bác sĩ và thầy cô khuyên khi đang hồi phục sức khỏe",
+              "example": {
+                "jp": "まだ 治（なお）った ばかりなので、無理（むり）を しない ほうが いいです。",
+                "romaji": "Mada naotta bakari nanode, muri o shinai hou ga ii desu.",
+                "vi": "Vì mới khỏi bệnh xong nên bạn không nên cố quá sức."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Cố sức ở đâu / trong việc gì?",
+              "situation": "Nhắc bản thân không gắng gượng ở chỗ làm thêm khi chưa khỏe hẳn",
+              "example": {
+                "jp": "アルバイトで 無理（むり）を しない ように 気（き）を つけます。",
+                "romaji": "Arubaito de muri o shinai you ni ki o tsukemasu.",
+                "vi": "Tôi sẽ chú ý không cố quá sức ở chỗ làm thêm."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "熱（ねつ）が 下（さ）がっても すぐ 仕事（しごと）に 行（い）かず、もう 一日（いちにち） 無理（むり）を しない ように して ください。",
+            "romaji": "Netsu ga sagatte mo sugu shigoto ni ikazu, mou ichinichi muri o shinai you ni shite kudasai.",
+            "vi": "Dù hạ sốt rồi cũng đừng đi làm ngay, xin đừng cố quá sức thêm một ngày nữa nhé."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 無理（むり）を しないで なければなりません",
+              "right": "✓ 無理（むり）を しない ように して ください",
+              "tip": "Không ghép 〜ないで với 〜なければなりません; khuyên đừng làm gì dùng 〜ないで ください hoặc 〜ないように してください."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l09_g02",
+      "title": "Cụm 2 · Thời điểm, trình tự & Triệu chứng kéo dài (〜たばかり / 〜ところ / 〜てばかりいる / 〜まま)",
+      "formality": "Lịch sự & Thân mật (tùy chia động từ cuối câu)",
+      "summary": "Diễn tả chính xác thời điểm mới xảy ra (〜たばかり), đang/vừa mới ngay lúc này (〜ところ), tình trạng bệnh lặp lại liên tục (〜てばかりいる), hoặc tình trạng kéo dài không đổi từ khi bắt đầu (〜てから / 〜まま).",
+      "formula": "[V-た] ばかりです (Vừa mới... xong)｜[V-る / V-ている / V-た] ところです (Sắp / Đang / Vừa mới ngay tức thì)｜[V-て] ばかり います (Cứ toàn... suốt)｜[V-た / V-ない] まま (Vẫn cứ giữ nguyên trạng thái...)",
+      "usage": "Rất hữu ích khi kể với bác sĩ: mới uống thuốc xong (飲（の）んだ ばかり), cứ ho liên tục từ tối qua (咳（せき）ばかり して います), hoặc kể với nhân viên hành chính: mới chuyển đến Nhật/thành phố (引（ひ）っ越（こ）して 来（き）た ばかり).",
+      "conjugationNotes": [
+        "〜たばかり dùng cho cảm giác người nói thấy sự việc mới xảy ra (kể cả vài ngày hay vài tuần trước như vừa sang Nhật 1 tuần trước); 〜たところ chỉ thời điểm vừa mới ngay tức thì (vài giây/vài phút trước).",
+        "〜てばかりいる có thể rút gọn cho danh từ: [N] ばかり して います (ví dụ: 咳（せき）ばかり して います)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "今（いま）、薬（くすり）を 飲（の）んだ ばかりです。",
+          "romaji": "Ima, kusuri o nonda bakari desu.",
+          "vi": "Tôi vừa mới uống thuốc xong."
+        },
+        {
+          "jp": "昨日（きのう）の 夜（よる）から 咳（せき）ばかり して います。",
+          "romaji": "Kinou no yoru kara seki bakari shite imasu.",
+          "vi": "Từ tối hôm qua đến giờ tôi cứ ho suốt thôi."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "ちょうど 今（いま）、病院（びょういん）から 帰（かえ）って 来（き）た ところです。",
+          "romaji": "Choudo ima, byouin kara kaette kita tokoro desu.",
+          "vi": "Đúng lúc này em vừa mới từ bệnh viện về tới nhà ạ."
+        },
+        {
+          "jp": "薬（くすり）を 飲（の）んでから 2日（ふつか） たつのに、熱（ねつ）が 下（さ）がらない ままです。",
+          "romaji": "Kusuri o nonde kara futsuka tatsu noni, netsu ga sagaranai mama desu.",
+          "vi": "Đã 2 ngày kể từ khi uống thuốc rồi mà cơn sốt vẫn cứ không hạ."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 先週（せんしゅう） 日本（にほん）へ 来（き）た ところです。",
+          "right": "✓ 先週（せんしゅう） 日本（にほん）へ 来（き）た ばかりです。",
+          "tip": "〜たところ chỉ vừa mới tức thì (vài phút); khoảng thời gian vài ngày/tuần/tháng như tuần trước mới đến phải dùng 〜たばかり."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜たばかり vs 〜たところ",
+          "diff": "〜たばかり mang tính chủ quan (mới sang Nhật, mới chuyển nhà); 〜たところ nhấn mạnh thời điểm vật lý ngay lúc vừa dứt hành động (vừa mới gọi điện xong, vừa mới về tới cửa)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l09_vb05",
+          "dict": "出（で）る",
+          "masu": "出（で）ます",
+          "group": "Nhóm 2",
+          "meaning": "Xuất hiện, phát ra (sốt, ho, tác dụng phụ)",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Triệu chứng gì xuất hiện?",
+              "situation": "Khai với bác sĩ về sốt, ho hoặc phát ban",
+              "example": {
+                "jp": "おとといから 急（きゅう）に 熱（ねつ）が 出（で）て います。",
+                "romaji": "Ototoi kara kyuu ni netsu ga dete imasu.",
+                "vi": "Từ hôm kia tôi bỗng nhiên bị lên cơn sốt."
+              }
+            },
+            {
+              "particle": "から",
+              "question": "Xuất hiện từ khi nào?",
+              "situation": "Trả lời câu hỏi của bác sĩ về thời điểm bắt đầu triệu chứng",
+              "example": {
+                "jp": "今朝（けさ）から 咳（せき）が 出（で）て 止（と）まりません。",
+                "romaji": "Kesa kara seki ga dete tomarimasen.",
+                "vi": "Từ sáng nay tôi cứ ho mãi không dứt."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "薬（くすり）を 飲（の）んで すぐ 眠気（ねむけ）が 出（で）た ので、そのまま 休（やす）みました。",
+            "romaji": "Kusuri o nonde sugu nemuke ga deta node, sonomama yasumimashita.",
+            "vi": "Vì sau khi uống thuốc cơn buồn ngủ ập đến ngay nên tôi cứ thế nằm nghỉ luôn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 熱（ねつ）を 出（だ）します (khi tự nói mình bị sốt)",
+              "right": "✓ 熱（ねつ）が 出（で）ます",
+              "tip": "Triệu chứng tự nhiên xuất hiện (sốt, ho, buồn ngủ) luôn dùng tự động từ が 出（で）ます, không dùng 出（だ）します."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb06",
+          "dict": "続（つづ）く",
+          "masu": "続（つづ）きます",
+          "group": "Nhóm 1",
+          "meaning": "Tiếp tục, kéo dài (triệu chứng)",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Cái gì kéo dài?",
+              "situation": "Kể tình trạng đau đầu, sốt kéo dài nhiều ngày",
+              "example": {
+                "jp": "38度（さんじゅうはちど）の 熱（ねつ）が 3日（みっか） 続（つづ）いて います。",
+                "romaji": "Sanjuuhachido no netsu ga mikka tsuzuite imasu.",
+                "vi": "Cơn sốt 38 độ đã kéo dài 3 ngày rồi ạ."
+              }
+            },
+            {
+              "particle": "から〜まで",
+              "question": "Kéo dài từ bao giờ đến bao giờ?",
+              "situation": "Khoanh vùng thời gian đau họng hoặc ho",
+              "example": {
+                "jp": "火曜日（かようび）から 今日（きょう）まで ずっと 頭痛（ずつう）が 続（つづ）いて います。",
+                "romaji": "Kayoubi kara kyou made zutto zutsuu ga tsuzuite imasu.",
+                "vi": "Từ thứ Ba đến hôm nay đầu tôi cứ đau suốt."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "もし このまま 咳（せき）が 1週間（いっしゅうかん）以上（いじょう） 続（つづ）いたら、もう一度（いちど） 診察（しんさつ）に 来（き）て ください。",
+            "romaji": "Moshi konomama seki ga isshuukan ijou tsuzuitara, mou ichido shinsatsu ni kite kudasai.",
+            "vi": "Nếu cơn ho vẫn tiếp tục kéo dài trên 1 tuần như thế này, hãy đến khám lại lần nữa nhé."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 熱（ねつ）が 続（つづ）けて います",
+              "right": "✓ 熱（ねつ）が 続（つづ）いて います",
+              "tip": "Cơn sốt tự kéo dài dùng tự động từ 続（つづ）く (続いています), còn bản thân chủ động làm tiếp việc gì mới dùng 続（つづ）ける."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb07",
+          "dict": "計（はか）る",
+          "masu": "計（はか）ります",
+          "group": "Nhóm 1",
+          "meaning": "Đo (nhiệt độ, huyết áp, cân nặng)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Đo cái gì?",
+              "situation": "Đo thân nhiệt ở quầy lễ tân hoặc ở nhà",
+              "example": {
+                "jp": "朝（あさ） 起（お）きてすぐ 熱（ねつ）を 計（はか）りました。",
+                "romaji": "Asa okite sugu netsu o hakarimashita.",
+                "vi": "Sáng dậy tôi đo nhiệt độ ngay."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đo bằng dụng cụ gì?",
+              "situation": "Dùng nhiệt kế của phòng khám",
+              "example": {
+                "jp": "この 体温計（たいおんけい）で 熱（ねつ）を 計（はか）った ところです。",
+                "romaji": "Kono taionkei de netsu o hakatta tokoro desu.",
+                "vi": "Tôi vừa mới đo nhiệt độ bằng chiếc nhiệt kế này xong."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "病院（びょういん）へ 来（く）る 前（まえ）に 計（はか）った ときは 37.8度（さんじゅうななてんはちど）でしたが、今（いま） 計（はか）ったら 38.2度（さんじゅうはちてんにど）に なって いました。",
+            "romaji": "Byouin e kuru mae ni hakatta toki wa sanjuunanatenhachido deshita ga, ima hakattara sanjuuhachitennido ni natte imashita.",
+            "vi": "Lúc đo trước khi đến bệnh viện là 37,8 độ, nhưng vừa nãy đo lại thì lên 38,2 độ rồi."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 熱（ねつ）を 見（み）ます",
+              "right": "✓ 熱（ねつ）を 計（はか）ります",
+              "tip": "Đo nhiệt độ, huyết áp hoặc cân bưu kiện đều dùng động từ 計（はか）る (hoặc 測る)."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb08",
+          "dict": "治（なお）る",
+          "masu": "治（なお）ります",
+          "group": "Nhóm 1",
+          "meaning": "Khỏi bệnh, lành vết thương",
+          "particles": [
+            {
+              "particle": "が",
+              "question": "Bệnh / chỗ đau nào đã khỏi?",
+              "situation": "Báo với cô giáo hoặc bác sĩ về tiến triển bệnh",
+              "example": {
+                "jp": "おかげさまで 喉（のど）の 痛（いた）みが だいぶ 治（なお）りました。",
+                "romaji": "Okagesama de nodo no itami ga daibu naorimashita.",
+                "vi": "Nhờ cô hỏi thăm mà cơn đau họng của em đã đỡ nhiều rồi ạ."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Khỏi trong bao lâu / nhờ thuốc gì?",
+              "situation": "Hỏi bác sĩ thời gian bình phục",
+              "example": {
+                "jp": "この 薬（くすり）を 飲（の）めば、3日（みっか）くらいで 治（なお）りますか。",
+                "romaji": "Kono kusuri o nomeba, mikka kurai de naorimasu ka.",
+                "vi": "Nếu uống thuốc này thì khoảng 3 ngày có khỏi không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "まだ 完全（かんぜん）には 治（なお）って いない まま アルバイトに 行（い）くと、ぶり返（かえ）す かも しれません。",
+            "romaji": "Mada kanzen niwa naotte inai mama arubaito ni iku to, burikaesu kamo shiremasen.",
+            "vi": "Nếu chưa khỏi hẳn mà vẫn đi làm thêm thì bệnh có thể tái phát đấy."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 医者（いしゃ）は 風邪（かぜ）を 治（なお）ります",
+              "right": "✓ 風邪（かぜ）が 治（なお）ります / 医者（いしゃ）が 病気（びょうき）を 治（なお）します",
+              "tip": "Bệnh tự khỏi dùng tự động từ が 治（なお）る; bác sĩ chữa khỏi bệnh dùng tha động từ を 治（なお）す."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l09_g03",
+      "title": "Cụm 3 · Phỏng đoán, lo lắng & Truyền đạt lời dặn (〜らしい / 〜ようだ / 〜みたいだ / 〜てしまいました / 〜と言われました)",
+      "formality": "Lịch sự (tất cả có thể kết thúc bằng です / ました)",
+      "summary": "Nắm rõ các mẫu suy đoán từ dấu hiệu bác sĩ khám hoặc tin nghe được (〜らしい / 〜ようだ / 〜みたいだ), bày tỏ sự tiếc nuối khi lỡ quên/bỏ lỡ (〜てしまいました) và thuật lại đúng lời dặn của bác sĩ (〜と言われました).",
+      "formula": "[Thể thường] らしいです (Nghe nói / Có vẻ như...)｜[Thể thường / Nの / Naな] ようです・みたいです (Hình như là...)｜[V-て] しまいました (Lỡ... mất rồi)｜[Câu trích] と 言（い）われました (Được bác sĩ bảo rằng...)",
+      "usage": "Bác sĩ nói nhẹ nhàng chẩn đoán: 「風邪（かぜ）の ようです」 (Có vẻ là cảm cúm nhẹ). Bạn báo lại cho giáo viên: 「インフルエンザでは ない らしいです」 (Nghe nói/có vẻ không phải cúm), 「今日（きょう）の テストを 休（やす）んで しまいました」 (Em lỡ nghỉ bài kiểm tra hôm nay mất rồi).",
+      "conjugationNotes": [
+        "〜ようだ (văn viết/trang trọng hơn, bác sĩ hay dùng) nối với Danh từ qua の: 風邪（かぜ）の ようです.",
+        "〜みたいだ (văn nói thân mật/tự nhiên hơn) nối thẳng với Danh từ không cần の: 風邪（かぜ）みたいです.",
+        "〜らしい nối thẳng sau Danh từ và tính từ đuôi な (không có だ): インフルエンザらしいです."
+      ],
+      "basicExamples": [
+        {
+          "jp": "今年（ことし）は インフルエンザが 流行（はや）って いる らしいです。",
+          "romaji": "Kotoshi wa infuruenza ga hayatte iru rashii desu.",
+          "vi": "Nghe nói năm nay dịch cúm đang lây lan đấy."
+        },
+        {
+          "jp": "喉（のど）が 赤（あか）い ので、風邪（かぜ）の ようですね。",
+          "romaji": "Nodo ga akai node, kaze no you desu ne.",
+          "vi": "Cổ họng đỏ nên có vẻ là bị cảm rồi đấy."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "病院（びょういん）で 2日（ふつか）ほど 安静（あんせい）に する ように 言（い）われました。",
+          "romaji": "Byouin de futsuka hodo ansei ni suru you ni iwaremashita.",
+          "vi": "Ở bệnh viện, tôi được bác sĩ dặn phải nghỉ ngơi yên tĩnh khoảng 2 ngày."
+        },
+        {
+          "jp": "すみません、家（いえ）に 保険証（ほけんしょう）を 忘（わす）れて しまいました。",
+          "romaji": "Sumimasen, ie ni hokenshou o wasurete shimaimashita.",
+          "vi": "Xin lỗi, tôi lỡ quên thẻ bảo hiểm y tế ở nhà mất rồi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 風邪（かぜ）だ ようです。",
+          "right": "✓ 風邪（かぜ）の ようです。 / 風邪（かぜ）みたいです。",
+          "tip": "Sau danh từ: よう cần trợ từ の (風邪のよう); みたい và らしい nối thẳng trực tiếp sau danh từ."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜らしい vs 〜ようだ / 〜みたいだ vs 〜かもしれない",
+          "diff": "〜らしい thường dựa trên thông tin nghe được hoặc dấu hiệu khách quan; 〜ようだ / 〜みたいだ dựa trên cảm nhận trực tiếp của người nói; 〜かもしれない chỉ khả năng (có lẽ/có thể, khoảng 50%)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l09_vb09",
+          "dict": "診察（しんさつ）する",
+          "masu": "診察（しんさつ）します",
+          "group": "Nhóm 3",
+          "meaning": "Khám bệnh (bác sĩ khám cho bệnh nhân)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Bác sĩ khám cho ai / khám cái gì?",
+              "situation": "Lễ tân thông báo lượt khám hoặc kể lại việc được bác sĩ khám",
+              "example": {
+                "jp": "先生（せんせい）に 喉（のど）と 熱（ねつ）を 診察（しんさつ）して もらいました。",
+                "romaji": "Sensei ni nodo to netsu o shinsatsu shite moraimashita.",
+                "vi": "Tôi đã được bác sĩ khám họng và kiểm tra sốt."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Vào khám ở phòng/khoa nào?",
+              "situation": "Kể với người quen về việc vào khoa nội khám",
+              "example": {
+                "jp": "内科（ないか）で 診察（しんさつ）を 受（う）けた ところ、ただの 風邪（かぜ）の ようです。",
+                "romaji": "Naika de shinsatsu o uketa tokoro, tada no kaze no you desu.",
+                "vi": "Khi tôi khám ở khoa nội thì có vẻ chỉ là cảm lạnh thông thường thôi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "先生（せんせい）に 診察（しんさつ）して いただいたら、インフルエンザでは なさそうだ と 言（い）われました。",
+            "romaji": "Sensei ni shinsatsu shite itadaitara, infuruenza dewa nasasou da to iwaremashita.",
+            "vi": "Khi được bác sĩ khám xong, bác sĩ bảo tôi có vẻ không phải bị cúm đâu."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 私（わたし）は 先生（せんせい）を 診察（しんさつ）しました",
+              "right": "✓ 先生（せんせい）に 診察（しんさつ）して もらいました / 診察（しんさつ）を 受（う）けました",
+              "tip": "Bác sĩ mới là chủ thể thực hiện 診察する; bệnh nhân nói mình được khám thì dùng 診察して もらう hoặc 診察を 受ける."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb10",
+          "dict": "忘（わす）れる",
+          "masu": "忘（わす）れます",
+          "group": "Nhóm 2",
+          "meaning": "Quên, bỏ quên",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Lỡ quên giấy tờ / đồ vật gì?",
+              "situation": "Quên thẻ bảo hiểm, sổ tay thuốc hoặc con dấu khi đi làm thủ tục",
+              "example": {
+                "jp": "お薬（くすり）手帳（てちょう）を 忘（わす）れて しまいました。",
+                "romaji": "Okusuri techou o wasurete shimaimashita.",
+                "vi": "Tôi lỡ quên mất sổ tay thuốc rồi."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bỏ quên ở đâu?",
+              "situation": "Giải thích nơi bỏ quên thẻ khi đến quầy",
+              "example": {
+                "jp": "印鑑（いんかん）を 家（いえ）の 机（つくえ）に 忘（わす）れて 来（き）た ようです。",
+                "romaji": "Inkan o ie no tsukue ni wasurete kita you desu.",
+                "vi": "Hình như tôi đã để quên con dấu trên bàn ở nhà rồi."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "保険証（ほけんしょう）を 忘（わす）れて しまった 場合（ばあい）は、今日（きょう）は 全額（ぜんがく） 払（はら）う ことに なる かもしれません。",
+            "romaji": "Hokenshou o wasurete shimatta baai wa, kyou wa zengaku harau koto ni naru kamo shiremasen.",
+            "vi": "Trường hợp lỡ quên thẻ bảo hiểm thì hôm nay có thể sẽ phải trả toàn bộ viện phí trước."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 家（いえ）から 忘（わす）れました",
+              "right": "✓ 家（いえ）に 忘（わす）れました",
+              "tip": "Để quên đồ ở địa điểm nào đó dùng trợ từ に (家に忘れる), không dùng から."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb11",
+          "dict": "伝（つた）える",
+          "masu": "伝（つた）えます",
+          "group": "Nhóm 2",
+          "meaning": "Truyền đạt, báo lại, nhắn lại",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Truyền đạt thông tin gì?",
+              "situation": "Báo triệu chứng cho bác sĩ hoặc báo lịch nghỉ cho chỗ làm thêm",
+              "example": {
+                "jp": "アレルギーが ある ことを 薬局（やっきょく）でも 伝（つた）えて おいた ほうが いいです。",
+                "romaji": "Arerugii ga aru koto o yakkyoku demo tsutaete oita hou ga ii desu.",
+                "vi": "Bạn cũng nên báo trước cho nhà thuốc biết việc mình bị dị ứng nhé."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Truyền đạt cho ai?",
+              "situation": "Nhắn với quản lý hoặc thầy cô giáo",
+              "example": {
+                "jp": "店長（てんちょう）に 今日（きょう） 休（やす）む ことを 伝（つた）えました。",
+                "romaji": "Tenchou ni kyou yasumu koto o tsutaemashita.",
+                "vi": "Tôi đã báo lại với cửa hàng trưởng việc hôm nay xin nghỉ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "明日（あした）の 授業（じゅぎょう）も 休（やす）む かも しれない ので、先（さき）に 先生（せんせい）に 伝（つた）えて おきます。",
+            "romaji": "Ashita no jugyou mo yasumu kamo shirenai node, saki ni sensei ni tsutaete okimasu.",
+            "vi": "Vì có thể buổi học ngày mai em cũng phải nghỉ nên em xin báo trước cho cô ạ."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 先生（せんせい）を 伝（つた）えます",
+              "right": "✓ 先生（せんせい）に 伝（つた）えます",
+              "tip": "Người tiếp nhận thông tin đi với trợ từ に; nội dung cần truyền đạt đi với trợ từ を."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l09_g04",
+      "title": "Cụm 4 · Mục đích, chuẩn bị & Quy trình giấy tờ (〜ために / 〜ようにする / 〜ておいてください)",
+      "formality": "Lịch sự (dùng tại quầy bưu điện, tòa thị chính & phòng khám)",
+      "summary": "Giải thích mục đích làm giấy tờ hành chính (〜ために), yêu cầu chuẩn bị hoặc điền trước khi sang quầy tiếp theo (〜ておいてください), và cam kết chú ý thực hiện đúng quy định (〜ようにする).",
+      "formula": "[V-る / Nの] ために (Để nhằm mục đích...)｜[V-て] おいて ください (Hãy làm sẵn trước đi)｜[V-る / V-ない] ように する (Cố gắng làm / không làm...)",
+      "usage": "Rất phổ biến ở tòa thị chính và bưu điện: 「銀行口座（ぎんこうこうざ）を 作（つく）る ために 住民票（じゅうみんひょう）が 必要（ひつよう）です」 (Để mở tài khoản ngân hàng thì cần giấy cư trú), 「次（つぎ）の 窓口（まどぐち）へ 行（い）く 前（まえ）に、こちらに 記入（きにゅう）して おいて ください」.",
+      "conjugationNotes": [
+        "〜ために đi với động từ mang ý chí (như mở tài khoản, xin giấy, gửi hàng) hoặc danh từ + のために.",
+        "〜ておく trong hội thoại tự nhiên có thể nghe thành 〜とく (書いておく → 書いとく), nhưng ở quầy hành chính người Nhật giữ nguyên dạng lịch sự 〜ておいてください."
+      ],
+      "basicExamples": [
+        {
+          "jp": "銀行（ぎんこう）の 口座（こうざ）を 作（つく）る ために、住民票（じゅうみんひょう）が 必要（ひつよう）です。",
+          "romaji": "Ginkou no kouza o tsukuru tame ni, juuminhyou ga hitsuyou desu.",
+          "vi": "Để mở tài khoản ngân hàng, tôi cần giấy xác nhận cư trú."
+        },
+        {
+          "jp": "待（ま）って いる 間（あいだ）に、この 用紙（ようし）に 記入（きにゅう）して おいて ください。",
+          "romaji": "Matte iru aida ni, kono youshi ni kinyuu shite oite kudasai.",
+          "vi": "Trong lúc chờ đợi, anh/chị hãy điền sẵn vào tờ đơn này trước nhé."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "転入届（てんにゅうとどけ）を 出（だ）す ために、在留（ざいりゅう）カードを 持（も）って 市役所（しやくしょ）へ 来（き）ました。",
+          "romaji": "Tennyuutodoke o dasu tame ni, zairyuu kaado o motte shiyakusho e kimashita.",
+          "vi": "Để nộp đơn chuyển đến, tôi đã mang thẻ lưu trú tới tòa thị chính."
+        },
+        {
+          "jp": "大事（だいじ）な 書類（しょるい）を 忘（わす）れない ように して ください。",
+          "romaji": "Daiji na shorui o wasurenai you ni shite kudasai.",
+          "vi": "Xin hãy chú ý đừng quên các giấy tờ quan trọng nhé."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 口座（こうざ）が 作（つく）れる ために 住民票（じゅうみんひょう）を とります。",
+          "right": "✓ 口座（こうざ）を 作（つく）る ために 住民票（じゅうみんひょう）を とります。 / 作（つく）れる ように とります。",
+          "tip": "〜ために chỉ đi với động từ ý chí (作る), không đi với động từ khả năng (作れる); nếu dùng động từ khả năng thì phải đổi sang 〜ように."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜ために vs 〜ように",
+          "diff": "〜ために dùng cho mục đích chủ động trực tiếp (để làm X: 作るために); 〜ように dùng khi phía trước là động từ khả năng, phủ định (忘れないように) hoặc trạng thái không tự ý."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l09_vb12",
+          "dict": "記入（きにゅう）する",
+          "masu": "記入（きにゅう）します",
+          "group": "Nhóm 3",
+          "meaning": "Điền vào (mẫu đơn, phiếu khai)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Điền thông tin gì?",
+              "situation": "Điền họ tên, địa chỉ, số điện thoại vào phiếu khám hoặc đơn chuyển đến",
+              "example": {
+                "jp": "お名前（なまえ）と ご住所（じゅうしょ）を 記入（きにゅう）して おいて ください。",
+                "romaji": "Onamae to gojuusho o kinyuu shite oite kudasai.",
+                "vi": "Xin vui lòng điền sẵn họ tên và địa chỉ của anh/chị trước nhé."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Điền vào đâu?",
+              "situation": "Hướng dẫn điền vào khung màu xanh hoặc mặt trước phiếu",
+              "example": {
+                "jp": "この 問診票（もんしんひょう）の 太枠（ふとわく）に 記入（きにゅう）します。",
+                "romaji": "Kono monshinhyou no futowaku ni kinyuu shimasu.",
+                "vi": "Tôi điền vào phần khung đậm của phiếu khai bệnh này."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "窓口（まどぐち）で すぐ 手続（てつづ）きが できるように、番号（ばんごう）を 待（ま）ちながら 申請書（しんせいしょ）に 記入（きにゅう）して おきました。",
+            "romaji": "Madoguchi de sugu tetsuzuki ga dekiru you ni, bangou o machinagara shinseisho ni kinyuu shite okimashita.",
+            "vi": "Để vào quầy là làm thủ tục được ngay, tôi đã tranh thủ điền sẵn đơn đăng ký trong lúc chờ gọi số."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 紙（かみ）を 記入（きにゅう）します",
+              "right": "✓ 紙（かみ）に 記入（きにゅう）します / 名前（なまえ）を 記入（きにゅう）します",
+              "tip": "Tờ đơn/chỗ trống là nơi viết vào nên dùng に; thông tin viết ra (tên, địa chỉ) dùng を."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb13",
+          "dict": "提出（ていしゅつ）する",
+          "masu": "提出（ていしゅつ）します",
+          "group": "Nhóm 3",
+          "meaning": "Nộp (hồ sơ, giấy tờ hành chính)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Nộp giấy tờ nào?",
+              "situation": "Nộp đơn chuyển đến tại tòa thị chính hoặc giấy nghỉ phép cho trường",
+              "example": {
+                "jp": "引（ひ）っ越（こ）したら、転入届（てんにゅうとどけ）を 提出（ていしゅつ）しなければ なりません。",
+                "romaji": "Hikkoshitara, tennyuutodoke o teishutsu shinakereba narimasen.",
+                "vi": "Khi chuyển nhà xong thì phải nộp đơn đăng ký chuyển đến."
+              }
+            },
+            {
+              "particle": "に / へ",
+              "question": "Nộp tới cơ quan / quầy nào?",
+              "situation": "Nộp đơn ở quầy dân cư của tòa thị chính",
+              "example": {
+                "jp": "2番（にばん） 窓口（まどぐち）に 書類（しょるい）を 提出（ていしゅつ）して ください。",
+                "romaji": "Niban madoguchi ni shorui o teishutsu shite kudasai.",
+                "vi": "Vui lòng nộp hồ sơ tại quầy số 2."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "国民健康保険（こくみんけんこうほけん）に 入（はい）る ために、今日（きょう） 市役所（しやくしょ）へ 転入届（てんにゅうとどけ）を 提出（ていしゅつ）しに 行（い）きます。",
+            "romaji": "Kokumin kenkou hoken ni hairu tame ni, kyou shiyakusho e tennyuutodoke o teishutsu shi ni ikimasu.",
+            "vi": "Để tham gia bảo hiểm y tế quốc dân, hôm nay tôi đi nộp đơn chuyển đến tại tòa thị chính."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 書類（しょるい）を 送（おく）ります (khi tự tay mang ra quầy nộp)",
+              "right": "✓ 書類（しょるい）を 提出（ていしゅつ）します / 出（だ）します",
+              "tip": "Tự mang ra quầy nộp gọi là 提出（ていしゅつ）する hoặc 出（だ）す; gửi qua bưu điện mới dùng 送（おく）る hoặc 郵送（ゆうそう）する."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb14",
+          "dict": "申請（しんせい）する",
+          "masu": "申請（しんせい）します",
+          "group": "Nhóm 3",
+          "meaning": "Đăng ký xin cấp (thẻ, giấy tờ, chế độ)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Đăng ký xin cấp cái gì?",
+              "situation": "Đăng ký làm thẻ My Number hoặc xin giảm học phí/trợ cấp",
+              "example": {
+                "jp": "マイナンバーカードを 申請（しんせい）する ために 顔写真（かおしゃしん）を 撮（と）りました。",
+                "romaji": "Mainambaa kaado o shinsei suru tame ni kaoshashin o torimashita.",
+                "vi": "Tôi đã chụp ảnh thẻ để đăng ký làm thẻ My Number."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Đăng ký bằng cách thức/thiết bị nào?",
+              "situation": "Đăng ký qua điện thoại thông minh hoặc trực tiếp tại quầy",
+              "example": {
+                "jp": "スマホで 簡単（かんたん）に 申請（しんせい） できます。",
+                "romaji": "Sumaho de kantan ni shinsei dekimasu.",
+                "vi": "Có thể đăng ký dễ dàng bằng điện thoại thông minh."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "後（あと）で 慌（あわ）てない ように、今週中（こんしゅうちゅう）に マイナンバーカードを 申請（しんせい）して おきます。",
+            "romaji": "Ato de awatenai you ni, konshuuchuu ni mainambaa kaado o shinsei shite okimasu.",
+            "vi": "Để sau này không bị cập rập, trong tuần này tôi sẽ đăng ký làm sẵn thẻ My Number."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ マイナンバーカードを 注文（ちゅうもん）します",
+              "right": "✓ マイナンバーカードを 申請（しんせい）します",
+              "tip": "Đặt mua hàng hóa dùng 注文（ちゅうもん）する; xin cấp thẻ/giấy tờ từ cơ quan nhà nước phải dùng 申請（しんせい）する."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l09_g05",
+      "title": "Cụm 5 · Nhờ vả & Hỏi thủ tục lịch sự tại quầy (〜ていただけますか / 〜てもよろしいでしょうか)",
+      "formality": "Rất lịch sự (giao tiếp với nhân viên hành chính, bưu điện, y tá)",
+      "summary": "Nhờ nhân viên kiểm tra giấy tờ đã điền, hướng dẫn cách gửi hàng hoặc xin phép sử dụng dịch vụ giao lại một cách nhã nhặn, đúng văn phong công sở Nhật.",
+      "formula": "[V-て] いただけますか / いただけませんか (Anh/chị có thể làm giúp tôi... không ạ?)｜[V-て] も よろしい でしょうか (Tôi làm... có được không ạ?)",
+      "usage": "Dùng ở mọi quầy dịch vụ công: 「書き方（かきかた）を 教（おし）えて いただけますか」 (Chỉ giúp em cách điền được không ạ?), 「こちらで 受け取（うけと）っても よろしい でしょうか」 (Em nhận bưu phẩm tại đây có được không ạ?).",
+      "conjugationNotes": [
+        "〜ていただけませんか mang sắc thái lịch sự và mềm mỏng hơn chút so với 〜ていただけますか.",
+        "〜てもよろしいでしょうか là dạng lịch sự nâng cao của 〜てもいいですか."
+      ],
+      "basicExamples": [
+        {
+          "jp": "すみません、問診票（もんしんひょう）の 書（か）き方（かた）を 教（おし）えて いただけますか。",
+          "romaji": "Sumimasen, monshinhyou no kakikata o oshiete itadakemasu ka.",
+          "vi": "Xin lỗi, anh/chị chỉ giúp tôi cách điền phiếu khai bệnh được không ạ?"
+        },
+        {
+          "jp": "英語（えいご）で 住所（じゅうしょ）を 書（か）いても よろしい でしょうか。",
+          "romaji": "Eigo de juusho o kaite mo yoroshii deshou ka.",
+          "vi": "Tôi viết địa chỉ bằng tiếng Anh có được không ạ?"
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "この 住民票（じゅうみんひょう）に 国籍（こくせき）を 載（の）せて いただけますか。",
+          "romaji": "Kono juuminhyou ni kokuseki o nosete itadakemasu ka.",
+          "vi": "Anh/chị có thể cho hiển thị quốc tịch trên giấy xác nhận cư trú này giúp tôi được không ạ?"
+        },
+        {
+          "jp": "不在票（ふざいひょう）の 荷物（にもつ）を 今日（きょう） ここで 受（う）け取（と）って も よろしい でしょうか。",
+          "romaji": "Fuzaihyou no nimotsu o kyou koko de uketotte mo yoroshii deshou ka.",
+          "vi": "Hôm nay tôi nhận bưu kiện theo giấy báo vắng mặt ở ngay tại đây có được không ạ?"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 教（おし）えて ください か。",
+          "right": "✓ 教（おし）えて いただけますか。",
+          "tip": "Không thêm か sau 〜てください; muốn biến thành câu hỏi nhờ vả lịch sự phải dùng 〜て いただけますか hoặc 〜て くれますか."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜て いただけますか vs 〜て も よろしい でしょうか",
+          "diff": "〜ていただけますか là nhờ ĐỐI PHƯƠNG làm giúp mình; 〜てもよろしいでしょうか là xin phép cho BẢN THÂN MÌNH làm."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l09_vb15",
+          "dict": "送（おく）る",
+          "masu": "送（おく）ります",
+          "group": "Nhóm 1",
+          "meaning": "Gửi (bưu kiện, thư, hồ sơ)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Gửi vật phẩm gì?",
+              "situation": "Gửi đồ về gia đình hoặc gửi hồ sơ",
+              "example": {
+                "jp": "家族（かぞく）への お土産（みやげ）を 送（おく）りたい のですが。",
+                "romaji": "Kazoku e no omiyage o okuritai nodesu ga.",
+                "vi": "Tôi muốn gửi quà lưu niệm cho gia đình ạ."
+              }
+            },
+            {
+              "particle": "に / へ",
+              "question": "Gửi tới nơi nào?",
+              "situation": "Nói rõ quốc gia hoặc thành phố nhận",
+              "example": {
+                "jp": "ベトナムへ この 小包（こづつみ）を 送（おく）って いただけますか。",
+                "romaji": "Betonamu e kono kozutsumi o okutte itadakemasu ka.",
+                "vi": "Anh/chị gửi giúp tôi bưu kiện này về Việt Nam được không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Gửi bằng phương thức nào?",
+              "situation": "Chọn giữa EMS, đường hàng không hoặc đường biển",
+              "example": {
+                "jp": "EMS（イーエムエス）で 送（おく）ると、何日（なんにち）ぐらい かかりますか。",
+                "romaji": "EMS de okuru to, nannichi gurai kakarimasu ka.",
+                "vi": "Nếu gửi bằng EMS thì mất khoảng mấy ngày ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "すみません、この 書類（しょるい）を 簡易（かんい）書留（かきとめ）で 送（おく）って いただけませんか。",
+            "romaji": "Sumimasen, kono shorui o kani kakitome de okutte itadakemasen ka.",
+            "vi": "Xin lỗi, anh/chị gửi giúp tôi hồ sơ này bằng thư bảo đảm giản lược được không ạ?"
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 友達（ともだち）が 私（わたし）を 荷物（にもつ）を 送（おく）りました",
+              "right": "✓ 友達（ともだち）が 私（わたし）に 荷物（にもつ）を 送（おく）りました",
+              "tip": "Người nhận bưu kiện đi với trợ từ に (hoặc へ), vật gửi đi với を."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb16",
+          "dict": "受（う）け取（と）る",
+          "masu": "受（う）け取（と）ります",
+          "group": "Nhóm 1",
+          "meaning": "Nhận (bưu phẩm, giấy tờ, thuốc)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Nhận cái gì?",
+              "situation": "Nhận hàng từ bưu tá hoặc nhận thẻ mới ở quầy",
+              "example": {
+                "jp": "窓口（まどぐち）で 住民票（じゅうみんひょう）を 受（う）け取（と）りました。",
+                "romaji": "Madoguchi de juuminhyou o uketorimashita.",
+                "vi": "Tôi đã nhận giấy xác nhận cư trú tại quầy giao dịch."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Nhận ở địa điểm nào?",
+              "situation": "Hỏi xem có nhận được tại bưu điện hay konbini không",
+              "example": {
+                "jp": "郵便局（ゆうびんきょく）の 窓口（まどぐち）で 受（う）け取（と）っても よろしい でしょうか。",
+                "romaji": "Yuubinkyoku no madoguchi de uketotte mo yoroshii deshou ka.",
+                "vi": "Tôi nhận ở quầy của bưu điện có được không ạ?"
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "昨日（きのう） 受（う）け取（と）れなかった 荷物（にもつ）を 今日（きょう） ここで 受（う）け取（と）る ことは できますか。",
+            "romaji": "Kinou uketorenakatta nimotsu o kyou koko de uketoru koto wa dekimasu ka.",
+            "vi": "Bưu kiện hôm qua tôi không nhận được, hôm nay tôi có thể nhận tại đây được không ạ?"
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 薬局（やっきょく）を 薬（くすり）を 受（う）け取（と）ります",
+              "right": "✓ 薬局（やっきょく）で 薬（くすり）を 受（う）け取（と）ります",
+              "tip": "Địa điểm thực hiện hành động nhận hàng dùng trợ từ で."
+            }
+          ]
+        },
+        {
+          "id": "l09_vb17",
+          "dict": "発行（はっこう）する",
+          "masu": "発行（はっこう）します",
+          "group": "Nhóm 3",
+          "meaning": "Cấp phát, phát hành (giấy chứng nhận, thẻ)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Xin cấp loại giấy tờ nào?",
+              "situation": "Xin cấp 住民票 hoặc giấy chứng nhận thuế/thu nhập",
+              "example": {
+                "jp": "住民票（じゅうみんひょう）を 1通（いっつう） 発行（はっこう）して いただけますか。",
+                "romaji": "Juuminhyou o ittsuu hakkou shite itadakemasu ka.",
+                "vi": "Anh/chị cấp giúp tôi 1 bản giấy xác nhận cư trú được không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Cấp tại đâu / qua máy nào?",
+              "situation": "Dùng thẻ My Number in giấy tại máy đa năng trong konbini",
+              "example": {
+                "jp": "コンビニの コピー機（き）でも 住民票（じゅうみんひょう）を 発行（はっこう） できますよ。",
+                "romaji": "Konbini no kopiiki demo juuminhyou o hakkou dekimasu yo.",
+                "vi": "Ngay ở máy photocopy trong cửa hàng tiện lợi cũng có thể in cấp giấy cư trú đấy."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "すみません、マイナンバーを 省略（しょうりゃく）した 住民票（じゅうみんひょう）を 発行（はっこう）して いただけませんか。",
+            "romaji": "Sumimasen, mainambaa o shouryaku shita juuminhyou o hakkou shite itadakemasen ka.",
+            "vi": "Xin lỗi, anh/chị có thể cấp giúp tôi bản giấy xác nhận cư trú lược bỏ mã My Number được không ạ?"
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 住民票（じゅうみんひょう）を 作（つく）って ください (khi nói với nhân viên hành chính)",
+              "right": "✓ 住民票（じゅうみんひょう）を 発行（はっこう）して いただけますか",
+              "tip": "Dùng 発行（はっこう）する nghe chuyên nghiệp và đúng thuật ngữ hành chính hơn hẳn 作（つく）る."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "listeningTracks": [
+    {
+      "id": "l09_lt01",
+      "title": "Bài nghe 1 · Từ khóa bệnh viện, triệu chứng & nhà thuốc",
+      "category": "word",
+      "description": "Nghe quen các từ khóa phổ biến nhất khi đăng ký khám, nghe bác sĩ dặn và mua thuốc.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l09_lt01-01",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "保険証（ほけんしょう）・問診票（もんしんひょう）",
+          "romaji": "hokenshou / monshinhyou",
+          "vi": "Thẻ bảo hiểm y tế / Phiếu khai bệnh",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt01-02",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "初診（しょしん）・診察券（しんさつけん）",
+          "romaji": "shoshin / shinsatsuken",
+          "vi": "Khám lần đầu / Thẻ khám bệnh",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt01-03",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "熱（ねつ）・喉（のど）の 痛（いた）み・咳（せき）",
+          "romaji": "netsu / nodo no itami / seki",
+          "vi": "Sốt / Đau họng / Ho",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt01-04",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "吐（は）き気（け）・頭痛（ずつう）・腹痛（ふくつう）",
+          "romaji": "hakike / zutsuu / fukutsuu",
+          "vi": "Buồn nôn / Đau đầu / Đau bụng",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt01-05",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "処方箋（しょほうせん）・お薬（くすり）手帳（てちょう）",
+          "romaji": "shohousen / okusuri techou",
+          "vi": "Đơn thuốc / Sổ tay thuốc",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt01-06",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "食後（しょくご）・副作用（ふくさよう）・眠気（ねむけ）",
+          "romaji": "shokugo / fukusayou / nemuke",
+          "vi": "Sau bữa ăn / Tác dụng phụ / Buồn ngủ",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "l09_lt02",
+      "title": "Bài nghe 2 · Từ khóa bưu điện & thủ tục hành chính",
+      "category": "word",
+      "description": "Nghe quen các danh từ hay dùng tại bưu điện và quầy tòa thị chính (Shiyakusho/Kuyakusho).",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l09_lt02-01",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "郵便局（ゆうびんきょく）・国際郵便（こくさいゆうびん）",
+          "romaji": "yuubinkyoku / kokusai yuubin",
+          "vi": "Bưu điện / Bưu phẩm quốc tế",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt02-02",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "EMS（イーエムエス）・航空便（こうくうびん）・船便（ふなびん）",
+          "romaji": "EMS / koukuubin / funabin",
+          "vi": "Chuyển phát nhanh EMS / Đường hàng không / Đường biển",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt02-03",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "書留（かきとめ）・不在票（ふざいひょう）・再配達（さいはいたつ）",
+          "romaji": "kakitome / fuzaihyou / saihaitatsu",
+          "vi": "Thư bảo đảm / Giấy báo vắng mặt / Giao lại",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt02-04",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "市役所（しやくしょ）・区役所（くやくしょ）・窓口（まどぐち）",
+          "romaji": "shiyakusho / kuyakusho / madoguchi",
+          "vi": "Tòa thị chính / Ủy ban quận / Quầy giao dịch",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt02-05",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "転入届（てんにゅうとどけ）・住民票（じゅうみんひょう）",
+          "romaji": "tennyuutodoke / juuminhyou",
+          "vi": "Đơn chuyển đến / Giấy xác nhận cư trú",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l09_lt02-06",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "在留（ざいりゅう）カード・マイナンバーカード・印鑑（いんかん）",
+          "romaji": "zairyuu kaado / mainambaa kaado / inkan",
+          "vi": "Thẻ lưu trú / Thẻ My Number / Con dấu",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "l09_lt03",
+      "title": "Bài nghe 3 · Câu hỏi của lễ tân phòng khám",
+      "category": "sentence",
+      "description": "Luyện bắt ý khi lễ tân hỏi thẻ bảo hiểm, đưa phiếu khai bệnh và đo thân nhiệt.",
+      "defaultGapMs": 800,
+      "lines": [
+        {
+          "id": "l09_lt03-01",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "こんにちは。今日（きょう）は 初診（しょしん）ですか。保険証（ほけんしょう）を お預（あず）かり します。",
+          "romaji": "Konnichiwa. Kyou wa shoshin desu ka. Hokenshou o oazukari shimasu.",
+          "vi": "Xin chào. Hôm nay bạn khám lần đầu phải không? Cho tôi mượn thẻ bảo hiểm ạ.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt03-02",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "こちらの 問診票（もんしんひょう）に 今（いま）の 症状（しょうじょう）と アレルギーを 記入（きにゅう）して ください。",
+          "romaji": "Kochira no monshinhyou ni ima no shoujou to arerugii o kinyuu shite kudasai.",
+          "vi": "Vui lòng điền triệu chứng hiện tại và thông tin dị ứng vào phiếu khai bệnh này.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt03-03",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "体温計（たいおんけい）を お渡（わた）し しますので、待合室（まちあいしつ）で 熱（ねつ）を 計（はか）って お待（ま）ち ください。",
+          "romaji": "Taionkei o owatashi shimasu node, machiaishitsu de netsu o hakatte omachi kudasai.",
+          "vi": "Tôi gửi bạn nhiệt kế, xin vui lòng đo nhiệt độ và ngồi chờ ở phòng chờ ạ.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt03-04",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "予約（よやく）が ない 場合（ばあい）、診察（しんさつ）まで 30分（さんじゅっぷん）ほど かかる かもしれません。",
+          "romaji": "Yoyaku ga nai baai, shinsatsu made sanjuppun hodo kakaru kamo shiremasen.",
+          "vi": "Trường hợp chưa đặt hẹn trước thì có thể sẽ mất khoảng 30 phút mới đến lượt khám ạ.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt03-05",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "お会計（かいけい）の あと、この 処方箋（しょほうせん）を 4日（よっか） 以内（いない）に 薬局（やっきょく）へ 持（も）って 行（い）って ください。",
+          "romaji": "Okaikei no ato, kono shohousen o yokka inai ni yakkyoku e motte itte kudasai.",
+          "vi": "Sau khi thanh toán, vui lòng mang đơn thuốc này đến nhà thuốc trong vòng 4 ngày.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt03-06",
+          "speaker": "B",
+          "speakerLabel": "Lễ tân",
+          "jp": "次回（じかい）から 保険証（ほけんしょう）と 一緒（いっしょ）に 診察券（しんさつけん）も お出（だ）し ください。お大事（だいじ）に。",
+          "romaji": "Jikai kara hokenshou to issho ni shinsatsuken mo odashi kudasai. Odaiji ni.",
+          "vi": "Từ lần sau xin xuất trình cả thẻ khám bệnh cùng thẻ bảo hiểm nhé. Chúc bạn mau khỏe.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "id": "l09_lt04",
+      "title": "Bài nghe 4 · Lời dặn của bác sĩ & Dược sĩ",
+      "category": "sentence",
+      "description": "Nghe hiểu bác sĩ đánh giá triệu chứng và dược sĩ dặn liều lượng, tác dụng phụ của thuốc.",
+      "defaultGapMs": 800,
+      "lines": [
+        {
+          "id": "l09_lt04-01",
+          "speaker": "B",
+          "speakerLabel": "Bác sĩ",
+          "jp": "喉（のど）が 赤（あか）いですね。検査（けんさ）では インフルエンザでは ない ようですが、無理（むり）を しない ほうが いいです。",
+          "romaji": "Nodo ga akai desu ne. Kensa dewa infuruenza dewa nai you desu ga, muri o shinai hou ga ii desu.",
+          "vi": "Cổ họng hơi đỏ đấy. Kết quả xét nghiệm có vẻ không phải cúm nhưng bạn không nên cố quá sức.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt04-02",
+          "speaker": "B",
+          "speakerLabel": "Bác sĩ",
+          "jp": "体（からだ）を 冷（ひ）やさない ように して、2日（ふつか）ほど 家（いえ）で 安静（あんせい）に して いて ください。",
+          "romaji": "Karada o hiyasanai you ni shite, futsuka hodo ie de ansei ni shite ite kudasai.",
+          "vi": "Đừng để cơ thể bị nhiễm lạnh và hãy nghỉ ngơi yên tĩnh ở nhà khoảng 2 ngày nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt04-03",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "こちらの 飲（の）み薬（ぐすり）は 一日（いちにち）に 三回（さんかい）、必（かなら）ず 食後（しょくご）に 飲（の）まなければ なりません。",
+          "romaji": "Kochira no nomigusuri wa ichinichi ni sankai, kanarazu shokugo ni nomanakereba narimasen.",
+          "vi": "Thuốc uống này ngày uống 3 lần, nhất định phải uống sau bữa ăn.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt04-04",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "胃（い）が 痛（いた）く なる ことが ある ので、食前（しょくぜん）には 飲（の）まない ように して ください。",
+          "romaji": "I ga itaku naru koto ga aru node, shokuzen niwa nomanai you ni shite kudasai.",
+          "vi": "Vì có thể gây đau dạ dày nên chú ý đừng uống trước bữa ăn nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt04-05",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "副作用（ふくさよう）で 眠気（ねむけ）が 出（で）る ことが ありますので、自転車（じてんしゃ）の 運転（うんてん）は 控（ひか）えて ください。",
+          "romaji": "Fukusayou de nemuke ga deru koto ga arimasu node, jitensha no unten wa hikaete kudasai.",
+          "vi": "Do tác dụng phụ có thể gây buồn ngủ nên hãy tránh đi xe đạp nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt04-06",
+          "speaker": "B",
+          "speakerLabel": "Dược sĩ",
+          "jp": "薬（くすり）を 飲（の）み終（お）わっても 症状（しょうじょう）が 続（つづ）く ときは、もう一度（いちど） 病院（びょういん）へ 行（い）った ほうが いいですよ。",
+          "romaji": "Kusuri o nomiowatte mo shoujou ga tsuzuku toki wa, mou ichido byouin e itta hou ga ii desu yo.",
+          "vi": "Nếu uống hết thuốc rồi mà triệu chứng vẫn kéo dài thì bạn nên đi khám lại nhé.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "id": "l09_lt05",
+      "title": "Bài nghe 5 · Hướng dẫn ở Bưu điện & Tòa thị chính",
+      "category": "sentence",
+      "description": "Nghe thông báo và hướng dẫn làm thủ tục gửi hàng quốc tế, nhận lại đồ và nộp hồ sơ cư trú.",
+      "defaultGapMs": 800,
+      "lines": [
+        {
+          "id": "l09_lt05-01",
+          "speaker": "B",
+          "speakerLabel": "Bưu điện",
+          "jp": "国際郵便（こくさいゆうびん）を 送（おく）る ために、まず スマホで ラベルを 作（つく）って おいて ください。",
+          "romaji": "Kokusai yuubin o okuru tame ni, mazu sumaho de raberu o tsukutte oite kudasai.",
+          "vi": "Để gửi bưu phẩm quốc tế, trước hết quý khách hãy tạo sẵn nhãn gửi trên điện thoại nhé.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt05-02",
+          "speaker": "B",
+          "speakerLabel": "Bưu điện",
+          "jp": "不在票（ふざいひょう）の 荷物（にもつ）を 受（う）け取（と）る 場合（ばあい）は、在留（ざいりゅう）カードと 印鑑（いんかん）が 必要（ひつよう）です。",
+          "romaji": "Fuzaihyou no nimotsu o uketoru baai wa, zairyuu kaado to inkan ga hitsuyou desu.",
+          "vi": "Trường hợp nhận hàng theo giấy báo vắng mặt, quý khách cần có thẻ lưu trú và con dấu ạ.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt05-03",
+          "speaker": "B",
+          "speakerLabel": "Tòa thị chính",
+          "jp": "まず 機械（きかい）で 番号札（ばんごうふだ）を 取（と）って、3番（さんばん） 窓口（まどぐち）の 前（まえ）で お待（ま）ち ください。",
+          "romaji": "Mazu kikai de bangoufuda o totte, sanban madoguchi no mae de omachi kudasai.",
+          "vi": "Trước tiên xin lấy phiếu số thứ tự ở máy rồi chờ trước quầy số 3 ạ.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt05-04",
+          "speaker": "B",
+          "speakerLabel": "Tòa thị chính",
+          "jp": "転入届（てんにゅうとどけ）を 提出（ていしゅつ）する 前（まえ）に、こちらの 太枠（ふとわく）の 中（なか）に 記入（きにゅう）して ください。",
+          "romaji": "Tennyuutodoke o teishutsu suru mae ni, kochira no futowaku no naka ni kinyuu shite kudasai.",
+          "vi": "Trước khi nộp đơn chuyển đến, vui lòng điền thông tin vào trong khung viền đậm này.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l09_lt05-05",
+          "speaker": "B",
+          "speakerLabel": "Tòa thị chính",
+          "jp": "住民票（じゅうみんひょう）を 発行（はっこう） するのに 15分（じゅうごふん）ほど かかりますので、番号（ばんごう）を 呼（よ）ぶまで お掛（か）け ください。",
+          "romaji": "Juuminhyou o hakkou suru noni juugofun hodo kakarimasu node, bangou o yobu made okake kudasai.",
+          "vi": "Để cấp giấy xác nhận cư trú mất khoảng 15 phút nên xin mời ngồi chờ cho đến khi gọi số ạ.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "id": "l09_lt06",
+      "title": "Bài nghe 6 · Đoạn hỏi đáp nhanh tại quầy hành chính",
+      "category": "dialogue",
+      "description": "Nghe chuỗi hỏi đáp tốc độ thực tế khi làm thủ tục chuyển đến và xin giấy cư trú.",
+      "defaultGapMs": 750,
+      "lines": [
+        {
+          "id": "l09_lt06-01",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "すみません、先週（せんしゅう） 引（ひ）っ越（こ）して 来（き）た ばかりなのですが、転入届（てんにゅうとどけ）を 出（だ）したい です。",
+          "romaji": "Sumimasen, senshuu hikkoshite kita bakari nano desu ga, tennyuutodoke o dashitai desu.",
+          "vi": "Xin lỗi, em mới chuyển đến tuần trước ạ, em muốn nộp đơn đăng ký chuyển đến.",
+          "pauseAfterMs": 550
+        },
+        {
+          "id": "l09_lt06-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "かしこまりました。在留（ざいりゅう）カードと 転出（てんしゅつ）証明書（しょうめいしょ）を お持（も）ち ですか。",
+          "romaji": "Kashikomarimashita. Zairyuu kaado to tenshutsu shoumeisho o omochi desu ka.",
+          "vi": "Vâng ạ. Bạn có mang theo thẻ lưu trú và giấy chứng nhận chuyển đi không?",
+          "pauseAfterMs": 550
+        },
+        {
+          "id": "l09_lt06-03",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "はい、こちらです。あと、銀行（ぎんこう）で 口座（こうざ）を 作（つく）る ために 住民票（じゅうみんひょう）も 発行（はっこう）して いただけますか。",
+          "romaji": "Hai, kochira desu. Ato, ginkou de kouza o tsukuru tame ni juuminhyou mo hakkou shite itadakemasu ka.",
+          "vi": "Vâng, đây ạ. Ngoài ra, để mở tài khoản ở ngân hàng, anh/chị cấp giúp em giấy xác nhận cư trú luôn được không ạ?",
+          "pauseAfterMs": 550
+        },
+        {
+          "id": "l09_lt06-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên",
+          "jp": "はい、いいですよ。マイナンバーは 載（の）せない 形（かたち）で よろしい でしょうか。",
+          "romaji": "Hai, ii desu yo. Mainambaa wa nosenai katachi de yoroshii deshou ka.",
+          "vi": "Vâng, được ạ. Bản không hiển thị mã số My Number có được không ạ?",
+          "pauseAfterMs": 550
+        },
+        {
+          "id": "l09_lt06-05",
+          "speaker": "A",
+          "speakerLabel": "Minh",
+          "jp": "はい、それで お願（ねが）い します。保険（ほけん）の 手続（てつづ）きも 今日（きょう） できたら 助（たす）かります。",
+          "romaji": "Hai, sore de onegai shimasu. Hoken no tetsuzuki mo kyou dekitara tasukarimasu.",
+          "vi": "Vâng, làm thế giúp em ạ. Nếu hôm nay làm được luôn cả thủ tục bảo hiểm thì tốt quá ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d01",
+      "num": 1,
+      "title": "Đăng ký khám tại quầy lễ tân phòng khám",
+      "situation": "Sáng thứ Hai bị sốt và đau họng, bạn đến phòng khám nội khoa gần nhà để đăng ký khám lần đầu.",
+      "knowledgeFocus": "保険証（ほけんしょう）, 問診票（もんしんひょう）, 初診（しょしん）, mô tả triệu chứng ban đầu (熱, 喉, 咳, 吐き気, 頭痛, 腹痛).",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Lễ tân phòng khám" },
+      "refTags": ["病院", "受付", "問診票"],
+      "lines": [
+        {
+          "id": "d01-01",
+          "speaker": "A",
+          "jp": "おはようございます。体調（たいちょう）が 悪（わる）い ので、診（み）て いただきたい のですが、初診（しょしん）です。",
+          "romaji": "Ohayou gozaimasu. Taichou ga warui node, mite itadakitai nodesu ga, shoshin desu.",
+          "vi": "Chào buổi sáng ạ. Em thấy trong người không khỏe nên muốn khám bệnh, hôm nay là lần đầu em tới khám ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-02",
+          "speaker": "B",
+          "jp": "おはようございます。保険証（ほけんしょう）を お持（も）ち ですか。",
+          "romaji": "Ohayou gozaimasu. Hokenshou o omochi desu ka.",
+          "vi": "Chào bạn. Bạn có mang theo thẻ bảo hiểm y tế không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-03",
+          "speaker": "A",
+          "jp": "はい、こちらです。あの、予約（よやく）を して いない のですが、大丈夫（だいじょうぶ）ですか。",
+          "romaji": "Hai, kochira desu. Ano, yoyaku o shite inai nodesu ga, daijoubu desu ka.",
+          "vi": "Vâng, đây ạ. Dạ, em chưa đặt hẹn trước thì có khám được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-04",
+          "speaker": "B",
+          "jp": "大丈夫（だいじょうぶ）ですよ。では、こちらの 問診票（もんしんひょう）に ご記入（きにゅう）を お願（ねが）い します。",
+          "romaji": "Daijoubu desu yo. Dewa, kochira no monshinhyou ni gokinyuu o onegai shimasu.",
+          "vi": "Không sao đâu ạ. Vậy phiền bạn điền thông tin vào phiếu khai bệnh này nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-05",
+          "speaker": "A",
+          "jp": "はい。今（いま） 熱（ねつ）が 38度（さんじゅうはちど） ぐらい あって、喉（のど）も 痛（いた）い です。",
+          "romaji": "Hai. Ima netsu ga sanjuuhachido gurai atte, nodo mo itai desu.",
+          "vi": "Vâng. Hiện tại em sốt khoảng 38 độ và cổ họng cũng đau nữa ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-06",
+          "speaker": "B",
+          "jp": "そうですか。咳（せき）や 吐（は）き気（け）は ありますか。",
+          "romaji": "Sou desu ka. Seki ya hakike wa arimasu ka.",
+          "vi": "Vậy à. Bạn có bị ho hay buồn nôn không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-07",
+          "speaker": "A",
+          "jp": "咳（せき）は 出（で）ます。吐（は）き気（け）は ない ですが、少（すこ）し 頭痛（ずつう）と 腹痛（ふくつう）が あります。",
+          "romaji": "Seki wa demasu. Hakike wa nai desu ga, sukoshi zutsuu to fukutsuu ga arimasu.",
+          "vi": "Em có bị ho ạ. Không buồn nôn nhưng hơi bị đau đầu và đau bụng nhẹ ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-08",
+          "speaker": "B",
+          "jp": "わかりました。こちらの 体温計（たいおんけい）で もう一度（いちど） 熱（ねつ）を 計（はか）って いただけますか。",
+          "romaji": "Wakarimashita. Kochira no taionkei de mou ichido netsu o hakatte itadakemasu ka.",
+          "vi": "Tôi hiểu rồi. Bạn đo lại nhiệt độ bằng chiếc nhiệt kế này giúp tôi được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-09",
+          "speaker": "A",
+          "jp": "はい、今（いま） 計（はか）りました。38.2度（さんじゅうはちてんにど） ありました。どのくらい 待（ま）ちますか。",
+          "romaji": "Hai, ima hakarimashita. Sanjuuhachitennido arimashita. Dono kurai machimasu ka.",
+          "vi": "Vâng, em vừa đo xong ạ. Được 38,2 độ. Phải chờ khoảng bao lâu ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-10",
+          "speaker": "B",
+          "jp": "今日（きょう）は 月曜日（げつようび）で 混（こ）んで いる ので、20分（にじゅっぷん）ほど お待（ま）ち いただく かもしれません。",
+          "romaji": "Kyou wa getsuyoubi de konde iru node, nijuppun hodo omachi itadaku kamo shiremasen.",
+          "vi": "Hôm nay là thứ Hai nên khá đông, có thể bạn sẽ phải chờ khoảng 20 phút ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-11",
+          "speaker": "A",
+          "jp": "わかりました。あの、問診票（もんしんひょう）は これ で いいか 見（み）て いただけますか。",
+          "romaji": "Wakarimashita. Ano, monshinhyou wa kore de ii ka mite itadakemasu ka.",
+          "vi": "Em hiểu rồi ạ. Dạ, chị xem giúp em phiếu khai bệnh điền thế này đã ổn chưa ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-12",
+          "speaker": "B",
+          "jp": "はい、よく 書（か）けて います。ただ、アレルギーの 欄（らん）が 空（あ）いて いますが、薬（くすり）の アレルギーは ありませんか。",
+          "romaji": "Hai, yoku kakete imasu. Tada, arerugii no ran ga aite imasu ga, kusuri no arerugii wa arimasen ka.",
+          "vi": "Vâng, viết rõ lắm rồi ạ. Chỉ có mục dị ứng đang để trống, bạn không bị dị ứng thuốc nào chứ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-13",
+          "speaker": "A",
+          "jp": "はい、アレルギーは ありません。「なし」と 書（か）いて おきます。",
+          "romaji": "Hai, arerugii wa arimasen. 'Nashi' to kaite okimasu.",
+          "vi": "Vâng, em không bị dị ứng ạ. Để em ghi sẵn chữ 'Không' vào ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-14",
+          "speaker": "B",
+          "jp": "ありがとうございます。お名前（なまえ）を 呼（よ）ぶまで 待合室（まちあいしつ）で お掛（か）けに なって お待（ま）ち ください。",
+          "romaji": "Arigatou gozaimasu. Onamae o yobu made machiaishitsu de okake ni natte omachi kudasai.",
+          "vi": "Cảm ơn bạn. Mời bạn ngồi chờ ở phòng chờ cho tới khi được gọi tên nhé.",
+          "pauseAfterMs": 450,
+          "note": "「お掛（か）けになる」 là cách nói lịch sự của 座（すわ）る (ngồi xuống)."
+        },
+        {
+          "id": "d01-15",
+          "speaker": "A",
+          "jp": "はい、よろしく お願（ねが）い します。",
+          "romaji": "Hai, yoroshiku onegai shimasu.",
+          "vi": "Vâng, nhờ chị giúp đỡ ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "num": 2,
+      "title": "Khám bác sĩ & mô tả triệu chứng kéo dài",
+      "situation": "Được gọi tên vào phòng khám, bạn kể chi tiết triệu chứng cho bác sĩ và nghe dặn cách giữ sức khỏe.",
+      "knowledgeFocus": "診察（しんさつ）, 症状（しょうじょう）, 安静（あんせい）に, 無理（むり）をする, 〜てばかりいる / 〜たほうがいい / 〜ないように.",
+      "durationSecHint": 48,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Bác sĩ" },
+      "refTags": ["診察", "症状", "安静"],
+      "lines": [
+        {
+          "id": "d02-01",
+          "speaker": "B",
+          "jp": "ミンさん、どうぞ。今日（きょう）は どう されましたか。",
+          "romaji": "Min-san, douzo. Kyou wa dou saremashita ka.",
+          "vi": "Mời bạn Minh vào. Hôm nay bạn thấy trong người thế nào?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-02",
+          "speaker": "A",
+          "jp": "おとといの 夜（よる）から 熱（ねつ）が 出（で）て、喉（のど）が 痛（いた）い まま 治（なお）らない のです。",
+          "romaji": "Ototoi no yoru kara netsu ga dete, nodo ga itai mama naoranai nodesu.",
+          "vi": "Từ tối hôm kia em bị sốt, rồi cổ họng cứ đau mãi không khỏi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-03",
+          "speaker": "B",
+          "jp": "そうですか。ほかに 気（き）に なる 症状（しょうじょう）は ありますか。",
+          "romaji": "Sou desu ka. Hoka ni ki ni naru shoujou wa arimasu ka.",
+          "vi": "Vậy à. Ngoài ra còn triệu chứng nào khiến bạn khó chịu nữa không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-04",
+          "speaker": "A",
+          "jp": "昨日（きのう）から 咳（せき）ばかり して いて、夜（よる）も あまり 眠（ねむ）れませんでした。",
+          "romaji": "Kinou kara seki bakari shite ite, yoru mo amari nemuremasen deshita.",
+          "vi": "Từ hôm qua em cứ ho suốt thôi, ban đêm cũng không ngủ được mấy ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-05",
+          "speaker": "B",
+          "jp": "では、診察（しんさつ） しますね。大（おお）きく 口（くち）を 開（あ）けて ください。うーん、喉（のど）が かなり 赤（あか）いですね。",
+          "romaji": "Dewa, shinsatsu shimasu ne. Ookiku kuchi o akete kudasai. Uun, nodo ga kanari akai desu ne.",
+          "vi": "Vậy bác sĩ khám nhé. Há miệng to ra nào. Ừm, cổ họng đỏ lắm đấy nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-06",
+          "speaker": "A",
+          "jp": "はい、飲（の）み込（こ）む ときも 痛（いた）くて、今朝（けさ）は おかゆを 少（すこ）し 食（た）べた ばかりです。",
+          "romaji": "Hai, nomikomu toki mo itakute, kesa wa okayu o sukoshi tabeta bakari desu.",
+          "vi": "Vâng, lúc nuốt cũng đau nên sáng nay em chỉ mới ăn chút cháo thôi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-07",
+          "speaker": "B",
+          "jp": "熱（ねつ）の 検査（けんさ）を しましたが、インフルエンザでは なさそうですね。風邪（かぜ）の ようです。",
+          "romaji": "Netsu no kensa o shimashita ga, infuruenza dewa nasasou desu ne. Kaze no you desu.",
+          "vi": "Tôi đã xét nghiệm sốt rồi, có vẻ không phải cúm đâu. Hình như chỉ là cảm nặng thôi.",
+          "pauseAfterMs": 450,
+          "note": "「〜ようです」 dùng khi bác sĩ đưa ra nhận định nhẹ nhàng dựa trên kết quả thăm khám."
+        },
+        {
+          "id": "d02-08",
+          "speaker": "A",
+          "jp": "ああ、よかった です。どのぐらいで 治（なお）りますか。",
+          "romaji": "Aa, yokatta desu. Dono gurai de naorimasu ka.",
+          "vi": "Ôi, may quá ạ. Khoảng bao lâu thì khỏi ạ bác sĩ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-09",
+          "speaker": "B",
+          "jp": "薬（くすり）を 飲（の）めば 3、4日（みっかよっか）で 楽（らく）に なりますよ。薬（くすり）の アレルギーは ありませんね？",
+          "romaji": "Kusuri o nomeba mikka yokka de raku ni narimasu yo. Kusuri no arerugii wa arimasen ne?",
+          "vi": "Uống thuốc thì khoảng 3, 4 ngày sẽ thấy đỡ đấy. Bạn không dị ứng thuốc gì đúng không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-10",
+          "speaker": "A",
+          "jp": "はい、ありません。あの、明日（あした） 学校（がっこう）や アルバイトへ 行（い）っても 大丈夫（だいじょうぶ）ですか。",
+          "romaji": "Hai, arimasen. Ano, ashita gakkou ya arubaito e itte mo daijoubu desu ka.",
+          "vi": "Vâng, không có ạ. Dạ, ngày mai em đi học hay đi làm thêm có sao không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-11",
+          "speaker": "B",
+          "jp": "いや、熱（ねつ）が 下（さ）がるまで 無理（むり）を しない ように、家（いえ）で 安静（あんせい）に して いた ほうが いいです。",
+          "romaji": "Iya, netsu ga sagaru made muri o shinai you ni, ie de ansei ni shite ita hou ga ii desu.",
+          "vi": "Không, cho đến khi hạ sốt thì đừng cố quá sức, bạn nên nghỉ ngơi yên tĩnh ở nhà.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-12",
+          "speaker": "A",
+          "jp": "わかりました。お風呂（ふろ）に 入（はい）っても いいですか。",
+          "romaji": "Wakarimashita. Ofuro ni haitte mo ii desu ka.",
+          "vi": "Em hiểu rồi ạ. Thế em tắm bồn được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-13",
+          "speaker": "B",
+          "jp": "湯冷（ゆざ）め しない ように、今日（きょう）は 短（みじか）い シャワーだけに して、体（からだ）を 冷（ひ）やさないで ください。",
+          "romaji": "Yuzame shinai you ni, kyou wa mijikai shawaa dake ni shite, karada o hiyasanaide kudasai.",
+          "vi": "Để không bị cảm lạnh sau khi tắm, hôm nay chỉ tắm vòi sen nhanh thôi và đừng để cơ thể bị lạnh nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-14",
+          "speaker": "B",
+          "jp": "では、処方箋（しょほうせん）と 診察券（しんさつけん）を 受付（うけつけ）で 出（だ）しますね。お大事（だいじ）に。",
+          "romaji": "Dewa, shohousen to shinsatsuken o uketsuke de dashimasu ne. Odaiji ni.",
+          "vi": "Vậy quầy lễ tân sẽ phát đơn thuốc và thẻ khám bệnh cho bạn nhé. Chúc mau khỏe.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-15",
+          "speaker": "A",
+          "jp": "ありがとうございました。",
+          "romaji": "Arigatou gozaimashita.",
+          "vi": "Em cảm ơn bác sĩ nhiều ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "num": 3,
+      "title": "Lấy thuốc ở nhà thuốc & nghe dặn cách uống",
+      "situation": "Sau khi khám xong, bạn mang đơn thuốc sang hiệu thuốc bên cạnh để mua thuốc và nghe dược sĩ hướng dẫn.",
+      "knowledgeFocus": "薬局（やっきょく）, 処方箋（しょほうせん）, お薬（くすり）手帳（てちょう）, 食後（しょくご）, 食前（しょくぜん）, 一日（いちにち）に 三回（さんかい）, 副作用（ふくさよう）, 眠気（ねむけ）.",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Dược sĩ" },
+      "refTags": ["薬局", "処方箋", "飲み方"],
+      "lines": [
+        {
+          "id": "d03-01",
+          "speaker": "A",
+          "jp": "こんにちは。病院（びょういん）で もらった 処方箋（しょほうせん）を こちらの 薬局（やっきょく）で お願（ねが）い したい のですが。",
+          "romaji": "Konnichiwa. Byouin de moratta shohousen o kochira no yakkyoku de onegai shitai nodesu ga.",
+          "vi": "Xin chào ạ. Em muốn gửi đơn thuốc nhận từ bệnh viện ở hiệu thuốc này ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-02",
+          "speaker": "B",
+          "jp": "いらっしゃいませ。お薬（くすり）手帳（てちょう）と 保険証（ほけんしょう）は お持（も）ち ですか。",
+          "romaji": "Irasshaimase. Okusuri techou to hokenshou wa omochi desu ka.",
+          "vi": "Xin chào quý khách. Bạn có mang theo sổ tay thuốc và thẻ bảo hiểm không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-03",
+          "speaker": "A",
+          "jp": "すみません、日本（にほん）へ 来（き）た ばかりなので、お薬（くすり）手帳（てちょう）は まだ 持（も）って いません。",
+          "romaji": "Sumimasen, Nihon e kita bakari nanode, okusuri techou wa mada motte imasen.",
+          "vi": "Xin lỗi, vì em mới sang Nhật nên chưa có sổ tay thuốc ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-04",
+          "speaker": "B",
+          "jp": "それでしたら 新（あたら）しく お作（つく）り しますね。では、4日分（よっかぶん）の 飲（の）み薬（ぐすり）を ご説明（せつめい） します。",
+          "romaji": "Sore deshitara atarashiku otsukuri shimasu ne. Dewa, yokkabun no nomigusuri o gosetsumei shimasu.",
+          "vi": "Nếu vậy tôi sẽ làm mới cho bạn nhé. Bây giờ tôi giải thích về phần thuốc uống 4 ngày nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-05",
+          "speaker": "B",
+          "jp": "こちらの 2種類（にしゅるい）は 一日（いちにち）に 三回（さんかい）、毎食後（まいしょくご）に 一錠（いちじょう）ずつ 飲（の）んで ください。",
+          "romaji": "Kochira no nishurui wa ichinichi ni sankai, maishokugo ni ichijou zutsu nonde kudasai.",
+          "vi": "Hai loại này uống một ngày ba lần, mỗi lần một viên sau mỗi bữa ăn nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-06",
+          "speaker": "A",
+          "jp": "あの、食欲（しょくよく）が なくて 朝（あさ）ごはんを 食（た）べない とき、食前（しょくぜん）に 飲（の）んでも いいですか。",
+          "romaji": "Ano, shokuyoku ga nakute asagohan o tabenai toki, shokuzen ni nonde mo ii desu ka.",
+          "vi": "Dạ, lúc không có cảm giác thèm ăn và không ăn sáng thì uống trước bữa ăn có được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-07",
+          "speaker": "B",
+          "jp": "いえ、胃（い）を 痛（いた）めない ように、少（すこ）しでも 何（なに）か 食（た）べてから 食後（しょくご）に 飲（の）まなければ なりません。",
+          "romaji": "Ie, i o itamenai you ni, sukoshi demo nanika tabete kara shokugo ni nomanakereba narimasen.",
+          "vi": "Không nên đâu, để không làm hại dạ dày thì dù ít cũng phải ăn chút gì đó rồi mới uống sau bữa ăn nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-08",
+          "speaker": "B",
+          "jp": "それから 副作用（ふくさよう）で 眠気（ねむけ）が 出（で）る ことが ありますので、飲（の）んだ あとは 気（き）を つけて ください。",
+          "romaji": "Sorekara fukusayou de nemuke ga deru koto ga arimasu node, nonda ato wa ki o tsukete kudasai.",
+          "vi": "Ngoài ra do tác dụng phụ có thể gây buồn ngủ nên sau khi uống nhớ cẩn thận nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-09",
+          "speaker": "A",
+          "jp": "わかりました。自転車（じてんしゃ）には 乗（の）らない ほうが いいですね。",
+          "romaji": "Wakarimashita. Jitensha niwa noranai hou ga ii desu ne.",
+          "vi": "Em hiểu rồi ạ. Tốt nhất là không nên đi xe đạp đúng không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-10",
+          "speaker": "B",
+          "jp": "はい、その通（とお）りです。また、38.5度（さんじゅうはちてんごど） 以上（いじょう）の 熱（ねつ）が 出（で）たら、この 白（しろ）い 薬（くすり）を 飲（の）んで ください。",
+          "romaji": "Hai, sonotoori desu. Mata, sanjuuhachitengodo ijou no netsu ga detara, kono shiroi kusuri o nonde kudasai.",
+          "vi": "Đúng rồi đấy. Ngoài ra nếu sốt từ 38,5 độ trở lên thì hãy uống viên thuốc màu trắng này nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-11",
+          "speaker": "A",
+          "jp": "熱（ねつ）の 薬（くすり）は 一回（いっかい） 飲（の）んだら、どのぐらい 間（あいだ）を あけますか。",
+          "romaji": "Netsu no kusuri wa ikkai nondara, dono gurai aida o akemasu ka.",
+          "vi": "Thuốc hạ sốt này sau khi uống một lần thì phải cách bao lâu mới uống tiếp được ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-12",
+          "speaker": "B",
+          "jp": "6時間（ろくじかん） 以上（いじょう） あけて ください。お薬（くすり）手帳（てちょう）は 次（つぎ）も 必（かなら）ず 持（も）って 来（き）て くださいね。",
+          "romaji": "Rokujikan ijou akete kudasai. Okusuri techou wa tsugi mo kanarazu motte kite kudasai ne.",
+          "vi": "Hãy cách ít nhất 6 tiếng nhé. Lần sau đi khám nhớ nhất định mang theo sổ tay thuốc này nữa nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-13",
+          "speaker": "B",
+          "jp": "お会計（かいけい）は 980円（きゅうひゃくはちじゅうえん）に なります。お大事（だいじ）に。",
+          "romaji": "Okaikei wa kyuuhyakuhachijuuen ni narimasu. Odaiji ni.",
+          "vi": "Tổng tiền thuốc của bạn là 980 yên. Chúc bạn mau khỏe.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-14",
+          "speaker": "A",
+          "jp": "丁寧（ていねい）に 説明（せつめい）して くださって、ありがとうございました。",
+          "romaji": "Teinei ni setsumei shite kudasatte, arigatou gozaimashita.",
+          "vi": "Cảm ơn chị đã giải thích tận tình cho em ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "num": 4,
+      "title": "Gọi điện xin nghỉ ốm & truyền đạt lời dặn bác sĩ",
+      "situation": "Từ phòng khám về tới nhà, bạn gọi điện cho cô giáo chủ nhiệm để báo tình trạng sức khỏe, xin nghỉ và hỏi về bài kiểm tra.",
+      "knowledgeFocus": "〜たばかり / 〜ところ, 〜らしい / 〜ようだ, 〜てしまいました, 〜と言（い）われました.",
+      "durationSecHint": 42,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Cô Yamada (Giáo viên)" },
+      "refTags": ["休む", "伝言", "体調"],
+      "lines": [
+        {
+          "id": "d04-01",
+          "speaker": "A",
+          "jp": "もしもし、山田（やまだ）先生（せんせい）ですか。ミンです。今（いま） 病院（びょういん）から 帰（かえ）って 来（き）た ところです。",
+          "romaji": "Moshimoshi, Yamada-sensei desu ka. Min desu. Ima byouin kara kaette kita tokoro desu.",
+          "vi": "Alo, cô Yamada phải không ạ? Em là Minh ạ. Bây giờ em vừa mới từ bệnh viện về tới nhà ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-02",
+          "speaker": "B",
+          "jp": "ミンさん、大丈夫（だいじょうぶ）ですか。朝（あさ）の 連絡（れんらく）で びっくり しましたよ。",
+          "romaji": "Min-san, daijoubu desu ka. Asa no renraku de bikkuri shimashita yo.",
+          "vi": "Minh à, em có sao không? Sáng nghe tin em báo cô giật mình quá.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-03",
+          "speaker": "A",
+          "jp": "すみません。38度（さんじゅうはちど）の 熱（ねつ）が 出（で）て、咳（せき）ばかり して いる ので 朝（あさ） 病院（びょういん）へ 行（い）きました。",
+          "romaji": "Sumimasen. Sanjuuhachido no netsu ga dete, seki bakari shite iru node asa byouin e ikimashita.",
+          "vi": "Em xin lỗi ạ. Vì em sốt 38 độ và cứ ho suốt nên sáng nay em đã đi bệnh viện ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-04",
+          "speaker": "B",
+          "jp": "そうですか。お医者（いしゃ）さんに 何（なん）と 言（い）われましたか。",
+          "romaji": "Sou desu ka. Oishasan ni nan to iwaremashita ka.",
+          "vi": "Thế à. Bác sĩ đã nói với em thế nào?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-05",
+          "speaker": "A",
+          "jp": "インフルエンザでは ない らしいですが、2日（ふつか）ほど 家（いえ）で 安静（あんせい）に する ように 言（い）われました。",
+          "romaji": "Infuruenza dewa nai rashii desu ga, futsuka hodo ie de ansei ni suru you ni iwaremashita.",
+          "vi": "Có vẻ không phải cúm ạ, nhưng bác sĩ dặn em phải nghỉ ngơi yên tĩnh ở nhà khoảng 2 ngày ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-06",
+          "speaker": "B",
+          "jp": "それなら 無理（むり）を しないで、明日（あした）も 学校（がっこう）を 休（やす）んだ ほうが いいですね。",
+          "romaji": "Sore nara muri o shinaide, ashita mo gakkou o yasunda hou ga ii desu ne.",
+          "vi": "Nếu vậy thì đừng cố quá, ngày mai em cũng nên nghỉ học ở nhà nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-07",
+          "speaker": "A",
+          "jp": "すみません、今日（きょう）の 漢字（かんじ）テストも 休（やす）んで しまいました。",
+          "romaji": "Sumimasen, kyou no kanji tesuto mo yasunde shimaimashita.",
+          "vi": "Em xin lỗi, hôm nay em lỡ nghỉ luôn cả bài kiểm tra Kanji mất rồi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-08",
+          "speaker": "B",
+          "jp": "病気（びょうき）だから 仕方（しかた）ありませんよ。治（なお）ってから 別（べつ）の 日（ひ）に 受（う）けられますから 安心（あんしん）して ください。",
+          "romaji": "Byouki dakara shikata arimasen yo. Naotte kara betsu no hi ni ukeraremasu kara anshin shite kudasai.",
+          "vi": "Do bị ốm nên không tránh được đâu em. Sau khi khỏi bệnh có thể thi bù vào ngày khác nên em yên tâm nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-09",
+          "speaker": "A",
+          "jp": "ありがとうございます。あと、夜（よる）の アルバイトも 行（い）けない かもしれないので、これから 電話（でんわ）で 伝（つた）えます。",
+          "romaji": "Arigatou gozaimasu. Ato, yoru no arubaito mo ikenai kamo shirenai node, korekara denwa de tsutaemasu.",
+          "vi": "Em cảm ơn cô ạ. Thêm nữa, ca làm thêm tối nay chắc em cũng không đi được nên bây giờ em sẽ gọi điện báo ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-10",
+          "speaker": "B",
+          "jp": "そうですね、早（はや）めに 店長（てんちょう）さんに 伝（つた）えて おいた ほうが いいですよ。",
+          "romaji": "Sou desu ne, hayame ni tenchousan ni tsutaete oita hou ga ii desu yo.",
+          "vi": "Đúng đấy, em nên báo sớm trước cho anh quản lý cửa hàng nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-11",
+          "speaker": "A",
+          "jp": "はい。今（いま） 薬（くすり）を 飲（の）んだ ばかりで 眠気（ねむけ）が 出（で）そうなので、すぐ 連絡（れんらく）して 休（やす）みます。",
+          "romaji": "Hai. Ima kusuri o nonda bakari de nemuke ga desou nanode, sugu renraku shite yasumimasu.",
+          "vi": "Vâng ạ. Em vừa mới uống thuốc xong và thấy sắp buồn ngủ nên em sẽ liên lạc ngay rồi nằm nghỉ ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-12",
+          "speaker": "B",
+          "jp": "体（からだ）を 冷（ひ）やさない ように、温（あたた）かい ものを 飲（の）んで ゆっくり 寝（ね）て ください。",
+          "romaji": "Karada o hiyasanai you ni, atatakai mono o nonde yukkuri nete kudasai.",
+          "vi": "Để không bị nhiễm lạnh, em uống chút đồ ấm rồi ngủ nghỉ thư thả nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-13",
+          "speaker": "A",
+          "jp": "はい。明日（あした）の 朝（あさ）、また 体調（たいちょう）を ご連絡（れんらく） します。",
+          "romaji": "Hai. Ashita no asa, mata taichou o gorenraku shimasu.",
+          "vi": "Vâng ạ. Sáng mai em sẽ liên lạc báo lại tình hình sức khỏe cho cô ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-14",
+          "speaker": "B",
+          "jp": "わかりました。お大事（だいじ）にね。",
+          "romaji": "Wakarimashita. Odaiji ni ne.",
+          "vi": "Cô biết rồi. Em giữ gìn sức khỏe mau khỏi nhé.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "num": 5,
+      "title": "Tại bưu điện: gửi EMS quốc tế & nhận hàng theo giấy báo vắng",
+      "situation": "Khi khỏe lại, bạn ra bưu điện gửi quà về Việt Nam, gửi thư bảo đảm và hỏi nhận lại kiện hàng theo giấy báo vắng mặt.",
+      "knowledgeFocus": "郵便局（ゆうびんきょく）, 国際郵便（こくさいゆうびん）, EMS, 航空便, 船便, 書留（かきとめ）, 不在票（ふざいひょう）, 再配達（さいはいたつ）, 〜ていただけますか.",
+      "durationSecHint": 48,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên bưu điện" },
+      "refTags": ["郵便局", "EMS", "不在票"],
+      "lines": [
+        {
+          "id": "d05-01",
+          "speaker": "A",
+          "jp": "すみません、郵便局（ゆうびんきょく）で ベトナムへ 国際郵便（こくさいゆうびん）を 送（おく）りたい のですが。",
+          "romaji": "Sumimasen, yuubinkyoku de Betonamu e kokusai yuubin o okuritai nodesu ga.",
+          "vi": "Xin lỗi, em muốn gửi bưu kiện quốc tế về Việt Nam ở bưu điện ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-02",
+          "speaker": "B",
+          "jp": "はい。EMS（イーエムエス）と 航空便（こうくうびん）と 船便（ふなびん）が ありますが、どれに なさいますか。",
+          "romaji": "Hai. EMS to koukuubin to funabin ga arimasu ga, dore ni nasaimasu ka.",
+          "vi": "Vâng. Có dịch vụ EMS, đường hàng không và đường biển, quý khách chọn loại nào ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-03",
+          "speaker": "A",
+          "jp": "どれが 一番（いちばん） 安（やす）くて、どれが 早（はや）いですか。",
+          "romaji": "Dore ga ichiban yasukute, dore ga hayai desu ka.",
+          "vi": "Loại nào rẻ nhất và loại nào nhanh nhất ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-04",
+          "speaker": "B",
+          "jp": "一番（いちばん） 安（やす）いのは 船便（ふなびん）ですが、2か月（にかげつ）ほど かかります。EMS（イーエムエス）なら 4日（よっか）ぐらいで 届（とど）きますよ。",
+          "romaji": "Ichiban yasui no wa funabin desu ga, nikagetsu hodo kakarimasu. EMS nara yokka gurai de todokimasu yo.",
+          "vi": "Rẻ nhất là đường biển nhưng mất khoảng 2 tháng. Còn EMS thì khoảng 4 ngày là tới nơi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-05",
+          "speaker": "A",
+          "jp": "では、EMS（イーエムエス）で お願（ねが）い します。住所（じゅうしょ）と 宛名（あてな）は 英語（えいご）で 書（か）いても よろしい でしょうか。",
+          "romaji": "Dewa, EMS de onegai shimasu. Juusho to atena wa eigo de kaite mo yoroshii deshou ka.",
+          "vi": "Vậy cho em gửi bằng EMS ạ. Địa chỉ và tên người nhận viết bằng tiếng Anh có được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-06",
+          "speaker": "B",
+          "jp": "はい、国際郵便（こくさいゆうびん）は 英語（えいご）で ご記入（きにゅう） ください。スマホで ラベルを 作（つく）って おいて いただけますか。",
+          "romaji": "Hai, kokusai yuubin wa eigo de gokinyuu kudasai. Sumaho de raberu o tsukutte oite itadakemasu ka.",
+          "vi": "Vâng, bưu phẩm quốc tế vui lòng điền bằng tiếng Anh ạ. Quý khách tạo sẵn nhãn gửi trên điện thoại giúp tôi nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-07",
+          "speaker": "A",
+          "jp": "わかりました。あと、この 日本国内（にほんこくない）の 手紙（てがみ）を 書留（かきとめ）で 送（おく）って いただけますか。",
+          "romaji": "Wakarimashita. Ato, kono Nihon kokunai no tegami o kakitome de okutte itadakemasu ka.",
+          "vi": "Em hiểu rồi ạ. Ngoài ra, anh/chị gửi giúp em bức thư trong nội địa Nhật này theo dạng thư bảo đảm được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-08",
+          "speaker": "B",
+          "jp": "はい。切手（きって）は 貼（は）らずに、こちらで お会計（かいけい）を お願（ねが）い します。",
+          "romaji": "Hai. Kitte wa harazu ni, kochira de okaikei o onegai shimasu.",
+          "vi": "Vâng. Không cần dán tem đâu ạ, mời quý khách thanh toán luôn tại quầy này ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-09",
+          "speaker": "A",
+          "jp": "もう 一（ひと）つ お願（ねが）いが あります。昨日（きのう） ポストに この 不在票（ふざいひょう）が 入（はい）って いました。",
+          "romaji": "Mou hitotsu onegai ga arimasu. Kinou posuto ni kono fuzaihyou ga haitte imashita.",
+          "vi": "Em có thêm một việc muốn nhờ ạ. Hôm qua trong hòm thư có tờ giấy báo vắng mặt này ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-10",
+          "speaker": "A",
+          "jp": "再配達（さいはいたつ）では なく、今日（きょう） この 窓口（まどぐち）で 受（う）け取（と）って も よろしい でしょうか。",
+          "romaji": "Saihaitatsu dewa naku, kyou kono madoguchi de uketotte mo yoroshii deshou ka.",
+          "vi": "Không hẹn giao lại mà hôm nay em nhận ngay tại quầy này có được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-11",
+          "speaker": "B",
+          "jp": "はい、お渡（わた）し できますよ。在留（ざいりゅう）カードと 印鑑（いんかん）を お持（も）ち ですか。",
+          "romaji": "Hai, owatashi dekimasu yo. Zairyuu kaado to inkan o omochi desu ka.",
+          "vi": "Vâng, tôi có thể giao cho bạn ạ. Bạn có mang thẻ lưu trú và con dấu không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-12",
+          "speaker": "A",
+          "jp": "はい、どちらも 持（も）って います。こちらに サインでも いいですか。",
+          "romaji": "Hai, dochira mo motte imasu. Kochira ni sain demo ii desu ka.",
+          "vi": "Vâng, em mang cả hai ạ. Hoặc em ký tên vào đây có được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-13",
+          "speaker": "B",
+          "jp": "はい、大丈夫（だいじょうぶ）です。どうぞ お受（う）け取（と）り ください。次（つぎ）からは QRコードで 再配達（さいはいたつ）も 頼（たの）めますよ。",
+          "romaji": "Hai, daijoubu desu. Douzo ouketori kudasai. Tsugi kara wa QR koodo de saihaitatsu mo tanomemasu yo.",
+          "vi": "Vâng, được ạ. Mời bạn nhận hàng. Từ lần sau bạn có thể quét mã QR để đặt lịch giao lại nữa đấy.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-14",
+          "speaker": "A",
+          "jp": "とても 便利（べんり）ですね。ありがとう ございました。",
+          "romaji": "Totemo benri desu ne. Arigatou gozaimashita.",
+          "vi": "Tiện lợi quá nhỉ. Em cảm ơn nhiều ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-15",
+          "speaker": "B",
+          "jp": "ありがとう ございました。また お越（こ）し ください。",
+          "romaji": "Arigatou gozaimashita. Mata okoshi kudasai.",
+          "vi": "Cảm ơn quý khách. Hẹn gặp lại ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "num": 6,
+      "title": "Tại tòa thị chính: đăng ký chuyển đến & xin giấy cư trú",
+      "situation": "Sau khi chuyển đến địa chỉ mới, bạn tới tòa thị chính (hoặc ủy ban quận) để nộp đơn chuyển đến, xin giấy xác nhận cư trú và hỏi về thẻ My Number.",
+      "knowledgeFocus": "市役所（しやくしょ）, 区役所（くやくしょ）, 窓口（まどぐち）, 番号札（ばんごうふだ）, 転入届（てんにゅうとどけ）, 住民票（じゅうみんひょう）, マイナンバーカード, 在留カード, 印鑑, 記入する, 手続き, 発行する.",
+      "durationSecHint": 50,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên tòa thị chính" },
+      "refTags": ["市役所", "転入届", "住民票"],
+      "lines": [
+        {
+          "id": "d06-01",
+          "speaker": "A",
+          "jp": "すみません。市役所（しやくしょ）と 区役所（くやくしょ）の 案内（あんない）を 見（み）て、こちらの 窓口（まどぐち）へ 来（き）ました。",
+          "romaji": "Sumimasen. Shiyakusho to kuyakusho no annai o mite, kochira no madoguchi e kimashita.",
+          "vi": "Xin lỗi ạ. Xem bảng hướng dẫn của tòa thị chính/ủy ban quận nên em tới quầy này ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-02",
+          "speaker": "B",
+          "jp": "いらっしゃいませ。今日（きょう）は どのような ご用件（ようけん） でしょうか。",
+          "romaji": "Irasshaimase. Kyou wa dono you na goyouken deshou ka.",
+          "vi": "Xin chào bạn. Hôm nay bạn cần làm thủ tục gì ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-03",
+          "speaker": "A",
+          "jp": "先週（せんしゅう） 引（ひ）っ越（こ）して 来（き）た ばかりなので、転入届（てんにゅうとどけ）を 提出（ていしゅつ）したい のです。在留（ざいりゅう）カードは こちらです。",
+          "romaji": "Senshuu hikkoshite kita bakari nanode, tennyuutodoke o teishutsu shitai nodesu. Zairyuu kaado wa kochira desu.",
+          "vi": "Vì em mới chuyển đến tuần trước nên em muốn nộp đơn đăng ký chuyển đến ạ. Thẻ lưu trú của em đây ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-04",
+          "speaker": "B",
+          "jp": "ありがとうございます。転出（てんしゅつ）証明書（しょうめいしょ）も お預（あず）かり しますね。印鑑（いんかん）は いりませんよ。",
+          "romaji": "Arigatou gozaimasu. Tenshutsu shoumeisho mo oazukari shimasu ne. Inkan wa irimasen yo.",
+          "vi": "Cảm ơn bạn. Tôi nhận cả giấy chứng nhận chuyển đi nhé. Không cần con dấu đâu ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-05",
+          "speaker": "B",
+          "jp": "こちらの 紙（かみ）に 新（あたら）しい 住所（じゅうしょ）を 記入（きにゅう）して いただけますか。",
+          "romaji": "Kochira no kami ni atarashii juusho o kinyuu shite itadakemasu ka.",
+          "vi": "Bạn điền địa chỉ mới vào tờ đơn này giúp tôi được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-06",
+          "speaker": "A",
+          "jp": "はい、書（か）けました。あの、銀行口座（ぎんこうこうざ）を 作（つく）る ために、住民票（じゅうみんひょう）も 1通（いっつう） 発行（はっこう）して いただけますか。",
+          "romaji": "Hai, kakemashita. Ano, ginkou kouza o tsukuru tame ni, juuminhyou mo ittsuu hakkou shite itadakemasu ka.",
+          "vi": "Vâng, em viết xong rồi ạ. Dạ, để mở tài khoản ngân hàng, anh/chị cấp giúp em 1 bản giấy xác nhận cư trú luôn được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-07",
+          "speaker": "B",
+          "jp": "かしこまりました。住民票（じゅうみんひょう）に マイナンバーの 記載（きさい）は 必要（ひつよう） ですか。",
+          "romaji": "Kashikomarimashita. Juuminhyou ni mainambaa no kisai wa hitsuyou desu ka.",
+          "vi": "Vâng ạ. Trên giấy xác nhận cư trú bạn có cần ghi mã số My Number không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-08",
+          "speaker": "A",
+          "jp": "いいえ、国籍（こくせき）だけ 載（の）せて、マイナンバーは なし で お願（ねが）い します。",
+          "romaji": "Iie, kokuseki dake nosete, mainambaa wa nashi de onegai shimasu.",
+          "vi": "Dạ không, chỉ ghi quốc tịch thôi và không ghi mã My Number giúp em ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-09",
+          "speaker": "B",
+          "jp": "わかりました。マイナンバーカードは 新（あたら）しい 住所（じゅうしょ）に 変（か）えて おきますが、お持（も）ち ですか。",
+          "romaji": "Wakarimashita. Mainambaa kaado wa atarashii juusho ni kaete okimasu ga, omochi desu ka.",
+          "vi": "Tôi hiểu rồi. Chúng tôi sẽ cập nhật địa chỉ mới trên thẻ My Number luôn, bạn có mang theo không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-10",
+          "speaker": "A",
+          "jp": "まだ 作（つく）って いない のですが、あとで 申請（しんせい） します。それと、保険（ほけん）の 手続（てつづ）きも ここ ですか。",
+          "romaji": "Mada tsukutte inai nodesu ga, atode shinsei shimasu. Soreto, hoken no tetsuzuki mo koko desu ka.",
+          "vi": "Em chưa làm thẻ đó ạ, để sau em sẽ đăng ký xin cấp. Với lại thủ tục bảo hiểm cũng làm ở đây đúng không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-11",
+          "speaker": "B",
+          "jp": "保険（ほけん）は 隣（となり）の 5番（ごばん） 窓口（まどぐち）です。行（い）く 前（まえ）に この 申込書（もうしこみしょ）を 書（か）いて おいて ください。",
+          "romaji": "Hoken wa tonari no goban madoguchi desu. Iku mae ni kono moushikomisho o kaite oite kudasai.",
+          "vi": "Bảo hiểm là ở quầy số 5 bên cạnh ạ. Trước khi qua đó bạn viết sẵn trước tờ đơn đăng ký này nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-12",
+          "speaker": "A",
+          "jp": "はい、わかりました。住民票（じゅうみんひょう）が できるまで どのくらい かかりますか。",
+          "romaji": "Hai, wakarimashita. Juuminhyou ga dekiru made dono kurai kakarimasu ka.",
+          "vi": "Vâng, em rõ rồi ạ. Giấy xác nhận cư trú làm xong thì mất khoảng bao lâu ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-13",
+          "speaker": "B",
+          "jp": "15分（じゅうごふん）ほど かかります。この 番号札（ばんごうふだ）を お持（も）ちに なって ロビーで お待（ま）ち ください。手数料（てすうりょう）は 300円（さんびゃくえん）です。",
+          "romaji": "Juugofun hodo kakarimasu. Kono bangoufuda o omochi ni natte robii de omachi kudasai. Tesuuryou wa sanbyakuen desu.",
+          "vi": "Mất khoảng 15 phút ạ. Bạn cầm phiếu số thứ tự này ra sảnh ngồi chờ nhé. Lệ phí là 300 yên ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-14",
+          "speaker": "A",
+          "jp": "はい、丁寧（ていねい）に 教（おし）えて くださって ありがとう ございました。",
+          "romaji": "Hai, teinei ni oshiete kudasatte arigatou gozaimashita.",
+          "vi": "Vâng, cảm ơn anh/chị đã hướng dẫn tận tình cho em ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-15",
+          "speaker": "B",
+          "jp": "いえいえ、では 番号（ばんごう）を お呼（よ）び しますので、少々（しょうしょう） お待（ま）ち ください。",
+          "romaji": "Ieie, dewa bangou o oyobi shimasu node, shoushou omachi kudasai.",
+          "vi": "Không có gì ạ, lát nữa chúng tôi sẽ gọi số nên bạn vui lòng chờ một lát nhé.",
+          "pauseAfterMs": 500
+        }
+      ]
+    }
+  ],
+  "shadowing": {
+    "learnSteps": [
+      {
+        "step": 1,
+        "title": "Bước 1 · Nghe làm quen nhịp nói ở phòng khám, nhà thuốc & quầy công",
+        "guide": "Nghe ở tốc độ 0.85x–1.0x để quen với tốc độ hỏi nhanh của lễ tân bệnh viện, dược sĩ và nhân viên bưu điện/tòa thị chính."
+      },
+      {
+        "step": 2,
+        "title": "Bước 2 · Đọc đuổi mô tả triệu chứng & hỏi lại thủ tục",
+        "guide": "Bật Furigana và đọc đuổi theo các câu khai triệu chứng (熱, 咳, 喉) và các mẫu nhờ vả lịch sự (〜ていただけますか)."
+      },
+      {
+        "step": 3,
+        "title": "Bước 3 · Tự bật câu không nhìn bản dịch tiếng Việt",
+        "guide": "Tắt bản dịch để luyện phản xạ chuyển đổi 〜たばかり, 〜らしい/〜ようだ và 〜ないように してください."
+      },
+      {
+        "step": 4,
+        "title": "Bước 4 · Thử thách thay thế triệu chứng, thuốc, bưu phẩm & giấy tờ",
+        "guide": "Chuyển sang tab Thử thách để ghép triệu chứng của bản thân, cách gửi bưu phẩm hoặc loại giấy hành chính cần xin."
+      }
+    ],
+    "challenges": [
+      {
+        "id": "l09_sh01",
+        "title": "Thử thách 1 · Khai triệu chứng tại quầy lễ tân phòng khám",
+        "dialogueId": "d01",
+        "promptVi": "Thay thời điểm bắt đầu và 2 triệu chứng bạn đang gặp phải để nói với lễ tân phòng khám.",
+        "baseJp": "すみません、初診（しょしん）です。[Thời điểm] から [Triệu chứng 1] が あって、[Triệu chứng 2] も 出（で）て います。",
+        "baseRomaji": "Sumimasen, shoshin desu. [Thời điểm] kara [Triệu chứng 1] ga atte, [Triệu chứng 2] mo dete imasu.",
+        "baseVi": "Xin lỗi, hôm nay là lần khám đầu của em ạ. Từ [Thời điểm] em bị [Triệu chứng 1], và cũng đang bị [Triệu chứng 2] nữa ạ.",
+        "slots": [
+          {
+            "label": "Thời điểm bắt đầu",
+            "options": [
+              { "jp": "昨日（きのう）の 夜（よる）", "romaji": "kinou no yoru", "vi": "tối hôm qua" },
+              { "jp": "おととい", "romaji": "ototoi", "vi": "hôm kia" },
+              { "jp": "今朝（けさ）", "romaji": "kesa", "vi": "sáng nay" }
+            ]
+          },
+          {
+            "label": "Triệu chứng chính",
+            "options": [
+              { "jp": "38度（さんじゅうはちど）の 熱（ねつ）", "romaji": "sanjuuhachido no netsu", "vi": "sốt 38 độ" },
+              { "jp": "ひどい 頭痛（ずつう）", "romaji": "hidoi zutsuu", "vi": "đau đầu dữ dội" },
+              { "jp": "腹痛（ふくつう）", "romaji": "fukutsuu", "vi": "đau bụng" }
+            ]
+          },
+          {
+            "label": "Triệu chứng kèm theo",
+            "options": [
+              { "jp": "咳（せき）", "romaji": "seki", "vi": "ho" },
+              { "jp": "吐（は）き気（け）", "romaji": "hakike", "vi": "buồn nôn" },
+              { "jp": "喉（のど）の 痛（いた）み", "romaji": "nodo no itami", "vi": "đau họng" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l09_sh02",
+        "title": "Thử thách 2 · Nghe & nhắc lại lời dặn của bác sĩ",
+        "dialogueId": "d02",
+        "promptVi": "Thay chẩn đoán, thời gian nghỉ ngơi và điều cần tránh để luyện tập phản xạ câu dặn của bác sĩ.",
+        "baseJp": "[Chẩn đoán] の ようです。熱（ねつ）が 下（さ）がるまで [Việc nên làm] ほうが いいですし、[Việc cần tránh] ように して ください。",
+        "baseRomaji": "[Chẩn đoán] no you desu. Netsu ga sagaru made [Việc nên làm] hou ga ii desu shi, [Việc cần tránh] you ni shite kudasai.",
+        "baseVi": "Có vẻ là [Chẩn đoán] đấy. Cho đến khi hạ sốt thì nên [Việc nên làm], và hãy chú ý đừng [Việc cần tránh] nhé.",
+        "slots": [
+          {
+            "label": "Chẩn đoán",
+            "options": [
+              { "jp": "軽（かる）い 風邪（かぜ）", "romaji": "karui kaze", "vi": "cảm nhẹ" },
+              { "jp": "胃（い）の 疲（つか）れ", "romaji": "i no tsukare", "vi": "rối loạn dạ dày" }
+            ]
+          },
+          {
+            "label": "Việc nên làm",
+            "options": [
+              { "jp": "家（いえ）で 安静（あんせい）に して いた", "romaji": "ie de ansei ni shite ita", "vi": "nghỉ ngơi yên tĩnh ở nhà" },
+              { "jp": "温（あたた）かい ものを 飲（の）んで 休（やす）んだ", "romaji": "atatakai mono o nonde yasunda", "vi": "uống đồ ấm và nghỉ ngơi" }
+            ]
+          },
+          {
+            "label": "Việc cần tránh",
+            "options": [
+              { "jp": "無理（むり）を しない", "romaji": "muri o shinai", "vi": "cố quá sức" },
+              { "jp": "体（からだ）を 冷（ひ）やさない", "romaji": "karada o hiyasanai", "vi": "để cơ thể bị lạnh" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l09_sh03",
+        "title": "Thử thách 3 · Hỏi dược sĩ cách uống thuốc & tác dụng phụ",
+        "dialogueId": "d03",
+        "promptVi": "Ghép tên loại thuốc, tần suất và thời điểm uống để hỏi xác nhận lại với dược sĩ.",
+        "baseJp": "この [Loại thuốc] は [Tần suất] 、[Thời điểm] に 飲（の）まなければ なりませんか。副作用（ふくさよう）は ありますか。",
+        "baseRomaji": "Kono [Loại thuốc] wa [Tần suất], [Thời điểm] ni nomanakereba narimasen ka. Fukusayou wa arimasu ka.",
+        "baseVi": "[Loại thuốc] này thì phải uống [Tần suất], vào lúc [Thời điểm] đúng không ạ? Có tác dụng phụ nào không ạ?",
+        "slots": [
+          {
+            "label": "Loại thuốc",
+            "options": [
+              { "jp": "飲（の）み薬（ぐすり）", "romaji": "nomigusuri", "vi": "thuốc uống" },
+              { "jp": "咳止（せきど）めの 薬（くすり）", "romaji": "sekidome no kusuri", "vi": "thuốc giảm ho" },
+              { "jp": "熱（ねつ）の 薬（くすり）", "romaji": "netsu no kusuri", "vi": "thuốc hạ sốt" }
+            ]
+          },
+          {
+            "label": "Tần suất",
+            "options": [
+              { "jp": "一日（いちにち）に 三回（さんかい）", "romaji": "ichinichi ni sankai", "vi": "mỗi ngày 3 lần" },
+              { "jp": "一日（いちにち）に 二回（にかい）", "romaji": "ichinichi ni nikai", "vi": "mỗi ngày 2 lần" }
+            ]
+          },
+          {
+            "label": "Thời điểm uống",
+            "options": [
+              { "jp": "食後（しょくご）", "romaji": "shokugo", "vi": "sau bữa ăn" },
+              { "jp": "食前（しょくぜん）", "romaji": "shokuzen", "vi": "trước bữa ăn" },
+              { "jp": "寝（ね）る 前（まえ）", "romaji": "neru mae", "vi": "trước khi đi ngủ" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l09_sh04",
+        "title": "Thử thách 4 · Gọi điện xin nghỉ ốm & truyền đạt lời dặn bác sĩ",
+        "dialogueId": "d04",
+        "promptVi": "Đổi đối tượng nhận cuộc gọi, thời điểm và buổi xin nghỉ để gọi báo khi bị ốm.",
+        "baseJp": "すみません、今（いま） [Trạng thái] ところです。病院（びょういん）で 安静（あんせい）に する ように 言（い）われた ので、今日（きょう）の [Buổi xin nghỉ] を 休（やす）ませて いただけますか。",
+        "baseRomaji": "Sumimasen, ima [Trạng thái] tokoro desu. Byouin de ansei ni suru you ni iwareta node, kyou no [Buổi xin nghỉ] o yasumasete itadakemasu ka.",
+        "baseVi": "Xin lỗi, hiện tại em [Trạng thái] ạ. Vì ở bệnh viện bác sĩ dặn phải nghỉ ngơi yên tĩnh nên cho em xin nghỉ [Buổi xin nghỉ] hôm nay được không ạ?",
+        "slots": [
+          {
+            "label": "Trạng thái ngay lúc gọi",
+            "options": [
+              { "jp": "病院（びょういん）から 帰（かえ）って 来（き）た", "romaji": "byouin kara kaette kita", "vi": "vừa mới từ bệnh viện về tới" },
+              { "jp": "熱（ねつ）を 計（はか）った", "romaji": "netsu o hakatta", "vi": "vừa mới đo nhiệt độ xong" }
+            ]
+          },
+          {
+            "label": "Buổi xin nghỉ",
+            "options": [
+              { "jp": "授業（じゅぎょう）", "romaji": "jugyou", "vi": "buổi học" },
+              { "jp": "アルバイト", "romaji": "arubaito", "vi": "ca làm thêm" },
+              { "jp": "ゼミ", "romaji": "zemi", "vi": "buổi thảo luận" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l09_sh05",
+        "title": "Thử thách 5 · Gửi hàng quốc tế hoặc nhận đồ ở bưu điện",
+        "dialogueId": "d05",
+        "promptVi": "Thay vật phẩm cần gửi và hình thức gửi/nhận tại quầy bưu điện.",
+        "baseJp": "すみません、この [Vật phẩm] を [Hình thức] で 送（おく）りたい のですが、こちらで [Thủ tục hỏi] いただけますか。",
+        "baseRomaji": "Sumimasen, kono [Vật phẩm] o [Hình thức] de okuritai nodesu ga, kochira de [Thủ tục hỏi] itadakemasu ka.",
+        "baseVi": "Xin lỗi, em muốn gửi [Vật phẩm] này bằng [Hình thức] ạ, anh/chị [Thủ tục hỏi] tại đây giúp em được không ạ?",
+        "slots": [
+          {
+            "label": "Vật phẩm gửi",
+            "options": [
+              { "jp": "小包（こづつみ）", "romaji": "kozutsumi", "vi": "bưu kiện nhỏ" },
+              { "jp": "書類（しょるい）", "romaji": "shorui", "vi": "hồ sơ giấy tờ" }
+            ]
+          },
+          {
+            "label": "Hình thức bưu điện",
+            "options": [
+              { "jp": "EMS（イーエムエス）", "romaji": "EMS", "vi": "chuyển phát nhanh EMS" },
+              { "jp": "航空便（こうくうびん）", "romaji": "koukuubin", "vi": "đường hàng không" },
+              { "jp": "簡易（かんい）書留（かきとめ）", "romaji": "kani kakitome", "vi": "thư bảo đảm giản lược" }
+            ]
+          },
+          {
+            "label": "Thủ tục nhờ hỗ trợ",
+            "options": [
+              { "jp": "重（おも）さを 計（はか）って", "romaji": "omosa o hakatte", "vi": "cân trọng lượng giúp" },
+              { "jp": "送料（そうりょう）を 教（おし）えて", "romaji": "souryou o oshiete", "vi": "báo cước phí giúp" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l09_sh06",
+        "title": "Thử thách 6 · Làm thủ tục chuyển đến & xin giấy cư trú tại tòa thị chính",
+        "dialogueId": "d06",
+        "promptVi": "Thay mục đích sử dụng, loại giấy cần xin và thông tin hiển thị khi làm việc ở quầy hành chính.",
+        "baseJp": "[Mục đích] ために、[Giấy tờ cần] を [Hành động] いただけますか。[Chi tiết] で お願（ねが）い します。",
+        "baseRomaji": "[Mục đích] tame ni, [Giấy tờ cần] o [Hành động] itadakemasu ka. [Chi tiết] de onegai shimasu.",
+        "baseVi": "Để [Mục đích], đối với [Giấy tờ cần] anh/chị [Hành động] giúp em được không ạ? Cho em loại [Chi tiết] ạ.",
+        "slots": [
+          {
+            "label": "Mục đích hành chính",
+            "options": [
+              { "jp": "銀行口座（ぎんこうこうざ）を 作（つく）る", "romaji": "ginkou kouza o tsukuru", "vi": "mở tài khoản ngân hàng" },
+              { "jp": "アルバイトに 出（だ）す", "romaji": "arubaito ni dasu", "vi": "nộp cho chỗ làm thêm" },
+              { "jp": "住所（じゅうしょ）を 変（か）える", "romaji": "juusho o kaeru", "vi": "đổi địa chỉ" }
+            ]
+          },
+          {
+            "label": "Giấy tờ hành chính",
+            "options": [
+              { "jp": "住民票（じゅうみんひょう）", "romaji": "juuminhyou", "vi": "giấy xác nhận cư trú" },
+              { "jp": "転入届（てんにゅうとどけ）の 受付（うけつけ）", "romaji": "tennyuutodoke no uketsuke", "vi": "thủ tục tiếp nhận đơn chuyển đến" }
+            ]
+          },
+          {
+            "label": "Yêu cầu thực hiện",
+            "options": [
+              { "jp": "1通（いっつう） 発行（はっこう）して", "romaji": "ittsuu hakkou shite", "vi": "cấp phát giúp 1 bản" },
+              { "jp": "すぐ 手続（てつづ）きして", "romaji": "sugu tetsuzuki shite", "vi": "làm thủ tục giúp" }
+            ]
+          },
+          {
+            "label": "Chi tiết giấy tờ",
+            "options": [
+              { "jp": "マイナンバー なし", "romaji": "mainambaa nashi", "vi": "không ghi My Number" },
+              { "jp": "国籍（こくせき） 記載（きさい） あり", "romaji": "kokuseki kisai ari", "vi": "có ghi quốc tịch" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "oldReferences": []
+}

@@ -145,3 +145,20 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
 
 ### 6.5. Rút gọn chữ mô tả toàn trang
 - Rút ngắn các đoạn giới thiệu nhiều dòng ở `LearningLesson`, `PartOverview`, `PartDialogue`, `PartShadowing`, `PartReference`, `Units`, `LearningPath` về **1 dòng ngắn gọn**.
+
+
+---
+
+## 7. Giao diện Hội thoại Bong bóng Chat Trái–Phải (`NIHON-APP-2026-DIALOGUE-CHAT-UI`)
+
+### 7.1. Bố cục & Đảo vai Tự động (`PartDialogue`)
+- **Quy ước hướng:**
+  - `myRole = roleMode === 'B' ? 'B' : 'A'`.
+  - Lượt có `line.speaker === myRole` (`mine = true`) căn **PHẢI** (`justify-end`), dùng nền `bg-accent-soft/85` viền `border-accent/25`, bo góc nhắn tin `rounded-2xl rounded-br-xs`.
+  - Lượt đối phương (`mine = false`) căn **TRÁI** (`justify-start`), dùng nền `bg-surface` viền `border-line`, bo góc `rounded-2xl rounded-bl-xs`.
+  - Bề rộng tối đa bóng chat `max-w-[85%] sm:max-w-[78%]`, kèm **avatar tròn 32px** (`A` / `B` lấy chữ cái đầu tên nhân vật) đặt bên rìa tương ứng.
+
+### 7.2. Tương tác & Hỗ trợ Luyện phản xạ
+- **Click bóng chat:** Phát lại âm thanh của đúng lượt đó (`player.playFrom(i, true)`).
+- **Công tắc `Ẩn chữ Nhật lượt của tôi`:** Khi bật, các bóng bên PHẢI tạm ẩn chữ Nhật & Romaji (chỉ giữ gợi ý dịch tiếng Việt + nhãn *"Bấm vào bóng để hé chữ Nhật"*). Người học bấm vào bóng chat cụ thể để tạm mở/lật xem `peekedLines[line.id]` khi bí.
+- **Sticky Control Bar & Auto-scroll:** Thanh chọn vai + điều khiển phát (`RoadmapPlayerBar`) đặt `sticky top-28 z-10` phía trên luồng chat nền `bg-muted/30 rounded-3xl p-4`; tự động cuộn mượt (`scrollIntoView({ behavior: 'smooth', block: 'nearest' })`) tới `cur` khi đang phát hoặc tới `highlightLine` khi mở từ bảng Từ vựng.

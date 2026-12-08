@@ -1,0 +1,3430 @@
+{
+  "meta": {
+    "id": "l07",
+    "num": 7,
+    "stage": "C",
+    "stageLabel": "Giai đoạn C · Củng cố N4 & Đời sống",
+    "title": "Tàu điện, xe buýt & xử lý sự cố đi lại",
+    "subtitle": "Đổi tuyến, hỏi ga/cổng ra, nạp thẻ IC và báo trễ với trường",
+    "goalSentence": "Sau bài này, bạn có thể hỏi cách đổi tàu và xử lý khi tàu chậm hoặc đi nhầm hướng.",
+    "estimatedSessions": 10,
+    "ready": true,
+    "grammarFocus": [
+      "Thể bị động (受身形) trong giao thông & đời sống",
+      "Trạng thái kết quả (〜てある) trên bảng chỉ dẫn",
+      "Phỏng đoán (〜かもしれない / 〜はずです)"
+    ],
+    "dekiruRefs": []
+  },
+  "dialogueMap": [
+    {
+      "num": 1,
+      "id": "d01",
+      "title": "Nạp thẻ IC & xử lý khi kẹt cổng soát vé",
+      "focus": "チャージ, 残高（ざんだか）, nhờ nhân viên ga kiểm tra thẻ và máy bù tiền"
+    },
+    {
+      "num": 2,
+      "id": "d02",
+      "title": "Hỏi đường đổi tuyến & chọn đúng loại tàu",
+      "focus": "乗（の）り換（か）え, 各駅停車（かくえきていしゃ） vs 急行（きゅうこう）, sân ga số mấy"
+    },
+    {
+      "num": 3,
+      "id": "d03",
+      "title": "Lỡ đi quá ga & quay lại ga đúng",
+      "focus": "乗（の）り過（す）ごす, 〜てしまった, hỏi đường ray đối diện và bù tiền"
+    },
+    {
+      "num": 4,
+      "id": "d04",
+      "title": "Lần đầu đi xe buýt tuyến địa phương",
+      "focus": "整理券（せいりけん）, 降車（こうしゃ）ボタン, đổi tiền lẻ trên xe buýt"
+    },
+    {
+      "num": 5,
+      "id": "d05",
+      "title": "Ra nhầm cổng & hỏi người đi đường khi lạc",
+      "focus": "東口（ひがしぐち）／西口（にしぐち）, 〜てある trên bảng chỉ dẫn, chỉ đường đi bộ"
+    },
+    {
+      "num": 6,
+      "id": "d06",
+      "title": "Tàu bị trễ: Xin giấy chứng nhận & báo với trường",
+      "focus": "遅延証明書（ちえんしょうめいしょ）, bị động, phỏng đoán 〜かもしれない／はずです"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l07_v01",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "駅（えき）",
+      "kana": "えき",
+      "romaji": "eki",
+      "meaning": "Nhà ga",
+      "formality": "both",
+      "usageNote": "Ghép trực tiếp sau tên ga: 新宿駅（しんじゅくえき） (ga Shinjuku), 渋谷駅（しぶやえき） (ga Shibuya).",
+      "example": {
+        "jp": "学校（がっこう）の 最寄（もよ）りの 駅（えき）は 高田馬場（たかだのばば）です。",
+        "romaji": "Gakkou no moyori no eki wa Takadanobaba desu.",
+        "vi": "Ga gần trường nhất là ga Takadanobaba."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-02" }
+    },
+    {
+      "id": "l07_v02",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "改札口（かいさつぐち）",
+      "kana": "かいさつぐち",
+      "romaji": "kaisatsuguchi",
+      "meaning": "Cổng soát vé (nhà ga)",
+      "formality": "both",
+      "usageNote": "Hay nói ngắn là 改札（かいさつ）. Các cửa thường ghi 北改札（きたかいさつ）, 中央改札（ちゅうおうかいさつ）.",
+      "example": {
+        "jp": "改札口（かいさつぐち）の 前（まえ）で 待（ま）ち合（あ）わせましょう。",
+        "romaji": "Kaisatsuguchi no mae de machiawasemashou.",
+        "vi": "Mình hẹn gặp nhau trước cổng soát vé nhé."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-01" }
+    },
+    {
+      "id": "l07_v03",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "駅員（えきいん）",
+      "kana": "えきいん",
+      "romaji": "ekiin",
+      "meaning": "Nhân viên nhà ga",
+      "formality": "both",
+      "usageNote": "Khi gọi trực tiếp dùng すみません (không gọi là 駅員さん).",
+      "example": {
+        "jp": "切符（きっぷ）を なくしたら、駅員（えきいん）に 相談（そうだん）してください。",
+        "romaji": "Kippu o nakushitara, ekiin ni soudan shite kudasai.",
+        "vi": "Nếu làm mất vé thì hãy trao đổi với nhân viên nhà ga."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-02" }
+    },
+    {
+      "id": "l07_v04",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "ホーム",
+      "kana": "ほーむ",
+      "romaji": "hoomu",
+      "meaning": "Sân ga / Ke ga chờ tàu",
+      "formality": "both",
+      "usageNote": "Sân ga số mấy dùng 1番線（いちばんせん）ホーム hoặc 3番（さんばん）ホーム.",
+      "example": {
+        "jp": "山手線（やまのてせん）の ホームは 2階（にかい）に あります。",
+        "romaji": "Yamanote-sen no hoomu wa nikai ni arimasu.",
+        "vi": "Sân ga tuyến Yamanote nằm ở tầng 2."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-05" }
+    },
+    {
+      "id": "l07_v05",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "番線（ばんせん）",
+      "kana": "ばんせん",
+      "romaji": "bansen",
+      "meaning": "Đường ray số... / Sân ga số...",
+      "formality": "both",
+      "usageNote": "Ghép số: 1番線（いちばんせん）, 2番線（にばんせん）. Loa ga hay đọc 「3番線（さんばんせん）に 電車（でんしゃ）が 参（まい）ります」.",
+      "example": {
+        "jp": "渋谷（しぶや）行（ゆ）きは 4番線（よんばんせん）から 出（で）ます。",
+        "romaji": "Shibuya-yuki wa yonbansen kara demasu.",
+        "vi": "Tàu đi Shibuya xuất phát từ đường ray số 4."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-08" }
+    },
+    {
+      "id": "l07_v06",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "券売機（けんばいき）",
+      "kana": "けんばいき",
+      "romaji": "kenbaiki",
+      "meaning": "Máy bán vé tự động",
+      "formality": "both",
+      "usageNote": "Dùng mua vé giấy hoặc nạp tiền thẻ Suica/PASMO.",
+      "example": {
+        "jp": "あちらの 券売機（けんばいき）で ICカードに チャージできます。",
+        "romaji": "Achira no kenbaiki de IC kaado ni chaaji dekimasu.",
+        "vi": "Bạn có thể nạp tiền vào thẻ IC ở máy bán vé đằng kia."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-06" }
+    },
+    {
+      "id": "l07_v07",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "精算機（せいさんき）",
+      "kana": "せいさんき",
+      "romaji": "seisanki",
+      "meaning": "Máy bù tiền vé (trước cổng ra)",
+      "formality": "both",
+      "usageNote": "Đặt ở bên trong khu vực cổng soát vé để nạp thêm hoặc trả phần tiền thiếu khi đi quá ga.",
+      "example": {
+        "jp": "残高（ざんだか）が 足（た）りない ときは、精算機（せいさんき）を 使（つか）います。",
+        "romaji": "Zandaka ga tarinai toki wa, seisanki o tsukaimasu.",
+        "vi": "Khi số dư không đủ thì dùng máy bù tiền."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-11" }
+    },
+    {
+      "id": "l07_v08",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "案内板（あんないばん）",
+      "kana": "あんないばん",
+      "romaji": "annaiban",
+      "meaning": "Bảng chỉ dẫn",
+      "formality": "both",
+      "usageNote": "Thường treo trên trần ga ghi lối ra, chuyển tuyến, nhà vệ sinh.",
+      "example": {
+        "jp": "天井（てんじょう）の 案内板（あんないばん）に 出口（でぐち）が 書（か）いて あります。",
+        "romaji": "Tenjou no annaiban ni deguchi ga kaite arimasu.",
+        "vi": "Trên bảng chỉ dẫn ở trần nhà có ghi sẵn lối ra."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-03" }
+    },
+    {
+      "id": "l07_v09",
+      "group": "Nhà ga & Cổng soát vé",
+      "jp": "路線図（ろせんず）",
+      "kana": "ろせんず",
+      "romaji": "rosenzu",
+      "meaning": "Bản đồ tuyến tàu",
+      "formality": "both",
+      "usageNote": "Dán phía trên máy bán vé hoặc trong toa tàu.",
+      "example": {
+        "jp": "路線図（ろせんず）で 乗（の）り換（か）えの 駅（えき）を 調（しら）べました。",
+        "romaji": "Rosenzu de norikae no eki o shirabemashita.",
+        "vi": "Tôi đã tra ga đổi tuyến trên bản đồ tuyến tàu."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-04" }
+    },
+    {
+      "id": "l07_v10",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "乗（の）り換（か）え",
+      "kana": "のりかえ",
+      "romaji": "norikae",
+      "meaning": "Đổi tàu / Chuyển tuyến",
+      "formality": "both",
+      "usageNote": "Động từ: 乗（の）り換（か）える (Nhóm 2). Biển chỉ dẫn thường ghi 乗換案内（のりかえあんない）.",
+      "example": {
+        "jp": "池袋（いけぶくろ）で JR線（じぇいあーるせん）に 乗（の）り換（か）えます。",
+        "romaji": "Ikebukuro de JR-sen ni norikaemasu.",
+        "vi": "Tôi đổi sang tuyến JR ở ga Ikebukuro."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-01" }
+    },
+    {
+      "id": "l07_v11",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "各駅停車（かくえきていしゃ）",
+      "kana": "かくえきていしゃ",
+      "romaji": "kakuekiteisha",
+      "meaning": "Tàu thường (dừng tất cả các ga)",
+      "formality": "both",
+      "usageNote": "Nhiều tuyến gọi tắt là 各停（かくてい） hoặc 普通（ふつう）.",
+      "example": {
+        "jp": "次（つぎ）の 駅（えき）には 各駅停車（かくえきていしゃ）しか 止（と）まりません。",
+        "romaji": "Tsugi no eki ni wa kakuekiteisha shika tomarimasen.",
+        "vi": "Ở ga tiếp theo chỉ có tàu thường mới dừng thôi."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-06" }
+    },
+    {
+      "id": "l07_v12",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "急行（きゅうこう）",
+      "kana": "きゅうこう",
+      "romaji": "kyuukou",
+      "meaning": "Tàu tốc hành / Tàu nhanh",
+      "formality": "both",
+      "usageNote": "Bỏ qua một số ga nhỏ; phải kiểm tra ga mình xuống có dừng không trước khi lên.",
+      "example": {
+        "jp": "急行（きゅうこう）に 乗（の）って しまい、降（お）りたい 駅（えき）を 通（とお）り過（す）ぎました。",
+        "romaji": "Kyuukou ni notte shimai, oritai eki o toorisugimashita.",
+        "vi": "Tôi lỡ lên tàu nhanh nên đi qua mất ga muốn xuống."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-03" }
+    },
+    {
+      "id": "l07_v13",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "快速（かいそく）",
+      "kana": "かいそく",
+      "romaji": "kaisoku",
+      "meaning": "Tàu nhanh (Rapid)",
+      "formality": "both",
+      "usageNote": "Không mất thêm phụ phí như tàu đặc biệt (特急（とっきゅう）).",
+      "example": {
+        "jp": "快速（かいそく）なら 15分（じゅうごふん）で 着（つ）く はずです。",
+        "romaji": "Kaisoku nara juugofun de tsuku hazu desu.",
+        "vi": "Nếu đi tàu nhanh thì chắc 15 phút là tới."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-09" }
+    },
+    {
+      "id": "l07_v14",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "〜行（ゆ）き",
+      "kana": "〜ゆき",
+      "romaji": "~yuki",
+      "meaning": "Chuyến đi về hướng (ga)...",
+      "formality": "both",
+      "usageNote": "Đọc chính thức ở ga là 〜ゆき (hoặc 〜いき trong hội thoại). Hiện trên đầu tàu và bảng LED.",
+      "example": {
+        "jp": "この 電車（でんしゃ）は 新宿（しんじゅく）行（ゆ）きですか。",
+        "romaji": "Kono densha wa Shinjuku-yuki desu ka.",
+        "vi": "Tàu này đi hướng Shinjuku phải không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-10" }
+    },
+    {
+      "id": "l07_v15",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "反対（はんたい）ホーム",
+      "kana": "はんたいほーむ",
+      "romaji": "hantai hoomu",
+      "meaning": "Sân ga đối diện (chiều ngược lại)",
+      "formality": "both",
+      "usageNote": "Cực kỳ hay nghe khi đi quá ga và cần quay ngược lại.",
+      "example": {
+        "jp": "反対（はんたい）ホームから 戻（もど）れば 大丈夫（だいじょうぶ）ですよ。",
+        "romaji": "Hantai hoomu kara modoreba daijoubu desu yo.",
+        "vi": "Quay lại từ sân ga đối diện là ổn nhé."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-06" }
+    },
+    {
+      "id": "l07_v16",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "終電（しゅうでん）",
+      "kana": "しゅうでん",
+      "romaji": "shuuden",
+      "meaning": "Chuyến tàu cuối cùng trong ngày",
+      "formality": "both",
+      "usageNote": "Trái nghĩa là 始発（しはつ） (chuyến tàu đầu tiên sáng sớm). Rất quan trọng khi đi làm baito ca tối.",
+      "example": {
+        "jp": "終電（しゅうでん）に 乗（の）り遅（おく）れると、家（いえ）に 帰（かえ）れません。",
+        "romaji": "Shuuden ni noriokureru to, ie ni kaeremasen.",
+        "vi": "Nếu lỡ chuyến tàu cuối thì không về nhà được."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-14" }
+    },
+    {
+      "id": "l07_v17",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "チャージ",
+      "kana": "ちゃーじ",
+      "romaji": "chaaji",
+      "meaning": "Nạp tiền (vào thẻ IC Suica/PASMO)",
+      "formality": "both",
+      "usageNote": "Dùng như danh động từ: チャージする. Có thể nạp tại máy bán vé hoặc quầy thu ngân konbini.",
+      "example": {
+        "jp": "Suica（すいか）に 2000円（にせんえん） チャージしたいです。",
+        "romaji": "Suica ni nisen-en chaaji shitai desu.",
+        "vi": "Tôi muốn nạp 2000 yên vào thẻ Suica."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-05" }
+    },
+    {
+      "id": "l07_v18",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "残高（ざんだか）",
+      "kana": "ざんだか",
+      "romaji": "zandaka",
+      "meaning": "Số dư (trong thẻ IC / tài khoản)",
+      "formality": "both",
+      "usageNote": "Khi chạm thẻ qua cổng soát vé, số dư còn lại hiện ngay trên màn hình nhỏ của cổng.",
+      "example": {
+        "jp": "カードの 残高（ざんだか）が 100円（ひゃくえん）しか ありません。",
+        "romaji": "Kaado no zandaka ga hyaku-en shika arimasen.",
+        "vi": "Số dư trong thẻ chỉ còn 100 yên thôi."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-04" }
+    },
+    {
+      "id": "l07_v19",
+      "group": "Loại tàu, Đổi tuyến & Thẻ IC",
+      "jp": "定期券（ていきけん）",
+      "kana": "ていきけん",
+      "romaji": "teikiken",
+      "meaning": "Vé tháng (đi học / đi làm)",
+      "formality": "both",
+      "usageNote": "Du học sinh được mua 通学定期（つうがくていき） (vé tháng học sinh) giảm giá rất nhiều từ ga nhà đến ga trường.",
+      "example": {
+        "jp": "学生証（がくせいしょう）が あれば、定期券（ていきけん）を 安（やす）く 買（か）えます。",
+        "romaji": "Gakuseishou ga areba, teikiken o yasuku kaemasu.",
+        "vi": "Nếu có thẻ học sinh thì có thể mua vé tháng giá rẻ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-13" }
+    },
+    {
+      "id": "l07_v20",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "バス停（てい）",
+      "kana": "ばすてい",
+      "romaji": "basutei",
+      "meaning": "Trạm xe buýt",
+      "formality": "both",
+      "usageNote": "Ghép ngắn từ バス停留所（ていりゅうじょ）.",
+      "example": {
+        "jp": "東口（ひがしぐち）を 出（で）た ところに バス停（てい）が あります。",
+        "romaji": "Higashiguchi o deta tokoro ni basutei ga arimasu.",
+        "vi": "Ngay chỗ ra cửa Đông có trạm xe buýt."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-01" }
+    },
+    {
+      "id": "l07_v21",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "整理券（せいりけん）",
+      "kana": "せいりけん",
+      "romaji": "seiriken",
+      "meaning": "Phiếu số thứ tự / Phiếu bến lên xe buýt",
+      "formality": "both",
+      "usageNote": "Xe buýt tính tiền theo chặng yêu cầu rút 整理券 ở cửa lên nếu trả tiền mặt.",
+      "example": {
+        "jp": "現金（げんきん）で 払（はら）う ときは、乗（の）る ときに 整理券（せいりけん）を 取（と）ります。",
+        "romaji": "Genkin de harau toki wa, noru toki ni seiriken o torimasu.",
+        "vi": "Khi trả bằng tiền mặt, lúc lên xe phải lấy phiếu số."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-04" }
+    },
+    {
+      "id": "l07_v22",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "降車（こうしゃ）ボタン",
+      "kana": "こうしゃぼたん",
+      "romaji": "kousha botan",
+      "meaning": "Nút bấm báo xuống xe buýt",
+      "formality": "both",
+      "usageNote": "Trong hội thoại thường gọi ngắn là 降（お）りる ボタン.",
+      "example": {
+        "jp": "次（つぎ）の バス停（てい）で 降（お）りたい ので、降車（こうしゃ）ボタンを 押（お）します。",
+        "romaji": "Tsugi no basutei de oritai node, kousha botan o oshimasu.",
+        "vi": "Vì muốn xuống ở trạm sau nên tôi bấm nút báo xuống."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-09" }
+    },
+    {
+      "id": "l07_v23",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "両替機（りょうがえき）",
+      "kana": "りょうがえき",
+      "romaji": "ryougaeki",
+      "meaning": "Máy đổi tiền lẻ (trên xe buýt)",
+      "formality": "both",
+      "usageNote": "Hộp tiền trên xe buýt không tự thối tiền thừa; phải đổi tờ 1000 yên hoặc đồng 500 yên ở 両替機 trước.",
+      "example": {
+        "jp": "小銭（こぜに）が ない ときは、先（さき）に 両替機（りょうがえき）で 崩（くず）してください。",
+        "romaji": "Kozeni ga nai toki wa, saki ni ryougaeki de kuzushite kudasai.",
+        "vi": "Khi không có tiền lẻ, hãy đổi tiền ở máy đổi tiền trước."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-11" }
+    },
+    {
+      "id": "l07_v24",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "運賃（うんちん）",
+      "kana": "うんちん",
+      "romaji": "unchin",
+      "meaning": "Tiền vé / Cước phí (tàu, xe buýt)",
+      "formality": "both",
+      "usageNote": "Bảng điện tử phía trước xe buýt hiển thị số phiếu và giá 運賃 tương ứng.",
+      "example": {
+        "jp": "この バスは どこまで 乗（の）っても 運賃（うんちん）は 220円（にひゃくにじゅうえん）です。",
+        "romaji": "Kono basu wa doko made notte mo unchin wa nihyakunijuu-en desu.",
+        "vi": "Xe buýt này dù đi tới đâu giá vé cũng đồng giá 220 yên."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-06" }
+    },
+    {
+      "id": "l07_v25",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "後（うし）ろ乗（の）り・前降（まえお）り",
+      "kana": "うしろのり・まえおり",
+      "romaji": "ushironori maeori",
+      "meaning": "Lên cửa sau, xuống cửa trước",
+      "formality": "both",
+      "usageNote": "Tùy vùng: Tokyo nội thành hay dùng 前乗り・後ろ降り (trả trước), ngoại thành/địa phương dùng 後ろ乗り・前降り (trả khi xuống).",
+      "example": {
+        "jp": "この 地域（ちいき）の バスは 後（うし）ろ乗（の）り・前降（まえお）りです。",
+        "romaji": "Kono chiiki no basu wa ushironori maeori desu.",
+        "vi": "Xe buýt khu vực này lên cửa sau và xuống cửa trước."
+      },
+      "dialogueRef": { "dialogueId": "d04", "lineId": "d04-03" }
+    },
+    {
+      "id": "l07_v26",
+      "group": "Xe buýt & Phương tiện khác",
+      "jp": "駐輪場（ちゅうりんじょう）",
+      "kana": "ちゅうりんじょう",
+      "romaji": "chuurinjou",
+      "meaning": "Bãi gửi xe đạp",
+      "formality": "both",
+      "usageNote": "Không được đỗ xe đạp bừa bãi trước ga, xe sẽ bị thu giữ và phạt tiền.",
+      "example": {
+        "jp": "駅（えき）の 駐輪場（ちゅうりんじょう）に 自転車（じてんしゃ）を 停（と）めました。",
+        "romaji": "Eki no chuurinjou ni jitensha o tomemashita.",
+        "vi": "Tôi đã gửi xe đạp ở bãi gửi xe của nhà ga."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-12" }
+    },
+    {
+      "id": "l07_v27",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "東口（ひがしぐち）",
+      "kana": "ひがしぐち",
+      "romaji": "higashiguchi",
+      "meaning": "Cửa Đông (nhà ga)",
+      "formality": "both",
+      "usageNote": "Các hướng còn lại: 西口（にしぐち） (Tây), 南口（みなみぐち） (Nam), 北口（きたぐち） (Bắc), 中央口（ちゅうおうぐち） (Trung tâm).",
+      "example": {
+        "jp": "東口（ひがしぐち）から 出（で）る はずが、西口（にしぐち）に 出（で）て しまいました。",
+        "romaji": "Higashiguchi kara deru hazu ga, nishiguchi ni dete shimaimashita.",
+        "vi": "Đáng lẽ ra cửa Đông mà tôi lại ra nhầm cửa Tây mất rồi."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-02" }
+    },
+    {
+      "id": "l07_v28",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "出口（でぐち）",
+      "kana": "でぐち",
+      "romaji": "deguchi",
+      "meaning": "Lối ra / Cổng ra",
+      "formality": "both",
+      "usageNote": "Các ga tàu điện ngầm thường đánh số cổng: A1出口（えーわん でぐち）, B3出口.",
+      "example": {
+        "jp": "一番（いちばん） 近（ちか）い 出口（でぐち）は どれですか。",
+        "romaji": "Ichiban chikai deguchi wa dore desu ka.",
+        "vi": "Lối ra gần nhất là lối nào ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-01" }
+    },
+    {
+      "id": "l07_v29",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "交差点（こうさてん）",
+      "kana": "こうさてん",
+      "romaji": "kousaten",
+      "meaning": "Ngã tư / Giao lộ",
+      "formality": "both",
+      "usageNote": "Mốc chỉ đường phổ biến nhất khi hỏi đường đi bộ.",
+      "example": {
+        "jp": "次（つぎ）の 交差点（こうさてん）を 左（ひだり）に 曲（ま）がって ください。",
+        "romaji": "Tsugi no kousaten o hidari ni magatte kudasai.",
+        "vi": "Hãy rẽ trái ở ngã tư tiếp theo."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-08" }
+    },
+    {
+      "id": "l07_v30",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "横断歩道（おうだんほどう）",
+      "kana": "おうだんほどう",
+      "romaji": "oudanhodou",
+      "meaning": "Vạch sang đường cho người đi bộ",
+      "formality": "both",
+      "usageNote": "Dùng với động từ 渡（わた）る (băng qua).",
+      "example": {
+        "jp": "あの 横断歩道（おうだんほどう）を 渡（わた）った ところに 郵便局（ゆうびんきょく）が あります。",
+        "romaji": "Ano oudanhodou o watatta tokoro ni yuubinkyoku ga arimasu.",
+        "vi": "Ngay chỗ qua vạch sang đường kia có bưu điện."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-09" }
+    },
+    {
+      "id": "l07_v31",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "角（かど）",
+      "kana": "かど",
+      "romaji": "kado",
+      "meaning": "Góc đường / Góc phố",
+      "formality": "both",
+      "usageNote": "Cụm hay dùng: 1つ目（ひとつめ）の角（かど）を右（みぎ）へ (rẽ phải ở góc đầu tiên).",
+      "example": {
+        "jp": "コンビニの 角（かど）を 右（みぎ）に 曲（ま）がると、すぐ 見（み）えます。",
+        "romaji": "Konbini no kado o migi ni magaru to, sugu miemasu.",
+        "vi": "Rẽ phải ở góc có cửa hàng tiện lợi là nhìn thấy ngay."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-10" }
+    },
+    {
+      "id": "l07_v32",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "まっすぐ",
+      "kana": "まっすぐ",
+      "romaji": "massugu",
+      "meaning": "Đi thẳng",
+      "formality": "both",
+      "usageNote": "Phó từ đi với 行（い）く hoặc 進（すす）む (tiến thẳng).",
+      "example": {
+        "jp": "この 道（みち）を まっすぐ 行（い）けば、駅（えき）に 着（つ）きます。",
+        "romaji": "Kono michi o massugu ikeba, eki ni tsukimasu.",
+        "vi": "Nếu đi thẳng con đường này thì sẽ tới nhà ga."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-07" }
+    },
+    {
+      "id": "l07_v33",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "突（つ）き当（あ）たり",
+      "kana": "つきあたり",
+      "romaji": "tsukiatari",
+      "meaning": "Cuối đường / Chỗ đâm cụt",
+      "formality": "both",
+      "usageNote": "Rất hay dùng trong chỉ dẫn ga ngầm và đường phố: 突き当たりを左 (đến cuối đường rẽ trái).",
+      "example": {
+        "jp": "通路（つうろ）の 突（つ）き当（あ）たりに エレベーターが あります。",
+        "romaji": "Tsuuro no tsukiatari ni erebeetaa ga arimasu.",
+        "vi": "Ở cuối lối đi có thang máy."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-05" }
+    },
+    {
+      "id": "l07_v34",
+      "group": "Phương hướng & Tìm đường",
+      "jp": "迷（まよ）う",
+      "kana": "まよう",
+      "romaji": "mayou",
+      "meaning": "Bị lạc / Phân vân",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. Cụm cố định: 道（みち）に迷（まよ）う (bị lạc đường).",
+      "example": {
+        "jp": "新宿駅（しんじゅくえき）は 広（ひろ）すぎて、よく 道（みち）に 迷（まよ）います。",
+        "romaji": "Shinjuku-eki wa hirosugite, yoku michi ni mayoimasu.",
+        "vi": "Ga Shinjuku rộng quá nên tôi rất hay bị lạc."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-04" }
+    },
+    {
+      "id": "l07_v35",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "遅延（ちえん）",
+      "kana": "ちえん",
+      "romaji": "chien",
+      "meaning": "Sự chậm trễ (tàu/xe)",
+      "formality": "both",
+      "usageNote": "Từ khóa xuất hiện trên bảng điện tử màu đỏ/vàng ở ga và trên app tàu điện.",
+      "example": {
+        "jp": "今朝（けさ）は 台風（たいふう）の せいで、電車（でんしゃ）が 15分（じゅうごふん） 遅延（ちえん）して います。",
+        "romaji": "Kesa wa taifuu no sei de, densha ga juugofun chien shite imasu.",
+        "vi": "Sáng nay vì bão nên tàu đang bị trễ 15 phút."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-02" }
+    },
+    {
+      "id": "l07_v36",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "運休（うんきゅう）",
+      "kana": "うんきゅう",
+      "romaji": "unkyuu",
+      "meaning": "Ngừng chạy / Tạm dừng hoạt động (tuyến tàu/xe)",
+      "formality": "both",
+      "usageNote": "Nặng hơn 遅延: tàu không chạy hẳn, phải đi tuyến thay thế (振替輸送（ふりかえゆそう）).",
+      "example": {
+        "jp": "強風（きょうふう）の ため、一部（いちぶ）の 電車（でんしゃ）が 運休（うんきゅう）に なりました。",
+        "romaji": "Kyoufuu no tame, ichibu no densha ga unkyuu ni narimashita.",
+        "vi": "Do gió mạnh nên một số chuyến tàu đã bị ngừng chạy."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-04" }
+    },
+    {
+      "id": "l07_v37",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "人身事故（じんしんじこ）",
+      "kana": "じんしんじこ",
+      "romaji": "jinshinjiko",
+      "meaning": "Tai nạn đường sắt liên quan đến người",
+      "formality": "both",
+      "usageNote": "Nguyên nhân phổ biến khiến cả tuyến tàu bị dừng 30–60 phút ở Nhật.",
+      "example": {
+        "jp": "人身事故（じんしんじこ）で 運転（うんてん）が 見合（みあ）わせられて います。",
+        "romaji": "Jinshinjiko de unten ga miawaserarete imasu.",
+        "vi": "Do tai nạn đường sắt nên việc chạy tàu đang bị tạm dừng."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-03" }
+    },
+    {
+      "id": "l07_v38",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "遅延証明書（ちえんしょうめいしょ）",
+      "kana": "ちえんしょうめいしょ",
+      "romaji": "chienshoumeisho",
+      "meaning": "Giấy chứng nhận tàu trễ",
+      "formality": "both",
+      "usageNote": "Nhân viên phát ngay trước cổng ra hoặc tải bản web trên trang của hãng tàu để nộp cho trường/nơi làm thêm.",
+      "example": {
+        "jp": "学校（がっこう）に 出（だ）す ので、遅延証明書（ちえんしょうめいしょ）を いただけますか。",
+        "romaji": "Gakkou ni dasu node, chienshoumeisho o itadakemasu ka.",
+        "vi": "Vì phải nộp cho trường, tôi xin giấy chứng nhận tàu trễ được không ạ?"
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-06" }
+    },
+    {
+      "id": "l07_v39",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "乗（の）り過（す）ごす",
+      "kana": "のりすごす",
+      "romaji": "norisugosu",
+      "meaning": "Đi quá ga (lố bến)",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. Hay dùng cùng 〜てしまう: 乗（の）り過（す）ごして しまいました.",
+      "example": {
+        "jp": "寝（ね）て しまって、3駅（さんえき）も 乗（の）り過（す）ごしました。",
+        "romaji": "Nete shimatte, san-eki mo norisugoshimashita.",
+        "vi": "Tôi ngủ quên mất nên đi quá tận 3 ga."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-02" }
+    },
+    {
+      "id": "l07_v40",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "乗（の）り越（こ）し",
+      "kana": "のりこし",
+      "romaji": "norikoshi",
+      "meaning": "Đi vượt quá chặng vé đã mua",
+      "formality": "both",
+      "usageNote": "Khác nhẹ với 乗り過ごす (lỡ bến); 乗り越し dùng khi mua vé ngắn hơn nơi cần xuống và phải bù tiền.",
+      "example": {
+        "jp": "乗（の）り越（こ）し 精算（せいさん）は 改札（かいさつ）の 横（よこ）で できます。",
+        "romaji": "Norikoshi seisan wa kaisatsu no yoko de dekimasu.",
+        "vi": "Bù tiền đi vượt chặng có thể làm ở bên cạnh cổng soát vé."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-10" }
+    },
+    {
+      "id": "l07_v41",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "混（こ）む",
+      "kana": "こむ",
+      "romaji": "komu",
+      "meaning": "Đông đúc / Chật cứng",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. Trạng thái đang đông luôn dùng 混（こ）んで いる (hoặc 混雑（こんざつ）している).",
+      "example": {
+        "jp": "朝（あさ）の 通勤（つうきん）ラッシュは すごく 混（こ）んで います。",
+        "romaji": "Asa no tsuukin rasshu wa sugoku konde imasu.",
+        "vi": "Giờ cao điểm buổi sáng cực kỳ đông đúc."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-11" }
+    },
+    {
+      "id": "l07_v42",
+      "group": "Sự cố đi lại & Báo trễ",
+      "jp": "満員電車（まんいんでんしゃ）",
+      "kana": "まんいんでんしゃ",
+      "romaji": "man'in densha",
+      "meaning": "Tàu điện chật kín người",
+      "formality": "both",
+      "usageNote": "Thường đi với mẫu bị động trong trải nghiệm sống ở Nhật: 押（お）される (bị đẩy), 足（あし）を踏（ふ）まれる (bị giẫm chân).",
+      "example": {
+        "jp": "満員電車（まんいんでんしゃ）の 中（なか）で、足（あし）を 踏（ふ）まれました。",
+        "romaji": "Man'in densha no naka de, ashi o fumaremashita.",
+        "vi": "Trong chuyến tàu chật kín người, tôi bị giẫm lên chân."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-12" }
+    },
+    {
+      "id": "l07_v43",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "乗（の）り遅（おく）れる",
+      "kana": "のりおくれる",
+      "romaji": "noriokureru",
+      "meaning": "Bị lỡ chuyến (tàu/xe buýt)",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 2. Trợ từ chỉ phương tiện bị lỡ là に: 電車（でんしゃ）に乗（の）り遅（おく）れる.",
+      "example": {
+        "jp": "5分（ごふん） 遅（おそ）れて、急行（きゅうこう）に 乗（の）り遅（おく）れました。",
+        "romaji": "Gofun okurete, kyuukou ni noriokuremashita.",
+        "vi": "Tôi đến muộn 5 phút nên lỡ mất chuyến tàu nhanh."
+      },
+      "dialogueRef": { "dialogueId": "d03", "lineId": "d03-04" }
+    },
+    {
+      "id": "l07_v44",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "間に合（まにあ）う",
+      "kana": "まにあう",
+      "romaji": "maniau",
+      "meaning": "Kịp giờ",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. Trợ từ に: 授業（じゅぎょう）に間に合（まにあ）う (kịp giờ học).",
+      "example": {
+        "jp": "走（はし）れば、1限（いちげん）に 間に合（まにあ）う かもしれません。",
+        "romaji": "Hashireba, ichigen ni maniau kamo shiremasen.",
+        "vi": "Nếu chạy thì có lẽ sẽ kịp tiết 1 đấy."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-08" }
+    },
+    {
+      "id": "l07_v45",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "かざす / タッチする",
+      "kana": "かざす / たっちする",
+      "romaji": "kazasu / tacchi suru",
+      "meaning": "Quẹt / Chạm nhẹ thẻ IC vào đầu đọc",
+      "formality": "both",
+      "usageNote": "Chạm thẻ IC vào phần xanh phát sáng ở cổng soát vé hoặc trên xe buýt.",
+      "example": {
+        "jp": "カードを 読（よ）み取（と）り部（ぶ）に しっかり タッチして ください。",
+        "romaji": "Kaado o yomitoribu ni shikkari tacchi shite kudasai.",
+        "vi": "Vui lòng chạm chắc thẻ vào bộ phận đọc thẻ."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-08" }
+    },
+    {
+      "id": "l07_v46",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "降（お）りる",
+      "kana": "おりる",
+      "romaji": "oriru",
+      "meaning": "Xuống (tàu/xe buýt)",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 2. Trợ từ を: 電車（でんしゃ）を降（お）りる; chỉ điểm dừng dùng で: 新宿（しんじゅく）で降（お）りる.",
+      "example": {
+        "jp": "次（つぎ）の 駅（えき）で 降（お）りて、乗（の）り換（か）えて ください。",
+        "romaji": "Tsugi no eki de orite, norikaete kudasai.",
+        "vi": "Hãy xuống ở ga tiếp theo rồi đổi tuyến nhé."
+      },
+      "dialogueRef": { "dialogueId": "d02", "lineId": "d02-12" }
+    },
+    {
+      "id": "l07_v47",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "渡（わた）る",
+      "kana": "わたる",
+      "romaji": "wataru",
+      "meaning": "Băng qua (đường/cầu)",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. Dùng trợ từ を cho không gian đi qua.",
+      "example": {
+        "jp": "信号（しんごう）が 青（あお）に なってから 渡（わた）りましょう。",
+        "romaji": "Shingou ga ao ni natte kara watarimashou.",
+        "vi": "Đợi đèn chuyển xanh rồi hãy sang đường nhé."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-11" }
+    },
+    {
+      "id": "l07_v48",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "曲（ま）がる",
+      "kana": "まがる",
+      "romaji": "magaru",
+      "meaning": "Rẽ / Quẹo",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 1. 右（みぎ）へ／に 曲（ま）がる (rẽ phải), 左（ひだり）へ／に 曲（ま）がる (rẽ trái).",
+      "example": {
+        "jp": "2つ目（ふたつめ）の 信号（しんごう）を 右（みぎ）に 曲（ま）がって ください。",
+        "romaji": "Futatsume no shingou o migi ni magatte kudasai.",
+        "vi": "Hãy rẽ phải ở đèn tín hiệu thứ hai."
+      },
+      "dialogueRef": { "dialogueId": "d05", "lineId": "d05-13" }
+    },
+    {
+      "id": "l07_v49",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "確認（かくにん）する",
+      "kana": "かくにんする",
+      "romaji": "kakunin suru",
+      "meaning": "Kiểm tra / Xác nhận lại",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 3. Rất hữu ích khi hỏi lại giờ tàu, số dư thẻ hoặc tên ga.",
+      "example": {
+        "jp": "乗（の）る 前（まえ）に、アプリで 発車（はっしゃ）時刻（じこく）を 確認（かくにん）します。",
+        "romaji": "Noru mae ni, apuri de hassha jikoku o kakunin shimasu.",
+        "vi": "Trước khi lên tàu, tôi kiểm tra giờ xuất phát bằng ứng dụng."
+      },
+      "dialogueRef": { "dialogueId": "d01", "lineId": "d01-03" }
+    },
+    {
+      "id": "l07_v50",
+      "group": "Động từ & Cụm thao tác đi lại",
+      "jp": "連絡（れんらく）する",
+      "kana": "れんらくする",
+      "romaji": "renraku suru",
+      "meaning": "Liên lạc / Báo tin",
+      "formality": "both",
+      "usageNote": "Động từ Nhóm 3. Khi tàu trễ phải báo ngay cho trường hoặc quản lý baito: 学校（がっこう）に連絡（れんらく）する.",
+      "example": {
+        "jp": "遅（おく）れそうな ときは、すぐ アルバイト先（さき）に 連絡（れんらく）します。",
+        "romaji": "Okuresou na toki wa, sugu arubaito-saki ni renraku shimasu.",
+        "vi": "Khi có vẻ sẽ đến muộn, tôi liên lạc ngay với chỗ làm thêm."
+      },
+      "dialogueRef": { "dialogueId": "d06", "lineId": "d06-05" }
+    }
+  ],
+  "kanji": [
+    {
+      "id": "l07_k01",
+      "char": "乗",
+      "hanviet": "THỪA",
+      "on": "ジョウ",
+      "kun": "の(る)",
+      "meaning": "Lên xe, đi (phương tiện)",
+      "compounds": [
+        { "jp": "乗（の）る", "romaji": "noru", "meaning": "Lên tàu/xe" },
+        { "jp": "乗（の）り換（か）え", "romaji": "norikae", "meaning": "Đổi tuyến" },
+        { "jp": "乗車券（じょうしゃけん）", "romaji": "joushaken", "meaning": "Vé lên tàu/xe" }
+      ],
+      "note": "Gặp trên mọi biển chuyển tuyến và vé tàu."
+    },
+    {
+      "id": "l07_k02",
+      "char": "降",
+      "hanviet": "GIÁNG",
+      "on": "コウ",
+      "kun": "お(りる)・ふ(る)",
+      "meaning": "Xuống xe / Rơi xuống",
+      "compounds": [
+        { "jp": "降（お）りる", "romaji": "oriru", "meaning": "Xuống tàu/xe" },
+        { "jp": "降車（こうしゃ）口（ぐち）", "romaji": "koushaguchi", "meaning": "Cửa xuống xe" },
+        { "jp": "降車（こうしゃ）ボタン", "romaji": "kousha botan", "meaning": "Nút bấm báo xuống xe buýt" }
+      ]
+    },
+    {
+      "id": "l07_k03",
+      "char": "換",
+      "hanviet": "HOÁN",
+      "on": "カン",
+      "kun": "か(える)",
+      "meaning": "Đổi, thay thế",
+      "compounds": [
+        { "jp": "乗（の）り換（か）える", "romaji": "norikaeru", "meaning": "Đổi tàu" },
+        { "jp": "乗換（のりかえ）案内（あんない）", "romaji": "norikae annai", "meaning": "Hướng dẫn đổi tuyến" },
+        { "jp": "交換（こうかん）", "romaji": "koukan", "meaning": "Trao đổi, thay mới" }
+      ]
+    },
+    {
+      "id": "l07_k04",
+      "char": "駅",
+      "hanviet": "DỊCH",
+      "on": "エキ",
+      "kun": "—",
+      "meaning": "Nhà ga",
+      "compounds": [
+        { "jp": "駅（えき）", "romaji": "eki", "meaning": "Nhà ga" },
+        { "jp": "駅員（えきいん）", "romaji": "ekiin", "meaning": "Nhân viên nhà ga" },
+        { "jp": "駅前（えきまえ）", "romaji": "ekimae", "meaning": "Trước cửa ga" }
+      ]
+    },
+    {
+      "id": "l07_k05",
+      "char": "改",
+      "hanviet": "CẢI",
+      "on": "カイ",
+      "kun": "あらた(める)",
+      "meaning": "Kiểm tra, chỉnh sửa",
+      "compounds": [
+        { "jp": "改札（かいさつ）", "romaji": "kaisatsu", "meaning": "Soát vé" },
+        { "jp": "改札口（かいさつぐち）", "romaji": "kaisatsuguchi", "meaning": "Cổng soát vé" },
+        { "jp": "改正（かいせい）", "romaji": "kaisei", "meaning": "Sửa đổi (giờ tàu/quy định)" }
+      ]
+    },
+    {
+      "id": "l07_k06",
+      "char": "札",
+      "hanviet": "TRÁT",
+      "on": "サツ",
+      "kun": "ふだ",
+      "meaning": "Vé, tờ tiền giấy, thẻ số",
+      "compounds": [
+        { "jp": "改札（かいさつ）", "romaji": "kaisatsu", "meaning": "Cổng soát vé" },
+        { "jp": "千円札（せんえんさつ）", "romaji": "sen'ensatsu", "meaning": "Tờ 1000 yên" },
+        { "jp": "番号札（ばんごうふだ）", "romaji": "bangoufuda", "meaning": "Thẻ số thứ tự" }
+      ]
+    },
+    {
+      "id": "l07_k07",
+      "char": "線",
+      "hanviet": "TUYẾN",
+      "on": "セン",
+      "kun": "—",
+      "meaning": "Đường, tuyến tàu",
+      "compounds": [
+        { "jp": "路線図（ろせんず）", "romaji": "rosenzu", "meaning": "Bản đồ tuyến tàu" },
+        { "jp": "山手線（やまのてせん）", "romaji": "Yamanotesen", "meaning": "Tuyến Yamanote" },
+        { "jp": "1番線（いちばんせん）", "romaji": "ichibansen", "meaning": "Đường ray số 1" }
+      ]
+    },
+    {
+      "id": "l07_k08",
+      "char": "急",
+      "hanviet": "CẤP",
+      "on": "キュウ",
+      "kun": "いそ(ぐ)",
+      "meaning": "Gấp, nhanh",
+      "compounds": [
+        { "jp": "急行（きゅうこう）", "romaji": "kyuukou", "meaning": "Tàu tốc hành" },
+        { "jp": "特急（とっきゅう）", "romaji": "tokkyuu", "meaning": "Tàu tốc hành đặc biệt" },
+        { "jp": "急（いそ）ぐ", "romaji": "isogu", "meaning": "Vội vàng" }
+      ]
+    },
+    {
+      "id": "l07_k09",
+      "char": "各",
+      "hanviet": "CÁC",
+      "on": "カク",
+      "kun": "おのおの",
+      "meaning": "Mỗi, từng",
+      "compounds": [
+        { "jp": "各駅（かくえき）", "romaji": "kakueki", "meaning": "Từng ga một" },
+        { "jp": "各停（かくてい）", "romaji": "kakutei", "meaning": "Tàu dừng mọi ga (viết tắt)" },
+        { "jp": "各（かく）ホーム", "romaji": "kaku hoomu", "meaning": "Từng sân ga" }
+      ]
+    },
+    {
+      "id": "l07_k10",
+      "char": "停",
+      "hanviet": "ĐÌNH",
+      "on": "テイ",
+      "kun": "と(める)",
+      "meaning": "Dừng đỗ",
+      "compounds": [
+        { "jp": "停車（ていしゃ）", "romaji": "teisha", "meaning": "Tàu/xe dừng" },
+        { "jp": "バス停（てい）", "romaji": "basutei", "meaning": "Trạm xe buýt" },
+        { "jp": "停電（ていでん）", "romaji": "teiden", "meaning": "Mất điện" }
+      ]
+    },
+    {
+      "id": "l07_k11",
+      "char": "終",
+      "hanviet": "CHUNG",
+      "on": "シュウ",
+      "kun": "お(わる)",
+      "meaning": "Kết thúc, cuối",
+      "compounds": [
+        { "jp": "終電（しゅうでん）", "romaji": "shuuden", "meaning": "Chuyến tàu cuối" },
+        { "jp": "終点（しゅうてん）", "romaji": "shuuten", "meaning": "Ga/Bến cuối" },
+        { "jp": "終（お）わる", "romaji": "owaru", "meaning": "Kết thúc" }
+      ]
+    },
+    {
+      "id": "l07_k12",
+      "char": "始",
+      "hanviet": "THỦY",
+      "on": "シ",
+      "kun": "はじ(める)",
+      "meaning": "Bắt đầu, đầu tiên",
+      "compounds": [
+        { "jp": "始発（しはつ）", "romaji": "shihatsu", "meaning": "Chuyến tàu đầu ngày" },
+        { "jp": "始（はじ）まる", "romaji": "hajimaru", "meaning": "Bắt đầu" },
+        { "jp": "始業（しぎょう）", "romaji": "shigyou", "meaning": "Giờ vào học / làm việc" }
+      ]
+    },
+    {
+      "id": "l07_k13",
+      "char": "遅",
+      "hanviet": "TRÌ",
+      "on": "チ",
+      "kun": "おく(れる)・おそ(い)",
+      "meaning": "Chậm, muộn",
+      "compounds": [
+        { "jp": "遅延（ちえん）", "romaji": "chien", "meaning": "Tàu/xe bị trễ" },
+        { "jp": "遅（おく）れる", "romaji": "okureru", "meaning": "Đến muộn, trễ giờ" },
+        { "jp": "乗（の）り遅（おく）れる", "romaji": "noriokureru", "meaning": "Lỡ chuyến" }
+      ]
+    },
+    {
+      "id": "l07_k14",
+      "char": "延",
+      "hanviet": "DIÊN",
+      "on": "エン",
+      "kun": "の(びる)",
+      "meaning": "Kéo dài, hoãn",
+      "compounds": [
+        { "jp": "遅延証明書（ちえんしょうめいしょ）", "romaji": "chienshoumeisho", "meaning": "Giấy chứng nhận trễ" },
+        { "jp": "延長（えんちょう）", "romaji": "enchou", "meaning": "Gia hạn, kéo dài" },
+        { "jp": "延期（えんき）", "romaji": "enki", "meaning": "Hoãn lại" }
+      ]
+    },
+    {
+      "id": "l07_k15",
+      "char": "東",
+      "hanviet": "ĐÔNG",
+      "on": "トウ",
+      "kun": "ひがし",
+      "meaning": "Hướng Đông",
+      "compounds": [
+        { "jp": "東口（ひがしぐち）", "romaji": "higashiguchi", "meaning": "Cửa Đông" },
+        { "jp": "東京（とうきょう）", "romaji": "Toukyou", "meaning": "Tokyo" },
+        { "jp": "関東（かんとう）", "romaji": "Kantou", "meaning": "Vùng Kanto" }
+      ]
+    },
+    {
+      "id": "l07_k16",
+      "char": "西",
+      "hanviet": "TÂY",
+      "on": "セイ・サイ",
+      "kun": "にし",
+      "meaning": "Hướng Tây",
+      "compounds": [
+        { "jp": "西口（にしぐち）", "romaji": "nishiguchi", "meaning": "Cửa Tây" },
+        { "jp": "関西（かんさい）", "romaji": "Kansai", "meaning": "Vùng Kansai" },
+        { "jp": "東西（とうざい）", "romaji": "touzai", "meaning": "Đông Tây" }
+      ]
+    },
+    {
+      "id": "l07_k17",
+      "char": "南",
+      "hanviet": "NAM",
+      "on": "ナン",
+      "kun": "みなみ",
+      "meaning": "Hướng Nam",
+      "compounds": [
+        { "jp": "南口（みなみぐち）", "romaji": "minamiguchi", "meaning": "Cửa Nam" },
+        { "jp": "東南（とうなん）アジア", "romaji": "Tounan Ajia", "meaning": "Đông Nam Á" },
+        { "jp": "南（みなみ）改札（かいさつ）", "romaji": "minami kaisatsu", "meaning": "Cổng soát vé phía Nam" }
+      ]
+    },
+    {
+      "id": "l07_k18",
+      "char": "北",
+      "hanviet": "BẮC",
+      "on": "ホク",
+      "kun": "きた",
+      "meaning": "Hướng Bắc",
+      "compounds": [
+        { "jp": "北口（きたぐち）", "romaji": "kitaguchi", "meaning": "Cửa Bắc" },
+        { "jp": "北海道（ほっかいどう）", "romaji": "Hokkaidou", "meaning": "Hokkaido" },
+        { "jp": "北（きた）向（む）き", "romaji": "kitamuki", "meaning": "Hướng về phía Bắc" }
+      ]
+    },
+    {
+      "id": "l07_k19",
+      "char": "渡",
+      "hanviet": "ĐỘ",
+      "on": "ト",
+      "kun": "わた(る)・わた(す)",
+      "meaning": "Băng qua / Trao tay",
+      "compounds": [
+        { "jp": "渡（わた）る", "romaji": "wataru", "meaning": "Sang đường, qua cầu" },
+        { "jp": "横断歩道（おうだんほどう）を 渡（わた）る", "romaji": "oudanhodou o wataru", "meaning": "Qua vạch sang đường" },
+        { "jp": "手渡（てわた）す", "romaji": "tewatasu", "meaning": "Trao tận tay" }
+      ]
+    },
+    {
+      "id": "l07_k20",
+      "char": "曲",
+      "hanviet": "KHÚC",
+      "on": "キョク",
+      "kun": "ま(がる)",
+      "meaning": "Rẽ, uốn cong / Bản nhạc",
+      "compounds": [
+        { "jp": "曲（ま）がる", "romaji": "magaru", "meaning": "Rẽ, quẹo" },
+        { "jp": "右折（うせつ）・左（ひだり）曲（ま）がり", "romaji": "usetsu / hidari magari", "meaning": "Rẽ phải / Rẽ trái" },
+        { "jp": "一曲（いっきょく）", "romaji": "ikkyoku", "meaning": "Một bài hát" }
+      ]
+    }
+  ],
+  "grammarGroups": [
+    {
+      "id": "l07_g01",
+      "title": "Cụm 1 · Thể bị động (受身形) trong giao thông & đám đông",
+      "formality": "Lịch sự (〜れます／られます) khi kể chuyện với thầy cô/bạn, hoặc thân mật (〜れる／られる)",
+      "summary": "Diễn tả trải nghiệm bị tác động khó chịu trên tàu điện đông đúc (bị giẫm chân, bị đẩy, bị kẹt cửa) hoặc thông báo tàu bị dừng/hủy.",
+      "formula": "Nhóm 1: u → a + れる (押す→押される)｜Nhóm 2: る → られる (止める→止められる)｜Nhóm 3: する→される / 来る→来（こ）られる",
+      "usage": "Chủ ngữ chịu tác động đứng trước は (thường ẩn 私（わたし）は), đối tượng gây ra hành động đi với に. Khi tàu bị dừng bởi sự cố hay lý do khách quan, người Nhật dùng thể bị động để giữ sắc thái khách quan.",
+      "conjugationNotes": [
+        "Động từ đuôi う chuyển thành わ + れる (言（い）う → 言（い）われる).",
+        "Bị động gián tiếp (迷惑（めいわく）の受身): diễn tả sự bực bội khi bị người khác làm phiền (例: 隣（となり）の人（ひと）に 押（お）された)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "満員電車（まんいんでんしゃ）で 知（し）らない 人（ひと）に 足（あし）を 踏（ふ）まれました。",
+          "romaji": "Man'in densha de shiranai hito ni ashi o fumaremashita.",
+          "vi": "Trên tàu chật kín người, tôi bị người lạ giẫm lên chân."
+        },
+        {
+          "jp": "人身事故（じんしんじこ）で 電車（でんしゃ）が 止（と）められました。",
+          "romaji": "Jinshinjiko de densha ga tomeraremashita.",
+          "vi": "Tàu điện bị cho dừng lại vì tai nạn đường sắt."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "急（いそ）いで 乗（の）ろうと したら、ドアに カバンを 挟（はさ）まれました。",
+          "romaji": "Isoide norou to shitara, doa ni kaban o hasamaremashita.",
+          "vi": "Lúc tôi vội bước lên thì bị cửa tàu kẹp trúng cặp sách."
+        },
+        {
+          "jp": "駅員（えきいん）に 「黄色（きいろ）い 線（せん）の 内側（うちがわ）へ 下（さ）がって」と 注意（ちゅうい）されました。",
+          "romaji": "Ekiin ni 'kiiroi sen no uchigawa e sagatte' to chuui saremashita.",
+          "vi": "Tôi bị nhân viên nhà ga nhắc nhở là hãy lùi vào trong vạch vàng."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 駅員（えきいん）を 注意（ちゅうい）されました",
+          "right": "✓ 駅員（えきいん）に 注意（ちゅうい）されました",
+          "tip": "Người thực hiện hành động lên mình luôn đi với trợ từ に (hoặc から), không dùng を."
+        },
+        {
+          "wrong": "✗ ドアに 挟（はさ）みました",
+          "right": "✓ ドアに 挟（はさ）まれました",
+          "tip": "Nếu bản thân không tự kẹp mà bị cửa kẹp, phải chia bị động 挟（はさ）まれる."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜て しまいました",
+          "diff": "Nhấn mạnh sự việc đáng tiếc đã xảy ra từ phía mình (ngủ quên, lỡ bến); còn bị động nhấn mạnh mình là bên chịu tác động từ người/vật khác."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l07_vb01",
+          "dict": "踏（ふ）む",
+          "masu": "踏（ふ）みます",
+          "group": "Nhóm 1",
+          "meaning": "Giẫm, đạp lên",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Giẫm trúng cái gì?",
+              "situation": "Bị người khác giẫm lên chân trên tàu đông",
+              "example": {
+                "jp": "混（こ）んだ 電車（でんしゃ）で 足（あし）を 踏（ふ）まれました。",
+                "romaji": "Konda densha de ashi o fumaremashita.",
+                "vi": "Trên chuyến tàu đông tôi bị giẫm lên chân."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bị ai giẫm?",
+              "situation": "Chỉ rõ người gây ra hành động ở câu bị động",
+              "example": {
+                "jp": "前（まえ）の 人（ひと）に 靴（くつ）を 踏（ふ）まれました。",
+                "romaji": "Mae no hito ni kutsu o fumaremashita.",
+                "vi": "Tôi bị người đứng trước giẫm lên giày."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "朝（あさ）の ラッシュで 人（ひと）に 足（あし）を 踏（ふ）まれましたが、お互（たが）い 急（いそ）いで いました。",
+            "romaji": "Asa no rasshu de hito ni ashi o fumaremashita ga, otagai isoide imashita.",
+            "vi": "Giờ cao điểm sáng tôi bị người ta giẫm chân nhưng ai cũng đang vội cả."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 踏（ふ）みられました",
+              "right": "✓ 踏（ふ）まれました",
+              "tip": "踏む là động từ Nhóm 1: む → ま + れる = 踏（ふ）まれる."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb02",
+          "dict": "押（お）す",
+          "masu": "押（お）します",
+          "group": "Nhóm 1",
+          "meaning": "Ấn, bấm (nút) / Đẩy",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Bấm / đẩy cái gì?",
+              "situation": "Bấm nút xuống xe buýt hoặc nút trợ giúp",
+              "example": {
+                "jp": "降車（こうしゃ）ボタンを 押（お）して ください。",
+                "romaji": "Kousha botan o oshite kudasai.",
+                "vi": "Hãy bấm nút báo xuống xe."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bị ai đẩy?",
+              "situation": "Bị xô đẩy khi xuống tàu giờ cao điểm",
+              "example": {
+                "jp": "後（うし）ろから 強（つよ）く 押（お）されました。",
+                "romaji": "Ushiro kara tsuyoku osaremashita.",
+                "vi": "Tôi bị đẩy mạnh từ phía sau."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "降（お）りる とき、後（うし）ろの 人（ひと）に 押（お）されて 転（ころ）びそうに なりました。",
+            "romaji": "Oriru toki, ushiro no hito ni osarete korobisou ni narimashita.",
+            "vi": "Lúc xuống tàu, tôi bị người phía sau đẩy suýt nữa thì ngã."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ ボタンに 押（お）します",
+              "right": "✓ ボタンを 押（お）します",
+              "tip": "Đối tượng bấm nút dùng trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb03",
+          "dict": "挟（はさ）む",
+          "masu": "挟（はさ）みます",
+          "group": "Nhóm 1",
+          "meaning": "Kẹp, gắp",
+          "particles": [
+            {
+              "particle": "に / を",
+              "question": "Bị vật gì kẹp cái gì?",
+              "situation": "Bị cửa tàu hoặc cửa soát vé kẹp đồ",
+              "example": {
+                "jp": "ドアに コートを 挟（はさ）まれました。",
+                "romaji": "Doa ni kooto o hasamaremashita.",
+                "vi": "Tôi bị cửa tàu kẹp trúng áo khoác."
+              }
+            },
+            {
+              "particle": "に",
+              "question": "Bị kẹp vào đâu?",
+              "situation": "Cửa tàu đóng lại đột ngột",
+              "example": {
+                "jp": "扉（とびら）に 挟（はさ）まれないよう ご注意（ちゅうい）ください。",
+                "romaji": "Tobira ni hasamarenai you gochuui kudasai.",
+                "vi": "Xin lưu ý kẻo bị kẹp vào cửa tàu."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "閉（し）まりかけた ドアに リュックを 挟（はさ）まれて、駅員（えきいん）に 開（あ）けて もらいました。",
+            "romaji": "Shimarikaketa doa ni ryukku o hasamarete, ekiin ni akete moraimashita.",
+            "vi": "Tôi bị cửa sắp đóng kẹp trúng ba lô nên phải nhờ nhân viên ga mở giúp."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ ドアを 挟（はさ）まれました",
+              "right": "✓ ドアに 挟（はさ）まれました",
+              "tip": "Vật kẹp vào mình (cửa) dùng に."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb04",
+          "dict": "注意（ちゅうい）する",
+          "masu": "注意（ちゅうい）します",
+          "group": "Nhóm 3",
+          "meaning": "Chú ý / Nhắc nhở",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Chú ý tới điều gì / bị ai nhắc?",
+              "situation": "Cẩn thận khi lên xuống tàu hoặc bị nhân viên nhắc",
+              "example": {
+                "jp": "足元（あしもと）に ご注意（ちゅうい）ください。",
+                "romaji": "Ashimoto ni gochuui kudasai.",
+                "vi": "Xin chú ý bước chân."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Nhắc nhở lỗi gì?",
+              "situation": "Bị nhắc khi đi xe đạp hoặc đứng sai vị trí",
+              "example": {
+                "jp": "駅員（えきいん）に 場所（ばしょ）を 注意（ちゅうい）されました。",
+                "romaji": "Ekiin ni basho o chuui saremashita.",
+                "vi": "Tôi bị nhân viên ga nhắc về chỗ đứng."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "歩（ある）きスマホを して いたら、駅員（えきいん）に 厳（きび）しく 注意（ちゅうい）されました。",
+            "romaji": "Aruki sumaho o shite itara, ekiin ni kibishiku chuui saremashita.",
+            "vi": "Đang vừa đi vừa bấm điện thoại thì tôi bị nhân viên ga nhắc nhở nghiêm khắc."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 注意（ちゅうい）しられました",
+              "right": "✓ 注意（ちゅうい）されました",
+              "tip": "Động từ Nhóm 3 する đổi thành される (bị động)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l07_g02",
+      "title": "Cụm 2 · Trạng thái kết quả (〜てある) trên bảng chỉ dẫn & thông báo",
+      "formality": "Lịch sự (〜て あります) hoặc thông thường (〜て ある)",
+      "summary": "Diễn tả một việc đã được ai đó làm sẵn và kết quả đang hiện hữu trước mắt — đặc biệt dùng khi đọc bảng chỉ dẫn, bản đồ ga, quy định dán trên tường.",
+      "formula": "[V(Tha động từ)-て] あります｜[Đồ vật/Thông tin] が [Nơi chốn] に [V-て] あります",
+      "usage": "Khác với 〜ている (trạng thái tự nhiên, đi với tự động từ), 〜てある luôn đi với THA ĐỘNG TỪ (書（か）く, 貼（は）る, 置（お）く, 開（あ）ける) để nhấn mạnh có chủ ý chuẩn bị trước cho người dùng/hành khách.",
+      "conjugationNotes": [
+        "Động từ hay gặp nhất ở ga: 書（か）いてある (được ghi sẵn), 貼（は）ってある (được dán sẵn), 出（だ）してある (được đặt sẵn), 止（と）めてある (được đỗ sẵn).",
+        "Danh từ chỉ thông tin đi với が (khi miêu tả trạng thái) hoặc を (khi nhấn hành động chuẩn bị trước)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "案内板（あんないばん）に 「東口（ひがしぐち）は 右（みぎ）」と 書（か）いて あります。",
+          "romaji": "Annaiban ni 'Higashiguchi wa migi' to kaite arimasu.",
+          "vi": "Trên bảng chỉ dẫn có ghi sẵn là 'Cửa Đông rẽ phải'."
+        },
+        {
+          "jp": "改札（かいさつ）の 横（よこ）に 路線図（ろせんず）が 貼（は）って あります。",
+          "romaji": "Kaisatsu no yoko ni rosenzu ga hatte arimasu.",
+          "vi": "Bên cạnh cổng soát vé có dán sẵn bản đồ tuyến tàu."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "ホームページに 遅延（ちえん）の 理由（りゆう）が 詳（くわ）しく 載（の）せて あります。",
+          "romaji": "Hoomupeeji ni chien no riyuu ga kuwashiku nosete arimasu.",
+          "vi": "Trên trang web có đăng sẵn chi tiết lý do tàu trễ."
+        },
+        {
+          "jp": "机（つくえ）の 上（うえ）に 遅延証明書（ちえんしょうめいしょ）が 置（お）いて ありますから、自由（じゆう）に 取（と）って ください。",
+          "romaji": "Tsukue no ue ni chienshoumeisho ga oite arimasu kara, jiyuu ni totte kudasai.",
+          "vi": "Trên bàn có đặt sẵn giấy chứng nhận tàu trễ nên mọi người cứ tự lấy nhé."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 案内板（あんないばん）に 書（か）いて います",
+          "right": "✓ 案内板（あんないばん）に 書（か）いて あります",
+          "tip": "Biển báo/giấy tờ không tự viết được; phải dùng 〜て あります cho kết quả ai đó viết sẵn."
+        },
+        {
+          "wrong": "✗ 自転車（じてんしゃ）が 止（と）まって あります",
+          "right": "✓ 自転車（じてんしゃ）が 停（と）めて あります",
+          "tip": "止まる là tự động từ (dùng ている); 〜てある phải dùng tha động từ 停める / 止める."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜て います (với tự động từ)",
+          "diff": "ドアが 開（あ）いて います (cửa đang mở — chỉ miêu tả hiện trạng) vs ドアが 開（あ）けて あります (ai đó đã mở sẵn cửa để thông gió/đón khách)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l07_vb05",
+          "dict": "書（か）く",
+          "masu": "書（か）きます",
+          "group": "Nhóm 1",
+          "meaning": "Viết, ghi",
+          "particles": [
+            {
+              "particle": "に / が",
+              "question": "Ghi ở đâu / ghi cái gì?",
+              "situation": "Đọc thông tin ghi trên bảng chỉ dẫn nhà ga",
+              "example": {
+                "jp": "壁（かべ）に バス停（てい）の 地図（ちず）が 書（か）いて あります。",
+                "romaji": "Kabe ni basutei no chizu ga kaite arimasu.",
+                "vi": "Trên tường có vẽ sẵn bản đồ trạm xe buýt."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Viết bằng ngôn ngữ / bút nào?",
+              "situation": "Bảng thông báo ghi cả tiếng Anh/Việt",
+              "example": {
+                "jp": "ここには 英語（えいご）でも 案内（あんない）が 書（か）いて あります。",
+                "romaji": "Koko ni wa eigo demo annai ga kaite arimasu.",
+                "vi": "Ở đây có ghi sẵn hướng dẫn bằng cả tiếng Anh nữa."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "ホームの 掲示板（けいじばん）に 「次（つぎ）の 急行（きゅうこう）は 10時（じゅうじ）発（はつ）」と 書（か）いて あります。",
+            "romaji": "Hoomu no keijiban ni 'tsugi no kyuukou wa juuji hatsu' to kaite arimasu.",
+            "vi": "Trên bảng thông báo sân ga có ghi sẵn 'Chuyến tàu nhanh tiếp theo xuất phát lúc 10 giờ'."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 紙（かみ）を 書（か）いて あります",
+              "right": "✓ 紙（かみ）に 番号（ばんごう）が 書（か）いて あります",
+              "tip": "Nơi ghi chữ dùng に, nội dung được ghi dùng が."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb06",
+          "dict": "貼（は）る",
+          "masu": "貼（は）ります",
+          "group": "Nhóm 1",
+          "meaning": "Dán (áp phích, bản đồ, tem)",
+          "particles": [
+            {
+              "particle": "に / が",
+              "question": "Dán ở đâu / dán cái gì?",
+              "situation": "Bản đồ tàu hoặc giấy báo sửa chữa được dán ở ga",
+              "example": {
+                "jp": "改札（かいさつ）の 近（ちか）くに ポスターが 貼（は）って あります。",
+                "romaji": "Kaisatsu no chikaku ni posutaa ga hatte arimasu.",
+                "vi": "Gần cổng soát vé có dán sẵn áp phích thông báo."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Tự tay dán cái gì?",
+              "situation": "Dán nhãn tên lên xe đạp gửi bãi",
+              "example": {
+                "jp": "自転車（じてんしゃ）に シールを 貼（は）りました。",
+                "romaji": "Jitensha ni shiiru o harimashita.",
+                "vi": "Tôi đã dán tem vào xe đạp."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "バス停（てい）の 柱（はしら）に 新（あたら）しい 時刻表（じこくひょう）が 貼（は）って あります。",
+            "romaji": "Basutei no hashira ni atarashii jikokuhyou ga hatte arimasu.",
+            "vi": "Trên cột trạm xe buýt có dán sẵn bảng giờ chạy mới."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 貼（は）って います",
+              "right": "✓ 貼（は）って あります",
+              "tip": "Khi nói tờ thông báo được dán sẵn ở đó, dùng 〜て あります."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb07",
+          "dict": "置（お）く",
+          "masu": "置（お）きます",
+          "group": "Nhóm 1",
+          "meaning": "Đặt, để (đồ vật ở một vị trí)",
+          "particles": [
+            {
+              "particle": "に / が",
+              "question": "Đặt ở đâu / đặt cái gì?",
+              "situation": "Tờ rơi, bản đồ ga hoặc ô để sẵn",
+              "example": {
+                "jp": "窓口（まどぐち）に パンフレットが 置（お）いて あります。",
+                "romaji": "Madoguchi ni panfuretto ga oite arimasu.",
+                "vi": "Tại quầy có đặt sẵn tờ rơi hướng dẫn."
+              }
+            },
+            {
+              "particle": "を",
+              "question": "Đặt đồ gì ở đâu?",
+              "situation": "Đặt hành lý lên giá để đồ trên tàu",
+              "example": {
+                "jp": "棚（たな）の 上（うえ）に 荷物（にもつ）を 置（お）きます。",
+                "romaji": "Tana no ue ni nimotsu o okimasu.",
+                "vi": "Tôi đặt hành lý lên giá để đồ phía trên."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "改札（かいさつ）の 前（まえ）に 路線図（ろせんず）の 冊子（さっし）が 置（お）いて ありますよ。",
+            "romaji": "Kaisatsu no mae ni rosenzu no sasshi ga oite arimasu yo.",
+            "vi": "Trước cổng soát vé có đặt sẵn tập bản đồ tuyến tàu đấy."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 置（お）いて います",
+              "right": "✓ 置（お）いて あります",
+              "tip": "Đồ vật được ai đó đặt sẵn ở đó để mọi người dùng → 置いて あります."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb08",
+          "dict": "停（と）める",
+          "masu": "停（と）めます",
+          "group": "Nhóm 2",
+          "meaning": "Đỗ, gửi (xe đạp / ô tô)",
+          "particles": [
+            {
+              "particle": "に / を",
+              "question": "Đỗ xe ở đâu?",
+              "situation": "Đỗ xe đạp trong bãi quy định",
+              "example": {
+                "jp": "駐輪場（ちゅうりんじょう）に 自転車（じてんしゃ）を 停（と）めました。",
+                "romaji": "Chuurinjou ni jitensha o tomemashita.",
+                "vi": "Tôi đã đỗ xe đạp ở bãi gửi xe."
+              }
+            },
+            {
+              "particle": "に / が",
+              "question": "Xe đang được đỗ sẵn ở đâu?",
+              "situation": "Nhìn thấy xe đỗ sẵn trước cửa hàng",
+              "example": {
+                "jp": "駅（えき）の 入口（いりぐち）に バスが 停（と）めて あります。",
+                "romaji": "Eki no iriguchi ni basu ga tomete arimasu.",
+                "vi": "Ở lối vào ga có chiếc xe buýt đang được đỗ sẵn."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "決（き）められた 場所（ばしょ）に 自転車（じてんしゃ）が きれいに 停（と）めて あります。",
+            "romaji": "Kimerareta basho ni jitensha ga kirei ni tomete arimasu.",
+            "vi": "Xe đạp được đỗ ngay ngắn tại khu vực quy định."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 駐輪場（ちゅうりんじょう）で 停（と）めます",
+              "right": "✓ 駐輪場（ちゅうりんじょう）に 停（と）めます",
+              "tip": "Điểm đỗ xe cố định dùng trợ từ に."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l07_g03",
+      "title": "Cụm 3 · Phỏng đoán mức độ chắc chắn (〜かもしれない / 〜はずです)",
+      "formality": "Lịch sự (〜かもしれません / 〜はずです) hoặc thân mật (〜かもしれない / 〜はずだ)",
+      "summary": "Đoán nguyên nhân tàu chậm, ước lượng khả năng kịp giờ (〜かもしれない = có lẽ, ~50%) hoặc khẳng định điều hợp lý có cơ sở (〜はずです = chắc chắn/lẽ ra phải vậy).",
+      "formula": "[Thể thường] + かもしれません｜[Vる/Vた/Vない / Aい / Aな-な / N-の] + はずです",
+      "usage": "Dùng かもしれません khi chưa chắc chắn và muốn báo trước cho người khác (có thể trễ 10 phút). Dùng はずです khi bạn đã xem bảng giờ hoặc nhớ chắc chắn (theo lịch thì tàu này phải dừng ở đây).",
+      "conjugationNotes": [
+        "Danh từ / Tính từ đuôi な + かもしれません (không có だ).",
+        "Danh từ + の + はずです (駅（えき）のはずです) · Tính từ đuôi な + な + はずです (便利（べんり）なはずです)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "雨（あめ）が 強（つよ）い ので、電車（でんしゃ）が 遅（おく）れる かもしれません。",
+          "romaji": "Ame ga tsuyoi node, densha ga okureru kamo shiremasen.",
+          "vi": "Vì mưa to nên có lẽ tàu điện sẽ bị trễ."
+        },
+        {
+          "jp": "この 電車（でんしゃ）は 各駅停車（かくえきていしゃ）だから、次（つぎ）の 駅（えき）に 止（と）まる はずです。",
+          "romaji": "Kono densha wa kakuekiteisha dakara, tsugi no eki ni tomaru hazu desu.",
+          "vi": "Tàu này là tàu thường nên chắc chắn sẽ dừng ở ga tiếp theo."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "すみません、電車（でんしゃ）の 遅延（ちえん）で 15分（じゅうごふん）ほど 遅（おく）れる かもしれません。",
+          "romaji": "Sumimasen, densha no chien de juugofun hodo okureru kamo shiremasen.",
+          "vi": "Xin lỗi, do tàu bị trễ nên có thể em sẽ đến muộn khoảng 15 phút ạ."
+        },
+        {
+          "jp": "さっき 2000円（にせんえん） チャージした ばかり なので、残高（ざんだか）は 十分（じゅうぶん） ある はずです。",
+          "romaji": "Sakki nisen-en chaaji shita bakari nanode, zandaka wa juubun aru hazu desu.",
+          "vi": "Vì lúc nãy tôi mới vừa nạp 2000 yên xong nên số dư chắc chắn còn đủ."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 昨日（きのう） 乗（の）った はずは ありません",
+          "right": "✓ 間違（まちが）えた はずは ありません / 遅（おく）れる はずが ありません",
+          "tip": "「〜はずがありません」 nghĩa là 'không đời nào có chuyện đó' (phủ định căn cứ)."
+        },
+        {
+          "wrong": "✗ 電車（でんしゃ）が 遅（おく）れる はずです (khi không chắc chút nào)",
+          "right": "✓ 電車（でんしゃ）が 遅（おく）れる かもしれません",
+          "tip": "Nếu mới chỉ đoán mò chưa có thông tin chắc, dùng かもしれません."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜でしょう / 〜と思（おも）います",
+          "diff": "でしょう là suy đoán chung chung; はずです có căn cứ logic rõ ràng (giờ tàu, bảng chỉ dẫn, ký ức rõ)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l07_vb09",
+          "dict": "遅（おく）れる",
+          "masu": "遅（おく）れます",
+          "group": "Nhóm 2",
+          "meaning": "Đến muộn, bị trễ",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Muộn cái gì?",
+              "situation": "Muộn giờ học, muộn ca làm thêm, muộn hẹn",
+              "example": {
+                "jp": "授業（じゅぎょう）に 10分（じゅっぷん） 遅（おく）れました。",
+                "romaji": "Jugyou ni juppun okuremashita.",
+                "vi": "Tôi đã đến muộn giờ học 10 phút."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Trễ vì lý do gì?",
+              "situation": "Giải thích do tàu trễ hoặc thời tiết",
+              "example": {
+                "jp": "事故（じこ）で 電車（でんしゃ）が 遅（おく）れる かもしれません。",
+                "romaji": "Jiko de densha ga okureru kamo shiremasen.",
+                "vi": "Do tai nạn nên có lẽ tàu sẽ bị trễ."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "乗（の）り換（か）えに 失敗（しっぱい）した ので、約束（やくそく）の 時間（じかん）に 遅（おく）れる かもしれません。",
+            "romaji": "Norikae ni shippai shita node, yakusoku no jikan ni okureru kamo shiremasen.",
+            "vi": "Vì đổi tàu bị nhầm nên có lẽ tôi sẽ trễ giờ hẹn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 授業（じゅぎょう）を 遅（おく）れました",
+              "right": "✓ 授業（じゅぎょう）に 遅（おく）れました",
+              "tip": "Bị trễ giờ gì luôn dùng trợ từ に."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb10",
+          "dict": "着（つ）く",
+          "masu": "着（つ）きます",
+          "group": "Nhóm 1",
+          "meaning": "Đến nơi, tới ga",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Đến đâu?",
+              "situation": "Đến ga, đến trường, đến trạm xe buýt",
+              "example": {
+                "jp": "あと 5分（ごふん）で 新宿（しんじゅく）に 着（つ）く はずです。",
+                "romaji": "Ato gofun de Shinjuku ni tsuku hazu desu.",
+                "vi": "5 phút nữa chắc chắn sẽ tới Shinjuku."
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Mất bao lâu để tới?",
+              "situation": "Ước lượng thời gian di chuyển",
+              "example": {
+                "jp": "ここから 歩（ある）いて 10分（じゅっぷん）で 着（つ）きます。",
+                "romaji": "Koko kara aruite juppun de tsukimasu.",
+                "vi": "Đi bộ từ đây mất 10 phút là tới."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "アプリに よると、9時（くじ）15分（じゅうごふん）ごろ 駅（えき）に 着（つ）く はずです。",
+            "romaji": "Apuri ni yoru to, kuji juugofun goro eki ni tsuku hazu desu.",
+            "vi": "Theo ứng dụng thì khoảng 9 giờ 15 chắc chắn sẽ tới ga."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 駅（えき）へ 着（つ）きます",
+              "right": "✓ 駅（えき）に 着（つ）きます",
+              "tip": "Đích dừng của 着く luôn dùng に, không dùng へ."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb11",
+          "dict": "止（と）まる",
+          "masu": "止（と）まります",
+          "group": "Nhóm 1",
+          "meaning": "Dừng lại (tàu dừng ở ga / xe dừng)",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Dừng ở ga nào?",
+              "situation": "Kiểm tra xem tàu nhanh có dừng ở ga cần xuống không",
+              "example": {
+                "jp": "この 急行（きゅうこう）は 中野（なかの）に 止（と）まりますか。",
+                "romaji": "Kono kyuukou wa Nakano ni tomarimasu ka.",
+                "vi": "Tàu tốc hành này có dừng ở ga Nakano không ạ?"
+              }
+            },
+            {
+              "particle": "で",
+              "question": "Dừng vì lý do gì?",
+              "situation": "Tàu dừng khẩn cấp vì kiểm tra an toàn",
+              "example": {
+                "jp": "安全確認（あんぜんかくにん）で 電車（でんしゃ）が 止（と）まって います。",
+                "romaji": "Anzen kakunin de densha ga tomatte imasu.",
+                "vi": "Tàu đang dừng để kiểm tra an toàn."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "各駅停車（かくえきていしゃ）なら、どの 駅（えき）にも 止（と）まる はずだから 安心（あんしん）です。",
+            "romaji": "Kakuekiteisha nara, dono eki nimo tomaru hazu dakara anshin desu.",
+            "vi": "Nếu là tàu thường thì chắc chắn dừng ở mọi ga nên yên tâm rồi."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 駅（えき）を 止（と）まります",
+              "right": "✓ 駅（えき）に 止（と）まります",
+              "tip": "Ga tàu dừng lại dùng trợ từ に."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb12",
+          "dict": "間に合（まにあ）う",
+          "masu": "間に合（まにあ）います",
+          "group": "Nhóm 1",
+          "meaning": "Kịp giờ, kịp lúc",
+          "particles": [
+            {
+              "particle": "に",
+              "question": "Kịp cái gì?",
+              "situation": "Kịp tàu cuối hoặc kịp giờ vào lớp",
+              "example": {
+                "jp": "走（はし）れば 終電（しゅうでん）に 間に合（まにあ）う かもしれません。",
+                "romaji": "Hashireba shuuden ni maniau kamo shiremasen.",
+                "vi": "Nếu chạy thì có lẽ kịp chuyến tàu cuối."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "8時（はちじ）の バスに 乗（の）れれば、1限（いちげん）の テストに 間に合（まにあ）う はずです。",
+            "romaji": "Hachiji no basu ni norereba, ichigen no tesuto ni maniau hazu desu.",
+            "vi": "Nếu lên được chuyến xe buýt lúc 8 giờ thì chắc chắn kịp bài kiểm tra tiết 1."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 時間（じかん）を 間に合（まにあ）います",
+              "right": "✓ 時間（じかん）に 間に合（まにあ）います",
+              "tip": "間に合う luôn đi với trợ từ に."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l07_g04",
+      "title": "Cụm 4 · Câu điều kiện chỉ đường & xử lý nhầm tuyến (〜たら / 〜ば / 〜なら)",
+      "formality": "Thể lịch sự ở mệnh đề sau; mệnh đề điều kiện chia thể điều kiện",
+      "summary": "Chọn đúng mẫu điều kiện khi hỏi và nghe chỉ đường: 〜たら (khi tới đâu đó rồi thì...), 〜ば (nếu làm thế này thì sẽ...), 〜なら (nếu mục đích là ga X thì...).",
+      "formula": "[Vた] ら + [Hành động tiếp theo]｜[V-ば] + [Kết quả tự nhiên]｜[N / Đích đến] なら + [Lời khuyên]",
+      "usage": "Trong chỉ đường: 「改札（かいさつ）を 出（で）たら、右（みぎ）です」 (Ra khỏi cổng rồi thì rẽ phải). Trong tư vấn tuyến tàu: 「新宿（しんじゅく）へ 行（い）くなら、3番線（さんばんせん）です」 (Nếu đi Shinjuku thì ở đường ray số 3).",
+      "conjugationNotes": [
+        "Nhóm 1 thể 〜ば: đuôi u → e + ば (乗る→乗れば, 行く→行けば, 曲がる→曲がれば).",
+        "Nhóm 2 thể 〜ば: る → れば (降りる→降りれば, 乗り換える→乗り換えれば)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "改札（かいさつ）を 出（で）たら、すぐ 左（ひだり）に 曲（ま）がって ください。",
+          "romaji": "Kaisatsu o detara, sugu hidari ni magatte kudasai.",
+          "vi": "Sau khi ra khỏi cổng soát vé thì hãy rẽ trái ngay."
+        },
+        {
+          "jp": "渋谷（しぶや）へ 行（い）く なら、山手線（やまのてせん）が 便利（べんり）ですよ。",
+          "romaji": "Shibuya e iku nara, Yamanote-sen ga benri desu yo.",
+          "vi": "Nếu muốn đi Shibuya thì tuyến Yamanote tiện lắm đấy."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "次（つぎ）の 駅（えき）で 降（お）りて 反対（はんたい）ホームへ 行（い）けば、戻（もど）れますよ。",
+          "romaji": "Tsugi no eki de orite hantai hoomu e ikeba, modoremasu yo.",
+          "vi": "Nếu bạn xuống ở ga tiếp theo rồi sang sân ga đối diện thì sẽ quay lại được nhé."
+        },
+        {
+          "jp": "残高（ざんだか）が 足（た）りなかったら、あそこの 精算機（せいさんき）で チャージして ください。",
+          "romaji": "Zandaka ga tarinakattara, asoko no seisanki de chaaji shite kudasai.",
+          "vi": "Nếu số dư không đủ thì hãy nạp tiền ở máy bù tiền đằng kia."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ 駅（えき）へ 行（い）けば、私（わたし）に 電話（でんわ）して ください",
+          "right": "✓ 駅（えき）に 着（つ）いたら、私（わたし）に 電話（でんわ）して ください",
+          "tip": "Mệnh đề sau là yêu cầu/mệnh lệnh sau khi 1 sự việc xảy ra: ưu tiên dùng 〜たら, không dùng 〜ば với động từ hành động có ý chí."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜と (điều kiện tất yếu)",
+          "diff": "「この 角（かど）を 曲（ま）がると、駅（えき）が 見（み）えます」 dùng cho kết quả tự nhiên thấy ngay trên đường."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l07_vb13",
+          "dict": "乗（の）り換（か）える",
+          "masu": "乗（の）り換（か）えます",
+          "group": "Nhóm 2",
+          "meaning": "Đổi tàu, chuyển tuyến",
+          "particles": [
+            {
+              "particle": "で / に",
+              "question": "Đổi ở ga nào sang tuyến nào?",
+              "situation": "Hỏi cách đổi từ tàu thường sang tàu nhanh hoặc tuyến khác",
+              "example": {
+                "jp": "新宿（しんじゅく）で 中央線（ちゅうおうせん）に 乗（の）り換（か）えます。",
+                "romaji": "Shinjuku de Chuuou-sen ni norikaemasu.",
+                "vi": "Tôi đổi sang tuyến Chuo tại ga Shinjuku."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "高田馬場（たかだのばば）で 西武線（せいぶせん）に 乗（の）り換（か）えれば、15分（じゅうごふん）で 着（つ）きますよ。",
+            "romaji": "Takadanobaba de Seibu-sen ni norikaereba, juugofun de tsukimasu yo.",
+            "vi": "Nếu đổi sang tuyến Seibu ở Takadanobaba thì 15 phút là tới nhé."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 中央線（ちゅうおうせん）を 乗（の）り換（か）えます",
+              "right": "✓ 中央線（ちゅうおうせん）に 乗（の）り換（か）えます",
+              "tip": "Tuyến mới chuyển sang dùng trợ từ に."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb14",
+          "dict": "曲（ま）がる",
+          "masu": "曲（ま）がります",
+          "group": "Nhóm 1",
+          "meaning": "Rẽ, quẹo",
+          "particles": [
+            {
+              "particle": "を / に",
+              "question": "Rẽ ở chỗ nào sang hướng nào?",
+              "situation": "Chỉ đường đi bộ từ ga về trường",
+              "example": {
+                "jp": "交番（こうばん）の 角（かど）を 左（ひだり）に 曲（ま）がります。",
+                "romaji": "Kouban no kado o hidari ni magarimasu.",
+                "vi": "Rẽ trái ở góc có bốt cảnh sát."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "東口（ひがしぐち）を 出（で）て 2つ目（ふたつめ）の 信号（しんごう）を 右（みぎ）に 曲（ま）がったら、バス停（てい）が あります。",
+            "romaji": "Higashiguchi o dete futatsume no shingou o migi ni magattara, basutei ga arimasu.",
+            "vi": "Ra cửa Đông rồi rẽ phải ở đèn tín hiệu thứ hai là có trạm xe buýt."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 角（かど）に 曲（ま）がります",
+              "right": "✓ 角（かど）を 右（みぎ）に 曲（ま）がります",
+              "tip": "Điểm rẽ (ngã tư, góc đường) dùng を; hướng rẽ (phải/trái) dùng に hoặc へ."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb15",
+          "dict": "渡（わた）る",
+          "masu": "渡（わた）ります",
+          "group": "Nhóm 1",
+          "meaning": "Băng qua (đường, cầu)",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Băng qua chỗ nào?",
+              "situation": "Sang đường tới trạm xe buýt bên kia",
+              "example": {
+                "jp": "横断歩道（おうだんほどう）を 渡（わた）ったら、左（ひだり）へ 歩（ある）いて ください。",
+                "romaji": "Oudanhodou o watattara, hidari e aruite kudasai.",
+                "vi": "Sau khi qua vạch sang đường thì đi bộ về bên trái nhé."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "陸橋（りっきょう）を 渡（わた）れば、反対側（はんたいがわ）の 西口（にしぐち）へ 出（で）られます。",
+            "romaji": "Rikkyou o watareba, hantaigawa no Nishiguchi e deraremasu.",
+            "vi": "Nếu đi qua cầu vượt thì bạn có thể ra được cửa Tây ở phía đối diện."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 道（みち）に 渡（わた）ります",
+              "right": "✓ 道（みち）を 渡（わた）ります",
+              "tip": "Động từ di chuyển băng qua luôn dùng trợ từ を."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l07_g05",
+      "title": "Cụm 5 · Chuẩn bị trước & Lỡ làm hỏng việc (〜ておきます / 〜てしまいました)",
+      "formality": "Lịch sự (〜ておきます / 〜てしまいました) hoặc thân mật rút gọn (〜とく / 〜ちゃう)",
+      "summary": "Diễn tả hành động chuẩn bị sẵn trước khi ra ga (nạp tiền sẵn, tra đường sẵn) đối lập với sự cố ngoài ý muốn (lỡ đi quá ga, lỡ làm mất vé).",
+      "formula": "[V-て] おきます (làm sẵn)｜[V-て] しまいました (lỡ làm / hoàn tất hẳn)",
+      "usage": "Trước khi đi học hay đi làm nên dùng 〜ておきます (チャージしておきます, 調（しら）べておきます). Khi báo cáo sự cố với thầy cô/bạn bè dùng 〜てしまいました (乗（の）り過（す）ごしてしまいました).",
+      "conjugationNotes": [
+        "Văn nói thân mật: 〜ておく → 〜とく (チャージしとく) · 〜てしまう → 〜ちゃう / 〜でしまう → 〜じゃう (乗（の）り過（す）ごしちゃった)."
+      ],
+      "basicExamples": [
+        {
+          "jp": "朝（あさ） 慌（あわ）てないように、夜（よる）のうちに チャージして おきます。",
+          "romaji": "Asa awatenai you ni, yoru no uchi ni chaaji shite okimasu.",
+          "vi": "Để buổi sáng không bị cuống, tôi nạp sẵn tiền vào thẻ từ tối."
+        },
+        {
+          "jp": "電車（でんしゃ）の 中（なか）で 寝（ね）て しまい、2駅（ふたえき） 乗（の）り過（す）ごしました。",
+          "romaji": "Densha no naka de nete shimai, futaeki norisugoshimashita.",
+          "vi": "Tôi lỡ ngủ quên trên tàu nên đi quá mất 2 ga."
+        }
+      ],
+      "realExamples": [
+        {
+          "jp": "乗（の）り換（か）えが 複雑（ふくざつ）なので、事前（じぜん）に ルートを スクショして おきました。",
+          "romaji": "Norikae ga fukuzatsu nanode, jizen ni ruuto o sukusho shite okimashita.",
+          "vi": "Vì đổi tàu khá rắc rối nên tôi đã chụp màn hình lộ trình trước rồi."
+        },
+        {
+          "jp": "すみません、逆（ぎゃく）方向（ほうこう）の バスに 乗（の）って しまった みたいです。",
+          "romaji": "Sumimasen, gyaku houkou no basu ni notte shimatta mitai desu.",
+          "vi": "Xin lỗi, hình như tôi lỡ lên nhầm xe buýt đi ngược chiều mất rồi."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "✗ パスモを 失（な）くして おきました",
+          "right": "✓ パスモを 失（な）くして しまいました",
+          "tip": "Sự cố ngoài ý muốn (mất đồ, ngủ quên, đi nhầm) phải dùng 〜て しまいました, không dùng 〜ておきました."
+        }
+      ],
+      "similarPatterns": [
+        {
+          "pattern": "〜て あります vs 〜て おきます",
+          "diff": "〜ておきます nhấn hành động chủ động làm trước cho tương lai (チャージしておきます); 〜てあります mô tả kết quả đã được làm sẵn đang ở đó (テーブルに置いてあります)."
+        }
+      ],
+      "verbs": [
+        {
+          "id": "l07_vb16",
+          "dict": "乗（の）り過（す）ごす",
+          "masu": "乗（の）り過（す）ごします",
+          "group": "Nhóm 1",
+          "meaning": "Đi quá ga / quá trạm",
+          "particles": [
+            {
+              "particle": "を",
+              "question": "Đi quá ga nào?",
+              "situation": "Mải bấm điện thoại hoặc ngủ quên trên tàu",
+              "example": {
+                "jp": "降（お）りる 駅（えき）を 乗（の）り過（す）ごして しまいました。",
+                "romaji": "Oriru eki o norisugoshite shimaimashita.",
+                "vi": "Tôi lỡ đi quá mất ga cần xuống."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "イヤホンで 音楽（おんがく）を 聴（き）いて いて、高田馬場（たかだのばば）を 乗（の）り過（す）ごして しまいました。",
+            "romaji": "Iyahon de ongaku o kiite ite, Takadanobaba o norisugoshite shimaimashita.",
+            "vi": "Do đeo tai nghe nghe nhạc nên tôi lỡ đi quá ga Takadanobaba mất rồi."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 駅（えき）に 乗（の）り過（す）ごしました",
+              "right": "✓ 駅（えき）を 乗（の）り過（す）ごしました",
+              "tip": "Đi qua điểm nào dùng trợ từ を."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb17",
+          "dict": "調（しら）べる",
+          "masu": "調（しら）べます",
+          "group": "Nhóm 2",
+          "meaning": "Tra cứu, tìm hiểu",
+          "particles": [
+            {
+              "particle": "を / で",
+              "question": "Tra cái gì bằng cái gì?",
+              "situation": "Tra tuyến tàu và cổng ra trước khi đi",
+              "example": {
+                "jp": "スマホで 出口（でぐち）の 番号（ばんごう）を 調（しら）べて おきます。",
+                "romaji": "Sumaho de deguchi no bangou o shirabete okimasu.",
+                "vi": "Tôi tra sẵn số cổng ra bằng điện thoại."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "初（はじ）めて 行（い）く 場所（ばしょ）なので、終電（しゅうでん）の 時間（じかん）も 調（しら）べて おきました。",
+            "romaji": "Hajimete iku basho nanode, shuuden no jikan mo shirabete okimashita.",
+            "vi": "Vì là nơi lần đầu đến nên tôi đã tra sẵn cả giờ tàu cuối rồi."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ 調（しら）べって おきます",
+              "right": "✓ 調（しら）べて おきます",
+              "tip": "調べる là Nhóm 2 nên thể て là 調べて (không thêm っ)."
+            }
+          ]
+        },
+        {
+          "id": "l07_vb18",
+          "dict": "チャージする",
+          "masu": "チャージします",
+          "group": "Nhóm 3",
+          "meaning": "Nạp tiền vào thẻ IC",
+          "particles": [
+            {
+              "particle": "に / を",
+              "question": "Nạp vào thẻ nào, bao nhiêu tiền?",
+              "situation": "Nạp trước để không bị kẹt ở cổng soát vé giờ cao điểm",
+              "example": {
+                "jp": "改札（かいさつ）が 混（こ）む 前（まえ）に、Suica（すいか）に 3000円（さんぜんえん） チャージして おきます。",
+                "romaji": "Kaisatsu ga komu mae ni, Suica ni sanzen-en chaaji shite okimasu.",
+                "vi": "Trước khi cổng soát vé đông, tôi nạp sẵn 3000 yên vào Suica."
+              }
+            }
+          ],
+          "fullExample": {
+            "jp": "残高（ざんだか）が 減（へ）って きた ので、帰（かえ）りに コンビニで チャージして おこうと 思（おも）います。",
+            "romaji": "Zandaka ga hette kita node, kaeri ni konbini de chaaji shite okou to omoimasu.",
+            "vi": "Vì số dư giảm đi rồi nên trên đường về tôi định ghé konbini nạp sẵn."
+          },
+          "mistakes": [
+            {
+              "wrong": "✗ Suica（すいか）を チャージします",
+              "right": "✓ Suica（すいか）に チャージします",
+              "tip": "Nạp tiền VÀO thẻ dùng trợ từ に."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "listeningTracks": [
+    {
+      "id": "l07_lt01",
+      "title": "Bài nghe 1 · Từ khóa & Biển báo nhà ga",
+      "category": "word",
+      "description": "Nghe quen các từ khóa xuất hiện liên tục trên bảng LED, máy bán vé và loa thông báo ở ga.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l07_lt01-01",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "乗（の）り換（か）え 案内（あんない）",
+          "romaji": "norikae annai",
+          "vi": "Hướng dẫn đổi tuyến",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt01-02",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "各駅停車（かくえきていしゃ）・急行（きゅうこう）",
+          "romaji": "kakuekiteisha / kyuukou",
+          "vi": "Tàu thường / Tàu tốc hành",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt01-03",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "改札口（かいさつぐち）・精算機（せいさんき）",
+          "romaji": "kaisatsuguchi / seisanki",
+          "vi": "Cổng soát vé / Máy bù tiền",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt01-04",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "遅延証明書（ちえんしょうめいしょ）",
+          "romaji": "chienshoumeisho",
+          "vi": "Giấy chứng nhận tàu trễ",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt01-05",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "整理券（せいりけん）・降車（こうしゃ）ボタン",
+          "romaji": "seiriken / kousha botan",
+          "vi": "Phiếu số xe buýt / Nút bấm xuống xe",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt01-06",
+          "speaker": "A",
+          "speakerLabel": "Mẫu",
+          "jp": "東口（ひがしぐち）・西口（にしぐち）",
+          "romaji": "higashiguchi / nishiguchi",
+          "vi": "Cửa Đông / Cửa Tây",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "l07_lt02",
+      "title": "Bài nghe 2 · Phát thanh loa nhà ga (Train Announcements)",
+      "category": "sentence",
+      "description": "Nghe hiểu câu thông báo quen thuộc tại sân ga về chuyến tàu sắp tới, loại tàu và sự cố trễ.",
+      "defaultGapMs": 800,
+      "lines": [
+        {
+          "id": "l07_lt02-01",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "まもなく、2番線（にばんせん）に 新宿（しんじゅく）行（ゆ）きの 電車（でんしゃ）が 参（まい）ります。",
+          "romaji": "Mamonaku, nibansen ni Shinjuku-yuki no densha ga mairimasu.",
+          "vi": "Sắp tới, tàu đi Shinjuku sẽ vào đường ray số 2.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt02-02",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "危（あぶ）ないですから、黄色（きいろ）い 点字（てんじ）ブロックまで お下（さ）がりください。",
+          "romaji": "Abunai desu kara, kiiroi tenji burokku made osagari kudasai.",
+          "vi": "Rất nguy hiểm nên xin quý khách lùi vào phía sau vạch nổi màu vàng.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt02-03",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "この 電車（でんしゃ）は 急行（きゅうこう）です。次（つぎ）は 池袋（いけぶくろ）に 止（と）まります。",
+          "romaji": "Kono densha wa kyuukou desu. Tsugi wa Ikebukuro ni tomarimasu.",
+          "vi": "Đây là tàu tốc hành. Ga dừng tiếp theo là Ikebukuro.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt02-04",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "JR線（じぇいあーるせん）は お乗（の）り換（か）えです。",
+          "romaji": "JR-sen wa onorikae desu.",
+          "vi": "Quý khách đi tuyến JR xin vui lòng đổi tàu tại đây.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt02-05",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "ドアが 閉（し）まります。ご乗車（じょうしゃ）の 方（かた）は お急（いそ）ぎください。",
+          "romaji": "Doa ga shimarimasu. Gojousha no kata wa oisogi kudasai.",
+          "vi": "Cửa sắp đóng. Quý khách lên tàu xin vui lòng nhanh chân.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt02-06",
+          "speaker": "B",
+          "speakerLabel": "Loa ga",
+          "jp": "ただいま 人身事故（じんしんじこ）の 影響（えいきょう）で、運転（うんてん）を 見合（みあ）わせて おります。",
+          "romaji": "Tadaima jinshinjiko no eikyou de, unten o miawasete orimasu.",
+          "vi": "Hiện tại do ảnh hưởng tai nạn đường sắt, tàu đang tạm ngừng chạy.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "id": "l07_lt03",
+      "title": "Bài nghe 3 · Phát thanh trên xe buýt",
+      "category": "sentence",
+      "description": "Nghe loa xe buýt thông báo trạm tiếp theo, cách bấm nút và thanh toán tiền vé.",
+      "defaultGapMs": 800,
+      "lines": [
+        {
+          "id": "l07_lt03-01",
+          "speaker": "B",
+          "speakerLabel": "Loa xe buýt",
+          "jp": "ご乗車（じょうしゃ） ありがとうございます。次（つぎ）は 本町（ほんまち）駅前（えきまえ）です。",
+          "romaji": "Gojousha arigatou gozaimasu. Tsugi wa Honmachi ekimae desu.",
+          "vi": "Cảm ơn quý khách đã lên xe. Trạm tiếp theo là trước ga Honmachi.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt03-02",
+          "speaker": "B",
+          "speakerLabel": "Loa xe buýt",
+          "jp": "お降（お）りの 方（かた）は ブザーを 押（お）して お知（し）らせください。",
+          "romaji": "Oori no kata wa buzaa o oshite oshirase kudasai.",
+          "vi": "Quý khách muốn xuống vui lòng bấm chuông để báo.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt03-03",
+          "speaker": "B",
+          "speakerLabel": "Loa xe buýt",
+          "jp": "車内（しゃない）での 両替（りょうがえ）は お早（はや）めに お願（ねが）いいたします。",
+          "romaji": "Shanai deno ryougae wa ohayame ni onegai itashimasu.",
+          "vi": "Việc đổi tiền lẻ trên xe xin vui lòng thực hiện sớm.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt03-04",
+          "speaker": "B",
+          "speakerLabel": "Loa xe buýt",
+          "jp": "整理券（せいりけん）と 一緒（いっしょ）に 運賃箱（うんちんばこ）へ お入（い）れください。",
+          "romaji": "Seiriken to issho ni unchinbako e oire kudasai.",
+          "vi": "Xin hãy bỏ tiền cùng với phiếu số vào thùng thu tiền.",
+          "pauseAfterMs": 700
+        },
+        {
+          "id": "l07_lt03-05",
+          "speaker": "B",
+          "speakerLabel": "Loa xe buýt",
+          "jp": "バスが 完全（かんぜん）に 止（と）まってから 席（せき）を お立（た）ちください。",
+          "romaji": "Basu ga kanzen ni tomatte kara seki o otachi kudasai.",
+          "vi": "Xin đợi xe buýt dừng hẳn rồi mới đứng dậy khỏi ghế.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "id": "l07_lt04",
+      "title": "Bài nghe 4 · Hỏi đổi tàu khi nhầm tàu nhanh",
+      "category": "dialogue",
+      "description": "Nghe tình huống thực tế hỏi nhân viên trên sân ga khi phát hiện tàu sắp đi không dừng ở ga của mình.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l07_lt04-01",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "すみません、この 急行（きゅうこう）は 目白（めじろ）に 止（と）まりますか。",
+          "romaji": "Sumimasen, kono kyuukou wa Mejiro ni tomarimasu ka.",
+          "vi": "Xin lỗi, tàu nhanh này có dừng ở Mejiro không ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt04-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên ga",
+          "jp": "いいえ、通過（つうか）します。次（つぎ）の 各駅停車（かくえきていしゃ）に 乗（の）って ください。",
+          "romaji": "Iie, tsuuka shimasu. Tsugi no kakuekiteisha ni notte kudasai.",
+          "vi": "Không, tàu sẽ chạy thẳng qua. Bạn hãy lên chuyến tàu thường tiếp theo nhé.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt04-03",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "同（おな）じ 3番線（さんばんせん）から 出（で）ますか。",
+          "romaji": "Onaji sanbansen kara demasu ka.",
+          "vi": "Cũng xuất phát từ đường ray số 3 phải không ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt04-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên ga",
+          "jp": "はい、5分（ごふん）後（ご）に ここへ 来（き）ますよ。",
+          "romaji": "Hai, gofungo ni koko e kimasu yo.",
+          "vi": "Đúng rồi, 5 phút nữa tàu sẽ tới đây nhé.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt04-05",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "わかりました。助（たす）かりました、ありがとうございます。",
+          "romaji": "Wakarimashita. Tasukarimashita, arigatou gozaimasu.",
+          "vi": "Em hiểu rồi ạ. May quá, cảm ơn anh nhiều ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "l07_lt05",
+      "title": "Bài nghe 5 · Thẻ IC thiếu tiền ở cổng soát vé",
+      "category": "dialogue",
+      "description": "Nghe cách nhân viên chỉ ra máy bù tiền (精算機) khi cổng soát vé kêu bíp và đóng lại.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l07_lt05-01",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "すみません、改札（かいさつ）が 閉（し）まって しまいました。",
+          "romaji": "Sumimasen, kaisatsu ga shimatte shimaimashita.",
+          "vi": "Xin lỗi, cổng soát vé bị đóng lại mất rồi ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt05-02",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên ga",
+          "jp": "カードを 拝見（はいけん）しますね。ああ、残高（ざんだか）が 80円（はちじゅうえん） 足（た）りません。",
+          "romaji": "Kaado o haiken shimasu ne. Aa, zandaka ga hachijuu-en tarimasen.",
+          "vi": "Để tôi xem thẻ nhé. À, số dư đang thiếu 80 yên đấy.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt05-03",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "ここで チャージできますか。",
+          "romaji": "Koko de chaaji dekimasu ka.",
+          "vi": "Em nạp tiền ở đây được không ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt05-04",
+          "speaker": "B",
+          "speakerLabel": "Nhân viên ga",
+          "jp": "右側（みぎがわ）の 黄色（きいろ）い 精算機（せいさんき）で チャージしてから、もう 一度（いちど） 通（とお）って ください。",
+          "romaji": "Migigawa no kiiroi seisanki de chaaji shite kara, mou ichido tootte kudasai.",
+          "vi": "Bạn nạp tiền ở máy bù tiền màu vàng bên phải rồi đi qua lại một lần nữa nhé.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt05-05",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "はい、すぐ チャージして きます。",
+          "romaji": "Hai, sugu chaaji shite kimasu.",
+          "vi": "Vâng, em đi nạp ngay đây ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    },
+    {
+      "id": "l07_lt06",
+      "title": "Bài nghe 6 · Gọi điện báo trễ vì tàu gặp sự cố",
+      "category": "dialogue",
+      "description": "Nghe cuộc gọi mẫu báo cô giáo ở trường tiếng Nhật về việc tàu bị chậm và xin giấy xác nhận.",
+      "defaultGapMs": 700,
+      "lines": [
+        {
+          "id": "l07_lt06-01",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "もしもし、Aクラスの ミンです。今（いま） お時間（じかん） よろしいでしょうか。",
+          "romaji": "Moshimoshi, A-kurasu no Min desu. Ima ojikan yoroshii deshou ka.",
+          "vi": "Alo, em là Minh lớp A ạ. Bây giờ cô có tiện nghe máy không ạ?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt06-02",
+          "speaker": "B",
+          "speakerLabel": "Cô giáo",
+          "jp": "はい、ミンさん、どうしましたか。",
+          "romaji": "Hai, Min-san, dou shimashita ka.",
+          "vi": "Ừ Minh à, có chuyện gì thế em?",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt06-03",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "人身事故（じんしんじこ）で 電車（でんしゃ）が 止（と）まって しまい、20分（にじゅっぷん）ほど 遅（おく）れる かもしれません。",
+          "romaji": "Jinshinjiko de densha ga tomatte shimai, nijuppun hodo okureru kamo shiremasen.",
+          "vi": "Vì tai nạn đường sắt nên tàu bị dừng mất rồi, có lẽ em sẽ đến muộn khoảng 20 phút ạ.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt06-04",
+          "speaker": "B",
+          "speakerLabel": "Cô giáo",
+          "jp": "わかりました。気（き）を つけて 来（き）て くださいね。遅延証明書（ちえんしょうめいしょ）も もらって きて ください。",
+          "romaji": "Wakarimashita. Ki o tsukete kite kudasai ne. Chienshoumeisho mo moratte kite kudasai.",
+          "vi": "Cô hiểu rồi. Em đi cẩn thận nhé. Nhớ xin cả giấy chứng nhận tàu trễ mang tới nha.",
+          "pauseAfterMs": 600
+        },
+        {
+          "id": "l07_lt06-05",
+          "speaker": "A",
+          "speakerLabel": "Học viên",
+          "jp": "はい、改札（かいさつ）で もらって 向（む）かいます。失礼（しつれい）します。",
+          "romaji": "Hai, kaisatsu de moratte mukaimasu. Shitsurei shimasu.",
+          "vi": "Vâng, em sẽ xin ở cổng soát vé rồi đi ngay ạ. Em xin phép tắt máy ạ.",
+          "pauseAfterMs": 600
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d01",
+      "num": 1,
+      "title": "Nạp thẻ IC & xử lý khi kẹt cổng soát vé",
+      "situation": "Sáng đi học, bạn quẹt thẻ PASMO ra khỏi cổng soát vé thì cửa đóng lại và đèn đỏ bật sáng.",
+      "knowledgeFocus": "Hỏi nhân viên ga khi kẹt cổng soát vé, kiểm tra số dư và nạp tiền tại máy tự động.",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên ga" },
+      "refTags": ["ICカード", "改札口"],
+      "lines": [
+        {
+          "id": "d01-01",
+          "speaker": "A",
+          "jp": "あのう、すみません。改札口（かいさつぐち）が 閉（し）まって しまいました。",
+          "romaji": "Anou, sumimasen. Kaisatsuguchi ga shimatte shimaimashita.",
+          "vi": "Dạ xin lỗi. Cổng soát vé bị đóng lại mất rồi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-02",
+          "speaker": "B",
+          "jp": "はい、駅員（えきいん）が 確認（かくにん）しますね。カードを 見（み）せて いただけますか。",
+          "romaji": "Hai, ekiin ga kakunin shimasu ne. Kaado o misete itadakemasu ka.",
+          "vi": "Vâng, nhân viên ga kiểm tra ngay đây. Cho tôi xem thẻ được không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-03",
+          "speaker": "A",
+          "jp": "はい、これです。昨日（きのう） 確認（かくにん）するのを 忘（わす）れました。",
+          "romaji": "Hai, kore desu. Kinou kakunin suru no o wasuremashita.",
+          "vi": "Dạ đây ạ. Hôm qua em quên không kiểm tra số dư.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-04",
+          "speaker": "B",
+          "jp": "ああ、残高（ざんだか）が 60円（ろくじゅうえん）しか ありませんね。120円（ひゃくにじゅうえん） 足（た）りない ですよ。",
+          "romaji": "Aa, zandaka ga rokujuu-en shika arimasen ne. Hyakunijuu-en tarinai desu yo.",
+          "vi": "À, số dư chỉ còn 60 yên thôi. Đang thiếu 120 yên đấy.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-05",
+          "speaker": "A",
+          "jp": "すみません。ここ で チャージできますか。",
+          "romaji": "Sumimasen. Koko de chaaji dekimasu ka.",
+          "vi": "Xin lỗi ạ. Em nạp tiền ngay tại đây được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-06",
+          "speaker": "B",
+          "jp": "窓口（まどぐち）では 現金（げんきん）精算（せいさん）だけなので、あちらの 券売機（けんばいき）か 精算機（せいさんき）を 使（つか）って ください。",
+          "romaji": "Madoguchi de wa genkin seisan dake nanode, achira no kenbaiki ka seisanki o tsukatte kudasai.",
+          "vi": "Ở quầy chỉ thu tiền mặt bù thôi, bạn dùng máy bán vé hoặc máy bù tiền đằng kia nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-07",
+          "speaker": "A",
+          "jp": "わかりました。1000円（せんえん） チャージしたい ときは、どう すれば いいですか。",
+          "romaji": "Wakarimashita. Sen-en chaaji shitai toki wa, dou sureba ii desu ka.",
+          "vi": "Em hiểu rồi ạ. Khi muốn nạp 1000 yên thì làm thế nào ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-08",
+          "speaker": "B",
+          "jp": "カードを 入（い）れて、画面（がめん）の 「チャージ」を 押（お）してから タッチする だけで いいですよ。",
+          "romaji": "Kaado o irete, gamen no 'chaaji' o oshite kara tacchi suru dake de ii desu yo.",
+          "vi": "Chỉ cần đặt thẻ vào, bấm nút 'Nạp tiền' trên màn hình rồi chạm xác nhận là xong.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-09",
+          "speaker": "A",
+          "jp": "千円札（せんえんさつ）しか ない んですが、大丈夫（だいじょうぶ）ですか。",
+          "romaji": "Sen'ensatsu shika nai n desu ga, daijoubu desu ka.",
+          "vi": "Em chỉ có tờ 1000 yên thôi, có dùng được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-10",
+          "speaker": "B",
+          "jp": "はい、500円（ごひゃくえん）から 1万円（いちまんえん）まで 選（えら）べますよ。",
+          "romaji": "Hai, gohyaku-en kara ichiman-en made erabemasu yo.",
+          "vi": "Được chứ, máy cho chọn từ 500 yên đến 10.000 yên nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-11",
+          "speaker": "A",
+          "jp": "チャージしたら、このまま 改札（かいさつ）を 通（とお）れますか。",
+          "romaji": "Chaaji shitara, kono mama kaisatsu o tooremasu ka.",
+          "vi": "Nạp xong thì cứ thế đi qua cổng soát vé được luôn không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-12",
+          "speaker": "B",
+          "jp": "はい、精算済（せいさんず）みの カードを もう 一度（いちど） タッチして 出（で）て ください。",
+          "romaji": "Hai, seisanzumi no kaado o mou ichido tacchi shite dete kudasai.",
+          "vi": "Đúng rồi, quẹt lại thẻ đã bù tiền một lần nữa để đi ra nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-13",
+          "speaker": "A",
+          "jp": "あの、定期券（ていきけん）も あの 機械（きかい）で 作（つく）れますか。",
+          "romaji": "Ano, teikiken mo ano kikai de tsukuremasu ka.",
+          "vi": "Dạ cho em hỏi thêm, vé tháng cũng làm ở máy đó được ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-14",
+          "speaker": "B",
+          "jp": "学生（がくせい）の 定期券（ていきけん）は、学生証（がくせいしょう）を 持（も）って みどりの 窓口（まどぐち）へ お願（ねが）いします。",
+          "romaji": "Gakusei no teikiken wa, gakuseishou o motte midori no madoguchi e onegaishimasu.",
+          "vi": "Vé tháng học sinh thì bạn mang theo thẻ học sinh tới quầy vé màu xanh nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d01-15",
+          "speaker": "A",
+          "jp": "わかりました。丁寧（ていねい）に 教（おし）えて いただき ありがとうございます。",
+          "romaji": "Wakarimashita. Teinei ni oshiete itadaki arigatou gozaimasu.",
+          "vi": "Em hiểu rồi ạ. Cảm ơn anh đã hướng dẫn tận tình ạ.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "num": 2,
+      "title": "Hỏi đường đổi tuyến & chọn đúng loại tàu",
+      "situation": "Bạn cần đổi từ tuyến tàu điện ngầm sang tuyến JR đi hướng trường học nhưng phân vân giữa tàu thường và tàu nhanh.",
+      "knowledgeFocus": "Hỏi sân ga đổi tàu, phân biệt 各駅停車 và 急行, xác nhận hướng tàu chạy.",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên ga" },
+      "refTags": ["乗換", "各駅停車"],
+      "lines": [
+        {
+          "id": "d02-01",
+          "speaker": "A",
+          "jp": "すみません、JR線（じぇいあーるせん）への 乗（の）り換（か）えは どちらですか。",
+          "romaji": "Sumimasen, JR-sen e no norikae wa dochira desu ka.",
+          "vi": "Xin lỗi, lối đổi sang tuyến JR ở phía nào ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-02",
+          "speaker": "B",
+          "jp": "どの 駅（えき）まで 行（い）かれますか。",
+          "romaji": "Dono eki made ikaremasu ka.",
+          "vi": "Bạn đi đến ga nào vậy?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-03",
+          "speaker": "A",
+          "jp": "目白（めじろ）まで 行（い）きたい んですが、急行（きゅうこう）でも 大丈夫（だいじょうぶ）ですか。",
+          "romaji": "Mejiro made ikitai n desu ga, kyuukou demo daijoubu desu ka.",
+          "vi": "Em muốn đi tới Mejiro, đi tàu tốc hành có được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-04",
+          "speaker": "B",
+          "jp": "路線図（ろせんず）を 見（み）て みましょう。目白（めじろ）は 小（ちい）さい 駅（えき）ですよ。",
+          "romaji": "Rosenzu o mite mimashou. Mejiro wa chiisai eki desu yo.",
+          "vi": "Thử xem trên bản đồ tuyến nhé. Mejiro là ga nhỏ đấy.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-05",
+          "speaker": "B",
+          "jp": "目白（めじろ）へ 行くなら、2階（にかい）の 山手線（やまのてせん）ホームへ 上（あ）がって ください。",
+          "romaji": "Mejiro e iku nara, nikai no Yamanote-sen hoomu e agatte kudasai.",
+          "vi": "Nếu đi Mejiro thì bạn đi lên sân ga tuyến Yamanote ở tầng 2 nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-06",
+          "speaker": "A",
+          "jp": "各駅停車（かくえきていしゃ）に 乗（の）らなければ なりませんか。",
+          "romaji": "Kakuekiteisha ni noranakereba narimasen ka.",
+          "vi": "Em bắt buộc phải đi tàu thường phải không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-07",
+          "speaker": "B",
+          "jp": "はい、山手線（やまのてせん）は 全部（ぜんぶ）の 駅（えき）に 止（と）まる ので 安心（あんしん）です。",
+          "romaji": "Hai, Yamanote-sen wa zenbu no eki ni tomaru node anshin desu.",
+          "vi": "Đúng rồi, tuyến Yamanote dừng ở tất cả các ga nên yên tâm nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-08",
+          "speaker": "B",
+          "jp": "池袋（いけぶくろ）方面（ほうめん）の 4番線（よんばんせん）から 出（で）ますよ。",
+          "romaji": "Ikebukuro houmen no yonbansen kara demasu yo.",
+          "vi": "Tàu xuất phát từ đường ray số 4 hướng về phía Ikebukuro nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-09",
+          "speaker": "A",
+          "jp": "快速（かいそく）と 間違（まちが）えなければ、10分（じゅっぷん）ぐらいで 着（つ）く はずですね。",
+          "romaji": "Kaisoku to machigaenakereba, juppun gurai de tsuku hazu desu ne.",
+          "vi": "Nếu không đi nhầm tàu nhanh thì chắc mất khoảng 10 phút là tới đúng không ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-10",
+          "speaker": "A",
+          "jp": "あのう、ちょうど 来（き）た 「上野（うえの）行（ゆ）き」に 乗（の）っても いいですか。",
+          "romaji": "Anou, choudo kita 'Ueno-yuki' ni notte mo ii desu ka.",
+          "vi": "À, chuyến 'đi Ueno' vừa tới kia em lên được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-11",
+          "speaker": "B",
+          "jp": "いいえ、それは 逆（ぎゃく）ですよ！渋谷（しぶや）方面（ほうめん）に なって しまいます。",
+          "romaji": "Iie, sore wa gyaku desu yo! Shibuya houmen ni natte shimaimasu.",
+          "vi": "Không, chuyến đó ngược chiều đấy! Nó chạy về hướng Shibuya mất rồi.",
+          "pauseAfterMs": 450,
+          "note": "Tuyến Yamanote chạy vòng tròn (内回り・外回り) nên cần nghe kỹ hướng ga tiếp theo."
+        },
+        {
+          "id": "d02-12",
+          "speaker": "B",
+          "jp": "高田馬場（たかだのばば）で 乗（の）るなら、1駅（ひとえき）目（め）の 目白（めじろ）で 降（お）りて くださいね。",
+          "romaji": "Takadanobaba de noru nara, hitoekime no Mejiro de orite kudasai ne.",
+          "vi": "Nếu bạn lên từ Takadanobaba thì xuống ngay ở ga đầu tiên là Mejiro nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-13",
+          "speaker": "A",
+          "jp": "あぶない、間違（まちが）える ところでした。乗（の）る 前（まえ）に 聞（き）いて よかったです。",
+          "romaji": "Abunai, machigaeru tokoro deshita. Noru mae ni kiite yokatta desu.",
+          "vi": "Suýt nữa thì đi nhầm. May quá đã hỏi trước khi lên tàu.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-14",
+          "speaker": "B",
+          "jp": "案内板（あんないばん）の 緑色（みどりいろ）の 矢印（やじるし）を 見（み）ながら 進（すす）めば 迷（まよ）いませんよ。",
+          "romaji": "Annaiban no midoriiro no yajirushi o minagara susumeba mayoimasen yo.",
+          "vi": "Cứ nhìn mũi tên màu xanh lá trên bảng chỉ dẫn mà đi là không bị lạc đâu.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d02-15",
+          "speaker": "A",
+          "jp": "ありがとうございます。いってきます！",
+          "romaji": "Arigatou gozaimasu. Itte kimasu!",
+          "vi": "Em cảm ơn anh nhiều ạ!",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "num": 3,
+      "title": "Lỡ đi quá ga & quay lại ga đúng",
+      "situation": "Bạn ngủ gật trên tàu nên đi quá mất 2 ga. Bạn hỏi nhân viên ở ga vừa xuống xem phải quay lại và tính tiền vé thế nào.",
+      "knowledgeFocus": "Dùng 〜てしまいました khi lỡ bến, hỏi đường ray ngược chiều và xử lý tiền vé khi đi vượt chặng.",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Nhân viên ga" },
+      "refTags": ["乗り過ごす", "精算機"],
+      "lines": [
+        {
+          "id": "d03-01",
+          "speaker": "A",
+          "jp": "すみません、ちょっと お伺（うかが）いしても いいですか。",
+          "romaji": "Sumimasen, chotto oukagai shite mo ii desu ka.",
+          "vi": "Xin lỗi, cho em hỏi một chút được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-02",
+          "speaker": "A",
+          "jp": "電車（でんしゃ）で 寝（ね）て しまって、降（お）りたい 駅（えき）を 乗（の）り過（す）ごして しまいました。",
+          "romaji": "Densha de nete shimatte, oritai eki o norisugoshite shimaimashita.",
+          "vi": "Em lỡ ngủ quên trên tàu nên đi quá mất ga cần xuống ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-03",
+          "speaker": "B",
+          "jp": "どちらの 駅（えき）まで 行（い）く つもりでしたか。",
+          "romaji": "Dochira no eki made iku tsumori deshita ka.",
+          "vi": "Bạn định đi tới ga nào vậy?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-04",
+          "speaker": "A",
+          "jp": "2駅（ふたえき） 前（まえ）の 荻窪（おぎくぼ）です。急（いそ）いで いて 乗（の）り遅（おく）れそうだった ので、疲（つか）れて 寝（ね）て しまいました。",
+          "romaji": "Futaeki mae no Ogikubo desu. Isoide ite noriokuresou datta node, tsukarete nete shimaimashita.",
+          "vi": "Là ga Ogikubo cách đây 2 ga ạ. Vì chạy vội sợ lỡ chuyến nên mệt quá thiếp đi mất.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-05",
+          "speaker": "B",
+          "jp": "そういう ことは よく ありますよ。まだ 改札（かいさつ）は 出（で）て いませんよね。",
+          "romaji": "Souiu koto wa yoku arimasu yo. Mada kaisatsu wa dete imasen yo ne.",
+          "vi": "Chuyện đó hay xảy ra lắm. Bạn vẫn chưa ra khỏi cổng soát vé đúng không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-06",
+          "speaker": "B",
+          "jp": "それなら、階段（かいだん）を 下（お）りて 反対（はんたい）ホームから 戻（もど）れば 大丈夫（だいじょうぶ）です。",
+          "romaji": "Sore nara, kaidan o orite hantai hoomu kara modoreba daijoubu desu.",
+          "vi": "Nếu vậy thì bạn xuống cầu thang rồi đi từ sân ga đối diện quay lại là được.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-07",
+          "speaker": "A",
+          "jp": "よかった！あの、追加（ついか）料金（りょうきん）は かかりますか。",
+          "romaji": "Yokatta! Ano, tsuika ryoukin wa kakarimasu ka.",
+          "vi": "May quá! Dạ cho em hỏi có mất thêm phụ phí không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-08",
+          "speaker": "B",
+          "jp": "改札（かいさつ）を 出（で）ずに すぐ 戻（もど）る 場合（ばあい）は、普通（ふつう）は かかりません。",
+          "romaji": "Kaisatsu o dezu ni sugu modoru baai wa, futsuu wa kakarimasen.",
+          "vi": "Nếu không ra cổng mà quay lại ngay thì thường không mất thêm tiền đâu.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-09",
+          "speaker": "A",
+          "jp": "もし 紙（かみ）の 切符（きっぷ）で、ここで 降（お）りたい 場合（ばあい）は どう なりますか。",
+          "romaji": "Moshi kami no kippu de, koko de oritai baai wa dou narimasu ka.",
+          "vi": "Nếu em dùng vé giấy và muốn xuống luôn ở đây thì sao ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-10",
+          "speaker": "B",
+          "jp": "その とき は 「乗（の）り越（こ）し」に なりますので、差額（さがく）を 払（はら）って いただきます。",
+          "romaji": "Sono toki wa 'norikoshi' ni narimasu node, sagaku o haratte itadakimasu.",
+          "vi": "Khi đó sẽ tính là đi vượt chặng nên bạn vui lòng thanh toán phần chênh lệch.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-11",
+          "speaker": "B",
+          "jp": "あちらの 精算機（せいさんき）に 切符（きっぷ）を 入（い）れれば、不足分（ふそくぶん）が 計算（けいさん）されます。",
+          "romaji": "Achira no seisanki ni kippu o irereba, fusokubun ga keisan saremasu.",
+          "vi": "Nếu bỏ vé vào máy bù tiền đằng kia thì số tiền thiếu sẽ được tự động tính ra.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-12",
+          "speaker": "A",
+          "jp": "なるほど。私（わたし）は Suica（すいか）なので、このまま 1番線（いちばんせん）へ 行（い）きます。",
+          "romaji": "Naruhodo. Watashi wa Suica nanode, kono mama ichibansen e ikimasu.",
+          "vi": "Em hiểu rồi ạ. Em dùng Suica nên cứ thế sang đường ray số 1 luôn ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-13",
+          "speaker": "B",
+          "jp": "はい、次（つぎ）は 各駅停車（かくえきていしゃ）が 3分（さんぷん）後（ご）に 来（き）ますよ。",
+          "romaji": "Hai, tsugi wa kakuekiteisha ga sanpun-go ni kimasu yo.",
+          "vi": "Ừ, 3 phút nữa sẽ có tàu thường tới đấy.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-14",
+          "speaker": "A",
+          "jp": "終電（しゅうでん）の 前（まえ）に 気（き）づいて 本当（ほんとう）に よかったです。",
+          "romaji": "Shuuden no mae ni kizuite hontou ni yokatta desu.",
+          "vi": "May thật là em phát hiện ra trước chuyến tàu cuối.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d03-15",
+          "speaker": "B",
+          "jp": "今度（こんど）は 寝（ね）ないように アラームを かけて おくと いいですよ。",
+          "romaji": "Kondo wa nenai you ni araamu o kakete oku to ii desu yo.",
+          "vi": "Lần sau đặt sẵn báo thức để không ngủ quên là ổn nhé.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "num": 4,
+      "title": "Lần đầu đi xe buýt tuyến địa phương",
+      "situation": "Bạn đi xe buýt tuyến ngoại ô lên ký túc xá, chưa quen cách lấy phiếu số, bấm nút xuống xe và đổi tiền lẻ.",
+      "knowledgeFocus": "Cách lên xuống xe buýt ở Nhật, rút 整理券, dùng nút báo xuống và máy đổi tiền lẻ.",
+      "durationSecHint": 45,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Bác tài xế" },
+      "refTags": ["整理券", "降車ボタン"],
+      "lines": [
+        {
+          "id": "d04-01",
+          "speaker": "A",
+          "jp": "すみません、この バスは 「桜台（さくらだい）寮（りょう）前（まえ）」の バス停（てい）を 通（とお）りますか。",
+          "romaji": "Sumimasen, kono basu wa 'Sakuradai Ryou-mae' no basutei o toorimasu ka.",
+          "vi": "Xin lỗi bác, xe buýt này có đi qua trạm 'Trước ký túc xá Sakuradai' không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-02",
+          "speaker": "B",
+          "jp": "はい、通（とお）りますよ。5つ目（いつつめ）の バス停（てい）です。",
+          "romaji": "Hai, toorimasu yo. Itsutsume no basutei desu.",
+          "vi": "Có đi qua cháu ạ. Là trạm thứ 5 nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-03",
+          "speaker": "A",
+          "jp": "あの、初（はじ）めて 乗（の）る んですが、後（うし）ろ乗（の）り・前降（まえお）り ですか。",
+          "romaji": "Ano, hajimete noru n desu ga, ushironori maeori desu ka.",
+          "vi": "Dạ lần đầu cháu đi tuyến này, mình lên cửa sau xuống cửa trước phải không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-04",
+          "speaker": "B",
+          "jp": "そうです。現金（げんきん）なら、乗（の）る ときに 整理券（せいりけん）を 取（と）って ください。",
+          "romaji": "Sou desu. Genkin nara, noru toki ni seiriken o totte kudasai.",
+          "vi": "Đúng rồi. Nếu trả tiền mặt thì lúc lên nhớ rút phiếu số nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-05",
+          "speaker": "A",
+          "jp": "Suica（すいか）を 使（つか）う 場合（ばあい）も 整理券（せいりけん）が 要（い）りますか。",
+          "romaji": "Suica o tsukau baai mo seiriken ga irimasu ka.",
+          "vi": "Nếu cháu dùng thẻ Suica thì có cần lấy phiếu số không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-06",
+          "speaker": "B",
+          "jp": "ICカードの 場合（ばあい）は 整理券（せいりけん）は 要（い）りません。乗（の）る ときと 降（お）りる ときに タッチする だけです。",
+          "romaji": "IC kaado no baai wa seiriken wa irimasen. Noru toki to oriru toki ni tacchi suru dake desu.",
+          "vi": "Dùng thẻ IC thì không cần phiếu số. Chỉ cần quẹt thẻ lúc lên và lúc xuống thôi. Tiền vé tự tính theo chặng.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-07",
+          "speaker": "A",
+          "jp": "わかりました。あの、今日（きょう）は Suica（すいか）を 忘（わす）れて しまって、現金（げんきん）しか ありません。",
+          "romaji": "Wakarimashita. Ano, kyou wa Suica o wasurete shimatte, genkin shika arimasen.",
+          "vi": "Cháu hiểu rồi ạ. Nhưng hôm nay cháu lỡ quên thẻ Suica, chỉ có tiền mặt thôi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-08",
+          "speaker": "B",
+          "jp": "じゃあ、その 「3番（さんばん）」の 整理券（せいりけん）を 持（も）って いてね。前（まえ）の 画面（がめん）に 運賃（うんちん）が 出（で）ますよ。",
+          "romaji": "Jaa, sono 'sanban' no seiriken o motte ite ne. Mae no gamen ni unchin ga demasu yo.",
+          "vi": "Vậy cháu giữ phiếu số 3 đó nhé. Giá vé sẽ hiện trên bảng phía trước.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-09",
+          "speaker": "A",
+          "jp": "次（つぎ）の 案内（あんない）が 聞（き）こえたら、降車（こうしゃ）ボタンを 押（お）せば いいですか。",
+          "romaji": "Tsugi no annai ga kikoetara, kousha botan o oseba ii desu ka.",
+          "vi": "Khi nghe thông báo trạm kế tiếp là cháu bấm nút báo xuống được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-10",
+          "speaker": "B",
+          "jp": "ええ、ボタンが 赤（あか）く 光（ひか）れば 止（と）まります。お釣（つ）りは 出（で）ない ので 気（き）を つけてね。",
+          "romaji": "Ee, botan ga akaku hikareba tomarimasu. Otsuri wa denai node ki o tsukete ne.",
+          "vi": "Ừ, nút sáng đèn đỏ lên là xe sẽ dừng. Thùng tiền không trả lại tiền thừa nên cháu chú ý nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-11",
+          "speaker": "A",
+          "jp": "あっ、1000円札（せんえんさつ）しか ありません。両替機（りょうがえき）は どこに ありますか。",
+          "romaji": "A', sen'ensatsu shika arimasen. Ryougaeki wa doko ni arimasu ka.",
+          "vi": "Á, cháu chỉ có tờ 1000 yên thôi. Máy đổi tiền lẻ ở đâu ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-12",
+          "speaker": "B",
+          "jp": "信号（しんごう）で 止（と）まった ときに、私（わたし）の 横（よこ）の 両替機（りょうがえき）で 崩（くず）して おいて ください。",
+          "romaji": "Shingou de tomatta toki ni, watashi no yoko no ryougaeki de kuzushite oite kudasai.",
+          "vi": "Lúc xe dừng đèn đỏ, cháu đổi sẵn ở máy đổi tiền ngay bên cạnh bác nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-13",
+          "speaker": "A",
+          "jp": "はい、240円（にひゃくよんじゅうえん）ですね。整理券（せいりけん）と 一緒（いっしょ）に 入（い）れます。",
+          "romaji": "Hai, nihyakuyonjuu-en desu ne. Seiriken to issho ni iremasu.",
+          "vi": "Vâng, 240 yên đúng không ạ. Cháu bỏ chung với phiếu số vào thùng ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-14",
+          "speaker": "B",
+          "jp": "はい、ありがとう。足元（あしもと）に 気（き）を つけて 降（お）りてね。",
+          "romaji": "Hai, arigatou. Ashimoto ni ki o tsukete orite ne.",
+          "vi": "Ừ, cảm ơn cháu. Chú ý bước chân khi xuống xe nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d04-15",
+          "speaker": "A",
+          "jp": "ありがとうございました！",
+          "romaji": "Arigatou gozaimashita!",
+          "vi": "Cháu cảm ơn bác nhiều ạ!",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "num": 5,
+      "title": "Ra nhầm cổng & hỏi người đi đường khi lạc",
+      "situation": "Bạn ra nhầm cửa Tây thay vì cửa Đông của ga lớn và không tìm thấy đường tới địa điểm phỏng vấn baito.",
+      "knowledgeFocus": "Hỏi cửa Đông/Tây, hiểu bảng chỉ dẫn 〜てある và nghe chỉ đường đi bộ qua ngã tư/vạch sang đường.",
+      "durationSecHint": 50,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Người qua đường" },
+      "refTags": ["出口", "道案内"],
+      "lines": [
+        {
+          "id": "d05-01",
+          "speaker": "A",
+          "jp": "すみません、ちょっと 道（みち）を お尋（たず）ねしても よろしいですか。",
+          "romaji": "Sumimasen, chotto michi o otazune shite mo yoroshii desu ka.",
+          "vi": "Xin lỗi, cho em hỏi đường một chút được không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-02",
+          "speaker": "A",
+          "jp": "本当（ほんとう）は 東口（ひがしぐち）から 出（で）る はずだった んですが、間違（まちが）えて 西口（にしぐち）に 来（き）て しまいました。",
+          "romaji": "Hontou wa higashiguchi kara deru hazu datta n desu ga, machigaete nishiguchi ni kite shimaimashita.",
+          "vi": "Đáng lẽ em phải ra cửa Đông nhưng lại đi nhầm sang cửa Tây mất rồi.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-03",
+          "speaker": "B",
+          "jp": "ああ、この 駅（えき）は 出口（でぐち）が 多（おお）いですからね。地下（ちか）の 案内板（あんないばん）にも 書（か）いて ありますよ。",
+          "romaji": "Aa, kono eki wa deguchi ga ooi desu kara ne. Chika no annaiban nimo kaite arimasu yo.",
+          "vi": "À, ga này nhiều lối ra lắm. Trên bảng chỉ dẫn dưới hầm cũng có ghi sẵn đấy.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-04",
+          "speaker": "A",
+          "jp": "スマホの 地図（ちず）を 見（み）ても、ビルが 多（おお）くて 道（みち）に 迷（まよ）って しまって…",
+          "romaji": "Sumaho no chizu o mite mo, biru ga ookute michi ni mayotte shimatte...",
+          "vi": "Xem bản đồ trên điện thoại nhưng nhiều tòa nhà quá nên em bị lạc mất...",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-05",
+          "speaker": "B",
+          "jp": "東口（ひがしぐち）へ 行（い）くなら、まず あの 地下（ちか）通路（つうろ）の 突（つ）き当（あ）たりまで 行（い）った 方（ほう）が 早（はや）いです。",
+          "romaji": "Higashiguchi e iku nara, mazu ano chika tsuuro no tsukiatari made itta hou ga hayai desu.",
+          "vi": "Nếu sang cửa Đông thì trước tiên đi tới cuối lối đi ngầm kia sẽ nhanh hơn.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-06",
+          "speaker": "A",
+          "jp": "地上（ちじょう）から 東口（ひがしぐち）の 「さくらカフェ」まで 歩（ある）いて どのくらい かかりますか。",
+          "romaji": "Chijou kara higashiguchi no 'Sakura Kafe' made aruite donokurai kakarimasu ka.",
+          "vi": "Từ mặt đất đi bộ tới quán 'Sakura Cafe' ở cửa Đông mất khoảng bao lâu ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-07",
+          "speaker": "B",
+          "jp": "東口（ひがしぐち）を 出（で）たら、大通（おおどお）りを 5分（ごふん）ほど まっすぐ 進（すす）みます。",
+          "romaji": "Higashiguchi o detara, oodoori o gofun hodo massugu susumimasu.",
+          "vi": "Ra khỏi cửa Đông rồi đi thẳng đường lớn khoảng 5 phút.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-08",
+          "speaker": "B",
+          "jp": "大（おお）きい 交差点（こうさてん）が 見（み）えたら、信号（しんごう）を 渡（わた）らずに 右（みぎ）へ 曲（ま）がって ください。",
+          "romaji": "Ookii kousaten ga mietara, shingou o watarazu ni migi e magatte kudasai.",
+          "vi": "Khi thấy ngã tư lớn thì đừng qua đèn tín hiệu mà hãy rẽ phải nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-09",
+          "speaker": "A",
+          "jp": "交差点（こうさてん）を 右（みぎ）ですね。その 先（さき）に 横断歩道（おうだんほどう）が ありますか。",
+          "romaji": "Kousaten o migi desu ne. Sono saki ni oudanhodou ga arimasu ka.",
+          "vi": "Rẽ phải ở ngã tư đúng không ạ. Phía trước nữa có vạch sang đường không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-10",
+          "speaker": "B",
+          "jp": "ええ、コンビニの 角（かど）を 曲（ま）がった ところに 横断歩道（おうだんほどう）が あります。",
+          "romaji": "Ee, konbini no kado o magatta tokoro ni oudanhodou ga arimasu.",
+          "vi": "Ừ, ngay chỗ rẽ ở góc cửa hàng tiện lợi có vạch sang đường.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-11",
+          "speaker": "B",
+          "jp": "それを 渡（わた）れば、すぐ 右手（みぎて）に 白（しろ）い 看板（かんばん）が 見（み）える はずですよ。",
+          "romaji": "Sore o watareba, sugu migite ni shiroi kanban ga mieru hazu desu yo.",
+          "vi": "Qua vạch đó là bên tay phải chắc chắn sẽ thấy biển hiệu màu trắng ngay.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-12",
+          "speaker": "A",
+          "jp": "あっ、1階（いっかい）に 駐輪場（ちゅうりんじょう）が ある ビル ですか。",
+          "romaji": "A', ikkai ni chuurinjou ga aru biru desu ka.",
+          "vi": "À, là tòa nhà có bãi gửi xe đạp ở tầng 1 phải không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-13",
+          "speaker": "B",
+          "jp": "そうです！角（かど）を 曲（ま）がる ところさえ 間違（まちが）えなければ、すぐ 着（つ）きますよ。",
+          "romaji": "Sou desu! Kado o magaru tokoro sae machigaenakereba, sugu tsukimasu yo.",
+          "vi": "Đúng rồi! Chỉ cần không rẽ nhầm góc đó là tới ngay thôi.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-14",
+          "speaker": "A",
+          "jp": "とても わかりやすく 教（おし）えて くださり、ありがとうございました。",
+          "romaji": "Totemo wakariyasuku oshiete kudasari, arigatou gozaimashita.",
+          "vi": "Em cảm ơn anh/chị đã chỉ dẫn rất dễ hiểu ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d05-15",
+          "speaker": "B",
+          "jp": "いいえ、アルバイトの 面接（めんせつ） がんばって くださいね。",
+          "romaji": "Iie, arubaito no mensetsu ganbatte kudasai ne.",
+          "vi": "Không có gì, chúc bạn phỏng vấn làm thêm thuận lợi nhé.",
+          "pauseAfterMs": 500
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "num": 6,
+      "title": "Tàu bị trễ: Xin giấy chứng nhận & báo với trường",
+      "situation": "Sáng đi học gặp sự cố tàu dừng trên đường ray. Bạn gọi báo giáo viên chủ nhiệm và lấy giấy chứng nhận tàu trễ.",
+      "knowledgeFocus": "Báo trễ lịch sự qua điện thoại, dùng thể bị động và phỏng đoán 〜かもしれません／はずです, xin 遅延証明書.",
+      "durationSecHint": 50,
+      "roleLabels": { "A": "Học viên (Minh)", "B": "Cô giáo (Tanaka)" },
+      "refTags": ["遅延証明書", "遅刻連絡"],
+      "lines": [
+        {
+          "id": "d06-01",
+          "speaker": "A",
+          "jp": "もしもし、Aクラスの グエン・ミンです。今（いま） よろしいでしょうか。",
+          "romaji": "Moshimoshi, A-kurasu no Guen Min desu. Ima yoroshii deshou ka.",
+          "vi": "Alo, em là Nguyễn Minh lớp A ạ. Bây giờ cô có tiện nghe máy không ạ?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-02",
+          "speaker": "B",
+          "jp": "はい、ミンさん、おはようございます。電車（でんしゃ）の 遅延（ちえん） ですか。",
+          "romaji": "Hai, Min-san, ohayou gozaimasu. Densha no chien desu ka.",
+          "vi": "Ừ Minh, chào buổi sáng em. Tàu bị trễ hả em?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-03",
+          "speaker": "A",
+          "jp": "はい、さっき 人身事故（じんしんじこ）で 急（きゅう）に 電車（でんしゃ）が 止（と）められて しまいました。",
+          "romaji": "Hai, sakki jinshinjiko de kyuu ni densha ga tomerarete shimaimashita.",
+          "vi": "Vâng ạ, lúc nãy do tai nạn đường sắt nên tàu bị cho dừng đột ngột mất rồi ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-04",
+          "speaker": "B",
+          "jp": "大変（たいへん）ですね。運休（うんきゅう）には なって いませんか。",
+          "romaji": "Taihen desu ne. Unkyuu ni wa natte imasen ka.",
+          "vi": "Khổ thân em. Tuyến có bị ngừng chạy luôn không?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-05",
+          "speaker": "A",
+          "jp": "運休（うんきゅう）では ない ですが、動（うご）き出（だ）すまで 15分（じゅうごふん） かかる と言（い）われました。すぐ 連絡（れんらく）しました。",
+          "romaji": "Unkyuu de wa nai desu ga, ugokidasu made juugofun kakaru to iwaremashita. Sugu renraku shimashita.",
+          "vi": "Không bị hủy chuyến ạ, nhưng nghe thông báo mất 15 phút nữa mới chạy lại nên em báo cô ngay.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-06",
+          "speaker": "B",
+          "jp": "早（はや）めに 連絡（れんらく）して くれて ありがとう。学校（がっこう）の 駅（えき）に 着（つ）いたら、遅延証明書（ちえんしょうめいしょ）を もらって きて ください。",
+          "romaji": "Hayame ni renraku shite kurete arigatou. Gakkou no eki ni tsuitara, chienshoumeisho o moratte kite kudasai.",
+          "vi": "Cảm ơn em đã báo sớm. Khi tới ga gần trường, em nhớ xin giấy chứng nhận tàu trễ mang vào nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-07",
+          "speaker": "A",
+          "jp": "はい、改札口（かいさつぐち）で 駅員（えきいん）さんに お願（ねが）いして もらいます。",
+          "romaji": "Hai, kaisatsuguchi de ekiin-san ni onegai shite moraimasu.",
+          "vi": "Vâng ạ, em sẽ xin nhân viên ở cổng soát vé ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-08",
+          "speaker": "B",
+          "jp": "1限（いちげん）の 途中（とちゅう）に 間に合（まにあ）いそうですか。",
+          "romaji": "Ichigen no tochuu ni maniaisou desu ka.",
+          "vi": "Liệu có kịp vào giữa tiết 1 không em?",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-09",
+          "speaker": "A",
+          "jp": "9時（くじ）20分（にじゅっぷん）ごろには 教室（きょうしつ）に 着（つ）く はずですが、もう少し（すこし） 遅（おく）れる かもしれません。",
+          "romaji": "Kuji nijuppun goro ni wa kyoushitsu ni tsuku hazu desu ga, mou sukoshi okureru kamo shiremasen.",
+          "vi": "Chắc khoảng 9 giờ 20 em sẽ tới lớp, nhưng có thể sẽ trễ thêm một chút nữa ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-10",
+          "speaker": "B",
+          "jp": "わかりました。遅延証明書（ちえんしょうめいしょ）が あれば 遅刻（ちこく）扱（あつか）いに ならない ので 焦（あせ）らないで くださいね。",
+          "romaji": "Wakarimashita. Chienshoumeisho ga areba chikoku atsukai ni naranai node aseranaide kudasai ne.",
+          "vi": "Cô hiểu rồi. Có giấy chứng nhận tàu trễ thì không bị tính đi muộn đâu nên em đừng vội quá nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-11",
+          "speaker": "A",
+          "jp": "ありがとうございます。今（いま）、電車（でんしゃ）が すごく 混（こ）んで いて 降（お）りにくいです。",
+          "romaji": "Arigatou gozaimasu. Ima, densha ga sugoku konde ite orinikui desu.",
+          "vi": "Em cảm ơn cô ạ. Bây giờ tàu đang cực kỳ đông nên hơi khó chen xuống.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-12",
+          "speaker": "A",
+          "jp": "さっきも 満員電車（まんいんでんしゃ）の 中（なか）で 足（あし）を 踏（ふ）まれて しまいました。",
+          "romaji": "Sakki mo man'in densha no naka de ashi o fumarete shimaimashita.",
+          "vi": "Lúc nãy trên tàu chật kín em cũng bị giẫm lên chân mất rồi.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-13",
+          "speaker": "B",
+          "jp": "無理（むり）を しないで、次（つぎ）の 電車（でんしゃ）を 待（ま）っても いいですよ。",
+          "romaji": "Muri o shinaide, tsugi no densha o matte mo ii desu yo.",
+          "vi": "Đừng cố chen quá, đợi chuyến sau cũng được nhé.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-14",
+          "speaker": "A",
+          "jp": "はい、あ、今（いま） 電車（でんしゃ）が 動（うご）き 始（はじ）めました！すぐ 向（む）かいます。",
+          "romaji": "Hai, a, ima densha ga ugoki hajimemashita! Sugu mukaimasu.",
+          "vi": "Vâng, à tàu bắt đầu chạy lại rồi ạ! Em tới trường ngay đây ạ.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "d06-15",
+          "speaker": "B",
+          "jp": "はい、気（き）を つけて 来（き）て ください。では、教室（きょうしつ）で 待（ま）って います。",
+          "romaji": "Hai, ki o tsukete kite kudasai. Dewa, kyoushitsu de matte imasu.",
+          "vi": "Ừ, đi cẩn thận nhé. Vậy cô đợi em ở lớp.",
+          "pauseAfterMs": 500
+        }
+      ]
+    }
+  ],
+  "shadowing": {
+    "learnSteps": [
+      {
+        "step": 1,
+        "title": "Bước 1 · Nghe loa ga & nắm nhịp thông báo",
+        "guide": "Nghe ở tốc độ 0.85x–1.0x để tai bắt được tên ga, số đường ray (〜番線) và loại tàu (各駅停車 / 急行)."
+      },
+      {
+        "step": 2,
+        "title": "Bước 2 · Đọc đuổi tình huống khẩn cấp",
+        "guide": "Bật Furigana và đọc đuổi theo chậm 0.5 giây các câu báo trễ, hỏi đường và nhờ nhân viên ga."
+      },
+      {
+        "step": 3,
+        "title": "Bước 3 · Ẩn bản dịch & tự bật câu",
+        "guide": "Tắt bản dịch tiếng Việt, giữ nhịp ngắt hơi tự nhiên khi giải thích sự cố (〜てしまいました / 〜かもしれません)."
+      },
+      {
+        "step": 4,
+        "title": "Bước 4 · Thử thách thay thế tuyến & ga của bạn",
+        "guide": "Chuyển sang tab Thử thách để đổi tên ga, số sân ga, số tiền và lý do trễ thành câu nói thật cho lịch trình của bạn."
+      }
+    ],
+    "challenges": [
+      {
+        "id": "l07_sh01",
+        "title": "Thử thách 1 · Hỏi đường đổi tuyến tại ga lớn",
+        "dialogueId": "d02",
+        "promptVi": "Thay tên ga muốn đến, loại tàu và số đường ray để hỏi nhanh nhân viên nhà ga.",
+        "baseJp": "すみません、[Ga đến] へ 行（い）きたい んですが、[Loại tàu] に 乗（の）って、[Sân ga] へ 行（い）けば いいですか。",
+        "baseRomaji": "Sumimasen, [Eki] e ikitai n desu ga, [Shurui] ni notte, [Hoomu] e ikeba ii desu ka.",
+        "baseVi": "Xin lỗi, tôi muốn đi tới [Ga đến], lên [Loại tàu] ở [Sân ga] thì đi hướng này đúng không ạ?",
+        "slots": [
+          {
+            "label": "Ga muốn đến",
+            "options": [
+              { "jp": "高田馬場（たかだのばば）", "romaji": "Takadanobaba", "vi": "ga Takadanobaba" },
+              { "jp": "新宿（しんじゅく）", "romaji": "Shinjuku", "vi": "ga Shinjuku" },
+              { "jp": "池袋（いけぶくろ）", "romaji": "Ikebukuro", "vi": "ga Ikebukuro" }
+            ]
+          },
+          {
+            "label": "Loại tàu",
+            "options": [
+              { "jp": "各駅停車（かくえきていしゃ）", "romaji": "kakuekiteisha", "vi": "tàu thường" },
+              { "jp": "急行（きゅうこう）", "romaji": "kyuukou", "vi": "tàu tốc hành" },
+              { "jp": "快速（かいそく）", "romaji": "kaisoku", "vi": "tàu nhanh" }
+            ]
+          },
+          {
+            "label": "Sân ga / Đường ray",
+            "options": [
+              { "jp": "1番線（いちばんせん）", "romaji": "ichibansen", "vi": "đường ray số 1" },
+              { "jp": "3番線（さんばんせん）", "romaji": "sanbansen", "vi": "đường ray số 3" },
+              { "jp": "反対（はんたい）ホーム", "romaji": "hantai hoomu", "vi": "sân ga đối diện" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l07_sh02",
+        "title": "Thử thách 2 · Báo kẹt cổng soát vé & nạp tiền IC",
+        "dialogueId": "d01",
+        "promptVi": "Đổi loại thẻ, số tiền muốn nạp và nơi nạp tiền để phản ứng ngay trước cổng soát vé.",
+        "baseJp": "すみません、[Loại thẻ] の 残高（ざんだか）が 足（た）りなくて 改札（かいさつ）が 閉（し）まりました。[Số tiền] チャージしたい ので、[Nơi nạp] を 使（つか）っても いいですか。",
+        "baseRomaji": "Sumimasen, [Kaado] no zandaka ga tarinakute kaisatsu ga shimarimashita. [Kingaku] chaaji shitai node, [Basho] o tsukatte mo ii desu ka.",
+        "baseVi": "Xin lỗi, vì số dư [Loại thẻ] không đủ nên cổng soát vé đóng mất rồi. Em muốn nạp [Số tiền], dùng [Nơi nạp] được không ạ?",
+        "slots": [
+          {
+            "label": "Loại thẻ IC",
+            "options": [
+              { "jp": "Suica（すいか）", "romaji": "Suica", "vi": "thẻ Suica" },
+              { "jp": "PASMO（ぱすも）", "romaji": "PASMO", "vi": "thẻ PASMO" },
+              { "jp": "ICOCA（いこか）", "romaji": "ICOCA", "vi": "thẻ ICOCA" }
+            ]
+          },
+          {
+            "label": "Số tiền nạp",
+            "options": [
+              { "jp": "1000円（せんえん）", "romaji": "sen-en", "vi": "1000 yên" },
+              { "jp": "2000円（にせんえん）", "romaji": "nisen-en", "vi": "2000 yên" },
+              { "jp": "3000円（さんぜんえん）", "romaji": "sanzen-en", "vi": "3000 yên" }
+            ]
+          },
+          {
+            "label": "Nơi nạp / máy",
+            "options": [
+              { "jp": "あちらの 精算機（せいさんき）", "romaji": "achira no seisanki", "vi": "máy bù tiền đằng kia" },
+              { "jp": "隣（となり）の 券売機（けんばいき）", "romaji": "tonari no kenbaiki", "vi": "máy bán vé bên cạnh" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l07_sh03",
+        "title": "Thử thách 3 · Xử lý khi ngủ quên đi quá ga",
+        "dialogueId": "d03",
+        "promptVi": "Thay số ga bị quá và tên ga cần quay lại để hỏi nhân viên ga.",
+        "baseJp": "すみません、電車（でんしゃ）で 寝（ね）て しまって、[Số ga] 乗（の）り過（す）ごしました。[Ga đúng] へ 戻（もど）りたい ので、[Sân ga] から 乗（の）れば いいですか。",
+        "baseRomaji": "Sumimasen, densha de nete shimatte, [Ekisuu] norisugoshimashita. [Modoru eki] e modoritai node, [Hoomu] kara noreba ii desu ka.",
+        "baseVi": "Xin lỗi, em lỡ ngủ quên trên tàu nên đi quá mất [Số ga]. Em muốn quay lại [Ga đúng], lên từ [Sân ga] là được đúng không ạ?",
+        "slots": [
+          {
+            "label": "Số ga đi quá",
+            "options": [
+              { "jp": "1駅（ひとえき）", "romaji": "hitoeki", "vi": "1 ga" },
+              { "jp": "2駅（ふたえき）", "romaji": "futaeki", "vi": "2 ga" },
+              { "jp": "3駅（さんえき）", "romaji": "san-eki", "vi": "3 ga" }
+            ]
+          },
+          {
+            "label": "Ga cần quay lại",
+            "options": [
+              { "jp": "荻窪（おぎくぼ）", "romaji": "Ogikubo", "vi": "ga Ogikubo" },
+              { "jp": "中野（なかの）", "romaji": "Nakano", "vi": "ga Nakano" },
+              { "jp": "目黒（めぐろ）", "romaji": "Meguro", "vi": "ga Meguro" }
+            ]
+          },
+          {
+            "label": "Hướng quay lại",
+            "options": [
+              { "jp": "反対（はんたい）ホーム", "romaji": "hantai hoomu", "vi": "sân ga đối diện" },
+              { "jp": "2番線（にばんせん）", "romaji": "nibansen", "vi": "đường ray số 2" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l07_sh04",
+        "title": "Thử thách 4 · Hỏi bác tài khi đi xe buýt",
+        "dialogueId": "d04",
+        "promptVi": "Đổi tên trạm đến và cách thanh toán khi lên xe buýt địa phương.",
+        "baseJp": "すみません、この バスは [Trạm đến] に 止（と）まりますか。[Cách trả] で 払（はら）いたい んですが、[Thao tác] が 必要（ひつよう）ですか。",
+        "baseRomaji": "Sumimasen, kono basu wa [Teiryuu] ni tomarimasu ka. [Harai] de haraitai n desu ga, [Sousa] ga hitsuyou desu ka.",
+        "baseVi": "Xin lỗi, xe buýt này có dừng ở [Trạm đến] không ạ? Cháu muốn trả bằng [Cách trả], có cần [Thao tác] không ạ?",
+        "slots": [
+          {
+            "label": "Trạm muốn xuống",
+            "options": [
+              { "jp": "桜台（さくらだい）寮（りょう）前（まえ）", "romaji": "Sakuradai Ryou-mae", "vi": "trước ký túc xá Sakuradai" },
+              { "jp": "区役所（くやくしょ）前（まえ）", "romaji": "Kuyakusho-mae", "vi": "trước văn phòng phường" },
+              { "jp": "病院（びょういん）入口（いりぐち）", "romaji": "Byouin Iriguchi", "vi": "cổng bệnh viện" }
+            ]
+          },
+          {
+            "label": "Cách thanh toán",
+            "options": [
+              { "jp": "現金（げんきん）", "romaji": "genkin", "vi": "tiền mặt" },
+              { "jp": "Suica（すいか）", "romaji": "Suica", "vi": "thẻ Suica" }
+            ]
+          },
+          {
+            "label": "Thao tác trên xe",
+            "options": [
+              { "jp": "整理券（せいりけん）", "romaji": "seiriken", "vi": "lấy phiếu số" },
+              { "jp": "先（さき）に 両替（りょうがえ）", "romaji": "saki ni ryougae", "vi": "đổi tiền lẻ trước" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l07_sh05",
+        "title": "Thử thách 5 · Hỏi đường khi ra nhầm cổng ga",
+        "dialogueId": "d05",
+        "promptVi": "Ghép cửa bị nhầm, cửa đúng và mốc chỉ đường để hỏi người qua đường.",
+        "baseJp": "すみません、[Cửa đúng] へ 出（で）る はずが、[Cửa nhầm] に 来（き）て しまいました。あそこの [Mốc đường] を 渡（わた）れば 行（い）けますか。",
+        "baseRomaji": "Sumimasen, [Tadashii guchi] e deru hazu ga, [Machigai guchi] ni kite shimaimashita. Asoko no [Mejirushi] o watareba ikemasu ka.",
+        "baseVi": "Xin lỗi, đáng lẽ phải ra [Cửa đúng] mà em lại đi nhầm sang [Cửa nhầm] mất rồi. Băng qua [Mốc đường] đằng kia là tới được phải không ạ?",
+        "slots": [
+          {
+            "label": "Cửa đúng",
+            "options": [
+              { "jp": "東口（ひがしぐち）", "romaji": "higashiguchi", "vi": "Cửa Đông" },
+              { "jp": "南口（みなみぐち）", "romaji": "minamiguchi", "vi": "Cửa Nam" },
+              { "jp": "中央口（ちゅうおうぐち）", "romaji": "chuuouguchi", "vi": "Cửa Trung tâm" }
+            ]
+          },
+          {
+            "label": "Cửa bị nhầm",
+            "options": [
+              { "jp": "西口（にしぐち）", "romaji": "nishiguchi", "vi": "Cửa Tây" },
+              { "jp": "北口（きたぐち）", "romaji": "kitaguchi", "vi": "Cửa Bắc" }
+            ]
+          },
+          {
+            "label": "Mốc sang đường",
+            "options": [
+              { "jp": "横断歩道（おうだんほどう）", "romaji": "oudanhodou", "vi": "vạch sang đường" },
+              { "jp": "陸橋（りっきょう）", "romaji": "rikkyou", "vi": "cầu vượt đi bộ" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l07_sh06",
+        "title": "Thử thách 6 · Gọi điện báo trễ với trường hoặc baito",
+        "dialogueId": "d06",
+        "promptVi": "Thay đối tượng báo tin, nguyên nhân và thời gian trễ ước tính để phản xạ gọi điện.",
+        "baseJp": "お忙（いそが）しい ところ すみません。[Lý do] で 電車（でんしゃ）が 止（と）められて しまい、[Thời gian] 遅（おく）れる かもしれません。必（かなら）ず [Giấy tờ] を 持（も）って 行（い）きます。",
+        "baseRomaji": "Oisogashii tokoro sumimasen. [Riyuu] de densha ga tomerarete shimai, [Jikan] okureru kamo shiremasen. Kanarazu [Shorui] o motte ikimasu.",
+        "baseVi": "Xin lỗi làm phiền lúc đang bận ạ. Vì [Lý do] nên tàu bị cho dừng mất rồi, có lẽ em sẽ trễ khoảng [Thời gian]. Em nhất định sẽ mang [Giấy tờ] tới nộp ạ.",
+        "slots": [
+          {
+            "label": "Nguyên nhân tàu dừng",
+            "options": [
+              { "jp": "人身事故（じんしんじこ）", "romaji": "jinshinjiko", "vi": "tai nạn đường sắt" },
+              { "jp": "安全確認（あんぜんかくにん）", "romaji": "anzen kakunin", "vi": "kiểm tra an toàn" },
+              { "jp": "台風（たいふう）の 影響（えいきょう）", "romaji": "taifuu no eikyou", "vi": "ảnh hưởng bão" }
+            ]
+          },
+          {
+            "label": "Thời gian trễ dự kiến",
+            "options": [
+              { "jp": "15分（じゅうごふん）ほど", "romaji": "juugofun hodo", "vi": "15 phút" },
+              { "jp": "20分（にじゅっぷん）ほど", "romaji": "nijuppun hodo", "vi": "20 phút" },
+              { "jp": "30分（さんじゅっぷん）ほど", "romaji": "sanjuppun hodo", "vi": "30 phút" }
+            ]
+          },
+          {
+            "label": "Giấy xác nhận",
+            "options": [
+              { "jp": "遅延証明書（ちえんしょうめいしょ）", "romaji": "chienshoumeisho", "vi": "giấy chứng nhận tàu trễ" },
+              { "jp": "Web（うぇぶ）の 証明書（しょうめいしょ）", "romaji": "webu no shoumeisho", "vi": "giấy chứng nhận bản web" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "oldReferences": []
+}
