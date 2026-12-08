@@ -135,9 +135,22 @@ function PeekMaskButton({ label, onClick }: { label: string; onClick: () => void
       type="button"
       onClick={onClick}
       className="inline-flex items-center gap-1 rounded-lg border border-dashed border-line bg-muted/45 px-2 py-0.5 text-xs font-semibold text-sub transition hover:border-accent hover:text-accent cursor-pointer"
-      title="Bấm để xem nhanh dòng này"
+      title="Bấm để hiện dòng này"
     >
       <Eye size={12} /> {label}
+    </button>
+  )
+}
+
+function RehideMaskButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent-soft/50 px-1.5 py-0.5 text-[10px] font-bold text-accent transition hover:bg-accent-soft cursor-pointer"
+      title="Bấm để che lại dòng này"
+    >
+      <EyeOff size={10} /> {label}
     </button>
   )
 }
@@ -146,14 +159,37 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
   const showRomaji = useSettings((s) => s.showRomaji)
   const hideWord = useSettings((s) => s.hideWord)
   const hideMean = useSettings((s) => s.hideMean)
+  const wordMaskEpoch = useSettings((s) => s.wordMaskEpoch)
+  const meanMaskEpoch = useSettings((s) => s.meanMaskEpoch)
   const setSettings = useSettings((s) => s.set)
   const [posTab, setPosTab] = useState<RoadmapPosCategory>('noun')
   const [group, setGroup] = useState('all')
   const [query, setQuery] = useState('')
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
-  const [peekWord, setPeekWord] = useState<Record<string, boolean>>({})
-  const [peekMean, setPeekMean] = useState<Record<string, boolean>>({})
+  const [peekWord, setPeekWord] = useState<{ epoch: number; ids: Record<string, boolean> }>({
+    epoch: wordMaskEpoch,
+    ids: {},
+  })
+  const [peekMean, setPeekMean] = useState<{ epoch: number; ids: Record<string, boolean> }>({
+    epoch: meanMaskEpoch,
+    ids: {},
+  })
   const [activeVerb, setActiveVerb] = useState<RoadmapVerbPattern | null>(null)
+
+  const effectivePeekWord = peekWord.epoch === wordMaskEpoch ? peekWord.ids : {}
+  const effectivePeekMean = peekMean.epoch === meanMaskEpoch ? peekMean.ids : {}
+
+  const togglePeekWord = (id: string) =>
+    setPeekWord((prev) => {
+      const current = prev.epoch === wordMaskEpoch ? prev.ids : {}
+      return { epoch: wordMaskEpoch, ids: { ...current, [id]: !current[id] } }
+    })
+
+  const togglePeekMean = (id: string) =>
+    setPeekMean((prev) => {
+      const current = prev.epoch === meanMaskEpoch ? prev.ids : {}
+      return { epoch: meanMaskEpoch, ids: { ...current, [id]: !current[id] } }
+    })
 
   const nounItems = useMemo(() => lesson.vocab.filter((v) => inferPosCategory(v) === 'noun'), [lesson.vocab])
   const adjItems = useMemo(() => lesson.vocab.filter((v) => inferPosCategory(v) === 'adj'), [lesson.vocab])
@@ -206,14 +242,8 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
   }, [verbItems, query])
 
   const toggleNote = (id: string) => setOpenNotes((prev) => ({ ...prev, [id]: !prev[id] }))
-  const toggleHideWord = () => {
-    setPeekWord({})
-    setSettings({ hideWord: !hideWord })
-  }
-  const toggleHideMean = () => {
-    setPeekMean({})
-    setSettings({ hideMean: !hideMean })
-  }
+  const toggleHideWord = () => setSettings({ hideWord: !hideWord })
+  const toggleHideMean = () => setSettings({ hideMean: !hideMean })
 
   const switchTab = (tab: RoadmapPosCategory) => {
     setPosTab(tab)
@@ -330,8 +360,8 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
               </thead>
               <tbody className="divide-y divide-line">
                 {filteredVerbs.map((vb) => {
-                  const wordHidden = hideWord && !peekWord[vb.id]
-                  const meanHidden = hideMean && !peekMean[vb.id]
+                  const wordHidden = hideWord && !effectivePeekWord[vb.id]
+                  const meanHidden = hideMean && !effectivePeekMean[vb.id]
                   return (
                     <tr key={vb.id} className="align-top transition hover:bg-accent-soft/15">
                       <td className="px-4 py-3">
@@ -343,7 +373,7 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                                 <Jp text={vb.masu} />
                               </p>
                             ) : (
-                              <PeekMaskButton label="Che từ" onClick={() => setPeekWord((p) => ({ ...p, [vb.id]: true }))} />
+                              <PeekMaskButton label="Che từ" onClick={() => togglePeekWord(vb.id)} />
                             )}
                             {!wordHidden && vb.dict !== vb.masu && (
                               <p className="text-xs text-sub">
@@ -354,12 +384,18 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                               <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-sub">
                                 Động từ · {vb.group}
                               </span>
+                              {hideWord && !wordHidden && (
+                                <RehideMaskButton label="Ẩn từ" onClick={() => togglePeekWord(vb.id)} />
+                              )}
                             </div>
                             {!meanHidden ? (
-                              <p className="mt-1 text-xs font-bold text-ink">{vb.meaning}</p>
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                                <p className="text-xs font-bold text-ink">{vb.meaning}</p>
+                                {hideMean && <RehideMaskButton label="Ẩn nghĩa" onClick={() => togglePeekMean(vb.id)} />}
+                              </div>
                             ) : (
                               <div className="mt-1.5">
-                                <PeekMaskButton label="Che nghĩa" onClick={() => setPeekMean((p) => ({ ...p, [vb.id]: true }))} />
+                                <PeekMaskButton label="Che nghĩa" onClick={() => togglePeekMean(vb.id)} />
                               </div>
                             )}
                           </div>
@@ -384,7 +420,7 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                                 <Jp text={vb.fullExample.jp} />
                               </p>
                             ) : (
-                              <PeekMaskButton label="Che câu Nhật" onClick={() => setPeekWord((p) => ({ ...p, [vb.id]: true }))} />
+                              <PeekMaskButton label="Che câu Nhật" onClick={() => togglePeekWord(vb.id)} />
                             )}
                             {showRomaji && !wordHidden && <p className="font-mono text-[11px] text-sub">{vb.fullExample.romaji}</p>}
                             {!meanHidden && <p className="text-xs text-sub">{vb.fullExample.vi}</p>}
@@ -425,8 +461,8 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                 ) : (
                   filteredVocab.map((v) => {
                     const noteShown = !!openNotes[v.id]
-                    const wordHidden = hideWord && !peekWord[v.id]
-                    const meanHidden = hideMean && !peekMean[v.id]
+                    const wordHidden = hideWord && !effectivePeekWord[v.id]
+                    const meanHidden = hideMean && !effectivePeekMean[v.id]
                     return (
                       <tr key={v.id} className="align-top transition hover:bg-accent-soft/15">
                         <td className="px-4 py-3">
@@ -438,7 +474,7 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                                   <Jp text={v.jp} />
                                 </p>
                               ) : (
-                                <PeekMaskButton label="Che từ" onClick={() => setPeekWord((p) => ({ ...p, [v.id]: true }))} />
+                                <PeekMaskButton label="Che từ" onClick={() => togglePeekWord(v.id)} />
                               )}
                               {showRomaji && !wordHidden && <p className="font-mono text-xs text-sub">{v.romaji}</p>}
                               <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -448,6 +484,9 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                                 <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-sub">
                                   {v.formality === 'polite' ? 'Lịch sự' : v.formality === 'casual' ? 'Thân mật' : 'Thông dụng'}
                                 </span>
+                                {hideWord && !wordHidden && (
+                                  <RehideMaskButton label="Ẩn từ" onClick={() => togglePeekWord(v.id)} />
+                                )}
                                 <button
                                   type="button"
                                   onClick={() => toggleNote(v.id)}
@@ -462,9 +501,12 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                         </td>
                         <td className="px-4 py-3">
                           {!meanHidden ? (
-                            <p className="font-bold text-ink">{v.meaning}</p>
+                            <div className="space-y-1">
+                              <p className="font-bold text-ink">{v.meaning}</p>
+                              {hideMean && <RehideMaskButton label="Ẩn nghĩa" onClick={() => togglePeekMean(v.id)} />}
+                            </div>
                           ) : (
-                            <PeekMaskButton label="Che nghĩa" onClick={() => setPeekMean((p) => ({ ...p, [v.id]: true }))} />
+                            <PeekMaskButton label="Che nghĩa" onClick={() => togglePeekMean(v.id)} />
                           )}
                         </td>
                         <td className="px-4 py-3">
@@ -476,7 +518,7 @@ export function PartVocab({ lesson }: { lesson: RoadmapLesson }) {
                                   <Jp text={v.example.jp} />
                                 </p>
                               ) : (
-                                <PeekMaskButton label="Che câu Nhật" onClick={() => setPeekWord((p) => ({ ...p, [v.id]: true }))} />
+                                <PeekMaskButton label="Che câu Nhật" onClick={() => togglePeekWord(v.id)} />
                               )}
                               {showRomaji && !wordHidden && <p className="font-mono text-[11px] text-sub">{v.example.romaji}</p>}
                               {!meanHidden && <p className="text-xs text-sub">{v.example.vi}</p>}

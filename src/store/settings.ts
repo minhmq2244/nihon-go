@@ -11,6 +11,8 @@ interface Settings {
   showRomaji: boolean
   hideMean: boolean
   hideWord: boolean
+  wordMaskEpoch: number
+  meanMaskEpoch: number
   romaji: boolean // type romaji, get kana
   sidebarCollapsed: boolean
   voiceA: string // voiceURI; '' = first Japanese voice
@@ -29,6 +31,8 @@ export function migrateSettings(state: unknown, version: number): Settings {
     showRomaji: version < 3 ? false : (s.showRomaji ?? false),
     hideMean: s.hideMean ?? false,
     hideWord: s.hideWord ?? false,
+    wordMaskEpoch: 0,
+    meanMaskEpoch: 0,
   } as Settings
 }
 
@@ -41,6 +45,8 @@ export const useSettings = create<Settings>()(
       showRomaji: false,
       hideMean: false,
       hideWord: false,
+      wordMaskEpoch: 0,
+      meanMaskEpoch: 0,
       romaji: true,
       sidebarCollapsed: false,
       voiceA: '',
@@ -48,7 +54,12 @@ export const useSettings = create<Settings>()(
       rate: 0.9,
       dailyGoal: 20,
       learnerName: 'あなた',
-      set: (p) => set(p),
+      set: (p) =>
+        set((state) => ({
+          ...p,
+          wordMaskEpoch: p.hideWord !== undefined && p.hideWord !== state.hideWord ? state.wordMaskEpoch + 1 : state.wordMaskEpoch,
+          meanMaskEpoch: p.hideMean !== undefined && p.hideMean !== state.hideMean ? state.meanMaskEpoch + 1 : state.meanMaskEpoch,
+        })),
     }),
     {
       name: 'nihon-settings',

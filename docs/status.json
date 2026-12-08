@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất chuyển toàn bộ danh từ-する (~します) và động từ lẻ sang mục Động từ có đủ cấu trúc 5 phần trên cả 11 bài, đồng bộ Flashcard & push GitHub"
+  "task": "Hoàn tất chế độ Che từ / Che nghĩa 2 chiều (Ẩn ↔ Hiện) từng dòng và tự động reset đồng bộ giữa Header với tab Từ vựng"
 }
