@@ -1,0 +1,158 @@
+/* Font Be Vietnam Pro + Noto Sans JP duoc nap bang <link> trong index.html */
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  /* Bảng màu lấy nguyên từ web trên repo GitHub nihon-go (src/index.css):
+     chế độ sáng là :root, chế độ tối là .dark — ở đây ánh xạ tối qua prefers-color-scheme.
+     Sáng: nền #f5f7fb, thẻ #ffffff, nền phụ #edf1f7, viền #dfe5ef, chữ #172033,
+     chữ mờ #596579, nhấn xanh #3157c7. */
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface2: #edf1f7;
+  --text: #172033;
+  --dim: #596579;
+  --border: #dfe5ef;
+  --accent: #3157c7;
+  --accent-soft: #e8edff;
+  --on-accent: #ffffff;
+  --peach: #3157c7;
+  --good: #0b7a5c;
+  --bad: #c92a2a;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Dark mode: bật/tắt bằng nút trên trang (data-theme="dark" trên <html>).
+   Khi chưa có lựa chọn thủ công, theo prefers-color-scheme của hệ thống. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Bảng tối của repo nihon-go (.dark): nền #11141b, thẻ #1a1e28,
+     nền phụ #232835, viền #2e3444, chữ #e8ebf2, chữ mờ #9aa3b5, nhấn #7c9cff */
+  --bg: #11141b;
+  --surface: #1a1e28;
+  --surface2: #232835;
+  --text: #e8ebf2;
+  --dim: #9aa3b5;
+  --border: #2e3444;
+  --accent: #7c9cff;
+  --accent-soft: #222b4a;
+  --on-accent: #ffffff;
+  --peach: #7c9cff;
+  --good: #4fd1a5;
+  --bad: #ff8787;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #11141b;
+    --surface: #1a1e28;
+    --surface2: #232835;
+    --text: #e8ebf2;
+    --dim: #9aa3b5;
+    --border: #2e3444;
+    --accent: #7c9cff;
+    --accent-soft: #222b4a;
+    --on-accent: #ffffff;
+    --peach: #7c9cff;
+    --good: #4fd1a5;
+    --bad: #ff8787;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--accent-soft) 72%, transparent), transparent 32rem),
+    var(--bg);
+  color: var(--text);
+}
+
+.jp {
+  font-family: "Noto Sans JP", "Be Vietnam Pro", sans-serif;
+}
+
+ruby rt {
+  font-size: 0.52em;
+  /* Màu furigana như repo nihon-go: sáng dùng màu chữ mờ, tối dùng #9cb4dd */
+  color: var(--dim);
+  letter-spacing: 0.02em;
+}
+
+:root[data-theme="dark"] ruby rt {
+  color: #9cb4dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) ruby rt {
+    color: #9cb4dd;
+  }
+}
+
+/* Thẻ flashcard lật 3D */
+.flip-scene {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
