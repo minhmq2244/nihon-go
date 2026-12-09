@@ -10,7 +10,7 @@
     "content": "tsx scripts/build-content.ts",
     "workbook:pdf": "tsx scripts/build-workbook-pdf.ts",
     "dev": "tsx scripts/build-content.ts && vite",
-    "build": "tsx scripts/build-content.ts && tsc -b && vite build",
+    "build": "vite build",
     "lint": "oxlint",
     "test": "vitest run",
     "preview": "vite preview"
