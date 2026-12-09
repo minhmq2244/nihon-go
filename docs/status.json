@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Đã sửa và kiểm thử phát nối tiếp từ câu được bấm trong Phần Nghe & Hội thoại, sẵn sàng trên GitHub"
+  "task": "Hoàn tất đổi tên web thành Nihongo và thêm hiệu ứng animation nút bấm; đã kiểm thử tsc, lint, build và Playwright"
 }

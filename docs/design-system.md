@@ -162,3 +162,40 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
 - **Click bóng chat:** Phát lại âm thanh của đúng lượt đó (`player.playFrom(i, true)`).
 - **Công tắc `Ẩn chữ Nhật lượt của tôi`:** Khi bật, các bóng bên PHẢI tạm ẩn chữ Nhật & Romaji (chỉ giữ gợi ý dịch tiếng Việt + nhãn *"Bấm vào bóng để hé chữ Nhật"*). Người học bấm vào bóng chat cụ thể để tạm mở/lật xem `peekedLines[line.id]` khi bí.
 - **Sticky Control Bar & Auto-scroll:** Thanh chọn vai + điều khiển phát (`RoadmapPlayerBar`) đặt `sticky top-28 z-10` phía trên luồng chat nền `bg-muted/30 rounded-3xl p-4`; tự động cuộn mượt (`scrollIntoView({ behavior: 'smooth', block: 'nearest' })`) tới `cur` khi đang phát hoặc tới `highlightLine` khi mở từ bảng Từ vựng.
+
+
+---
+
+## 8. Nhận diện Thương hiệu `Nihongo` & Motion System cho Nút (`NIHON-APP-2026-BRAND-AND-BUTTON-MOTION`)
+
+### 8.1. Component `BrandMark` trên Header (`src/App.tsx`)
+- **Cấu trúc hiển thị:**
+  - Icon hộp vuông `h-9 w-9 rounded-xl bg-[var(--accent)] text-[var(--on-accent)]` chứa chữ **`日`** đậm (`font-extrabold`), kèm bóng nhẹ `shadow-sm`.
+  - Nhãn chữ chính: **`Nihongo`** (`text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text)]`).
+  - Tag phụ kế bên: **`N5 → N4+`** (`rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]`).
+- **Hành vi & Responsive:**
+  - Trên **Trang chủ** (`view === "home"`): nằm góc trái thanh Header (`flex flex-wrap items-center justify-between gap-3`), bên phải là 2 nút `Sáng/Tối` và `Furigana`.
+  - Trên **Trang bài học** (`view === "lesson"`): nằm góc trái hàng đầu cùng nút `Trang chủ · Lộ trình` (hoặc chính `BrandMark` đóng vai trò `<button>` quay về Trang chủ để tiết kiệm diện tích và nhất quán điều hướng).
+  - Tiêu đề trình duyệt (`index.html`): `<title>Nihongo</title>`.
+
+### 8.2. Motion Spec — Tactile Spring & Lift cho mọi `<button>` (`src/theme.css`)
+- **Base interactive transition (`@layer base`):**
+  - Áp dụng cho `button:not(:disabled)`:
+    - `cursor: pointer;`
+    - `transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;`
+  - Trạng thái `:hover` (khi thiết bị hỗ trợ hover `@media (hover: hover)`):
+    - `transform: translateY(-1px);`
+    - `box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 26%, transparent), 0 2px 6px -2px rgb(15 23 42 / 0.08);`
+  - Trạng thái `:active`:
+    - `transform: translateY(0) scale(0.96);`
+    - `transition-duration: 90ms;`
+  - Trạng thái `:focus-visible`:
+    - `outline: 2px solid var(--accent); outline-offset: 2px;`
+  - Tuyệt đối **không áp dụng `translateY` / `scale` chung lên `[role="button"]`** để bảo toàn hiệu ứng xoay 3D `rotateY(180deg)` của `.flip-inner`.
+- **Ánh sáng lướt cho nút chính (`Sheen` trên nút CTA / Accent):**
+  - Selector `button[class*="bg-[var(--accent)]"]:not(:disabled)` (hoặc lớp `.btn-sheen`): `position: relative; overflow: hidden;` với pseudo-element `::after` dải sáng nghiêng chạy ngang (`transform: translateX(-140%) → translateX(140%)` trong `550ms`) khi hover.
+- **Micro-interaction cho `SpeakBtn` & `MarkBtns`:**
+  - `SpeakBtn`: khi hover icon `<Volume2 />` phóng nhẹ `scale(1.08)`, khi click nháy vòng sóng ngắn (`animate-pulse` hoặc keyframes `speak-ring` `420ms`).
+  - `MarkBtns`: khi trạng thái chuyển sang `known` / `unknown`, chạy keyframes `mark-pop` (`0% scale(0.9) → 55% scale(1.08) → 100% scale(1)`).
+- **Accessibility (`prefers-reduced-motion: reduce`):**
+  - Vô hiệu hóa toàn bộ `transition` và `animation` trên `button` và pseudo-element `::after`.

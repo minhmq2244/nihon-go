@@ -116,6 +116,42 @@ function WordJp({ jp, reading, className }: { jp: string; reading: string; class
   );
 }
 
+function BrandMark({ onClick }: { onClick?: () => void }) {
+  const inner = (
+    <>
+      <span
+        aria-hidden="true"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-lg font-extrabold text-[var(--on-accent)] shadow-xs"
+      >
+        日
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="text-lg font-extrabold tracking-tight text-[var(--text)] sm:text-xl">
+          Nihongo
+        </span>
+        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+          N5 → N4+
+        </span>
+      </span>
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label="Nihongo — Về trang chủ lộ trình"
+        className="inline-flex items-center gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-left shadow-xs"
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return <div className="inline-flex items-center gap-2.5">{inner}</div>;
+}
+
 function SpeakBtn({
   text,
   label,
@@ -129,15 +165,18 @@ function SpeakBtn({
   size?: number;
   role?: "A" | "B";
 }) {
+  const [pulsing, setPulsing] = useState(false);
   return (
     <button
       type="button"
       aria-label={label}
       onClick={(e) => {
         e.stopPropagation();
+        setPulsing(true);
         void speak(text, rate, { role });
       }}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface2)] text-[var(--peach)] transition hover:bg-[var(--border)]"
+      onAnimationEnd={() => setPulsing(false)}
+      className={`btn-speak inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface2)] text-[var(--peach)] hover:bg-[var(--border)] ${pulsing ? "btn-speak-pulse" : ""}`}
     >
       <Volume2 size={size} />
     </button>
@@ -162,7 +201,7 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
         }}
         className={`${base} ${sizeCls} ${
           cur === "known"
-            ? "bg-[var(--good)] text-white"
+            ? "btn-mark-pop bg-[var(--good)] text-white"
             : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
         }`}
       >
@@ -179,7 +218,7 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
         }}
         className={`${base} ${sizeCls} ${
           cur === "unknown"
-            ? "bg-[var(--bad)] text-white"
+            ? "btn-mark-pop bg-[var(--bad)] text-white"
             : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
         }`}
       >
@@ -2289,35 +2328,41 @@ export function App() {
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <header className="mx-auto max-w-5xl px-4 pt-5">
           {view === "home" ? (
-            <div className="flex items-center justify-end gap-2 text-sm">
-              <button
-                type="button"
-                aria-pressed={isDark}
-                aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
-                onClick={() => setTheme(isDark ? "light" : "dark")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-              >
-                {isDark ? <Sun size={16} /> : <Moon size={16} />}
-                {isDark ? "Sáng" : "Tối"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={furigana}
-                onClick={() => setFurigana(!furigana)}
-                className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-              >
-                Furigana: {furigana ? "Bật" : "Tắt"}
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              <BrandMark />
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={isDark}
+                  aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
+                  onClick={() => setTheme(isDark ? "light" : "dark")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+                >
+                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
+                  {isDark ? "Sáng" : "Tối"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={furigana}
+                  onClick={() => setFurigana(!furigana)}
+                  className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+                >
+                  Furigana: {furigana ? "Bật" : "Tắt"}
+                </button>
+              </div>
             </div>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => setView("home")}
-                className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-bold"
-              >
-                <Home size={16} className="text-[var(--accent)]" /> Trang chủ · Lộ trình
-              </button>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <BrandMark onClick={() => setView("home")} />
+                <button
+                  type="button"
+                  onClick={() => setView("home")}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-bold"
+                >
+                  <Home size={16} className="text-[var(--accent)]" /> Trang chủ · Lộ trình
+                </button>
+              </div>
               <p className="text-sm font-semibold tracking-wide text-[var(--peach)]">
                 <Furi text={lesson.jpKicker} />
               </p>

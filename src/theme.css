@@ -150,9 +150,132 @@ ruby rt {
   }
 }
 
-/* Phone tap targets: at least 32px tall. */
+/* Tactile Spring & Lift cho mọi nút bấm + hiệu ứng sheen/nhịp phản hồi */
+@keyframes btn-mark-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes btn-speak-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
 @layer base {
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
     min-height: 2rem;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease;
+    will-change: transform;
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(0) scale(0.96);
+    transition-duration: 90ms;
+  }
+
+  button:not(:disabled):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      color-mix(in srgb, #ffffff 28%, transparent) 50%,
+      transparent 80%
+    );
+    transform: translateX(-140%);
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+}
+
+@media (hover: hover) {
+  @layer base {
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 16px -6px color-mix(in srgb, var(--accent) 26%, transparent),
+        0 2px 6px -2px rgb(15 23 42 / 0.08);
+    }
+
+    button:not(:disabled):active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky):hover::after {
+      transform: translateX(140%);
+    }
+
+    .btn-speak:not(:disabled):hover svg {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.btn-speak svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-speak-pulse {
+  animation: btn-speak-ring 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-mark-pop {
+  animation: btn-mark-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @layer base {
+    button:not(:disabled),
+    button[class*="bg-[var(--accent)]"]:not(:disabled)::after {
+      transition: none;
+      will-change: auto;
+    }
+
+    button:not(:disabled):hover,
+    button:not(:disabled):active {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .btn-speak svg {
+    transition: none;
+  }
+
+  .btn-speak-pulse,
+  .btn-mark-pop {
+    animation: none;
   }
 }

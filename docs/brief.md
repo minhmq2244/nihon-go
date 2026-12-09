@@ -147,3 +147,28 @@
 3. **Khung chat, thanh điều khiển dính (`sticky`) & auto-scroll:**
    - Thanh điều khiển phát (`RoadmapPlayerBar` + chọn vai + ẩn dịch/chữ của tôi) cố định dính (`sticky`) phía trên khung chat để bấm Tạm dừng / Lặp / Xong lượt bất kỳ lúc nào.
    - Khi phát tuần tự hoặc chuyển đoạn từ từ vựng (`?line=...`), tự động cuộn mượt (`scrollIntoView`) đưa bóng chat đang đọc vào tầm nhìn.
+
+
+---
+
+# PHẦN BỔ SUNG #3 — ĐỊNH DANH TÊN WEB "NIHONGO" & HIỆU ỨNG NÚT ANIMATION
+
+- **Mã tác vụ:** NIHON-APP-2026-BRAND-AND-BUTTON-MOTION
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/in-your-own-words` & `/grill-me`
+- **Ngày lập:** 10/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1 & 2)
+
+## Yêu cầu Nghiệp vụ
+1. **Định danh thống nhất tên web là `Nihongo`:**
+   - Đổi tiêu đề tab trình duyệt (`index.html` `<title>`) gọn thành **`Nihongo`**.
+   - Bổ sung cụm thương hiệu **`Nihongo`** cố định ở góc trái `<header>` trên **cả Trang chủ lẫn Trang bài học**:
+     - Badge monogram **`日`** trên nền `--accent` (`rounded-xl`), kèm chữ đậm **`Nihongo`** và nhãn phụ nhỏ **`N5 → N4+`**.
+     - Khi đang ở trong trang Bài học (`view === "lesson"`), bấm vào logo `Nihongo` sẽ đưa người học về Trang chủ (`Trang chủ · Lộ trình`).
+   - Giữ nguyên toàn bộ khóa `localStorage` (`nihongo16-marks`, `nihongo16-furigana`, `nihongo16-best-quiz`, `bai1-theme`) để bảo toàn dữ liệu đang học của người dùng.
+2. **Hiệu ứng Animation cho nút bấm (`Tactile Spring & Lift`):**
+   - Áp dụng đồng bộ cho **tất cả `<button>` trong toàn web**:
+     - Hover nâng nhẹ (`translateY(-1px)`) và bóng đổ dịu (`box-shadow`), chuyển mượt bằng easing spring/expo (`cubic-bezier(0.22, 1, 0.36, 1)`).
+     - Active / Nhấn xuống lún nhẹ (`scale(0.96)`), cho cảm giác bấm rõ ràng trên cả chuột và chạm.
+     - Nút chính CTA (`bg-[var(--accent)]`) có hiệu ứng ánh sáng lướt (`sheen`) chạy chéo khi hover.
+     - Nút nghe âm thanh (`SpeakBtn`) và nút đánh dấu (`MarkBtns`) có nhịp phản hồi nhẹ (nhịp sóng/nảy nhẹ khi kích hoạt).
+     - Không làm ảnh hưởng thẻ lật Flashcard (`[role="button"].flip-inner`) và tự động tắt toàn bộ hiệu ứng động khi hệ điều hành bật `prefers-reduced-motion: reduce`.
