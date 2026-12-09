@@ -91,3 +91,19 @@
    - Đặt thanh phát sticky phía trên luồng chat nền dịu (`bg-muted/30 rounded-3xl`) và `useEffect` cuộn mượt tới dòng `player.cur` hoặc `?line=...`.
 2. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và kiểm tra trực tiếp trên Playwright (`1280×800` & `768×1024`) xác minh bóng trái/phải, đảo vai, ẩn chữ Nhật lượt của tôi, không lỗi console & không tràn ngang.
+
+
+---
+
+# PHẦN BỔ SUNG #3 — KẾ HOẠCH TRIỂN KHAI TÊN WEB "NIHONGO" & ANIMATION NÚT
+
+1. **Đợt 1 — Cập nhật nhận diện `Nihongo` (`index.html`, `src/App.tsx`):**
+   - Đổi `<title>` trong `index.html` thành `Nihongo`.
+   - Tạo component `BrandMark` (monogram `日` + chữ `Nihongo` + tag `N5 → N4+`) hiển thị ở góc trái `<header>` trên cả `view === "home"` (cùng hàng với nút Dark mode & Furigana) và `view === "lesson"` (bấm để về Trang chủ).
+2. **Đợt 2 — Hệ thống animation nút bấm toàn web (`src/theme.css`, `src/App.tsx`):**
+   - Bổ sung CSS motion tokens & rule `@layer base` cho `button:not(:disabled)` (easing `cubic-bezier(0.22, 1, 0.36, 1)`, hover `-1px` + shadow, active `scale(0.96)`, focus-visible outline).
+   - Bổ sung lớp ánh sáng lướt (`sheen`) cho các nút chính nền `bg-[var(--accent)]` và micro-animation cho `SpeakBtn` (gợn sóng vòng ngoài khi bấm/hover) & `MarkBtns` (nảy nhẹ `btn-pop` khi đánh dấu).
+   - Bảo đảm `@media (prefers-reduced-motion: reduce)` vô hiệu hóa transition/keyframes và không đụng `[role="button"].flip-inner`.
+3. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Kiểm tra TypeScript/build (`npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build`).
+   - Xác minh trực quan qua Playwright (Desktop `1280×800` & Mobile `390×844`, Light & Dark mode): hiển thị `<title>Nihongo</title>`, logo góc trái Header cả Trang chủ & Bài học, phản hồi hover/active animation nút không lỗi console & không tràn ngang.
