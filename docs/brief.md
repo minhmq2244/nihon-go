@@ -215,20 +215,20 @@
 
 ---
 
-# PHẦN BỔ SUNG #6 — THÊM BỘ THẺ KANJI VÀO PHẦN FLASHCARD
+# PHẦN BỔ SUNG #6 — THÊM BỘ THẺ TỪ GHÉP KANJI VÀO PHẦN FLASHCARD (BỎ BỘ THỦ ĐƠN)
 
-- **Mã tác vụ:** NIHON-APP-2026-FLASHCARD-KANJI
+- **Mã tác vụ:** NIHON-APP-2026-FLASHCARD-KANJI-COMPOUNDS
 - **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX)
 - **Ngày lập:** 10/12/2026
 - **Trạng thái:** Chờ User duyệt (Chốt chặn 1 & 2)
 
 ## Yêu cầu Nghiệp vụ
-1. **Mở rộng nguồn thẻ trong `Flashcards` (`src/App.tsx`):**
-   - Bổ sung dữ liệu `lesson.kanji` vào `allCards` với `kind: "kanji"` và khóa định danh duy nhất theo bài `${lesson.id}:k:${k.char}` (độc lập với `lesson.allWords`, không làm lệch bộ đếm từ vựng của bài nhưng vẫn lưu trạng thái `Đã nhớ / Chưa nhớ` vào `localStorage`).
-   - Thanh **`1 · Học cái gì?`** mở rộng thành 4 chế độ nguồn: **`Tất cả`** (Từ vựng + Động từ + Kanji), **`Chỉ từ vựng`**, **`Chỉ động từ`**, **`Chỉ Kanji`**; kết hợp cùng nút lọc **`Chỉ ôn chưa nhớ trong bộ đã chọn`**.
-2. **Bộ chọn chi tiết từng chữ Kanji:**
-   - Khi chọn nguồn **`Tất cả`** hoặc **`Chỉ Kanji`**, hiển thị khối **`Chọn Kanji`** (có nút **`Chọn tất cả`**, **`Bỏ hết`** và danh sách chip từng chữ Hán dạng `✓ 学 · học`) cho phép tick chọn đúng các chữ Kanji muốn ôn.
-3. **Thiết kế mặt trước & mặt sau thẻ Kanji (hỗ trợ đảo chiều `Nhật → Việt` và `Việt → Nhật`):**
-   - **Chiều `Nhật → Việt`:** Mặt trước hiển thị chữ Kanji cỡ lớn (`k.char`) + nút loa nghe âm đọc từ ghép đại diện (`SpeakBtn`); mặt sau hiển thị nghĩa (`k.vi`), **Âm On / Âm Kun** (`k.on · k.kun`), và danh sách **Từ ghép tiêu biểu (`k.compounds`)** kèm nút nghe loa từng từ và nhãn `Từ của bài / Mở rộng`.
-   - **Chiều `Việt → Nhật`:** Mặt trước hiển thị nghĩa (`k.vi`); mặt sau hiển thị chữ Kanji cỡ lớn (`k.char`), **Âm On / Âm Kun**, và danh sách **Từ ghép tiêu biểu** nghe được âm thanh.
-   - Giữ nguyên thao tác lật 3D (`.flip-inner`), phím tắt `←` / `→` / `Space`, nút `Trộn thẻ đã chọn` và nút đánh dấu `Đã nhớ / Chưa nhớ`.
+1. **Nguồn dữ liệu Flashcard Kanji là các từ ghép Kanji (không dùng chữ Hán / bộ thủ đơn lẻ):**
+   - Bỏ hoàn toàn các thẻ chữ Hán đơn lẻ (`学`, `校`, `先`...) khỏi `Flashcards`.
+   - Tổng hợp toàn bộ **`từ ghép` (`lesson.kanji[].compounds`)**, **lọc trùng theo `c.jp`** (ví dụ Bài 1 gồm **35 từ ghép Kanji duy nhất**: `学校`, `学生`, `大学`, `小学校`, `先週`...), gắn khóa định danh `${lesson.id}:kc:${c.jp}` để lưu `Đã nhớ / Chưa nhớ` độc lập trong `localStorage`.
+   - Thanh **`1 · Học cái gì?`** gồm 4 nguồn: **`Tất cả`** (Từ vựng + Động từ + Từ ghép Kanji), **`Chỉ từ vựng`**, **`Chỉ động từ`**, **`Chỉ từ ghép Kanji`** (`kanjiTotal` từ ghép), kèm lọc **`Chỉ ôn chưa nhớ trong bộ đã chọn`**.
+2. **Bộ chọn trực tiếp từng từ ghép Kanji:**
+   - Khi chọn nguồn **`Tất cả`** hoặc **`Chỉ từ ghép Kanji`**, hiển thị khối **`Chọn từ ghép Kanji`** gồm các nút chọn nhanh (**`Chọn tất cả`**, **`Bỏ hết`**, **`Chỉ từ trong bài`**, **`Chỉ từ mở rộng`**) và danh sách chip từng từ ghép (`✓ 学校 · trường học`) — không hiển thị danh sách bộ thủ/chữ đơn.
+3. **Thiết kế mặt trước & mặt sau thẻ Từ ghép Kanji:**
+   - **Chiều `Nhật → Việt`:** Mặt trước là từ ghép + furigana (`<WordJp />`) cỡ lớn + nút loa `SpeakBtn`; mặt sau là nghĩa tiếng Việt (`c.vi`), phiên âm `学校（がっこう）`, và hộp **`Chữ Kanji cấu thành`** hiển thị thông tin On/Kun & nghĩa của các chữ Hán trong bài tạo nên từ ghép đó.
+   - **Chiều `Việt → Nhật`:** Mặt trước là nghĩa tiếng Việt (`c.vi`); mặt sau là từ ghép tiếng Nhật + furigana + nút loa + hộp `Chữ Kanji cấu thành`.

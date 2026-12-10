@@ -245,16 +245,18 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
 
 ---
 
-## 11. Bộ Thẻ Kanji trong `Flashcards` (`NIHON-APP-2026-FLASHCARD-KANJI`)
+## 11. Bộ Thẻ Từ ghép Kanji trong `Flashcards` (`NIHON-APP-2026-FLASHCARD-KANJI-COMPOUNDS`)
 
 - **Thanh nguồn học (`1 · Học cái gì?`):**
-  - 4 chip loại: `Tất cả ({total})`, `Chỉ từ vựng ({vocabTotal})`, `Chỉ động từ ({verbTotal})`, `Chỉ Kanji ({kanjiTotal})`, kèm chip `Chỉ ôn chưa nhớ trong bộ đã chọn ({unknownInPool})`.
-- **Khối `Chọn Kanji` (ẩn khi `source === "vocab" || source === "verb"`):**
-  - Số thứ tự tự động (`2 · Chọn Kanji` khi `source === "kanji"`, `4 · Chọn Kanji` khi `source === "all"`), nút `Chọn tất cả` / `Bỏ hết`, chip chữ Hán: `{on ? "✓ " : ""}{k.char} · {k.vi}`.
-- **Bố cục Thẻ Kanji (`.flip-scene` `480px`/`448px`):**
-  - **Badge đầu thẻ:** `Kanji · {k.compounds.length} từ ghép`.
-  - **Mặt trước (`Nhật → Việt`):** Chữ Kanji `text-6xl font-bold` + nút loa đọc từ ghép đầu tiên (hoặc âm đọc) + dòng gợi ý *"Bấm thẻ để lật — mặt sau có On / Kun + từ ghép"*.
-  - **Mặt trước (`Việt → Nhật`):** Nghĩa Hán Việt/Việt `text-3xl font-bold` + gợi ý lật thẻ.
+  - 4 chip nguồn: `Tất cả ({total})`, `Chỉ từ vựng ({vocabTotal})`, `Chỉ động từ ({verbTotal})`, `Chỉ từ ghép Kanji ({kanjiTotal})`, kèm chip `Chỉ ôn chưa nhớ trong bộ đã chọn ({unknownInPool})`.
+- **Khối `Chọn từ ghép Kanji` (ẩn khi `source === "vocab" || source === "verb"`):**
+  - Số thứ tự tự động (`2 · Chọn từ ghép Kanji` khi `source === "kanji"`, `4 · Chọn từ ghép Kanji` khi `source === "all"`).
+  - Hàng nút lọc nhanh: `Chọn tất cả`, `Bỏ hết`, `Chỉ từ trong bài`, `Chỉ từ mở rộng`.
+  - Danh sách chip từng từ ghép duy nhất: `{on ? "✓ " : ""}{c.jp} · {c.vi}`.
+- **Bố cục Thẻ Từ ghép Kanji (`.flip-scene`):**
+  - **Badge đầu thẻ:** `Từ ghép Kanji · Trong bài` hoặc `Từ ghép Kanji · Mở rộng`.
+  - **Mặt trước (`Nhật → Việt`):** `<WordJp jp={card.jp} reading={card.reading} className="text-4xl font-bold" />` + `<SpeakBtn text={card.jp} />` + gợi ý *"Bấm thẻ để lật — mặt sau có nghĩa & chữ Kanji cấu thành"*.
+  - **Mặt trước (`Việt → Nhật`):** Nghĩa tiếng Việt (`text-3xl font-bold`) + gợi ý lật thẻ.
   - **Mặt sau:**
-    - Đầu mặt sau: nghĩa `k.vi` + chip `On: {k.on}` / `Kun: {k.kun}` (hoặc chữ Kanji `text-5xl font-bold` khi đang ở chiều `Việt → Nhật`).
-    - Hộp **Từ ghép tiêu biểu (`renderKanjiDetail`):** danh sách từng `KanjiCompound` (`<WordJp />`, nghĩa `c.vi`, nhãn `Từ của bài / Mở rộng`, và `<SpeakBtn text={c.jp} size={15} />`), cuộn dọc gọn trong `overflow-y-auto` của `.flip-face`.
+    - Đầu mặt sau: nghĩa `card.vi` + dòng `card.jp（card.reading）` (hoặc `<WordJp />` + `<SpeakBtn />` ở chiều `Việt → Nhật`).
+    - Hộp **Chữ Kanji cấu thành (`renderKanjiDetail`):** liệt kê các `KanjiItem` có trong từ ghép đó (`k.char`, `k.vi`, `On: {k.on} · Kun: {k.kun}`), giúp hiểu gốc chữ Hán của từ ghép ngay khi lật thẻ.

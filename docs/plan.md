@@ -139,14 +139,15 @@
 
 ---
 
-# PHẦN BỔ SUNG #6 — KẾ HOẠCH THÊM KANJI VÀO FLASHCARD
+# PHẦN BỔ SUNG #6 — KẾ HOẠCH CHUYỂN FLASHCARD KANJI SANG TỪ GHÉP KANJI
 
-1. **Đợt 1 — Mở rộng kiểu dữ liệu & pool thẻ trong `Flashcards` (`src/App.tsx`):**
-   - Cập nhật `FlashCardItem` (`kind: "vocab" | "verb" | "kanji"`, thêm trường `kanji?: KanjiItem`).
-   - Nạp thêm `lesson.kanji` vào `allCards` với `id: `${lesson.id}:k:${k.char}``, giữ `ex` / `exVi` rỗng hoặc tách helper `renderKanjiDetail(card)` chuyên biệt cho mặt sau thẻ Kanji.
-   - Mở rộng `source: "all" | "vocab" | "verb" | "kanji"` và thêm state `selectedKanji` + `toggleKanji` (có nút `Chọn tất cả` / `Bỏ hết`), cập nhật `pool` filter và thông báo khi bộ chọn rỗng.
-2. **Đợt 2 — Thiết kế mặt trước & mặt sau thẻ Kanji + phím tắt & trộn thẻ (`src/App.tsx`):**
-   - Bổ sung nhánh hiển thị mặt trước/sau cho `current.kind === "kanji"` ở cả 2 chiều `Nhật → Việt` và `Việt → Nhật`, dùng `renderKanjiDetail(current)` hiển thị On/Kun + danh sách `compounds` có `SpeakBtn` & badge `Từ của bài / Mở rộng`.
+1. **Đợt 1 — Tổng hợp danh sách Từ ghép Kanji duy nhất & bỏ thẻ chữ đơn (`src/App.tsx`):**
+   - Tạo helper `buildKanjiCompoundCards(lesson)` gom toàn bộ `lesson.kanji[].compounds`, gộp trùng theo `c.jp` và thu thập danh sách `parts: KanjiItem[]` (các chữ Kanji cấu thành có mặt trong bài) kèm `inLesson`.
+   - Đổi `allCards` nhánh `kind: "kanji"` dùng danh sách từ ghép duy nhất với `id: `${lesson.id}:kc:${c.jp}`` thay cho thẻ chữ đơn `k.char`.
+   - Đổi khối chọn `selectedKanji` sang ID từ ghép (`c.jp`), kèm nút lọc nhanh `Chọn tất cả`, `Bỏ hết`, `Chỉ từ trong bài`, `Chỉ từ mở rộng` và danh sách chip từng từ ghép.
+2. **Đợt 2 — Giao diện mặt trước/sau thẻ Từ ghép Kanji (`src/App.tsx`):**
+   - Mặt trước (`Nhật → Việt`) hiển thị `<WordJp />` cỡ lớn + `<SpeakBtn />`; mặt sau hiển thị nghĩa `c.vi` + phiên âm + hộp `Chữ Kanji cấu thành` (`parts`) hiện chữ, âm On/Kun và nghĩa từng chữ cấu tạo nên từ ghép đó.
+   - Tương thích đầy đủ `Việt → Nhật`, `←`/`→`/`Space`, trộn thẻ và `Chỉ ôn chưa nhớ`.
 3. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-   - Xác minh trên Playwright (`1280×800`): chọn `Chỉ Kanji`, bỏ/chọn chữ Kanji, lật thẻ bằng click & `Space`, chuyển thẻ bằng `←` / `→`, đảo chiều `Việt → Nhật`, đánh dấu `Chưa nhớ` & bật lọc `Chỉ ôn chưa nhớ`, `0` lỗi console và không tràn ngang.
+   - Xác minh trên Playwright (`1280×800`): chọn `Chỉ từ ghép Kanji` đúng `35` thẻ duy nhất (không còn `20` chữ đơn), thử chọn nhanh `Chỉ từ mở rộng` (`15` thẻ) / `Chỉ từ trong bài` (`20` thẻ), lật thẻ & kiểm tra hộp `Chữ Kanji cấu thành`, `0` lỗi console.
