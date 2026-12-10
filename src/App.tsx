@@ -1,57 +1,58 @@
 import {
-createContext,
-useCallback,
-useContext,
-useEffect,
-useMemo,
-useRef,
-useState,
-type CSSProperties,
-type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
 } from "react";
 import {
-ArrowRight,
-BookOpen,
-Check,
-CheckCircle2,
-ChevronLeft,
-ChevronRight,
-ClipboardList,
-Eye,
-EyeOff,
-Flag,
-GitBranch,
-Headphones,
-Home,
-MessagesSquare,
-ListChecks,
-Map as MapIcon,
-Mic,
-Moon,
-RotateCcw,
-ShieldCheck,
-Sun,
-Shuffle,
-SquarePen,
-Target,
-Volume2,
-X
+  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Eye,
+  EyeOff,
+  Flag,
+  GitBranch,
+  Headphones,
+  Home,
+  MessagesSquare,
+  ListChecks,
+  Map as MapIcon,
+  Mic,
+  Moon,
+  RotateCcw,
+  ShieldCheck,
+  Sun,
+  Shuffle,
+  SquarePen,
+  Target,
+  Volume2,
+  X
 } from "lucide-react";
 import {
-FORMAT_CHECKLIST,
-LESSONS,
-N4_COVERAGE,
-REPO_GUIDE_STEPS,
-REPO_KEEP,
-ROADMAP_LESSONS,
-ROADMAP_TOTALS,
-type Dialogue,
-type KanjiItem,
-type LessonContent,
-type VerbItem,
-type VocabItem,
+  FORMAT_CHECKLIST,
+  LESSONS,
+  N4_COVERAGE,
+  REPO_GUIDE_STEPS,
+  REPO_KEEP,
+  ROADMAP_LESSONS,
+  ROADMAP_TOTALS,
+  type Dialogue,
+  type KanjiItem,
+  type LessonContent,
+  type VerbItem,
+  type VocabItem,
 } from "./data";
 import { parseFuri } from "./furi";
+import { PersonalNotebook } from "./PersonalNotebook";
 import {
   friendlyVoiceName,
   japaneseVoices,
@@ -76,7 +77,7 @@ interface LessonState {
 
 const LessonCtx = createContext<LessonState>({
   marks: {},
-  setMark: () => {},
+  setMark: () => { },
   furigana: true,
   lesson: LESSONS[0]!,
 });
@@ -201,11 +202,10 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
           e.stopPropagation();
           setMark(wordId, cur === "known" ? null : "known");
         }}
-        className={`${base} ${sizeCls} ${
-          cur === "known"
-            ? "btn-mark-pop bg-[var(--good)] text-white"
-            : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
-        }`}
+        className={`${base} ${sizeCls} ${cur === "known"
+          ? "btn-mark-pop bg-[var(--good)] text-white"
+          : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
+          }`}
       >
         <Check size={17} />
         {labeled ? "Đã nhớ" : null}
@@ -218,11 +218,10 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
           e.stopPropagation();
           setMark(wordId, cur === "unknown" ? null : "unknown");
         }}
-        className={`${base} ${sizeCls} ${
-          cur === "unknown"
-            ? "btn-mark-pop bg-[var(--bad)] text-white"
-            : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
-        }`}
+        className={`${base} ${sizeCls} ${cur === "unknown"
+          ? "btn-mark-pop bg-[var(--bad)] text-white"
+          : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
+          }`}
       >
         <X size={17} />
         {labeled ? "Chưa nhớ" : null}
@@ -471,129 +470,129 @@ function VerbsSection() {
           const exJpHidden = hideJp && !revealed.has(v.id + ":exJp");
           const exViHidden = hideVi && !revealed.has(v.id + ":exVi");
           return (
-          <li key={v.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
-            <div className="flex items-start gap-2">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  {jpHidden ? (
-                    <button
-                      type="button"
-                      aria-label={`Hiện động từ: ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":jp")}
-                      className="text-left"
-                    >
-                      <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-                    </button>
-                  ) : (
-                    <span className="text-left">
-                      <WordJp jp={v.jp} reading={v.reading} className="text-lg font-medium" />
+            <li key={v.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+              <div className="flex items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {jpHidden ? (
+                      <button
+                        type="button"
+                        aria-label={`Hiện động từ: ${v.jp}`}
+                        onClick={() => toggleReveal(v.id + ":jp")}
+                        className="text-left"
+                      >
+                        <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
+                      </button>
+                    ) : (
+                      <span className="text-left">
+                        <WordJp jp={v.jp} reading={v.reading} className="text-lg font-medium" />
+                      </span>
+                    )}
+                    <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
+                      Nhóm {v.group}
                     </span>
-                  )}
-                  <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
-                    Nhóm {v.group}
-                  </span>
-                  <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
-                </div>
-                {viHidden ? (
-                  <button
-                    type="button"
-                    aria-label={`Hiện nghĩa: ${v.jp}`}
-                    onClick={() => toggleReveal(v.id + ":vi")}
-                    className="mt-0.5 block text-left"
-                  >
-                    <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-                  </button>
-                ) : (
-                  <div className="mt-0.5 block text-left">
-                    <span className="text-sm text-[var(--peach)]">{v.vi}</span>
+                    <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
                   </div>
-                )}
-              </div>
-              <SpeakBtn text={v.jp} label={`Nghe động từ ${v.jp}`} />
-              <MarkBtns wordId={v.id} />
-            </div>
-            <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cấu trúc sử dụng</p>
-              {formsHidden ? (
-                <button
-                  type="button"
-                  aria-label={`Hiện cấu trúc sử dụng của ${v.jp}`}
-                  onClick={() => toggleReveal(v.id + ":forms")}
-                  className="jp mt-1 block text-left text-base tracking-widest text-[var(--dim)]"
-                >
-                  ・・・・
-                </button>
-              ) : (
-                <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
-              )}
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                <span className="inline-flex items-center gap-1">
-                  Thể ます:{" "}
-                  {formsHidden ? (
+                  {viHidden ? (
                     <button
                       type="button"
-                      aria-label={`Hiện thể ます của ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":forms")}
-                      className="jp tracking-widest text-[var(--dim)]"
+                      aria-label={`Hiện nghĩa: ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":vi")}
+                      className="mt-0.5 block text-left"
                     >
-                      ・・・・
+                      <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
                     </button>
                   ) : (
-                    <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span>
+                    <div className="mt-0.5 block text-left">
+                      <span className="text-sm text-[var(--peach)]">{v.vi}</span>
+                    </div>
                   )}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  Thể て:{" "}
-                  {formsHidden ? (
+                </div>
+                <SpeakBtn text={v.jp} label={`Nghe động từ ${v.jp}`} />
+                <MarkBtns wordId={v.id} />
+              </div>
+              <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cấu trúc sử dụng</p>
+                {formsHidden ? (
+                  <button
+                    type="button"
+                    aria-label={`Hiện cấu trúc sử dụng của ${v.jp}`}
+                    onClick={() => toggleReveal(v.id + ":forms")}
+                    className="jp mt-1 block text-left text-base tracking-widest text-[var(--dim)]"
+                  >
+                    ・・・・
+                  </button>
+                ) : (
+                  <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
+                )}
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                  <span className="inline-flex items-center gap-1">
+                    Thể ます:{" "}
+                    {formsHidden ? (
+                      <button
+                        type="button"
+                        aria-label={`Hiện thể ます của ${v.jp}`}
+                        onClick={() => toggleReveal(v.id + ":forms")}
+                        className="jp tracking-widest text-[var(--dim)]"
+                      >
+                        ・・・・
+                      </button>
+                    ) : (
+                      <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span>
+                    )}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    Thể て:{" "}
+                    {formsHidden ? (
+                      <button
+                        type="button"
+                        aria-label={`Hiện thể て của ${v.jp}`}
+                        onClick={() => toggleReveal(v.id + ":forms")}
+                        className="jp tracking-widest text-[var(--dim)]"
+                      >
+                        ・・・・
+                      </button>
+                    ) : (
+                      <span className="jp font-semibold text-[var(--peach)]">{v.te}</span>
+                    )}
+                  </span>
+                  <span>Trợ từ: <span className="jp font-semibold text-[var(--peach)]">{v.particle}</span></span>
+                </div>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text)]">
+                  <span className="font-semibold text-[var(--peach)]">Cách dùng: </span>{v.usage}
+                </p>
+              </div>
+              <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
+                <div className="min-w-0 flex-1 text-sm leading-relaxed">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ · </span>
+                  {exJpHidden ? (
                     <button
                       type="button"
-                      aria-label={`Hiện thể て của ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":forms")}
-                      className="jp tracking-widest text-[var(--dim)]"
+                      aria-label={`Hiện câu ví dụ của ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":exJp")}
+                      className="inline-block text-left align-baseline"
                     >
-                      ・・・・
+                      <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
                     </button>
                   ) : (
-                    <span className="jp font-semibold text-[var(--peach)]">{v.te}</span>
+                    <Furi text={v.ex} />
                   )}
-                </span>
-                <span>Trợ từ: <span className="jp font-semibold text-[var(--peach)]">{v.particle}</span></span>
+                  {exViHidden ? (
+                    <button
+                      type="button"
+                      aria-label={`Hiện nghĩa ví dụ của ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":exVi")}
+                      className="mt-0.5 block text-left"
+                    >
+                      <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
+                    </button>
+                  ) : (
+                    <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
+                  )}
+                </div>
+                <SpeakBtn text={v.ex} label={`Nghe ví dụ của ${v.jp}`} size={16} />
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text)]">
-                <span className="font-semibold text-[var(--peach)]">Cách dùng: </span>{v.usage}
-              </p>
-            </div>
-            <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-              <div className="min-w-0 flex-1 text-sm leading-relaxed">
-                <span className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ · </span>
-                {exJpHidden ? (
-                  <button
-                    type="button"
-                    aria-label={`Hiện câu ví dụ của ${v.jp}`}
-                    onClick={() => toggleReveal(v.id + ":exJp")}
-                    className="inline-block text-left align-baseline"
-                  >
-                    <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
-                  </button>
-                ) : (
-                  <Furi text={v.ex} />
-                )}
-                {exViHidden ? (
-                  <button
-                    type="button"
-                    aria-label={`Hiện nghĩa ví dụ của ${v.jp}`}
-                    onClick={() => toggleReveal(v.id + ":exVi")}
-                    className="mt-0.5 block text-left"
-                  >
-                    <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
-                  </button>
-                ) : (
-                  <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
-                )}
-              </div>
-              <SpeakBtn text={v.ex} label={`Nghe ví dụ của ${v.jp}`} size={16} />
-            </div>
-          </li>
+            </li>
           );
         })}
       </ul>
@@ -764,6 +763,10 @@ function Flashcards() {
     [deck.length],
   );
 
+  const markAndNext = (m: "known" | "unknown") => {
+    setMark(current.id, marks[current.id] === m ? null : m);
+    go(1);
+  };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") go(1);
@@ -913,7 +916,8 @@ function Flashcards() {
 
       {/* Chọn nhóm từ vựng */}
       {showVocabPicker ? (
-        <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+          <summary>2 · Nhóm từ vựng — Đã chọn {selectedGroups.size}/{lesson.vocabGroups.length}</summary>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold">2 · Chọn nhóm từ vựng</p>
             <span className="text-xs text-[var(--dim)]">Đã chọn {lesson.vocabGroups.filter((g) => selectedGroups.has(g.id)).reduce((n, g) => n + g.items.length, 0)}/{vocabTotal} từ</span>
@@ -939,12 +943,13 @@ function Flashcards() {
               );
             })}
           </div>
-        </div>
+        </details>
       ) : null}
 
       {/* Chọn động từ */}
       {showVerbPicker ? (
-        <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+          <summary>3 · Động từ — Đã chọn {selectedVerbs.size}/{verbTotal}</summary>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold">{source === "verb" ? "2" : "3"} · Chọn động từ</p>
             <span className="text-xs text-[var(--dim)]">Đã chọn {selectedVerbs.size}/{verbTotal} động từ — mặt sau mỗi thẻ có cấu trúc + cách dùng</span>
@@ -970,12 +975,13 @@ function Flashcards() {
               );
             })}
           </div>
-        </div>
+        </details>
       ) : null}
 
       {/* Chọn từ ghép Kanji */}
       {showKanjiPicker ? (
-        <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5" open={source === "kanji"}>
+          <summary>4 · Bộ thẻ kanji — Đã chọn {selectedKanji.size} chữ</summary>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold">{source === "kanji" ? "2" : "4"} · Chọn từ ghép Kanji</p>
             <span className="text-xs text-[var(--dim)]">Đã chọn {selectedKanji.size}/{kanjiTotal} từ ghép</span>
@@ -1003,7 +1009,7 @@ function Flashcards() {
               );
             })}
           </div>
-        </div>
+        </details>
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -1051,25 +1057,15 @@ function Flashcards() {
               }}
             >
               <div className="flip-face overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6">
-                <span className="mb-3 rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-bold text-[var(--accent)]">
-                  {current.kind === "verb"
-                    ? `Động từ · Nhóm ${current.verb?.group ?? ""}`
-                    : current.kind === "kanji"
-                      ? `Từ ghép Kanji · ${current.kanjiCompound?.inLesson ? "Từ của bài" : "Mở rộng"}`
-                      : `Từ vựng · ${current.groupTitle ?? ""}`}
-                </span>
                 {frontIsJp ? (
                   <>
                     <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
                     <span className="mt-4 inline-flex items-center gap-2">
-                      <SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} />
-                      <span className="text-xs text-[var(--dim)]">Bấm thẻ để lật{flipHint(current)}</span>
                     </span>
                   </>
                 ) : (
                   <>
                     <span className="text-center text-3xl font-bold">{current.vi}</span>
-                    <span className="mt-4 text-xs text-[var(--dim)]">Bấm thẻ để lật{flipHint(current)}</span>
                   </>
                 )}
               </div>
@@ -1104,7 +1100,22 @@ function Flashcards() {
               {Math.min(index + 1, deck.length)} / {deck.length}
             </span>
             <div onClick={(e) => e.stopPropagation()}>
-              <MarkBtns wordId={current.id} labeled />
+              <span className="inline-flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => markAndNext("known")}
+                  className="inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 text-sm font-semibold min-h-10 bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
+                >
+                  <Check size={17} /> Đã nhớ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => markAndNext("unknown")}
+                  className="inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 text-sm font-semibold min-h-10 bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
+                >
+                  <X size={17} /> Chưa nhớ
+                </button>
+              </span>
             </div>
             <button
               type="button"
@@ -1141,6 +1152,7 @@ function Flashcards() {
 
 function KanjiSection() {
   const { lesson } = useLesson();
+  const [replay, setReplay] = useState(0);
   const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
 
   const totals = useMemo(() => {
@@ -1168,7 +1180,14 @@ function KanjiSection() {
         {lesson.kanji.map((k) => (
           <article key={k.char} className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
             <div className="flex items-start gap-4">
-              <span className="jp text-5xl font-bold leading-none">{k.char}</span>
+              <span
+                key={`${k.char}-${replay}`}
+                className="kanji-write"
+                onClick={() => setReplay((r) => r + 1)}
+                title="Bấm để xem lại hiệu ứng viết chữ"
+              >
+                {k.char}
+              </span>
               <div className="min-w-0">
                 <p className="jp text-sm text-[var(--peach)]">
                   {k.on} ・ {k.kun}
@@ -1183,40 +1202,40 @@ function KanjiSection() {
                 const jpHidden = hideJp && !revealed.has(jpKey);
                 const viHidden = hideVi && !revealed.has(viKey);
                 return (
-                <li key={c.jp} className="flex items-center gap-2">
-                  <span className="inline-flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-                    {jpHidden ? (
-                      <button
-                        type="button"
-                        aria-label={`Hiện từ ghép: ${c.jp}`}
-                        onClick={() => toggleReveal(jpKey)}
-                        className="text-left"
-                      >
-                        <span className="jp text-base tracking-widest text-[var(--dim)]">・・・・</span>
-                      </button>
-                    ) : (
-                      <WordJp jp={c.jp} reading={c.reading} className="text-base" />
-                    )}
-                    {viHidden ? (
-                      <button
-                        type="button"
-                        aria-label={`Hiện nghĩa: ${c.jp}`}
-                        onClick={() => toggleReveal(viKey)}
-                        className="text-left"
-                      >
-                        <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>
-                      </button>
-                    ) : (
-                      <span className="text-sm text-[var(--dim)]">{c.vi}</span>
-                    )}
-                  </span>
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
-                  >
-                    {c.inLesson ? "Từ của bài" : "Mở rộng"}
-                  </span>
-                  <SpeakBtn text={c.jp} label={`Nghe từ ${c.jp}`} size={15} />
-                </li>
+                  <li key={c.jp} className="flex items-center gap-2">
+                    <span className="inline-flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
+                      {jpHidden ? (
+                        <button
+                          type="button"
+                          aria-label={`Hiện từ ghép: ${c.jp}`}
+                          onClick={() => toggleReveal(jpKey)}
+                          className="text-left"
+                        >
+                          <span className="jp text-base tracking-widest text-[var(--dim)]">・・・・</span>
+                        </button>
+                      ) : (
+                        <WordJp jp={c.jp} reading={c.reading} className="text-base" />
+                      )}
+                      {viHidden ? (
+                        <button
+                          type="button"
+                          aria-label={`Hiện nghĩa: ${c.jp}`}
+                          onClick={() => toggleReveal(viKey)}
+                          className="text-left"
+                        >
+                          <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>
+                        </button>
+                      ) : (
+                        <span className="text-sm text-[var(--dim)]">{c.vi}</span>
+                      )}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                    >
+                      {c.inLesson ? "Từ của bài" : "Mở rộng"}
+                    </span>
+                    <SpeakBtn text={c.jp} label={`Nghe từ ${c.jp}`} size={15} />
+                  </li>
                 );
               })}
             </ul>
@@ -1388,7 +1407,7 @@ function DialogueSection() {
 
   useEffect(() => {
     if (current >= 0) {
-      lineRefs.current[current]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      lineRefs.current[current]?.scrollIntoView({ block: "center", behavior: "smooth" });
     }
   }, [current]);
 
@@ -1509,7 +1528,7 @@ function DialogueSection() {
       </div>
 
       {/* Điều khiển */}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="dialogue-toolbar-sticky mb-4 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => void playAll()}
@@ -1534,17 +1553,17 @@ function DialogueSection() {
           {hideText ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn chữ
         </button>
         <label className="inline-flex items-center gap-1.5 text-sm">
-          <span className="text-[var(--dim)]">Tốc độ</span>
-          <select
-            aria-label="Tốc độ phát hội thoại"
+          <span className="text-[var(--dim)]">Tốc độ {speed}x</span>
+          <input
+            type="range"
+            min={0.5}
+            max={1.5}
+            step={0.05}
             value={speed}
             onChange={(e) => setSpeed(Number(e.target.value))}
-            className="rounded-full bg-[var(--surface)] px-2.5 py-2 font-semibold"
-          >
-            {SPEEDS.map((s) => (
-              <option key={s} value={s}>{s}x</option>
-            ))}
-          </select>
+            className="speed-slider"
+            aria-label="Tốc độ phát hội thoại"
+          />
         </label>
         <label className="inline-flex items-center gap-1.5 text-sm">
           <span className="text-[var(--dim)]">Vai</span>
@@ -1602,44 +1621,43 @@ function DialogueSection() {
         {dlg.lines.map((line, i) => {
           const isStudent = line.who === "student";
           return (
-          <li
-            key={i}
-            ref={(el) => {
-              lineRefs.current[i] = el;
-            }}
-            className={`flex items-end gap-2 ${isStudent ? "flex-row-reverse" : ""}`}
-          >
-            <img
-              src={imgOf(line.who)}
-              alt=""
-              className="h-10 w-10 shrink-0 rounded-full object-cover"
-            />
-            <div className={`min-w-0 max-w-[78%] ${isStudent ? "text-right" : ""}`}>
-              <p className="jp mb-1 px-1 text-xs font-bold text-[var(--peach)]">{nameOf(line.who)}</p>
-              <div
-                className={`inline-block rounded-2xl px-3.5 py-2.5 text-left transition ${
-                  isStudent ? "rounded-br-sm" : "rounded-bl-sm"
-                } ${i === current ? "ring-2 ring-[var(--accent)]" : ""}`}
-                style={{
-                  background: isStudent
-                    ? "color-mix(in srgb, var(--accent) 20%, var(--surface))"
-                    : "var(--surface)",
-                }}
-              >
-                {hideText ? (
-                  <p className="tracking-widest text-[var(--dim)]">・・・・・・</p>
-                ) : (
-                  <>
-                    <p className="text-base leading-relaxed">
-                      <Furi text={line.jp} />
-                    </p>
-                    {showVi ? <p className="mt-0.5 text-sm text-[var(--dim)]">{line.vi}</p> : null}
-                  </>
-                )}
+            <li
+              key={i}
+              ref={(el) => {
+                lineRefs.current[i] = el;
+              }}
+              className={`flex items-end gap-2 ${isStudent ? "flex-row-reverse" : ""}`}
+            >
+              <img
+                src={imgOf(line.who)}
+                alt=""
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
+              />
+              <div className={`min-w-0 max-w-[78%] ${isStudent ? "text-right" : ""}`}>
+                <p className="jp mb-1 px-1 text-xs font-bold text-[var(--peach)]">{nameOf(line.who)}</p>
+                <div
+                  className={`inline-block rounded-2xl px-3.5 py-2.5 text-left transition ${isStudent ? "rounded-br-sm" : "rounded-bl-sm"
+                    } ${i === current ? "ring-2 ring-[var(--accent)]" : ""}`}
+                  style={{
+                    background: isStudent
+                      ? "color-mix(in srgb, var(--accent) 20%, var(--surface))"
+                      : "var(--surface)",
+                  }}
+                >
+                  {hideText ? (
+                    <p className="tracking-widest text-[var(--dim)]">・・・・・・</p>
+                  ) : (
+                    <>
+                      <p className="text-base leading-relaxed">
+                        <Furi text={line.jp} />
+                      </p>
+                      {showVi ? <p className="mt-0.5 text-sm text-[var(--dim)]">{line.vi}</p> : null}
+                    </>
+                  )}
+                </div>
               </div>
-            </div>
-            <SpeakBtn text={line.jp} label={`Nghe lại câu ${i + 1} của ${nameOf(line.who)}`} rate={speed} size={16} role={line.who === "teacher" ? "A" : "B"} />
-          </li>
+              <SpeakBtn text={line.jp} label={`Nghe lại câu ${i + 1} của ${nameOf(line.who)}`} rate={speed} size={16} role={line.who === "teacher" ? "A" : "B"} />
+            </li>
           );
         })}
       </ol>
@@ -1737,13 +1755,12 @@ function ListeningSection() {
                       type="button"
                       aria-pressed={isPicked}
                       onClick={() => setChosen((c) => ({ ...c, [item.id]: oi }))}
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
-                        pick !== undefined && isAnswer
-                          ? "bg-[var(--good)] text-white"
-                          : isPicked
-                            ? "bg-[var(--bad)] text-white"
-                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                      }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== undefined && isAnswer
+                        ? "bg-[var(--good)] text-white"
+                        : isPicked
+                          ? "bg-[var(--bad)] text-white"
+                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                        }`}
                     >
                       {opt}
                     </button>
@@ -1867,7 +1884,7 @@ function ReadingSection() {
         <div className="mb-3 flex justify-end">
           <button
             type="button"
-            onClick={() => void speakQueue(reading.paragraphs, 0.95, () => {})}
+            onClick={() => void speakQueue(reading.paragraphs, 0.95, () => { })}
             className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3.5 py-2 text-sm font-semibold"
           >
             <Volume2 size={16} /> Nghe cả bài đọc
@@ -1897,13 +1914,12 @@ function ReadingSection() {
                       type="button"
                       aria-pressed={isPicked}
                       onClick={() => setChosen((c) => ({ ...c, [qi]: oi }))}
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
-                        pick !== undefined && isAnswer
-                          ? "bg-[var(--good)] text-white"
-                          : isPicked
-                            ? "bg-[var(--bad)] text-white"
-                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                      }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== undefined && isAnswer
+                        ? "bg-[var(--good)] text-white"
+                        : isPicked
+                          ? "bg-[var(--bad)] text-white"
+                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                        }`}
                     >
                       <Furi text={opt} />
                     </button>
@@ -1985,13 +2001,12 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
                       onClick={() =>
                         setAnswers((prev) => prev.map((a, i) => (i === qi ? oi : a)))
                       }
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
-                        pick !== null && isAnswer
-                          ? "bg-[var(--good)] text-white"
-                          : isPicked
-                            ? "bg-[var(--bad)] text-white"
-                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                      }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== null && isAnswer
+                        ? "bg-[var(--good)] text-white"
+                        : isPicked
+                          ? "bg-[var(--bad)] text-white"
+                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                        }`}
                     >
                       <Furi text={opt} />
                     </button>
@@ -2218,6 +2233,7 @@ function HomeSection({
   onOpenLesson,
   onOpenRoadmap,
   onOpenGuide,
+  onOpenNotebook,
 }: {
   marks: Record<string, Mark>;
   bestScore: number | null;
@@ -2225,6 +2241,7 @@ function HomeSection({
   onOpenLesson: (id: string) => void;
   onOpenRoadmap: () => void;
   onOpenGuide: () => void;
+  onOpenNotebook: () => void;
 }) {
   const perLesson = LESSONS.map((l) => {
     const known = l.allWords.filter((w) => marks[w.id] === "known").length;
@@ -2304,7 +2321,7 @@ function HomeSection({
         <button
           type="button"
           onClick={() => onOpenLesson(nextUp.lesson.id)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
+          className="arrow-flip inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
         >
           {nextUp.known > 0 ? "Học tiếp bài này" : "Vào học bài này"} <ArrowRight size={16} />
         </button>
@@ -2325,13 +2342,12 @@ function HomeSection({
               ) : null}
               <span
                 aria-hidden="true"
-                className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
-                  done
-                    ? "bg-[var(--good)] text-white"
-                    : started
-                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                      : "bg-[var(--surface2)] text-[var(--dim)]"
-                }`}
+                className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${done
+                  ? "bg-[var(--good)] text-white"
+                  : started
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                    : "bg-[var(--surface2)] text-[var(--dim)]"
+                  }`}
               >
                 {done ? <Check size={16} /> : l.no}
               </span>
@@ -2410,13 +2426,20 @@ function HomeSection({
           <GitBranch size={16} className="text-[var(--accent)]" /> Hướng dẫn cập nhật lên repo GitHub
         </button>
       </div>
+      <button
+        type="button"
+        onClick={onOpenNotebook}
+        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-4 py-2.5 text-sm font-bold"
+      >
+        <SquarePen size={16} className="text-[var(--accent)]" /> Sổ từ của tôi
+      </button>
     </section>
   );
 }
 
 /* ------------------------------ App chính ------------------------------ */
 
-type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan";
+type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan" | "sotu";
 type HocSection = "muctieu" | "tuvung" | "flashcard" | "dongtu" | "kanji" | "sodem" | "nguphap" | "loi";
 
 const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
@@ -2553,6 +2576,7 @@ export function App() {
     { id: "baitap", label: "Bài tập thêm", icon: <SquarePen size={17} /> },
     { id: "lotrinh", label: "Lộ trình N4+", icon: <MapIcon size={17} /> },
     { id: "huongdan", label: "Hướng dẫn lên repo", icon: <GitBranch size={17} /> },
+    { id: "sotu", label: "Sổ từ", icon: <SquarePen size={17} /> },
   ];
 
   return (
@@ -2654,70 +2678,70 @@ export function App() {
           )}
           {view === "lesson" ? (
             <>
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-            <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-              Đã nhớ <span className="text-[var(--good)]">{knownCount}</span>/{lesson.allWords.length} từ
-            </span>
-            <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-              Chưa nhớ <span className="text-[var(--bad)]">{unknownCount}</span> từ
-            </span>
-            {best !== null ? (
-              <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-                Quiz cao nhất <span className="text-[var(--accent)]">{best.score}/{best.total}</span>
-              </span>
-            ) : null}
-            <button
-              type="button"
-              aria-pressed={isDark}
-              aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-            >
-              {isDark ? <Sun size={16} /> : <Moon size={16} />}
-              {isDark ? "Sáng" : "Tối"}
-            </button>
-            <button
-              type="button"
-              aria-pressed={furigana}
-              onClick={() => setFurigana(!furigana)}
-              className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-            >
-              Furigana: {furigana ? "Bật" : "Tắt"}
-            </button>
-          </div>
-          <div
-            className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface)]"
-            role="progressbar"
-            aria-valuenow={knownCount}
-            aria-valuemin={0}
-            aria-valuemax={lesson.allWords.length}
-            aria-label="Tiến độ từ đã nhớ"
-          >
-            <div
-              className="h-full rounded-full bg-[var(--good)] transition-all"
-              style={{ width: `${(knownCount / lesson.allWords.length) * 100}%` }}
-            />
-          </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+                  Đã nhớ <span className="text-[var(--good)]">{knownCount}</span>/{lesson.allWords.length} từ
+                </span>
+                <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+                  Chưa nhớ <span className="text-[var(--bad)]">{unknownCount}</span> từ
+                </span>
+                {best !== null ? (
+                  <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+                    Quiz cao nhất <span className="text-[var(--accent)]">{best.score}/{best.total}</span>
+                  </span>
+                ) : null}
+                <button
+                  type="button"
+                  aria-pressed={isDark}
+                  aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
+                  onClick={() => setTheme(isDark ? "light" : "dark")}
+                  className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+                >
+                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
+                  {isDark ? "Sáng" : "Tối"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={furigana}
+                  onClick={() => setFurigana(!furigana)}
+                  className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+                >
+                  Furigana: {furigana ? "Bật" : "Tắt"}
+                </button>
+              </div>
+              <div
+                className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface)]"
+                role="progressbar"
+                aria-valuenow={knownCount}
+                aria-valuemin={0}
+                aria-valuemax={lesson.allWords.length}
+                aria-label="Tiến độ từ đã nhớ"
+              >
+                <div
+                  className="h-full rounded-full bg-[var(--good)] transition-all"
+                  style={{ width: `${(knownCount / lesson.allWords.length) * 100}%` }}
+                />
+              </div>
             </>
           ) : null}
         </header>
 
         {view === "lesson" ? (
-        <nav ref={navRef} aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
-            {mainTabs.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={tab === t.id}
-                onClick={() => setTab(t.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${tab === t.id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)] hover:text-[var(--text)]"}`}
-              >
-                {t.icon} {t.label}
-              </button>
-            ))}
-          </div>
-        </nav>
+          <nav ref={navRef} aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
+            <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
+              {mainTabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={tab === t.id}
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${tab === t.id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)] hover:text-[var(--text)]"}`}
+                >
+                  {t.icon} {t.label}
+                </button>
+              ))}
+            </div>
+          </nav>
         ) : null}
 
         <main className="mx-auto max-w-5xl px-4 pt-5 pb-10">
@@ -2734,6 +2758,10 @@ export function App() {
               onOpenGuide={() => {
                 setView("lesson");
                 setTab("huongdan");
+              }}
+              onOpenNotebook={() => {
+                setView("lesson");
+                setTab("sotu");
               }}
             />
           ) : null}
@@ -2781,6 +2809,15 @@ export function App() {
           ) : null}
           {view === "lesson" && tab === "lotrinh" ? <RoadmapSection /> : null}
           {view === "lesson" && tab === "huongdan" ? <RepoGuideSection /> : null}
+          {view === "lesson" && tab === "sotu" ? (
+            <PersonalNotebook
+              lessons={LESSONS}
+              onJumpToLesson={(no) => {
+                const target = LESSONS.find((l) => l.no === no);
+                if (target) openLesson(target.id);
+              }}
+            />
+          ) : null}
         </main>
       </div>
     </LessonCtx.Provider>

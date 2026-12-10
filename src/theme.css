@@ -120,6 +120,7 @@ ruby rt {
 .flip-scene {
   perspective: 1200px;
 }
+
 .flip-inner {
   position: relative;
   width: 100%;
@@ -127,9 +128,11 @@ ruby rt {
   transform-style: preserve-3d;
   transition: transform 0.45s ease;
 }
+
 .flip-inner.flipped {
   transform: rotateY(180deg);
 }
+
 .flip-face {
   position: absolute;
   inset: 0;
@@ -140,6 +143,7 @@ ruby rt {
   align-items: center;
   justify-content: center;
 }
+
 .flip-back {
   transform: rotateY(180deg);
 }
@@ -155,9 +159,11 @@ ruby rt {
   0% {
     transform: scale(0.9);
   }
+
   55% {
     transform: scale(1.08);
   }
+
   100% {
     transform: scale(1);
   }
@@ -167,13 +173,19 @@ ruby rt {
   0% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
   }
+
   100% {
     box-shadow: 0 0 0 9px transparent;
   }
 }
 
 @layer base {
-  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
     min-height: 2rem;
   }
 
@@ -208,12 +220,10 @@ ruby rt {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 20%,
-      color-mix(in srgb, #ffffff 28%, transparent) 50%,
-      transparent 80%
-    );
+    background: linear-gradient(115deg,
+        transparent 20%,
+        color-mix(in srgb, #ffffff 28%, transparent) 50%,
+        transparent 80%);
     transform: translateX(-140%);
     transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
@@ -257,6 +267,7 @@ ruby rt {
 
 @media (prefers-reduced-motion: reduce) {
   @layer base {
+
     button:not(:disabled),
     button[class*="bg-[var(--accent)]"]:not(:disabled)::after {
       transition: none;
@@ -277,5 +288,71 @@ ruby rt {
   .btn-speak-pulse,
   .btn-mark-pop {
     animation: none;
+  }
+
+  @keyframes kanji-write {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.4;
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+
+  .kanji-write {
+    display: inline-block;
+    animation: kanji-write 0.9s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kanji-write {
+      animation: none;
+    }
+  }
+
+  .dialogue-toolbar-sticky {
+    position: sticky;
+    top: calc(var(--lesson-nav-h, 53px));
+    z-index: 20;
+    background: var(--bg, #f5f7fb);
+    padding: 8px 0;
+  }
+
+  [data-theme="dark"] .dialogue-toolbar-sticky {
+    background: #11141b;
+  }
+
+  .speed-slider {
+    width: 160px;
+    accent-color: #3157c7;
+  }
+
+  @keyframes arrow-flip {
+    0% {
+      transform: scaleX(1);
+    }
+
+    50% {
+      transform: scaleX(-1);
+    }
+
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .arrow-flip svg {
+    transition: transform 0.3s ease;
+  }
+
+  .arrow-flip:hover svg {
+    transform: translateX(4px);
+  }
+
+  .arrow-flip:active svg {
+    animation: arrow-flip 0.45s ease;
   }
 }
