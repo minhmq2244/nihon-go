@@ -107,3 +107,18 @@
 3. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Kiểm tra TypeScript/build (`npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build`).
    - Xác minh trực quan qua Playwright (Desktop `1280×800` & Mobile `390×844`, Light & Dark mode): hiển thị `<title>Nihongo</title>`, logo góc trái Header cả Trang chủ & Bài học, phản hồi hover/active animation nút không lỗi console & không tràn ngang.
+
+
+---
+
+# PHẦN BỔ SUNG #4 — KẾ HOẠCH CỐ ĐỊNH THANH ẨN TỪ / ẨN NGHĨA & ẨN VÍ DỤ
+
+1. **Đợt 1 — Đo chiều cao `<nav>` & tạo thanh bám dính `StickyMaskBar` (`src/App.tsx`):**
+   - Dùng `ref` + `ResizeObserver` trên `<nav aria-label="Các phần của bài học">` để đồng bộ biến CSS `--lesson-nav-h` (tự thích ứng Desktop 1 dòng và Mobile nhiều dòng).
+   - Đặt thanh điều khiển của `VocabSection`, `VerbsSection`, `KanjiSection` vào vỏ sticky `sticky top-[var(--lesson-nav-h,56px)] z-10 -mx-1 px-1 py-2 bg-[var(--bg)]/95 backdrop-blur border-b border-[var(--border)]` (hoặc thẻ nổi gọn tương thích cả Light/Dark mode).
+2. **Đợt 2 — Mở rộng cơ chế che tiếng Nhật & nghĩa cho Ví dụ + Động từ (`src/App.tsx`):**
+   - `VocabSection`: bổ sung mask độc lập `:exJp` cho `<Furi text={item.ex} />` khi `hideJp` bật, và `:exVi` cho `item.exVi` khi `hideVi` bật; khi bật/tắt `hideJp` hoặc `hideVi` thì reset các key tương ứng trong `revealed`.
+   - `VerbsSection`: bổ sung mask `:forms` cho khối `v.structure`, `v.masu`, `v.te`, `:exJp` cho `v.ex` khi `hideJp` bật, và `:exVi` cho `v.exVi` khi `hideVi` bật; reset tương ứng khi toggle.
+3. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+   - Kiểm tra qua Playwright ở Desktop (`1280×800`) và Mobile (`390×844`): kéo cuộn sâu xuống giữa danh sách Từ vựng / Động từ / Kanji vẫn thấy và bấm được thanh `Ẩn từ` / `Ẩn nghĩa` (không bị thanh nav đè, `top >= navBottom`); bật `Ẩn từ` kiểm tra câu ví dụ tiếng Nhật (`ex`) và cấu trúc động từ (`structure`, `masu`, `te`) đều biến thành `・・・・`, bấm vào hé lại từng phần bình thường.

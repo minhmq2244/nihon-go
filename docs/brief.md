@@ -172,3 +172,26 @@
      - Nút chính CTA (`bg-[var(--accent)]`) có hiệu ứng ánh sáng lướt (`sheen`) chạy chéo khi hover.
      - Nút nghe âm thanh (`SpeakBtn`) và nút đánh dấu (`MarkBtns`) có nhịp phản hồi nhẹ (nhịp sóng/nảy nhẹ khi kích hoạt).
      - Không làm ảnh hưởng thẻ lật Flashcard (`[role="button"].flip-inner`) và tự động tắt toàn bộ hiệu ứng động khi hệ điều hành bật `prefers-reduced-motion: reduce`.
+
+
+---
+
+# PHẦN BỔ SUNG #4 — CỐ ĐỊNH THANH ẨN TỪ / ẨN NGHĨA & ẨN CÂU VÍ DỤ KHI BẬT ẨN TỪ
+
+- **Mã tác vụ:** NIHON-APP-2026-STICKY-MASK-CONTROLS
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/in-your-own-words` & `/grill-me`
+- **Ngày lập:** 10/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1 & 2)
+
+## Yêu cầu Nghiệp vụ
+1. **Thanh công cụ `Ẩn từ` / `Ẩn nghĩa` bám dính cố định khi cuộn trang:**
+   - Khi người dùng kéo xuống dọc danh sách trong **Từ vựng (`VocabSection`)**, **Động từ (`VerbsSection`)**, và **Kanji (`KanjiSection` — nút `Ẩn nghĩa từ ghép`)**, thanh chứa các nút bật/tắt vẫn bám dính ngay bên dưới thanh tab điều hướng bài học để thao tác nhanh bất cứ lúc nào.
+   - Tự động căn vị trí `top` theo chiều cao thực tế của `<nav>` bài học (kể cả khi thanh tab xuống nhiều dòng trên mobile) để không bị che khuất.
+2. **Ẩn từ thì che luôn phần tiếng Nhật của câu ví dụ (và dạng chia động từ):**
+   - Trong **Từ vựng**:
+     - Bật **`Ẩn từ`**: che từ chính (`item.jp`) và câu ví dụ tiếng Nhật (`item.ex`) bằng chuỗi `・・・・` có thể bấm hé lại từng phần; giữ nguyên nghĩa Việt (`item.vi`, `item.exVi`) và nút loa nghe âm thanh.
+     - Bật **`Ẩn nghĩa`**: che nghĩa Việt của từ (`item.vi`) và nghĩa Việt của câu ví dụ (`item.exVi`) bằng `・・・・・・` có thể bấm hé lại.
+   - Trong **Động từ**:
+     - Bật **`Ẩn từ`**: che động từ (`v.jp`), các dạng tiếng Nhật trong khối **Cấu trúc sử dụng** (`v.structure`, `v.masu`, `v.te`), và câu ví dụ tiếng Nhật (`v.ex`) bằng `・・・・` có thể bấm hé; chỉ giữ **Nhóm**, **Trợ từ**, **Cách dùng** và nghĩa Việt.
+     - Bật **`Ẩn nghĩa`**: che nghĩa Việt của động từ (`v.vi`) và nghĩa Việt của câu ví dụ (`v.exVi`) bằng `・・・・・・` có thể bấm hé.
+   - Khi người dùng bật lại `Ẩn từ` / `Ẩn nghĩa` (hoặc chuyển trạng thái bật), các ô đã từng hé thuộc loại đó được đặt lại về trạng thái ẩn sạch.

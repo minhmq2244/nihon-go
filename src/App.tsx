@@ -6,6 +6,7 @@ useEffect,
 useMemo,
 useRef,
 useState,
+type CSSProperties,
 type ReactNode,
 } from "react";
 import {
@@ -270,8 +271,7 @@ function CanDoSection() {
 
 /* ------------------------------ Từ vựng ------------------------------ */
 
-function VocabSection() {
-  const { lesson } = useLesson();
+function useMaskState() {
   const [hideJp, setHideJp] = useState(false);
   const [hideVi, setHideVi] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
@@ -284,9 +284,70 @@ function VocabSection() {
       return next;
     });
 
+  const clearSuffixes = (suffixes: readonly string[]) =>
+    setRevealed((prev) => {
+      const next = new Set(prev);
+      for (const k of next) {
+        if (suffixes.some((s) => k.endsWith(s))) next.delete(k);
+      }
+      return next;
+    });
+
+  const toggleHideJp = () => {
+    setHideJp((v) => !v);
+    clearSuffixes([":jp", ":forms", ":exJp"]);
+  };
+
+  const toggleHideVi = () => {
+    setHideVi((v) => !v);
+    clearSuffixes([":vi", ":exVi"]);
+  };
+
+  return { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi };
+}
+
+function StickyMaskBar({ children, hint }: { children: ReactNode; hint: string }) {
+  return (
+    <div
+      className="sticky z-10 -mx-2 mb-4 flex flex-wrap items-center gap-2 border-b border-[var(--border)] bg-[var(--bg)]/95 px-2 py-2.5 backdrop-blur"
+      style={{ top: "var(--lesson-nav-h, 53px)" }}
+    >
+      {children}
+      <span className="inline-flex items-center text-xs text-[var(--dim)]">{hint}</span>
+    </div>
+  );
+}
+
+function MaskButton({
+  active,
+  onClick,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${active ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+    >
+      {active ? <Eye size={16} /> : <EyeOff size={16} />} {label}
+    </button>
+  );
+}
+
+function VocabSection() {
+  const { lesson } = useLesson();
+  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
+
   const renderRow = (item: VocabItem) => {
     const jpHidden = hideJp && !revealed.has(item.id + ":jp");
     const viHidden = hideVi && !revealed.has(item.id + ":vi");
+    const exJpHidden = hideJp && !revealed.has(item.id + ":exJp");
+    const exViHidden = hideVi && !revealed.has(item.id + ":exVi");
     return (
       <li
         key={item.id}
@@ -294,39 +355,67 @@ function VocabSection() {
       >
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            <button
-              type="button"
-              aria-label={jpHidden ? `Hiện từ: ${item.jp}` : undefined}
-              onClick={() => jpHidden && toggleReveal(item.id + ":jp")}
-              className="block text-left"
-            >
-              {jpHidden ? (
+            {jpHidden ? (
+              <button
+                type="button"
+                aria-label={`Hiện từ: ${item.jp}`}
+                onClick={() => toggleReveal(item.id + ":jp")}
+                className="block text-left"
+              >
                 <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-              ) : (
+              </button>
+            ) : (
+              <div className="block text-left">
                 <WordJp jp={item.jp} reading={item.reading} className="text-lg font-medium" />
-              )}
-            </button>
-            <button
-              type="button"
-              aria-label={viHidden ? `Hiện nghĩa: ${item.jp}` : undefined}
-              onClick={() => viHidden && toggleReveal(item.id + ":vi")}
-              className="block text-left"
-            >
-              {viHidden ? (
+              </div>
+            )}
+            {viHidden ? (
+              <button
+                type="button"
+                aria-label={`Hiện nghĩa: ${item.jp}`}
+                onClick={() => toggleReveal(item.id + ":vi")}
+                className="block text-left"
+              >
                 <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-              ) : (
+              </button>
+            ) : (
+              <div className="block text-left">
                 <span className="text-sm text-[var(--peach)]">{item.vi}</span>
-              )}
-            </button>
+              </div>
+            )}
           </div>
           <SpeakBtn text={item.jp} label={`Nghe từ ${item.jp}`} />
           <MarkBtns wordId={item.id} />
         </div>
         <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-          <p className="min-w-0 flex-1 text-sm leading-relaxed">
-            <Furi text={item.ex} />
-            <span className="mt-0.5 block text-[var(--dim)]">{item.exVi}</span>
-          </p>
+          <div className="min-w-0 flex-1 text-sm leading-relaxed">
+            {exJpHidden ? (
+              <button
+                type="button"
+                aria-label={`Hiện câu ví dụ của ${item.jp}`}
+                onClick={() => toggleReveal(item.id + ":exJp")}
+                className="block text-left"
+              >
+                <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
+              </button>
+            ) : (
+              <p>
+                <Furi text={item.ex} />
+              </p>
+            )}
+            {exViHidden ? (
+              <button
+                type="button"
+                aria-label={`Hiện nghĩa ví dụ của ${item.jp}`}
+                onClick={() => toggleReveal(item.id + ":exVi")}
+                className="mt-0.5 block text-left"
+              >
+                <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
+              </button>
+            ) : (
+              <span className="mt-0.5 block text-[var(--dim)]">{item.exVi}</span>
+            )}
+          </div>
           <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={16} />
         </div>
       </li>
@@ -340,27 +429,10 @@ function VocabSection() {
         title="Từ vựng"
         sub={lesson.vocabSub}
       />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          aria-pressed={hideJp}
-          onClick={() => setHideJp((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideJp ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-        >
-          {hideJp ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn từ
-        </button>
-        <button
-          type="button"
-          aria-pressed={hideVi}
-          onClick={() => setHideVi((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-        >
-          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa
-        </button>
-        <span className="inline-flex items-center text-xs text-[var(--dim)]">
-          Đang ẩn thì bấm vào ô ・・・・ để xem lại từng từ.
-        </span>
-      </div>
+      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng mục.">
+        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ" />
+        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa" />
+      </StickyMaskBar>
       {lesson.vocabGroups.map((g) => (
         <div key={g.id} className="mb-6">
           <h3 className="mb-2.5 text-base font-bold text-[var(--peach)]">
@@ -377,17 +449,7 @@ function VocabSection() {
 
 function VerbsSection() {
   const { lesson } = useLesson();
-  const [hideJp, setHideJp] = useState(false);
-  const [hideVi, setHideVi] = useState(false);
-  const [revealed, setRevealed] = useState<Set<string>>(new Set());
-
-  const toggleReveal = (id: string) =>
-    setRevealed((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
 
   return (
     <section aria-label="Động từ">
@@ -396,87 +458,138 @@ function VerbsSection() {
         title="Động từ"
         sub={lesson.verbsSub}
       />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          aria-pressed={hideJp}
-          onClick={() => setHideJp((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideJp ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-        >
-          {hideJp ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn từ
-        </button>
-        <button
-          type="button"
-          aria-pressed={hideVi}
-          onClick={() => setHideVi((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-        >
-          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa
-        </button>
-        <span className="inline-flex items-center text-xs text-[var(--dim)]">
-          Đang ẩn thì bấm vào ô ・・・・ để xem lại từng động từ.
-        </span>
-      </div>
+      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng mục.">
+        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ" />
+        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa" />
+      </StickyMaskBar>
       <ul className="space-y-2.5">
         {lesson.verbs.map((v) => {
           const jpHidden = hideJp && !revealed.has(v.id + ":jp");
           const viHidden = hideVi && !revealed.has(v.id + ":vi");
+          const formsHidden = hideJp && !revealed.has(v.id + ":forms");
+          const exJpHidden = hideJp && !revealed.has(v.id + ":exJp");
+          const exViHidden = hideVi && !revealed.has(v.id + ":exVi");
           return (
           <li key={v.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={jpHidden ? `Hiện động từ: ${v.jp}` : undefined}
-                    onClick={() => jpHidden && toggleReveal(v.id + ":jp")}
-                    className="text-left"
-                  >
-                    {jpHidden ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {jpHidden ? (
+                    <button
+                      type="button"
+                      aria-label={`Hiện động từ: ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":jp")}
+                      className="text-left"
+                    >
                       <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-                    ) : (
+                    </button>
+                  ) : (
+                    <span className="text-left">
                       <WordJp jp={v.jp} reading={v.reading} className="text-lg font-medium" />
-                    )}
-                  </button>
+                    </span>
+                  )}
                   <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
                     Nhóm {v.group}
                   </span>
                   <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
-                </p>
-                <button
-                  type="button"
-                  aria-label={viHidden ? `Hiện nghĩa: ${v.jp}` : undefined}
-                  onClick={() => viHidden && toggleReveal(v.id + ":vi")}
-                  className="mt-0.5 block text-left"
-                >
-                  {viHidden ? (
+                </div>
+                {viHidden ? (
+                  <button
+                    type="button"
+                    aria-label={`Hiện nghĩa: ${v.jp}`}
+                    onClick={() => toggleReveal(v.id + ":vi")}
+                    className="mt-0.5 block text-left"
+                  >
                     <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-                  ) : (
+                  </button>
+                ) : (
+                  <div className="mt-0.5 block text-left">
                     <span className="text-sm text-[var(--peach)]">{v.vi}</span>
-                  )}
-                </button>
+                  </div>
+                )}
               </div>
               <SpeakBtn text={v.jp} label={`Nghe động từ ${v.jp}`} />
               <MarkBtns wordId={v.id} />
             </div>
             <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3">
               <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cấu trúc sử dụng</p>
-              <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
-              <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <span>Thể ます: <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span></span>
-                <span>Thể て: <span className="jp font-semibold text-[var(--peach)]">{v.te}</span></span>
+              {formsHidden ? (
+                <button
+                  type="button"
+                  aria-label={`Hiện cấu trúc sử dụng của ${v.jp}`}
+                  onClick={() => toggleReveal(v.id + ":forms")}
+                  className="jp mt-1 block text-left text-base tracking-widest text-[var(--dim)]"
+                >
+                  ・・・・
+                </button>
+              ) : (
+                <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
+              )}
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <span className="inline-flex items-center gap-1">
+                  Thể ます:{" "}
+                  {formsHidden ? (
+                    <button
+                      type="button"
+                      aria-label={`Hiện thể ます của ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":forms")}
+                      className="jp tracking-widest text-[var(--dim)]"
+                    >
+                      ・・・・
+                    </button>
+                  ) : (
+                    <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span>
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  Thể て:{" "}
+                  {formsHidden ? (
+                    <button
+                      type="button"
+                      aria-label={`Hiện thể て của ${v.jp}`}
+                      onClick={() => toggleReveal(v.id + ":forms")}
+                      className="jp tracking-widest text-[var(--dim)]"
+                    >
+                      ・・・・
+                    </button>
+                  ) : (
+                    <span className="jp font-semibold text-[var(--peach)]">{v.te}</span>
+                  )}
+                </span>
                 <span>Trợ từ: <span className="jp font-semibold text-[var(--peach)]">{v.particle}</span></span>
-              </p>
+              </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text)]">
                 <span className="font-semibold text-[var(--peach)]">Cách dùng: </span>{v.usage}
               </p>
             </div>
             <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-              <p className="min-w-0 flex-1 text-sm leading-relaxed">
+              <div className="min-w-0 flex-1 text-sm leading-relaxed">
                 <span className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ · </span>
-                <Furi text={v.ex} />
-                <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
-              </p>
+                {exJpHidden ? (
+                  <button
+                    type="button"
+                    aria-label={`Hiện câu ví dụ của ${v.jp}`}
+                    onClick={() => toggleReveal(v.id + ":exJp")}
+                    className="inline-block text-left align-baseline"
+                  >
+                    <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
+                  </button>
+                ) : (
+                  <Furi text={v.ex} />
+                )}
+                {exViHidden ? (
+                  <button
+                    type="button"
+                    aria-label={`Hiện nghĩa ví dụ của ${v.jp}`}
+                    onClick={() => toggleReveal(v.id + ":exVi")}
+                    className="mt-0.5 block text-left"
+                  >
+                    <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
+                  </button>
+                ) : (
+                  <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
+                )}
+              </div>
               <SpeakBtn text={v.ex} label={`Nghe ví dụ của ${v.jp}`} size={16} />
             </div>
           </li>
@@ -919,16 +1032,7 @@ function Flashcards() {
 
 function KanjiSection() {
   const { lesson } = useLesson();
-  const [hideVi, setHideVi] = useState(false);
-  const [revealed, setRevealed] = useState<Set<string>>(new Set());
-
-  const toggleReveal = (key: string) =>
-    setRevealed((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+  const { hideVi, revealed, toggleReveal, toggleHideVi } = useMaskState();
 
   const totals = useMemo(() => {
     let all = 0;
@@ -947,19 +1051,9 @@ function KanjiSection() {
         title="Kanji"
         sub={`Chỉ học kanji xuất hiện trong từ vựng của bài này. ${totals.inLesson}/${totals.all} từ ghép (${totals.pct}%) là từ bạn đã học ở phần Từ vựng và Động từ của chính bài.`}
       />
-      <div className="mb-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          aria-pressed={hideVi}
-          onClick={() => setHideVi((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-        >
-          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa từ ghép
-        </button>
-        <span className="inline-flex items-center text-xs text-[var(--dim)]">
-          Đang ẩn thì bấm vào ô ・・・・ để xem lại nghĩa của từng từ ghép.
-        </span>
-      </div>
+      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại nghĩa của từng từ ghép.">
+        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa từ ghép" />
+      </StickyMaskBar>
       <div className="grid gap-3 sm:grid-cols-2">
         {lesson.kanji.map((k) => (
           <article key={k.char} className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
@@ -974,24 +1068,24 @@ function KanjiSection() {
             </div>
             <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
               {k.compounds.map((c) => {
-                const key = `${k.char}:${c.jp}`;
+                const key = `${k.char}:${c.jp}:vi`;
                 const viHidden = hideVi && !revealed.has(key);
                 return (
                 <li key={c.jp} className="flex items-center gap-2">
                   <span className="min-w-0 flex-1">
                     <WordJp jp={c.jp} reading={c.reading} className="text-base" />{" "}
-                    <button
-                      type="button"
-                      aria-label={viHidden ? `Hiện nghĩa: ${c.jp}` : undefined}
-                      onClick={() => viHidden && toggleReveal(key)}
-                      className="text-left"
-                    >
-                      {viHidden ? (
+                    {viHidden ? (
+                      <button
+                        type="button"
+                        aria-label={`Hiện nghĩa: ${c.jp}`}
+                        onClick={() => toggleReveal(key)}
+                        className="text-left"
+                      >
                         <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>
-                      ) : (
-                        <span className="text-sm text-[var(--dim)]">{c.vi}</span>
-                      )}
-                    </button>
+                      </button>
+                    ) : (
+                      <span className="text-sm text-[var(--dim)]">{c.vi}</span>
+                    )}
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
@@ -2312,6 +2406,21 @@ export function App() {
   const knownCount = lesson.allWords.filter((w) => marks[w.id] === "known").length;
   const unknownCount = lesson.allWords.filter((w) => marks[w.id] === "unknown").length;
 
+  const navRef = useRef<HTMLElement | null>(null);
+  const [navH, setNavH] = useState(53);
+
+  useEffect(() => {
+    if (view !== "lesson") return;
+    const el = navRef.current;
+    if (!el) return;
+    const measure = () => setNavH(Math.ceil(el.getBoundingClientRect().height));
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view, tab]);
+
   const mainTabs: { id: MainTab; label: string; icon: ReactNode }[] = [
     { id: "hoc", label: "Học", icon: <BookOpen size={17} /> },
     { id: "nghe", label: "Luyện nghe", icon: <Headphones size={17} /> },
@@ -2325,7 +2434,10 @@ export function App() {
 
   return (
     <LessonCtx.Provider value={ctxValue}>
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <div
+        className="min-h-screen bg-[var(--bg)] text-[var(--text)]"
+        style={{ "--lesson-nav-h": `${navH}px` } as CSSProperties}
+      >
         <header className="mx-auto max-w-5xl px-4 pt-5">
           {view === "home" ? (
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -2468,7 +2580,7 @@ export function App() {
         </header>
 
         {view === "lesson" ? (
-        <nav aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
+        <nav ref={navRef} aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
           <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
             {mainTabs.map((t) => (
               <button
@@ -2506,7 +2618,7 @@ export function App() {
           {view === "lesson" && tab === "hoc" ? (
             <div className="md:flex md:gap-6">
               <nav aria-label="Mục lục bài học" className="mb-4 shrink-0 md:mb-0 md:w-52">
-                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-16 md:flex-col md:flex-nowrap">
+                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-[calc(var(--lesson-nav-h,53px)+0.75rem)] md:flex-col md:flex-nowrap">
                   {HOC_SECTIONS.map((s) => (
                     <button
                       key={s.id}

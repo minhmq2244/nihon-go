@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất đổi tên web thành Nihongo và thêm hiệu ứng animation nút bấm; đã kiểm thử tsc, lint, build và Playwright"
+  "task": "Hoàn tất thanh Ẩn từ / Ẩn nghĩa bám dính khi cuộn và ẩn câu ví dụ / dạng chia động từ; đã xác minh tsc, lint, build và Playwright"
 }

@@ -199,3 +199,32 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
   - `MarkBtns`: khi trạng thái chuyển sang `known` / `unknown`, chạy keyframes `mark-pop` (`0% scale(0.9) → 55% scale(1.08) → 100% scale(1)`).
 - **Accessibility (`prefers-reduced-motion: reduce`):**
   - Vô hiệu hóa toàn bộ `transition` và `animation` trên `button` và pseudo-element `::after`.
+
+
+---
+
+## 9. Thanh Ẩn từ / Ẩn nghĩa Bám dính & Ẩn Câu Ví dụ (`NIHON-APP-2026-STICKY-MASK-CONTROLS`)
+
+### 9.1. Vị trí Sticky Tự thích ứng (`StickyMaskBar`)
+- **Đo chiều cao thanh Tab bài học (`<nav>`):**
+  - Gắn `navRef` lên `<nav aria-label="Các phần của bài học">` và lắng nghe `ResizeObserver` để cập nhật `style={{ "--lesson-nav-h": `${navH}px` }}` trên vùng bao bài học.
+- **Khối bám dính trong `VocabSection`, `VerbsSection`, `KanjiSection`:**
+  - `className="sticky z-10 mb-4 -mx-1 border-b border-[var(--border)]/80 bg-[var(--bg)]/95 px-1 py-2.5 backdrop-blur flex flex-wrap items-center gap-2"` kèm `style={{ top: "var(--lesson-nav-h, 56px)" }}`.
+  - Khi thanh tab ở đầu trang chuyển chiều cao (1 dòng trên Desktop ~53px, nhiều dòng trên Mobile), thanh `Ẩn từ / Ẩn nghĩa` luôn bám sát mép dưới `<nav>` mà không bị chồng chéo hoặc trôi mất khi cuộn danh sách dài.
+  - Ở `md:sticky` của mục lục bên trái (`nav[aria-label="Mục lục bài học"]`), giữ `top-16` hoặc dùng chung offset tương thích.
+
+### 9.2. Quy tắc Che & Hé Độc lập cho Ví dụ và Cấu trúc Động từ
+- **Từ vựng (`VocabSection`):**
+  - Key trong `revealed`: `${item.id}:jp`, `${item.id}:vi`, `${item.id}:exJp`, `${item.id}:exVi`.
+  - Khi `hideJp` bật: `item.jp` và `item.ex` ẩn thành nút `・・・・` (bấm từng nút để hé riêng). Nghĩa `item.vi`, `item.exVi` và nút loa `SpeakBtn` vẫn dùng bình thường (người học có thể nghe ví dụ rồi đoán chữ Nhật).
+  - Khi `hideVi` bật: `item.vi` và `item.exVi` ẩn thành nút `・・・・・・` (bấm để hé riêng).
+- **Động từ (`VerbsSection`):**
+  - Key trong `revealed`: `${v.id}:jp`, `${v.id}:vi`, `${v.id}:forms`, `${v.id}:exJp`, `${v.id}:exVi`.
+  - Khi `hideJp` bật:
+    - Tiêu đề động từ `v.jp` → `・・・・` (bấm để hé `:jp`).
+    - Khối `Cấu trúc sử dụng`: các dạng tiếng Nhật (`v.structure`, `v.masu`, `v.te`) → `・・・・` (bấm để hé `:forms`), vẫn giữ `Nhóm {v.group}`, `Trợ từ: {v.particle}`, `Cách dùng: {v.usage}`.
+    - Câu ví dụ tiếng Nhật (`v.ex`) → `・・・・` (bấm để hé `:exJp`), vẫn giữ dịch Việt `v.exVi` và nút loa `SpeakBtn`.
+  - Khi `hideVi` bật: `v.vi` và `v.exVi` → `・・・・・・` (bấm để hé độc lập).
+- **Reset reveal khi đổi toggle:**
+  - Khi bật/tắt `Ẩn từ`, xóa các key `:jp`, `:forms`, `:exJp` khỏi `revealed`.
+  - Khi bật/tắt `Ẩn nghĩa`, xóa các key `:vi`, `:exVi` khỏi `revealed`.
