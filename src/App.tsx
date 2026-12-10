@@ -1032,7 +1032,7 @@ function Flashcards() {
 
 function KanjiSection() {
   const { lesson } = useLesson();
-  const { hideVi, revealed, toggleReveal, toggleHideVi } = useMaskState();
+  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
 
   const totals = useMemo(() => {
     let all = 0;
@@ -1051,7 +1051,8 @@ function KanjiSection() {
         title="Kanji"
         sub={`Chỉ học kanji xuất hiện trong từ vựng của bài này. ${totals.inLesson}/${totals.all} từ ghép (${totals.pct}%) là từ bạn đã học ở phần Từ vựng và Động từ của chính bài.`}
       />
-      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại nghĩa của từng từ ghép.">
+      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng từ ghép hoặc nghĩa.">
+        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ ghép" />
         <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa từ ghép" />
       </StickyMaskBar>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -1068,17 +1069,30 @@ function KanjiSection() {
             </div>
             <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
               {k.compounds.map((c) => {
-                const key = `${k.char}:${c.jp}:vi`;
-                const viHidden = hideVi && !revealed.has(key);
+                const jpKey = `${k.char}:${c.jp}:jp`;
+                const viKey = `${k.char}:${c.jp}:vi`;
+                const jpHidden = hideJp && !revealed.has(jpKey);
+                const viHidden = hideVi && !revealed.has(viKey);
                 return (
                 <li key={c.jp} className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1">
-                    <WordJp jp={c.jp} reading={c.reading} className="text-base" />{" "}
+                  <span className="inline-flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
+                    {jpHidden ? (
+                      <button
+                        type="button"
+                        aria-label={`Hiện từ ghép: ${c.jp}`}
+                        onClick={() => toggleReveal(jpKey)}
+                        className="text-left"
+                      >
+                        <span className="jp text-base tracking-widest text-[var(--dim)]">・・・・</span>
+                      </button>
+                    ) : (
+                      <WordJp jp={c.jp} reading={c.reading} className="text-base" />
+                    )}
                     {viHidden ? (
                       <button
                         type="button"
                         aria-label={`Hiện nghĩa: ${c.jp}`}
-                        onClick={() => toggleReveal(key)}
+                        onClick={() => toggleReveal(viKey)}
                         className="text-left"
                       >
                         <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>

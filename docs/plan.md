@@ -122,3 +122,16 @@
 3. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
    - Kiểm tra qua Playwright ở Desktop (`1280×800`) và Mobile (`390×844`): kéo cuộn sâu xuống giữa danh sách Từ vựng / Động từ / Kanji vẫn thấy và bấm được thanh `Ẩn từ` / `Ẩn nghĩa` (không bị thanh nav đè, `top >= navBottom`); bật `Ẩn từ` kiểm tra câu ví dụ tiếng Nhật (`ex`) và cấu trúc động từ (`structure`, `masu`, `te`) đều biến thành `・・・・`, bấm vào hé lại từng phần bình thường.
+
+
+---
+
+# PHẦN BỔ SUNG #5 — KẾ HOẠCH BỔ SUNG CHE TỪ GHÉP KANJI
+
+1. **Đợt 1 — Cập nhật `KanjiSection` (`src/App.tsx`):**
+   - Dùng đủ cặp `{ hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi }` từ `useMaskState()`.
+   - Thêm `<MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ ghép" />` vào `StickyMaskBar` trước nút `Ẩn nghĩa từ ghép`.
+   - Trong danh sách `k.compounds`: che `<WordJp jp={c.jp} reading={c.reading} />` bằng nút `・・・・` (`aria-label="Hiện từ ghép: ..."`, key `${k.char}:${c.jp}:jp`) khi `hideJp && !revealed.has(jpKey)`, và giữ nút `SpeakBtn`, nhãn bài, nghĩa Việt (`c.vi`) độc lập hoàn toàn.
+2. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+   - Xác minh trên Playwright: bật `Ẩn từ ghép` che toàn bộ từ ghép Kanji + cách đọc, bấm từng ô hé riêng được, bật cùng `Ẩn nghĩa từ ghép` không xung đột, tắt -> bật lại đặt lại đúng, `0` lỗi console.

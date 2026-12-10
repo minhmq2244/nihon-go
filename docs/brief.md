@@ -195,3 +195,19 @@
      - Bật **`Ẩn từ`**: che động từ (`v.jp`), các dạng tiếng Nhật trong khối **Cấu trúc sử dụng** (`v.structure`, `v.masu`, `v.te`), và câu ví dụ tiếng Nhật (`v.ex`) bằng `・・・・` có thể bấm hé; chỉ giữ **Nhóm**, **Trợ từ**, **Cách dùng** và nghĩa Việt.
      - Bật **`Ẩn nghĩa`**: che nghĩa Việt của động từ (`v.vi`) và nghĩa Việt của câu ví dụ (`v.exVi`) bằng `・・・・・・` có thể bấm hé.
    - Khi người dùng bật lại `Ẩn từ` / `Ẩn nghĩa` (hoặc chuyển trạng thái bật), các ô đã từng hé thuộc loại đó được đặt lại về trạng thái ẩn sạch.
+
+
+---
+
+# PHẦN BỔ SUNG #5 — BỔ SUNG CHẾ ĐỘ CHE TỪ GHÉP KANJI TRONG PHẦN KANJI
+
+- **Mã tác vụ:** NIHON-APP-2026-KANJI-COMPOUND-MASK
+- **Giai đoạn:** Ca 1 (BA / PM) — Đã chốt qua `/in-your-own-words` & `/grill-me`
+- **Ngày lập:** 10/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1 & 2)
+
+## Yêu cầu Nghiệp vụ
+1. **Nút `Ẩn từ ghép` cạnh `Ẩn nghĩa từ ghép` trong `KanjiSection`:**
+   - Thêm nút **`Ẩn từ ghép`** vào `StickyMaskBar` của mục `5. Kanji` (đặt trước `Ẩn nghĩa từ ghép`, giữ hiệu ứng bám dính khi cuộn trang).
+   - Khi bật **`Ẩn từ ghép`**: che toàn bộ phần tiếng Nhật & cách đọc furigana của các từ ghép (`c.jp` + `c.reading`) thành nút **`・・・・`** để người học bấm hé lại từng từ ghép; giữ nguyên chữ Kanji chính trên đầu thẻ (`k.char`, `On/Kun`, `k.vi`), nghĩa Việt của từ ghép (`c.vi`), nhãn `Từ của bài / Mở rộng` và nút loa `SpeakBtn`.
+   - Hỗ trợ bật độc lập hoặc đồng thời cả **`Ẩn từ ghép`** và **`Ẩn nghĩa từ ghép`**, với trạng thái hé riêng cho từng ô và tự động đặt lại khi bật/tắt công tắc tương ứng.

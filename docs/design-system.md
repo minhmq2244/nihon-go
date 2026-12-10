@@ -228,3 +228,16 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
 - **Reset reveal khi đổi toggle:**
   - Khi bật/tắt `Ẩn từ`, xóa các key `:jp`, `:forms`, `:exJp` khỏi `revealed`.
   - Khi bật/tắt `Ẩn nghĩa`, xóa các key `:vi`, `:exVi` khỏi `revealed`.
+
+
+---
+
+## 10. Che Từ ghép Kanji trong `KanjiSection` (`NIHON-APP-2026-KANJI-COMPOUND-MASK`)
+
+- **Thanh điều khiển `StickyMaskBar`:**
+  - Nút 1: `<MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ ghép" />`
+  - Nút 2: `<MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa từ ghép" />`
+- **Tương tác từng dòng từ ghép (`k.compounds`):**
+  - Container nội dung dùng `min-w-0 flex-1 inline-flex flex-wrap items-baseline gap-x-2` để nút `・・・・` của từ ghép và `・・・・` của nghĩa (khi bật cả 2 chế độ) tách rạch ròi, dễ bấm riêng lẻ trên cả chuột và màn hình chạm.
+  - Key riêng biệt: `${k.char}:${c.jp}:jp` (cho từ ghép + furigana) và `${k.char}:${c.jp}:vi` (cho nghĩa Việt).
+  - Đầu thẻ Kanji (`k.char`, `On/Kun`, `k.vi`), huy hiệu `Từ của bài / Mở rộng` và nút nghe `SpeakBtn` luôn hiển thị bình thường để làm điểm tựa nhớ lại từ ghép.
