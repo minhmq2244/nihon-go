@@ -46,6 +46,7 @@ REPO_KEEP,
 ROADMAP_LESSONS,
 ROADMAP_TOTALS,
 type Dialogue,
+type KanjiItem,
 type LessonContent,
 type VerbItem,
 type VocabItem,
@@ -607,13 +608,16 @@ type FlashCardItem = {
   jp: string;
   reading: string;
   vi: string;
-  kind: "vocab" | "verb";
+  kind: "vocab" | "verb" | "kanji";
   ex: string;
   exVi: string;
   groupId?: string;
   groupTitle?: string;
   verb?: VerbItem;
+  kanji?: KanjiItem;
 };
+
+type FlashSource = "all" | "vocab" | "verb" | "kanji";
 
 function Flashcards() {
   const { marks, setMark, lesson } = useLesson();
@@ -642,10 +646,20 @@ function Flashcards() {
         exVi: v.exVi,
         verb: v,
       })),
+      ...lesson.kanji.map((k) => ({
+        id: `${lesson.id}:k:${k.char}`,
+        jp: k.char,
+        reading: [k.on, k.kun].filter((s) => s && s !== "—").join(" ・ "),
+        vi: k.vi,
+        kind: "kanji" as const,
+        ex: "",
+        exVi: "",
+        kanji: k,
+      })),
     ],
     [lesson],
   );
-  const [source, setSource] = useState<"all" | "vocab" | "verb">("all");
+  const [source, setSource] = useState<FlashSource>("all");
   const [mode, setMode] = useState<"all" | "unknown">("all");
   const [direction, setDirection] = useState<"jp-vi" | "vi-jp">("jp-vi");
   const [selectedGroups, setSelectedGroups] = useState<Set<string>>(
@@ -653,6 +667,9 @@ function Flashcards() {
   );
   const [selectedVerbs, setSelectedVerbs] = useState<Set<string>>(
     () => new Set(lesson.verbs.map((v) => v.id)),
+  );
+  const [selectedKanji, setSelectedKanji] = useState<Set<string>>(
+    () => new Set(lesson.kanji.map((k) => k.char)),
   );
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -663,19 +680,11 @@ function Flashcards() {
     setFlipped(false);
   }, []);
 
-  const toggleGroup = (id: string) => {
-    setSelectedGroups((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-    setShuffledIds(null);
-    resetPosition();
-  };
-
-  const toggleVerb = (id: string) => {
-    setSelectedVerbs((prev) => {
+  const togglePicker = (
+    setter: (fn: (prev: Set<string>) => Set<string>) => void,
+    id: string,
+  ) => {
+    setter((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -688,12 +697,12 @@ function Flashcards() {
   const pool = useMemo(
     () =>
       allCards.filter((c) => {
-        if (source === "vocab" && c.kind !== "vocab") return false;
-        if (source === "verb" && c.kind !== "verb") return false;
+        if (source !== "all" && c.kind !== source) return false;
         if (c.kind === "vocab") return c.groupId ? selectedGroups.has(c.groupId) : false;
-        return selectedVerbs.has(c.id);
+        if (c.kind === "verb") return selectedVerbs.has(c.id);
+        return selectedKanji.has(c.jp);
       }),
-    [allCards, source, selectedGroups, selectedVerbs],
+    [allCards, source, selectedGroups, selectedVerbs, selectedKanji],
   );
 
   const deck = useMemo(() => {
@@ -750,8 +759,12 @@ function Flashcards() {
 
   const vocabTotal = allCards.filter((c) => c.kind === "vocab").length;
   const verbTotal = allCards.filter((c) => c.kind === "verb").length;
+  const kanjiTotal = allCards.filter((c) => c.kind === "kanji").length;
   const unknownInPool = pool.filter((w) => marks[w.id] === "unknown").length;
   const frontIsJp = direction === "jp-vi";
+  const showVocabPicker = source === "all" || source === "vocab";
+  const showVerbPicker = source === "all" || source === "verb";
+  const showKanjiPicker = source === "all" || source === "kanji";
 
   const renderVerbDetail = (card: FlashCardItem) => {
     if (!card.verb) return null;
@@ -774,57 +787,99 @@ function Flashcards() {
     );
   };
 
-  const renderExample = (card: FlashCardItem) => (
-    <div className="mt-2.5 w-full rounded-[var(--radius)] bg-[var(--surface)] p-3 text-left">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--dim)]">
-        Ví dụ{card.kind === "vocab" && card.groupTitle ? ` · ${card.groupTitle}` : ""}
-      </p>
-      <div className="mt-1 flex items-start gap-2">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed">
-          <Furi text={card.ex} />
-          <span className="mt-0.5 block text-xs text-[var(--dim)]">{card.exVi}</span>
+  const renderKanjiDetail = (card: FlashCardItem) => {
+    if (!card.kanji) return null;
+    const k = card.kanji;
+    return (
+      <div className="mt-3 w-full rounded-[var(--radius)] bg-[var(--surface)] p-3 text-left">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--accent)]">
+          Âm đọc &amp; Từ ghép tiêu biểu
         </p>
-        <SpeakBtn text={card.ex} label={`Nghe ví dụ của ${card.jp}`} size={15} />
+        <p className="jp mt-1 text-xs text-[var(--peach)]">
+          On: <span className="font-semibold">{k.on}</span> · Kun: <span className="font-semibold">{k.kun}</span>
+        </p>
+        <ul className="mt-2 space-y-1.5 border-t border-[var(--border)] pt-2">
+          {k.compounds.map((c) => (
+            <li key={c.jp} className="flex items-center gap-2">
+              <span className="min-w-0 flex-1 text-sm">
+                <WordJp jp={c.jp} reading={c.reading} className="font-semibold" />{" "}
+                <span className="text-xs text-[var(--dim)]">{c.vi}</span>
+              </span>
+              <span
+                className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+              >
+                {c.inLesson ? "Trong bài" : "Mở rộng"}
+              </span>
+              <SpeakBtn text={c.jp} label={`Nghe từ ghép ${c.jp}`} size={14} />
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  );
+    );
+  };
+
+  const renderExample = (card: FlashCardItem) => {
+    if (!card.ex) return null;
+    return (
+      <div className="mt-2.5 w-full rounded-[var(--radius)] bg-[var(--surface)] p-3 text-left">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--dim)]">
+          Ví dụ{card.kind === "vocab" && card.groupTitle ? ` · ${card.groupTitle}` : ""}
+        </p>
+        <div className="mt-1 flex items-start gap-2">
+          <p className="min-w-0 flex-1 text-sm leading-relaxed">
+            <Furi text={card.ex} />
+            <span className="mt-0.5 block text-xs text-[var(--dim)]">{card.exVi}</span>
+          </p>
+          <SpeakBtn text={card.ex} label={`Nghe ví dụ của ${card.jp}`} size={15} />
+        </div>
+      </div>
+    );
+  };
+
+  const cardSpeakText = (card: FlashCardItem) =>
+    card.kind === "kanji" ? card.kanji?.compounds[0]?.jp || card.jp : card.jp;
+
+  const flipHint = (card: FlashCardItem) =>
+    card.kind === "verb"
+      ? " — mặt sau có cấu trúc + cách dùng"
+      : card.kind === "kanji"
+        ? " — mặt sau có On / Kun + từ ghép"
+        : "";
 
   return (
     <section aria-label="Flashcard">
       <SectionTitle
         no="4"
         title="Flashcard"
-        sub="Tự chọn bộ thẻ: chọn học từ vựng, động từ hay cả hai, rồi tick đúng nhóm từ / đúng động từ mình muốn ôn. Thẻ động từ ở mặt sau luôn có cấu trúc, thể ます / thể て, cách dùng và ví dụ. Phím tắt: ← → chuyển thẻ, Space lật thẻ."
+        sub="Tự chọn bộ thẻ: chọn học từ vựng, động từ, Kanji hay tất cả, rồi tick đúng nhóm hoặc chữ muốn ôn. Phím tắt: ← → chuyển thẻ, Space lật thẻ."
       />
 
       {/* Chọn loại thẻ */}
       <div className="mb-3" role="group" aria-label="Chọn loại thẻ flashcard">
         <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">1 · Học cái gì?</p>
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            aria-pressed={source === "all"}
-            onClick={() => { setSource("all"); setShuffledIds(null); resetPosition(); }}
-            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "all" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-          >
-            Tất cả ({vocabTotal + verbTotal})
-          </button>
-          <button
-            type="button"
-            aria-pressed={source === "vocab"}
-            onClick={() => { setSource("vocab"); setShuffledIds(null); resetPosition(); }}
-            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "vocab" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-          >
-            Chỉ từ vựng ({vocabTotal})
-          </button>
-          <button
-            type="button"
-            aria-pressed={source === "verb"}
-            onClick={() => { setSource("verb"); setShuffledIds(null); resetPosition(); }}
-            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "verb" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-          >
-            Chỉ động từ ({verbTotal})
-          </button>
+          {(
+            [
+              ["all", `Tất cả (${vocabTotal + verbTotal + kanjiTotal})`],
+              ["vocab", `Chỉ từ vựng (${vocabTotal})`],
+              ["verb", `Chỉ động từ (${verbTotal})`],
+              ["kanji", `Chỉ Kanji (${kanjiTotal})`],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={source === id}
+              onClick={() => {
+                setSource(id);
+                setShuffledIds(null);
+                resetPosition();
+              }}
+              className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+            >
+              {label}
+            </button>
+          ))}
           <button
             type="button"
             aria-pressed={mode === "unknown"}
@@ -837,7 +892,7 @@ function Flashcards() {
       </div>
 
       {/* Chọn nhóm từ vựng */}
-      {source !== "verb" ? (
+      {showVocabPicker ? (
         <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold">2 · Chọn nhóm từ vựng</p>
@@ -856,7 +911,7 @@ function Flashcards() {
                   type="button"
                   aria-pressed={on}
                   aria-label={`Nhóm từ vựng ${g.title}`}
-                  onClick={() => toggleGroup(g.id)}
+                  onClick={() => togglePicker(setSelectedGroups, g.id)}
                   className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
                 >
                   {on ? "✓ " : ""}{g.title} ({g.items.length})
@@ -868,7 +923,7 @@ function Flashcards() {
       ) : null}
 
       {/* Chọn động từ */}
-      {source !== "vocab" ? (
+      {showVerbPicker ? (
         <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold">{source === "verb" ? "2" : "3"} · Chọn động từ</p>
@@ -887,10 +942,41 @@ function Flashcards() {
                   type="button"
                   aria-pressed={on}
                   aria-label={`Động từ ${v.jp} — ${v.vi}, nhóm ${v.group}`}
-                  onClick={() => toggleVerb(v.id)}
+                  onClick={() => togglePicker(setSelectedVerbs, v.id)}
                   className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
                 >
                   {on ? "✓ " : ""}<span className="jp">{v.jp}</span> · {v.vi} <span className="opacity-70">(Nhóm {v.group})</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Chọn Kanji */}
+      {showKanjiPicker ? (
+        <div className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm font-bold">{source === "kanji" ? "2" : "4"} · Chọn Kanji</p>
+            <span className="text-xs text-[var(--dim)]">Đã chọn {selectedKanji.size}/{kanjiTotal} chữ Kanji — mặt sau có On / Kun + từ ghép</span>
+            <span className="ml-auto flex gap-1.5">
+              <button type="button" onClick={() => { setSelectedKanji(new Set(lesson.kanji.map((k) => k.char))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chọn tất cả</button>
+              <button type="button" onClick={() => { setSelectedKanji(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Bỏ hết</button>
+            </span>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {lesson.kanji.map((k) => {
+              const on = selectedKanji.has(k.char);
+              return (
+                <button
+                  key={k.char}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`Kanji ${k.char} — ${k.vi}`}
+                  onClick={() => togglePicker(setSelectedKanji, k.char)}
+                  className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                >
+                  {on ? "✓ " : ""}<span className="jp">{k.char}</span> · {k.vi}
                 </button>
               );
             })}
@@ -919,14 +1005,14 @@ function Flashcards() {
 
       {pool.length === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Bạn chưa chọn nhóm từ / động từ nào.</p>
-          <p className="mt-1 text-sm text-[var(--dim)]">Tick lại ít nhất 1 nhóm từ vựng hoặc 1 động từ ở phần chọn phía trên để có thẻ học.</p>
+          <p className="font-semibold">Bạn chưa chọn nhóm từ, động từ hay Kanji nào.</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">Tick lại ít nhất 1 nhóm từ vựng, động từ hoặc Kanji ở phần chọn phía trên để có thẻ học.</p>
         </div>
       ) : deck.length === 0 || !current ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Trong bộ đã chọn chưa có từ nào bị đánh dấu Chưa nhớ.</p>
+          <p className="font-semibold">Trong bộ đã chọn chưa có thẻ nào bị đánh dấu Chưa nhớ.</p>
           <p className="mt-1 text-sm text-[var(--dim)]">
-            Hãy bấm nút ✗ ở phần Từ vựng / Động từ hoặc ngay dưới thẻ để gom từ chưa thuộc vào đây ôn riêng, hoặc tắt chế độ “Chỉ ôn chưa nhớ”.
+            Hãy bấm nút ✗ ở phần Từ vựng / Động từ hoặc ngay dưới thẻ để gom thẻ chưa thuộc vào đây ôn riêng, hoặc tắt chế độ “Chỉ ôn chưa nhớ”.
           </p>
         </div>
       ) : (
@@ -944,40 +1030,51 @@ function Flashcards() {
             >
               <div className="flip-face overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6">
                 <span className="mb-3 rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-bold text-[var(--accent)]">
-                  {current.kind === "verb" ? `Động từ · Nhóm ${current.verb?.group ?? ""}` : `Từ vựng · ${current.groupTitle ?? ""}`}
+                  {current.kind === "verb"
+                    ? `Động từ · Nhóm ${current.verb?.group ?? ""}`
+                    : current.kind === "kanji"
+                      ? `Kanji · ${current.kanji?.compounds.length ?? 0} từ ghép`
+                      : `Từ vựng · ${current.groupTitle ?? ""}`}
                 </span>
                 {frontIsJp ? (
                   <>
-                    <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
+                    {current.kind === "kanji" ? (
+                      <span className="jp text-6xl font-bold leading-none">{current.jp}</span>
+                    ) : (
+                      <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
+                    )}
                     <span className="mt-4 inline-flex items-center gap-2">
-                      <SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} />
-                      <span className="text-xs text-[var(--dim)]">Bấm thẻ để lật{current.kind === "verb" ? " — mặt sau có cấu trúc + cách dùng" : ""}</span>
+                      <SpeakBtn text={cardSpeakText(current)} label={`Nghe phát âm ${current.jp}`} />
+                      <span className="text-xs text-[var(--dim)]">Bấm thẻ để lật{flipHint(current)}</span>
                     </span>
                   </>
                 ) : (
                   <>
                     <span className="text-center text-3xl font-bold">{current.vi}</span>
-                    <span className="mt-4 text-xs text-[var(--dim)]">Bấm thẻ để lật{current.kind === "verb" ? " — mặt sau có cấu trúc + cách dùng" : ""}</span>
+                    <span className="mt-4 text-xs text-[var(--dim)]">Bấm thẻ để lật{flipHint(current)}</span>
                   </>
                 )}
               </div>
               <div className="flip-face flip-back overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface2)] p-5" style={{ justifyContent: "flex-start", alignItems: "stretch" }}>
                 {frontIsJp ? (
-                  <>
-                    <p className="w-full text-center">
-                      <span className="text-2xl font-bold">{current.vi}</span>
+                  <p className="w-full text-center">
+                    <span className="text-2xl font-bold">{current.vi}</span>
+                    {current.kind !== "kanji" ? (
                       <span className="jp mt-1 block text-base text-[var(--peach)]">{current.jp}（{current.reading}）</span>
-                    </p>
-                  </>
+                    ) : null}
+                  </p>
                 ) : (
-                  <>
-                    <p className="w-full text-center">
+                  <div className="w-full text-center">
+                    {current.kind === "kanji" ? (
+                      <span className="jp text-5xl font-bold leading-none">{current.jp}</span>
+                    ) : (
                       <WordJp jp={current.jp} reading={current.reading} className="text-3xl font-bold" />
-                      <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
-                    </p>
-                  </>
+                    )}
+                    <span className="mt-2 block"><SpeakBtn text={cardSpeakText(current)} label={`Nghe phát âm ${current.jp}`} /></span>
+                  </div>
                 )}
                 {current.kind === "verb" ? renderVerbDetail(current) : null}
+                {current.kind === "kanji" ? renderKanjiDetail(current) : null}
                 {renderExample(current)}
               </div>
             </div>

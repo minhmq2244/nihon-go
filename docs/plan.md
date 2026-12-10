@@ -135,3 +135,18 @@
 2. **Ca 4 — Kiểm thử & Nghiệm thu:**
    - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
    - Xác minh trên Playwright: bật `Ẩn từ ghép` che toàn bộ từ ghép Kanji + cách đọc, bấm từng ô hé riêng được, bật cùng `Ẩn nghĩa từ ghép` không xung đột, tắt -> bật lại đặt lại đúng, `0` lỗi console.
+
+
+---
+
+# PHẦN BỔ SUNG #6 — KẾ HOẠCH THÊM KANJI VÀO FLASHCARD
+
+1. **Đợt 1 — Mở rộng kiểu dữ liệu & pool thẻ trong `Flashcards` (`src/App.tsx`):**
+   - Cập nhật `FlashCardItem` (`kind: "vocab" | "verb" | "kanji"`, thêm trường `kanji?: KanjiItem`).
+   - Nạp thêm `lesson.kanji` vào `allCards` với `id: `${lesson.id}:k:${k.char}``, giữ `ex` / `exVi` rỗng hoặc tách helper `renderKanjiDetail(card)` chuyên biệt cho mặt sau thẻ Kanji.
+   - Mở rộng `source: "all" | "vocab" | "verb" | "kanji"` và thêm state `selectedKanji` + `toggleKanji` (có nút `Chọn tất cả` / `Bỏ hết`), cập nhật `pool` filter và thông báo khi bộ chọn rỗng.
+2. **Đợt 2 — Thiết kế mặt trước & mặt sau thẻ Kanji + phím tắt & trộn thẻ (`src/App.tsx`):**
+   - Bổ sung nhánh hiển thị mặt trước/sau cho `current.kind === "kanji"` ở cả 2 chiều `Nhật → Việt` và `Việt → Nhật`, dùng `renderKanjiDetail(current)` hiển thị On/Kun + danh sách `compounds` có `SpeakBtn` & badge `Từ của bài / Mở rộng`.
+3. **Ca 4 — Kiểm thử & Nghiệm thu:**
+   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+   - Xác minh trên Playwright (`1280×800`): chọn `Chỉ Kanji`, bỏ/chọn chữ Kanji, lật thẻ bằng click & `Space`, chuyển thẻ bằng `←` / `→`, đảo chiều `Việt → Nhật`, đánh dấu `Chưa nhớ` & bật lọc `Chỉ ôn chưa nhớ`, `0` lỗi console và không tràn ngang.

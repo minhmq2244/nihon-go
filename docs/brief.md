@@ -211,3 +211,24 @@
    - Thêm nút **`Ẩn từ ghép`** vào `StickyMaskBar` của mục `5. Kanji` (đặt trước `Ẩn nghĩa từ ghép`, giữ hiệu ứng bám dính khi cuộn trang).
    - Khi bật **`Ẩn từ ghép`**: che toàn bộ phần tiếng Nhật & cách đọc furigana của các từ ghép (`c.jp` + `c.reading`) thành nút **`・・・・`** để người học bấm hé lại từng từ ghép; giữ nguyên chữ Kanji chính trên đầu thẻ (`k.char`, `On/Kun`, `k.vi`), nghĩa Việt của từ ghép (`c.vi`), nhãn `Từ của bài / Mở rộng` và nút loa `SpeakBtn`.
    - Hỗ trợ bật độc lập hoặc đồng thời cả **`Ẩn từ ghép`** và **`Ẩn nghĩa từ ghép`**, với trạng thái hé riêng cho từng ô và tự động đặt lại khi bật/tắt công tắc tương ứng.
+
+
+---
+
+# PHẦN BỔ SUNG #6 — THÊM BỘ THẺ KANJI VÀO PHẦN FLASHCARD
+
+- **Mã tác vụ:** NIHON-APP-2026-FLASHCARD-KANJI
+- **Giai đoạn:** Ca 1 (BA / PM) & Ca 2 (UI / UX)
+- **Ngày lập:** 10/12/2026
+- **Trạng thái:** Chờ User duyệt (Chốt chặn 1 & 2)
+
+## Yêu cầu Nghiệp vụ
+1. **Mở rộng nguồn thẻ trong `Flashcards` (`src/App.tsx`):**
+   - Bổ sung dữ liệu `lesson.kanji` vào `allCards` với `kind: "kanji"` và khóa định danh duy nhất theo bài `${lesson.id}:k:${k.char}` (độc lập với `lesson.allWords`, không làm lệch bộ đếm từ vựng của bài nhưng vẫn lưu trạng thái `Đã nhớ / Chưa nhớ` vào `localStorage`).
+   - Thanh **`1 · Học cái gì?`** mở rộng thành 4 chế độ nguồn: **`Tất cả`** (Từ vựng + Động từ + Kanji), **`Chỉ từ vựng`**, **`Chỉ động từ`**, **`Chỉ Kanji`**; kết hợp cùng nút lọc **`Chỉ ôn chưa nhớ trong bộ đã chọn`**.
+2. **Bộ chọn chi tiết từng chữ Kanji:**
+   - Khi chọn nguồn **`Tất cả`** hoặc **`Chỉ Kanji`**, hiển thị khối **`Chọn Kanji`** (có nút **`Chọn tất cả`**, **`Bỏ hết`** và danh sách chip từng chữ Hán dạng `✓ 学 · học`) cho phép tick chọn đúng các chữ Kanji muốn ôn.
+3. **Thiết kế mặt trước & mặt sau thẻ Kanji (hỗ trợ đảo chiều `Nhật → Việt` và `Việt → Nhật`):**
+   - **Chiều `Nhật → Việt`:** Mặt trước hiển thị chữ Kanji cỡ lớn (`k.char`) + nút loa nghe âm đọc từ ghép đại diện (`SpeakBtn`); mặt sau hiển thị nghĩa (`k.vi`), **Âm On / Âm Kun** (`k.on · k.kun`), và danh sách **Từ ghép tiêu biểu (`k.compounds`)** kèm nút nghe loa từng từ và nhãn `Từ của bài / Mở rộng`.
+   - **Chiều `Việt → Nhật`:** Mặt trước hiển thị nghĩa (`k.vi`); mặt sau hiển thị chữ Kanji cỡ lớn (`k.char`), **Âm On / Âm Kun**, và danh sách **Từ ghép tiêu biểu** nghe được âm thanh.
+   - Giữ nguyên thao tác lật 3D (`.flip-inner`), phím tắt `←` / `→` / `Space`, nút `Trộn thẻ đã chọn` và nút đánh dấu `Đã nhớ / Chưa nhớ`.

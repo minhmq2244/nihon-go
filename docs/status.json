@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất chế độ Ẩn từ ghép Kanji; đã xác minh tsc, lint, build và Playwright"
+  "task": "Hoàn tất thêm bộ thẻ Kanji vào Flashcard; đã xác minh tsc, lint, build và Playwright"
 }

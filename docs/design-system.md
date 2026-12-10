@@ -241,3 +241,20 @@ Thanh bước học (Step Nav) đặt cố định/cuộn ngang phía trên màn
   - Container nội dung dùng `min-w-0 flex-1 inline-flex flex-wrap items-baseline gap-x-2` để nút `・・・・` của từ ghép và `・・・・` của nghĩa (khi bật cả 2 chế độ) tách rạch ròi, dễ bấm riêng lẻ trên cả chuột và màn hình chạm.
   - Key riêng biệt: `${k.char}:${c.jp}:jp` (cho từ ghép + furigana) và `${k.char}:${c.jp}:vi` (cho nghĩa Việt).
   - Đầu thẻ Kanji (`k.char`, `On/Kun`, `k.vi`), huy hiệu `Từ của bài / Mở rộng` và nút nghe `SpeakBtn` luôn hiển thị bình thường để làm điểm tựa nhớ lại từ ghép.
+
+
+---
+
+## 11. Bộ Thẻ Kanji trong `Flashcards` (`NIHON-APP-2026-FLASHCARD-KANJI`)
+
+- **Thanh nguồn học (`1 · Học cái gì?`):**
+  - 4 chip loại: `Tất cả ({total})`, `Chỉ từ vựng ({vocabTotal})`, `Chỉ động từ ({verbTotal})`, `Chỉ Kanji ({kanjiTotal})`, kèm chip `Chỉ ôn chưa nhớ trong bộ đã chọn ({unknownInPool})`.
+- **Khối `Chọn Kanji` (ẩn khi `source === "vocab" || source === "verb"`):**
+  - Số thứ tự tự động (`2 · Chọn Kanji` khi `source === "kanji"`, `4 · Chọn Kanji` khi `source === "all"`), nút `Chọn tất cả` / `Bỏ hết`, chip chữ Hán: `{on ? "✓ " : ""}{k.char} · {k.vi}`.
+- **Bố cục Thẻ Kanji (`.flip-scene` `480px`/`448px`):**
+  - **Badge đầu thẻ:** `Kanji · {k.compounds.length} từ ghép`.
+  - **Mặt trước (`Nhật → Việt`):** Chữ Kanji `text-6xl font-bold` + nút loa đọc từ ghép đầu tiên (hoặc âm đọc) + dòng gợi ý *"Bấm thẻ để lật — mặt sau có On / Kun + từ ghép"*.
+  - **Mặt trước (`Việt → Nhật`):** Nghĩa Hán Việt/Việt `text-3xl font-bold` + gợi ý lật thẻ.
+  - **Mặt sau:**
+    - Đầu mặt sau: nghĩa `k.vi` + chip `On: {k.on}` / `Kun: {k.kun}` (hoặc chữ Kanji `text-5xl font-bold` khi đang ở chiều `Việt → Nhật`).
+    - Hộp **Từ ghép tiêu biểu (`renderKanjiDetail`):** danh sách từng `KanjiCompound` (`<WordJp />`, nghĩa `c.vi`, nhãn `Từ của bài / Mở rộng`, và `<SpeakBtn text={c.jp} size={15} />`), cuộn dọc gọn trong `overflow-y-auto` của `.flip-face`.
