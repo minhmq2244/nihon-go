@@ -198,6 +198,8 @@ function SpeakBtn({
     <button
       type="button"
       aria-label={label}
+      onPointerDown={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
       onClick={(e) => {
         e.stopPropagation();
         void speak(text, rate, { role });
