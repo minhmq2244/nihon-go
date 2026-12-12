@@ -1,70 +1,118 @@
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
+createContext,
+useCallback,
+useContext,
+useEffect,
+useMemo,
+useRef,
+useState,
+type CSSProperties,
+type MouseEvent as ReactMouseEvent,
+type ReactNode,
 } from "react";
 import {
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardList,
-  Eye,
-  EyeOff,
-  Flag,
-  GitBranch,
-  Headphones,
-  Home,
-  MessagesSquare,
-  ListChecks,
-  Map as MapIcon,
-  Mic,
-  Moon,
-  RotateCcw,
-  ShieldCheck,
-  Sun,
-  Shuffle,
-  SquarePen,
-  Target,
-  Volume2,
-  X
+ArrowRight,
+BookOpen,
+BookmarkPlus,
+CalendarClock,
+CalendarDays,
+ChevronDown,
+Check,
+CheckCircle2,
+ChevronLeft,
+ChevronRight,
+Clapperboard,
+ClipboardList,
+Copy,
+Download,
+Eye,
+EyeOff,
+Flag,
+GitBranch,
+Headphones,
+Home,
+Lightbulb,
+MessagesSquare,
+ListChecks,
+Map as MapIcon,
+Mic,
+Moon,
+NotebookPen,
+Pencil,
+Plus,
+RotateCcw,
+Search,
+ShieldCheck,
+Sun,
+Shuffle,
+SquarePen,
+Target,
+Trash2,
+Upload,
+Volume2,
+X
 } from "lucide-react";
 import {
-  FORMAT_CHECKLIST,
-  LESSONS,
-  N4_COVERAGE,
-  REPO_GUIDE_STEPS,
-  REPO_KEEP,
-  ROADMAP_LESSONS,
-  ROADMAP_TOTALS,
-  type Dialogue,
-  type KanjiItem,
-  type LessonContent,
-  type VerbItem,
-  type VocabItem,
+FORMAT_CHECKLIST,
+LESSONS,
+N4_COVERAGE,
+REPO_GUIDE_STEPS,
+REPO_KEEP,
+ROADMAP_LESSONS,
+ROADMAP_TOTALS,
+type Dialogue,
+type KanjiItem,
+type LessonContent,
+type VerbItem,
+type VocabItem,
 } from "./data";
+import { EXTRA_READINGS } from "./readings-extra";
 import { parseFuri } from "./furi";
-import { PersonalNotebook } from "./PersonalNotebook";
 import {
-  friendlyVoiceName,
-  japaneseVoices,
-  setPreferredVoice,
-  speak,
-  speakQueue,
-  stopSpeak,
-  turnGapMs,
-  unlockSpeechOnFirstTap,
+friendlyVoiceName,
+japaneseVoices,
+setPreferredVoice,
+speak,
+speakQueue,
+stopSpeak,
+turnGapMs,
+unlockSpeechOnFirstTap,
 } from "./speech";
 import teacherImg from "./assets/teacher.webp";
 import studentImg from "./assets/student.webp";
+
+/* Ban standalone chay local: khong con server cua ban demo Muse.
+   PersonalWord la kieu du lieu cua So tu, luu bang localStorage
+   (khoa "nihongo16-personal-words"). FIELDS chi con name + maxLength
+   cua tung o nhap, khop gioi han cua ban server goc:
+   jp/reading 80, vi 200, exampleJp/exampleVi 300, source 200, note 500. */
+interface PersonalWord {
+  id: string;
+  jp: string;
+  reading: string;
+  vi: string;
+  exampleJp: string;
+  exampleVi: string;
+  source: string;
+  note: string;
+  status: "known" | "unknown" | null;
+  reviewCount: number;
+  lastReviewedAt: number | null;
+  dueAt: number | null;
+  createdAt: number;
+}
+
+const FIELDS = {
+  addPersonalWord: {
+    jp: { name: "jp", maxLength: 80 },
+    reading: { name: "reading", maxLength: 80 },
+    vi: { name: "vi", maxLength: 200 },
+    exampleJp: { name: "exampleJp", maxLength: 300 },
+    exampleVi: { name: "exampleVi", maxLength: 300 },
+    source: { name: "source", maxLength: 200 },
+    note: { name: "note", maxLength: 500 },
+  },
+} as const;
 
 type Mark = "known" | "unknown";
 
@@ -77,7 +125,7 @@ interface LessonState {
 
 const LessonCtx = createContext<LessonState>({
   marks: {},
-  setMark: () => { },
+  setMark: () => {},
   furigana: true,
   lesson: LESSONS[0]!,
 });
@@ -119,40 +167,18 @@ function WordJp({ jp, reading, className }: { jp: string; reading: string; class
   );
 }
 
-function BrandMark({ onClick }: { onClick?: () => void }) {
-  const inner = (
-    <>
-      <span
-        aria-hidden="true"
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-lg font-extrabold text-[var(--on-accent)] shadow-xs"
-      >
-        日
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <span className="text-lg font-extrabold tracking-tight text-[var(--text)] sm:text-xl">
-          Nihongo
-        </span>
-        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
-          N5 → N4+
-        </span>
-      </span>
-    </>
-  );
-
-  if (onClick) {
-    return (
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label="Nihongo — Về trang chủ lộ trình"
-        className="inline-flex items-center gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-left shadow-xs"
-      >
-        {inner}
-      </button>
-    );
-  }
-
-  return <div className="inline-flex items-center gap-2.5">{inner}</div>;
+/**
+ * Bấm xong một nút trong khu vực flashcard là nhả focus khỏi nút đó ngay
+ * (chạy ở pha capture, trước cả onClick của nút — kể cả các nút có
+ * stopPropagation như nút loa / Đã nhớ / Chưa nhớ). Nhờ vậy nút không còn
+ * “nhớ” trỏ chuột nữa: sau khi bấm Trộn thẻ, Đổi chiều, thẻ trước/sau…,
+ * nhấn Space sẽ lật thẻ thay vì kích hoạt lại đúng nút vừa bấm.
+ */
+function blurClickedButton(e: ReactMouseEvent<HTMLElement>) {
+  const t = e.target as HTMLElement | null;
+  const btn =
+    t && typeof t.closest === "function" ? t.closest("button") : null;
+  if (btn instanceof HTMLElement) btn.blur();
 }
 
 function SpeakBtn({
@@ -168,25 +194,30 @@ function SpeakBtn({
   size?: number;
   role?: "A" | "B";
 }) {
-  const [pulsing, setPulsing] = useState(false);
   return (
     <button
       type="button"
       aria-label={label}
       onClick={(e) => {
         e.stopPropagation();
-        setPulsing(true);
         void speak(text, rate, { role });
       }}
-      onAnimationEnd={() => setPulsing(false)}
-      className={`btn-speak inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface2)] text-[var(--peach)] hover:bg-[var(--border)] ${pulsing ? "btn-speak-pulse" : ""}`}
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface2)] text-[var(--peach)] transition hover:bg-[var(--border)]"
     >
       <Volume2 size={size} />
     </button>
   );
 }
 
-function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
+function MarkBtns({
+  wordId,
+  labeled,
+  onMark,
+}: {
+  wordId: string;
+  labeled?: boolean;
+  onMark?: (status: "known" | "unknown") => void;
+}) {
   const { marks, setMark } = useLesson();
   const cur = marks[wordId];
   const base =
@@ -200,12 +231,18 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
         aria-pressed={cur === "known"}
         onClick={(e) => {
           e.stopPropagation();
-          setMark(wordId, cur === "known" ? null : "known");
+          if (cur === "known") {
+            setMark(wordId, null);
+          } else {
+            setMark(wordId, "known");
+            onMark?.("known");
+          }
         }}
-        className={`${base} ${sizeCls} ${cur === "known"
-          ? "btn-mark-pop bg-[var(--good)] text-white"
-          : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
-          }`}
+        className={`${base} ${sizeCls} ${
+          cur === "known"
+            ? "bg-[var(--good)] text-white"
+            : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
+        }`}
       >
         <Check size={17} />
         {labeled ? "Đã nhớ" : null}
@@ -216,12 +253,18 @@ function MarkBtns({ wordId, labeled }: { wordId: string; labeled?: boolean }) {
         aria-pressed={cur === "unknown"}
         onClick={(e) => {
           e.stopPropagation();
-          setMark(wordId, cur === "unknown" ? null : "unknown");
+          if (cur === "unknown") {
+            setMark(wordId, null);
+          } else {
+            setMark(wordId, "unknown");
+            onMark?.("unknown");
+          }
         }}
-        className={`${base} ${sizeCls} ${cur === "unknown"
-          ? "btn-mark-pop bg-[var(--bad)] text-white"
-          : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
-          }`}
+        className={`${base} ${sizeCls} ${
+          cur === "unknown"
+            ? "bg-[var(--bad)] text-white"
+            : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
+        }`}
       >
         <X size={17} />
         {labeled ? "Chưa nhớ" : null}
@@ -271,7 +314,8 @@ function CanDoSection() {
 
 /* ------------------------------ Từ vựng ------------------------------ */
 
-function useMaskState() {
+function VocabSection() {
+  const { lesson } = useLesson();
   const [hideJp, setHideJp] = useState(false);
   const [hideVi, setHideVi] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
@@ -284,70 +328,9 @@ function useMaskState() {
       return next;
     });
 
-  const clearSuffixes = (suffixes: readonly string[]) =>
-    setRevealed((prev) => {
-      const next = new Set(prev);
-      for (const k of next) {
-        if (suffixes.some((s) => k.endsWith(s))) next.delete(k);
-      }
-      return next;
-    });
-
-  const toggleHideJp = () => {
-    setHideJp((v) => !v);
-    clearSuffixes([":jp", ":forms", ":exJp"]);
-  };
-
-  const toggleHideVi = () => {
-    setHideVi((v) => !v);
-    clearSuffixes([":vi", ":exVi"]);
-  };
-
-  return { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi };
-}
-
-function StickyMaskBar({ children, hint }: { children: ReactNode; hint: string }) {
-  return (
-    <div
-      className="sticky z-10 -mx-2 mb-4 flex flex-wrap items-center gap-2 border-b border-[var(--border)] bg-[var(--bg)]/95 px-2 py-2.5 backdrop-blur"
-      style={{ top: "var(--lesson-nav-h, 53px)" }}
-    >
-      {children}
-      <span className="inline-flex items-center text-xs text-[var(--dim)]">{hint}</span>
-    </div>
-  );
-}
-
-function MaskButton({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${active ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
-    >
-      {active ? <Eye size={16} /> : <EyeOff size={16} />} {label}
-    </button>
-  );
-}
-
-function VocabSection() {
-  const { lesson } = useLesson();
-  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
-
   const renderRow = (item: VocabItem) => {
     const jpHidden = hideJp && !revealed.has(item.id + ":jp");
     const viHidden = hideVi && !revealed.has(item.id + ":vi");
-    const exJpHidden = hideJp && !revealed.has(item.id + ":exJp");
-    const exViHidden = hideVi && !revealed.has(item.id + ":exVi");
     return (
       <li
         key={item.id}
@@ -355,67 +338,39 @@ function VocabSection() {
       >
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            {jpHidden ? (
-              <button
-                type="button"
-                aria-label={`Hiện từ: ${item.jp}`}
-                onClick={() => toggleReveal(item.id + ":jp")}
-                className="block text-left"
-              >
+            <button
+              type="button"
+              aria-label={jpHidden ? `Hiện từ: ${item.jp}` : undefined}
+              onClick={() => jpHidden && toggleReveal(item.id + ":jp")}
+              className="block text-left"
+            >
+              {jpHidden ? (
                 <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-              </button>
-            ) : (
-              <div className="block text-left">
+              ) : (
                 <WordJp jp={item.jp} reading={item.reading} className="text-lg font-medium" />
-              </div>
-            )}
-            {viHidden ? (
-              <button
-                type="button"
-                aria-label={`Hiện nghĩa: ${item.jp}`}
-                onClick={() => toggleReveal(item.id + ":vi")}
-                className="block text-left"
-              >
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label={viHidden ? `Hiện nghĩa: ${item.jp}` : undefined}
+              onClick={() => viHidden && toggleReveal(item.id + ":vi")}
+              className="block text-left"
+            >
+              {viHidden ? (
                 <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-              </button>
-            ) : (
-              <div className="block text-left">
+              ) : (
                 <span className="text-sm text-[var(--peach)]">{item.vi}</span>
-              </div>
-            )}
+              )}
+            </button>
           </div>
           <SpeakBtn text={item.jp} label={`Nghe từ ${item.jp}`} />
           <MarkBtns wordId={item.id} />
         </div>
         <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-          <div className="min-w-0 flex-1 text-sm leading-relaxed">
-            {exJpHidden ? (
-              <button
-                type="button"
-                aria-label={`Hiện câu ví dụ của ${item.jp}`}
-                onClick={() => toggleReveal(item.id + ":exJp")}
-                className="block text-left"
-              >
-                <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
-              </button>
-            ) : (
-              <p>
-                <Furi text={item.ex} />
-              </p>
-            )}
-            {exViHidden ? (
-              <button
-                type="button"
-                aria-label={`Hiện nghĩa ví dụ của ${item.jp}`}
-                onClick={() => toggleReveal(item.id + ":exVi")}
-                className="mt-0.5 block text-left"
-              >
-                <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
-              </button>
-            ) : (
-              <span className="mt-0.5 block text-[var(--dim)]">{item.exVi}</span>
-            )}
-          </div>
+          <p className="min-w-0 flex-1 text-sm leading-relaxed">
+            <Furi text={item.ex} />
+            <span className="mt-0.5 block text-[var(--dim)]">{item.exVi}</span>
+          </p>
           <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={16} />
         </div>
       </li>
@@ -429,10 +384,27 @@ function VocabSection() {
         title="Từ vựng"
         sub={lesson.vocabSub}
       />
-      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng mục.">
-        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ" />
-        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa" />
-      </StickyMaskBar>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          aria-pressed={hideJp}
+          onClick={() => setHideJp((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideJp ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideJp ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn từ
+        </button>
+        <button
+          type="button"
+          aria-pressed={hideVi}
+          onClick={() => setHideVi((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa
+        </button>
+        <span className="inline-flex items-center text-xs text-[var(--dim)]">
+          Đang ẩn thì bấm vào ô ・・・・ để xem lại từng từ.
+        </span>
+      </div>
       {lesson.vocabGroups.map((g) => (
         <div key={g.id} className="mb-6">
           <h3 className="mb-2.5 text-base font-bold text-[var(--peach)]">
@@ -449,7 +421,17 @@ function VocabSection() {
 
 function VerbsSection() {
   const { lesson } = useLesson();
-  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
+  const [hideJp, setHideJp] = useState(false);
+  const [hideVi, setHideVi] = useState(false);
+  const [revealed, setRevealed] = useState<Set<string>>(new Set());
+
+  const toggleReveal = (id: string) =>
+    setRevealed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   return (
     <section aria-label="Động từ">
@@ -458,141 +440,90 @@ function VerbsSection() {
         title="Động từ"
         sub={lesson.verbsSub}
       />
-      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng mục.">
-        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ" />
-        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa" />
-      </StickyMaskBar>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          aria-pressed={hideJp}
+          onClick={() => setHideJp((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideJp ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideJp ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn từ
+        </button>
+        <button
+          type="button"
+          aria-pressed={hideVi}
+          onClick={() => setHideVi((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa
+        </button>
+        <span className="inline-flex items-center text-xs text-[var(--dim)]">
+          Đang ẩn thì bấm vào ô ・・・・ để xem lại từng động từ.
+        </span>
+      </div>
       <ul className="space-y-2.5">
         {lesson.verbs.map((v) => {
           const jpHidden = hideJp && !revealed.has(v.id + ":jp");
           const viHidden = hideVi && !revealed.has(v.id + ":vi");
-          const formsHidden = hideJp && !revealed.has(v.id + ":forms");
-          const exJpHidden = hideJp && !revealed.has(v.id + ":exJp");
-          const exViHidden = hideVi && !revealed.has(v.id + ":exVi");
           return (
-            <li key={v.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
-              <div className="flex items-start gap-2">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {jpHidden ? (
-                      <button
-                        type="button"
-                        aria-label={`Hiện động từ: ${v.jp}`}
-                        onClick={() => toggleReveal(v.id + ":jp")}
-                        className="text-left"
-                      >
-                        <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-                      </button>
-                    ) : (
-                      <span className="text-left">
-                        <WordJp jp={v.jp} reading={v.reading} className="text-lg font-medium" />
-                      </span>
-                    )}
-                    <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
-                      Nhóm {v.group}
-                    </span>
-                    <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
-                  </div>
-                  {viHidden ? (
-                    <button
-                      type="button"
-                      aria-label={`Hiện nghĩa: ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":vi")}
-                      className="mt-0.5 block text-left"
-                    >
-                      <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-                    </button>
-                  ) : (
-                    <div className="mt-0.5 block text-left">
-                      <span className="text-sm text-[var(--peach)]">{v.vi}</span>
-                    </div>
-                  )}
-                </div>
-                <SpeakBtn text={v.jp} label={`Nghe động từ ${v.jp}`} />
-                <MarkBtns wordId={v.id} />
-              </div>
-              <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3">
-                <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cấu trúc sử dụng</p>
-                {formsHidden ? (
+          <li key={v.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    aria-label={`Hiện cấu trúc sử dụng của ${v.jp}`}
-                    onClick={() => toggleReveal(v.id + ":forms")}
-                    className="jp mt-1 block text-left text-base tracking-widest text-[var(--dim)]"
+                    aria-label={jpHidden ? `Hiện động từ: ${v.jp}` : undefined}
+                    onClick={() => jpHidden && toggleReveal(v.id + ":jp")}
+                    className="text-left"
                   >
-                    ・・・・
+                    {jpHidden ? (
+                      <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
+                    ) : (
+                      <WordJp jp={v.jp} reading={v.reading} className="text-lg font-medium" />
+                    )}
                   </button>
-                ) : (
-                  <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
-                )}
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span className="inline-flex items-center gap-1">
-                    Thể ます:{" "}
-                    {formsHidden ? (
-                      <button
-                        type="button"
-                        aria-label={`Hiện thể ます của ${v.jp}`}
-                        onClick={() => toggleReveal(v.id + ":forms")}
-                        className="jp tracking-widest text-[var(--dim)]"
-                      >
-                        ・・・・
-                      </button>
-                    ) : (
-                      <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span>
-                    )}
+                  <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
+                    Nhóm {v.group}
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    Thể て:{" "}
-                    {formsHidden ? (
-                      <button
-                        type="button"
-                        aria-label={`Hiện thể て của ${v.jp}`}
-                        onClick={() => toggleReveal(v.id + ":forms")}
-                        className="jp tracking-widest text-[var(--dim)]"
-                      >
-                        ・・・・
-                      </button>
-                    ) : (
-                      <span className="jp font-semibold text-[var(--peach)]">{v.te}</span>
-                    )}
-                  </span>
-                  <span>Trợ từ: <span className="jp font-semibold text-[var(--peach)]">{v.particle}</span></span>
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text)]">
-                  <span className="font-semibold text-[var(--peach)]">Cách dùng: </span>{v.usage}
+                  <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
                 </p>
-              </div>
-              <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-                <div className="min-w-0 flex-1 text-sm leading-relaxed">
-                  <span className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ · </span>
-                  {exJpHidden ? (
-                    <button
-                      type="button"
-                      aria-label={`Hiện câu ví dụ của ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":exJp")}
-                      className="inline-block text-left align-baseline"
-                    >
-                      <span className="jp tracking-widest text-[var(--dim)]">・・・・・・・・</span>
-                    </button>
+                <button
+                  type="button"
+                  aria-label={viHidden ? `Hiện nghĩa: ${v.jp}` : undefined}
+                  onClick={() => viHidden && toggleReveal(v.id + ":vi")}
+                  className="mt-0.5 block text-left"
+                >
+                  {viHidden ? (
+                    <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
                   ) : (
-                    <Furi text={v.ex} />
+                    <span className="text-sm text-[var(--peach)]">{v.vi}</span>
                   )}
-                  {exViHidden ? (
-                    <button
-                      type="button"
-                      aria-label={`Hiện nghĩa ví dụ của ${v.jp}`}
-                      onClick={() => toggleReveal(v.id + ":exVi")}
-                      className="mt-0.5 block text-left"
-                    >
-                      <span className="tracking-widest text-[var(--dim)]">・・・・・・</span>
-                    </button>
-                  ) : (
-                    <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
-                  )}
-                </div>
-                <SpeakBtn text={v.ex} label={`Nghe ví dụ của ${v.jp}`} size={16} />
+                </button>
               </div>
-            </li>
+              <SpeakBtn text={v.jp} label={`Nghe động từ ${v.jp}`} />
+              <MarkBtns wordId={v.id} />
+            </div>
+            <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3">
+              <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Cấu trúc sử dụng</p>
+              <p className="jp mt-1 text-base font-semibold">{v.structure}</p>
+              <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <span>Thể ます: <span className="jp font-semibold text-[var(--peach)]">{v.masu}</span></span>
+                <span>Thể て: <span className="jp font-semibold text-[var(--peach)]">{v.te}</span></span>
+                <span>Trợ từ: <span className="jp font-semibold text-[var(--peach)]">{v.particle}</span></span>
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text)]">
+                <span className="font-semibold text-[var(--peach)]">Cách dùng: </span>{v.usage}
+              </p>
+            </div>
+            <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
+              <p className="min-w-0 flex-1 text-sm leading-relaxed">
+                <span className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ · </span>
+                <Furi text={v.ex} />
+                <span className="mt-0.5 block text-[var(--dim)]">{v.exVi}</span>
+              </p>
+              <SpeakBtn text={v.ex} label={`Nghe ví dụ của ${v.jp}`} size={16} />
+            </div>
+          </li>
           );
         })}
       </ul>
@@ -613,50 +544,22 @@ type FlashCardItem = {
   groupId?: string;
   groupTitle?: string;
   verb?: VerbItem;
-  kanjiCompound?: KanjiCompoundCardData;
+  kanjiChar?: string;
+  kanjiOn?: string;
+  kanjiKun?: string;
+  kanjiVi?: string;
+  inLesson?: boolean;
 };
-
-type FlashSource = "all" | "vocab" | "verb" | "kanji";
-
-type KanjiCompoundCardData = {
-  jp: string;
-  reading: string;
-  vi: string;
-  inLesson: boolean;
-  parts: KanjiItem[];
-};
-
-function buildKanjiCompoundCards(lesson: LessonContent): KanjiCompoundCardData[] {
-  const byJp = new Map<string, KanjiCompoundCardData>();
-  for (const k of lesson.kanji) {
-    for (const c of k.compounds) {
-      const existing = byJp.get(c.jp);
-      if (existing) {
-        existing.inLesson = existing.inLesson || c.inLesson;
-        if (!existing.parts.some((p) => p.char === k.char)) {
-          existing.parts.push(k);
-        }
-      } else {
-        byJp.set(c.jp, {
-          jp: c.jp,
-          reading: c.reading,
-          vi: c.vi,
-          inLesson: c.inLesson,
-          parts: [k],
-        });
-      }
-    }
-  }
-  return Array.from(byJp.values());
-}
 
 function Flashcards() {
   const { marks, setMark, lesson } = useLesson();
-  const kanjiCompounds = useMemo(() => buildKanjiCompoundCards(lesson), [lesson]);
-  const allCards = useMemo<FlashCardItem[]>(
-    () => [
-      ...lesson.vocabGroups.flatMap((g) =>
-        g.items.map((item) => ({
+  const allCards = useMemo<FlashCardItem[]>(() => {
+    const norm = (s: string) => s.replace(/[\s　]/g, "");
+    const seen = new Set<string>();
+    const vocabCards: FlashCardItem[] = lesson.vocabGroups.flatMap((g) =>
+      g.items.map((item) => {
+        seen.add(norm(item.jp));
+        return {
           id: item.id,
           jp: item.jp,
           reading: item.reading,
@@ -666,9 +569,12 @@ function Flashcards() {
           exVi: item.exVi,
           groupId: g.id,
           groupTitle: g.title,
-        })),
-      ),
-      ...lesson.verbs.map((v) => ({
+        };
+      }),
+    );
+    const verbCards: FlashCardItem[] = lesson.verbs.map((v) => {
+      seen.add(norm(v.jp));
+      return {
         id: v.id,
         jp: v.jp,
         reading: v.reading,
@@ -677,21 +583,39 @@ function Flashcards() {
         ex: v.ex,
         exVi: v.exVi,
         verb: v,
-      })),
-      ...kanjiCompounds.map((kc) => ({
-        id: `${lesson.id}:kc:${kc.jp}`,
-        jp: kc.jp,
-        reading: kc.reading,
-        vi: kc.vi,
-        kind: "kanji" as const,
-        ex: "",
-        exVi: "",
-        kanjiCompound: kc,
-      })),
-    ],
-    [lesson, kanjiCompounds],
-  );
-  const [source, setSource] = useState<FlashSource>("all");
+      };
+    });
+    // Giống repo nihon-go: gộp cả từ ghép kanji vào bộ thẻ, khử trùng theo
+    // chữ Nhật — từ ghép nào đã có ở Từ vựng / Động từ thì không tạo thẻ trùng,
+    // từ ghép trùng giữa các chữ kanji cũng chỉ lấy 1 thẻ đầu tiên.
+    // Thẻ kanji là từ ghép (không phải chữ đơn), đúng các commit mới trên main.
+    const kanjiCards: FlashCardItem[] = [];
+    let kjIndex = 0;
+    for (const k of lesson.kanji) {
+      for (const c of k.compounds) {
+        const key = norm(c.jp);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        kanjiCards.push({
+          id: `${lesson.id}-kj-${kjIndex}`,
+          jp: c.jp,
+          reading: c.reading,
+          vi: c.vi,
+          kind: "kanji" as const,
+          ex: "",
+          exVi: "",
+          kanjiChar: k.char,
+          kanjiOn: k.on,
+          kanjiKun: k.kun,
+          kanjiVi: k.vi,
+          inLesson: c.inLesson,
+        });
+        kjIndex += 1;
+      }
+    }
+    return [...vocabCards, ...verbCards, ...kanjiCards];
+  }, [lesson]);
+  const [source, setSource] = useState<"all" | "vocab" | "verb" | "kanji">("all");
   const [mode, setMode] = useState<"all" | "unknown">("all");
   const [direction, setDirection] = useState<"jp-vi" | "vi-jp">("jp-vi");
   const [selectedGroups, setSelectedGroups] = useState<Set<string>>(
@@ -701,22 +625,23 @@ function Flashcards() {
     () => new Set(lesson.verbs.map((v) => v.id)),
   );
   const [selectedKanji, setSelectedKanji] = useState<Set<string>>(
-    () => new Set(buildKanjiCompoundCards(lesson).map((kc) => kc.jp)),
+    () => new Set(lesson.kanji.map((k) => k.char)),
   );
+  const [kanjiScope, setKanjiScope] = useState<"all" | "inLesson" | "extended">("all");
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // Các panel chọn nhóm / động từ / kanji mặc định thu gọn cho đỡ rối —
+  // bấm tiêu đề panel để mở ra chọn lại.
+  const [openPanel, setOpenPanel] = useState<"vocab" | "verb" | "kanji" | null>(null);
 
   const resetPosition = useCallback(() => {
     setIndex(0);
     setFlipped(false);
   }, []);
 
-  const togglePicker = (
-    setter: (fn: (prev: Set<string>) => Set<string>) => void,
-    id: string,
-  ) => {
-    setter((prev) => {
+  const toggleGroup = (id: string) => {
+    setSelectedGroups((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -726,15 +651,43 @@ function Flashcards() {
     resetPosition();
   };
 
+  const toggleVerb = (id: string) => {
+    setSelectedVerbs((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+    setShuffledIds(null);
+    resetPosition();
+  };
+
+  const toggleKanji = (char: string) => {
+    setSelectedKanji((prev) => {
+      const next = new Set(prev);
+      if (next.has(char)) next.delete(char);
+      else next.add(char);
+      return next;
+    });
+    setShuffledIds(null);
+    resetPosition();
+  };
+
   const pool = useMemo(
     () =>
       allCards.filter((c) => {
-        if (source !== "all" && c.kind !== source) return false;
+        if (source === "vocab" && c.kind !== "vocab") return false;
+        if (source === "verb" && c.kind !== "verb") return false;
+        if (source === "kanji" && c.kind !== "kanji") return false;
         if (c.kind === "vocab") return c.groupId ? selectedGroups.has(c.groupId) : false;
         if (c.kind === "verb") return selectedVerbs.has(c.id);
-        return selectedKanji.has(c.jp);
+        // kanji: theo bộ chữ đã chọn + phạm vi Từ của bài / Mở rộng
+        if (!c.kanjiChar || !selectedKanji.has(c.kanjiChar)) return false;
+        if (kanjiScope === "inLesson") return c.inLesson === true;
+        if (kanjiScope === "extended") return c.inLesson === false;
+        return true;
       }),
-    [allCards, source, selectedGroups, selectedVerbs, selectedKanji],
+    [allCards, source, selectedGroups, selectedVerbs, selectedKanji, kanjiScope],
   );
 
   const deck = useMemo(() => {
@@ -763,10 +716,19 @@ function Flashcards() {
     [deck.length],
   );
 
-  const markAndNext = (m: "known" | "unknown") => {
-    setMark(current.id, marks[current.id] === m ? null : m);
-    go(1);
-  };
+  // Bấm Đã nhớ / Chưa nhớ là tự chuyển sang thẻ sau.
+  // Riêng chế độ “Chỉ ôn chưa nhớ”: bấm Đã nhớ thì thẻ tự rời bộ và thẻ kế
+  // trượt vào đúng vị trí hiện tại, nên không cộng thêm index nữa.
+  const advanceAfterMark = useCallback(
+    (status: "known" | "unknown") => {
+      setFlipped(false);
+      if (deck.length <= 1) return;
+      if (mode === "unknown" && status === "known") return;
+      setIndex((i) => (i + 1) % deck.length);
+    },
+    [deck.length, mode],
+  );
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") go(1);
@@ -795,12 +757,11 @@ function Flashcards() {
 
   const vocabTotal = allCards.filter((c) => c.kind === "vocab").length;
   const verbTotal = allCards.filter((c) => c.kind === "verb").length;
-  const kanjiTotal = kanjiCompounds.length;
+  const kanjiTotal = allCards.filter((c) => c.kind === "kanji").length;
+  const kanjiInLessonTotal = allCards.filter((c) => c.kind === "kanji" && c.inLesson).length;
+  const kanjiExtendedTotal = kanjiTotal - kanjiInLessonTotal;
   const unknownInPool = pool.filter((w) => marks[w.id] === "unknown").length;
   const frontIsJp = direction === "jp-vi";
-  const showVocabPicker = source === "all" || source === "vocab";
-  const showVerbPicker = source === "all" || source === "verb";
-  const showKanjiPicker = source === "all" || source === "kanji";
 
   const renderVerbDetail = (card: FlashCardItem) => {
     if (!card.verb) return null;
@@ -824,22 +785,35 @@ function Flashcards() {
   };
 
   const renderKanjiDetail = (card: FlashCardItem) => {
-    const kc = card.kanjiCompound;
-    if (!kc) return null;
+    if (card.kind !== "kanji") return null;
     return (
       <div className="mt-3 w-full rounded-[var(--radius)] bg-[var(--surface)] p-3 text-left">
         <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--accent)]">
-          Chữ Kanji cấu thành
+          Từ ghép kanji · Chữ {card.kanjiChar ?? ""}
         </p>
-        <ul className="mt-2 space-y-1.5 border-t border-[var(--border)] pt-2">
-          {kc.parts.map((k) => (
-            <li key={k.char} className="flex items-baseline gap-2 text-sm">
-              <span className="jp text-lg font-bold text-[var(--text)]">{k.char}</span>
-              <span className="font-semibold text-[var(--peach)]">{k.vi}</span>
-              <span className="jp text-xs text-[var(--dim)]">On: {k.on} · Kun: {k.kun}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-1.5 flex items-start gap-3">
+          <span className="jp shrink-0 text-4xl font-bold leading-none">{card.kanjiChar ?? ""}</span>
+          <div className="min-w-0 text-xs leading-relaxed">
+            <p>
+              <span className="font-semibold text-[var(--peach)]">Âm On: </span>
+              <span className="jp">{card.kanjiOn ?? ""}</span>
+              {" · "}
+              <span className="font-semibold text-[var(--peach)]">Âm Kun: </span>
+              <span className="jp">{card.kanjiKun ?? ""}</span>
+            </p>
+            <p className="mt-0.5">
+              <span className="font-semibold text-[var(--peach)]">Nghĩa chữ: </span>
+              {card.kanjiVi ?? ""}
+            </p>
+            <p className="mt-1.5">
+              <span
+                className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${card.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+              >
+                {card.inLesson ? "Từ của bài" : "Mở rộng"}
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     );
   };
@@ -862,47 +836,50 @@ function Flashcards() {
     );
   };
 
-  const flipHint = (card: FlashCardItem) =>
-    card.kind === "verb"
-      ? " — mặt sau có cấu trúc + cách dùng"
-      : card.kind === "kanji"
-        ? " — mặt sau có nghĩa & chữ Kanji cấu thành"
-        : "";
-
   return (
-    <section aria-label="Flashcard">
+    <section aria-label="Flashcard" onClickCapture={blurClickedButton}>
       <SectionTitle
         no="4"
         title="Flashcard"
-        sub="Tự chọn bộ thẻ: chọn học từ vựng, động từ, từ ghép Kanji hay tất cả, rồi tick đúng nhóm muốn ôn. Phím tắt: ← → chuyển thẻ, Space lật thẻ."
+        sub="Bấm vào thẻ để lật qua mặt sau · ← → chuyển thẻ · Space cũng lật thẻ · Bấm Đã nhớ / Chưa nhớ là qua thẻ sau."
       />
 
       {/* Chọn loại thẻ */}
       <div className="mb-3" role="group" aria-label="Chọn loại thẻ flashcard">
         <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">1 · Học cái gì?</p>
         <div className="flex flex-wrap gap-2">
-          {(
-            [
-              ["all", `Tất cả (${vocabTotal + verbTotal + kanjiTotal})`],
-              ["vocab", `Chỉ từ vựng (${vocabTotal})`],
-              ["verb", `Chỉ động từ (${verbTotal})`],
-              ["kanji", `Chỉ từ ghép Kanji (${kanjiTotal})`],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={source === id}
-              onClick={() => {
-                setSource(id);
-                setShuffledIds(null);
-                resetPosition();
-              }}
-              className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-            >
-              {label}
-            </button>
-          ))}
+          <button
+            type="button"
+            aria-pressed={source === "all"}
+            onClick={() => { setSource("all"); setOpenPanel(null); setShuffledIds(null); resetPosition(); }}
+            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "all" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          >
+            Tất cả ({vocabTotal + verbTotal + kanjiTotal})
+          </button>
+          <button
+            type="button"
+            aria-pressed={source === "vocab"}
+            onClick={() => { setSource("vocab"); setOpenPanel("vocab"); setShuffledIds(null); resetPosition(); }}
+            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "vocab" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          >
+            Chỉ từ vựng ({vocabTotal})
+          </button>
+          <button
+            type="button"
+            aria-pressed={source === "verb"}
+            onClick={() => { setSource("verb"); setOpenPanel("verb"); setShuffledIds(null); resetPosition(); }}
+            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "verb" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          >
+            Chỉ động từ ({verbTotal})
+          </button>
+          <button
+            type="button"
+            aria-pressed={source === "kanji"}
+            onClick={() => { setSource("kanji"); setOpenPanel("kanji"); setShuffledIds(null); resetPosition(); }}
+            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${source === "kanji" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          >
+            Chỉ từ ghép kanji ({kanjiTotal})
+          </button>
           <button
             type="button"
             aria-pressed={mode === "unknown"}
@@ -914,102 +891,137 @@ function Flashcards() {
         </div>
       </div>
 
-      {/* Chọn nhóm từ vựng */}
-      {showVocabPicker ? (
-        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
-          <summary>2 · Nhóm từ vựng — Đã chọn {selectedGroups.size}/{lesson.vocabGroups.length}</summary>
+      {/* Chọn nhóm từ vựng — thu gọn, bấm tiêu đề để mở */}
+      {source === "all" || source === "vocab" ? (
+        <div className="mb-2 rounded-[var(--radius)] bg-[var(--surface)] px-3 py-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-bold">2 · Chọn nhóm từ vựng</p>
-            <span className="text-xs text-[var(--dim)]">Đã chọn {lesson.vocabGroups.filter((g) => selectedGroups.has(g.id)).reduce((n, g) => n + g.items.length, 0)}/{vocabTotal} từ</span>
-            <span className="ml-auto flex gap-1.5">
-              <button type="button" onClick={() => { setSelectedGroups(new Set(lesson.vocabGroups.map((g) => g.id))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chọn tất cả</button>
-              <button type="button" onClick={() => { setSelectedGroups(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Bỏ hết</button>
+            <button
+              type="button"
+              aria-expanded={openPanel === "vocab"}
+              onClick={() => setOpenPanel((p) => (p === "vocab" ? null : "vocab"))}
+              className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-left"
+            >
+              <ChevronDown size={16} className={`shrink-0 transition-transform ${openPanel === "vocab" ? "" : "-rotate-90"}`} />
+              <span className="text-sm font-bold">2 · Nhóm từ vựng</span>
+              <span className="text-xs text-[var(--dim)]">
+                Đã chọn {lesson.vocabGroups.filter((g) => selectedGroups.has(g.id)).reduce((n, g) => n + g.items.length, 0)}/{vocabTotal}
+              </span>
+            </button>
+            <span className="flex gap-1.5">
+              <button type="button" onClick={() => { setSelectedGroups(new Set(lesson.vocabGroups.map((g) => g.id))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Chọn tất cả</button>
+              <button type="button" onClick={() => { setSelectedGroups(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Bỏ hết</button>
             </span>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {lesson.vocabGroups.map((g) => {
-              const on = selectedGroups.has(g.id);
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Nhóm từ vựng ${g.title}`}
-                  onClick={() => togglePicker(setSelectedGroups, g.id)}
-                  className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
-                >
-                  {on ? "✓ " : ""}{g.title} ({g.items.length})
-                </button>
-              );
-            })}
-          </div>
-        </details>
+          {openPanel === "vocab" ? (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {lesson.vocabGroups.map((g) => {
+                const on = selectedGroups.has(g.id);
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={`Nhóm từ vựng ${g.title}`}
+                    onClick={() => toggleGroup(g.id)}
+                    className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                  >
+                    {on ? "✓ " : ""}{g.title} ({g.items.length})
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
-      {/* Chọn động từ */}
-      {showVerbPicker ? (
-        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
-          <summary>3 · Động từ — Đã chọn {selectedVerbs.size}/{verbTotal}</summary>
+      {/* Chọn động từ — thu gọn, bấm tiêu đề để mở */}
+      {source === "all" || source === "verb" ? (
+        <div className="mb-2 rounded-[var(--radius)] bg-[var(--surface)] px-3 py-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-bold">{source === "verb" ? "2" : "3"} · Chọn động từ</p>
-            <span className="text-xs text-[var(--dim)]">Đã chọn {selectedVerbs.size}/{verbTotal} động từ — mặt sau mỗi thẻ có cấu trúc + cách dùng</span>
-            <span className="ml-auto flex gap-1.5">
-              <button type="button" onClick={() => { setSelectedVerbs(new Set(lesson.verbs.map((v) => v.id))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chọn tất cả</button>
-              <button type="button" onClick={() => { setSelectedVerbs(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Bỏ hết</button>
+            <button
+              type="button"
+              aria-expanded={openPanel === "verb"}
+              onClick={() => setOpenPanel((p) => (p === "verb" ? null : "verb"))}
+              className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-left"
+            >
+              <ChevronDown size={16} className={`shrink-0 transition-transform ${openPanel === "verb" ? "" : "-rotate-90"}`} />
+              <span className="text-sm font-bold">{source === "verb" ? "2" : "3"} · Động từ</span>
+              <span className="text-xs text-[var(--dim)]">Đã chọn {selectedVerbs.size}/{verbTotal}</span>
+            </button>
+            <span className="flex gap-1.5">
+              <button type="button" onClick={() => { setSelectedVerbs(new Set(lesson.verbs.map((v) => v.id))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Chọn tất cả</button>
+              <button type="button" onClick={() => { setSelectedVerbs(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Bỏ hết</button>
             </span>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {lesson.verbs.map((v) => {
-              const on = selectedVerbs.has(v.id);
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Động từ ${v.jp} — ${v.vi}, nhóm ${v.group}`}
-                  onClick={() => togglePicker(setSelectedVerbs, v.id)}
-                  className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
-                >
-                  {on ? "✓ " : ""}<span className="jp">{v.jp}</span> · {v.vi} <span className="opacity-70">(Nhóm {v.group})</span>
-                </button>
-              );
-            })}
-          </div>
-        </details>
+          {openPanel === "verb" ? (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {lesson.verbs.map((v) => {
+                const on = selectedVerbs.has(v.id);
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={`Động từ ${v.jp} — ${v.vi}, nhóm ${v.group}`}
+                    onClick={() => toggleVerb(v.id)}
+                    className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                  >
+                    {on ? "✓ " : ""}<span className="jp">{v.jp}</span> · {v.vi}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
-      {/* Chọn từ ghép Kanji */}
-      {showKanjiPicker ? (
-        <details className="mb-3 rounded-[var(--radius)] bg-[var(--surface)] p-3.5" open={source === "kanji"}>
-          <summary>4 · Bộ thẻ kanji — Đã chọn {selectedKanji.size} chữ</summary>
+      {/* Chọn bộ thẻ kanji — thu gọn, bấm tiêu đề để mở; chip chỉ còn chữ + số từ ghép */}
+      {source === "all" || source === "kanji" ? (
+        <div className="mb-2 rounded-[var(--radius)] bg-[var(--surface)] px-3 py-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-bold">{source === "kanji" ? "2" : "4"} · Chọn từ ghép Kanji</p>
-            <span className="text-xs text-[var(--dim)]">Đã chọn {selectedKanji.size}/{kanjiTotal} từ ghép</span>
-            <span className="ml-auto flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => { setSelectedKanji(new Set(kanjiCompounds.map((kc) => kc.jp))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chọn tất cả</button>
-              <button type="button" onClick={() => { setSelectedKanji(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Bỏ hết</button>
-              <button type="button" onClick={() => { setSelectedKanji(new Set(kanjiCompounds.filter((kc) => kc.inLesson).map((kc) => kc.jp))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chỉ từ trong bài</button>
-              <button type="button" onClick={() => { setSelectedKanji(new Set(kanjiCompounds.filter((kc) => !kc.inLesson).map((kc) => kc.jp))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1.5 text-xs font-semibold">Chỉ từ mở rộng</button>
+            <button
+              type="button"
+              aria-expanded={openPanel === "kanji"}
+              onClick={() => setOpenPanel((p) => (p === "kanji" ? null : "kanji"))}
+              className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-left"
+            >
+              <ChevronDown size={16} className={`shrink-0 transition-transform ${openPanel === "kanji" ? "" : "-rotate-90"}`} />
+              <span className="text-sm font-bold">{source === "kanji" ? "2" : "4"} · Bộ thẻ kanji</span>
+              <span className="text-xs text-[var(--dim)]">Đã chọn {selectedKanji.size}/{lesson.kanji.length} chữ</span>
+            </button>
+            <span className="flex gap-1.5">
+              <button type="button" onClick={() => { setSelectedKanji(new Set(lesson.kanji.map((k) => k.char))); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Chọn tất cả</button>
+              <button type="button" onClick={() => { setSelectedKanji(new Set()); setShuffledIds(null); resetPosition(); }} className="rounded-full bg-[var(--surface2)] px-2.5 py-1 text-xs font-semibold">Bỏ hết</button>
             </span>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {kanjiCompounds.map((kc) => {
-              const on = selectedKanji.has(kc.jp);
-              return (
-                <button
-                  key={kc.jp}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Từ ghép ${kc.jp} — ${kc.vi}`}
-                  onClick={() => togglePicker(setSelectedKanji, kc.jp)}
-                  className={`rounded-full px-3 py-2 text-sm font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
-                >
-                  {on ? "✓ " : ""}<span className="jp">{kc.jp}</span> · {kc.vi}
-                </button>
-              );
-            })}
-          </div>
-        </details>
+          {openPanel === "kanji" ? (
+            <>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="Phạm vi từ ghép kanji">
+                <button type="button" aria-pressed={kanjiScope === "all"} onClick={() => { setKanjiScope("all"); setShuffledIds(null); resetPosition(); }} className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${kanjiScope === "all" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}>Tất cả ({kanjiTotal})</button>
+                <button type="button" aria-pressed={kanjiScope === "inLesson"} onClick={() => { setKanjiScope("inLesson"); setShuffledIds(null); resetPosition(); }} className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${kanjiScope === "inLesson" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}>Từ của bài ({kanjiInLessonTotal})</button>
+                <button type="button" aria-pressed={kanjiScope === "extended"} onClick={() => { setKanjiScope("extended"); setShuffledIds(null); resetPosition(); }} className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${kanjiScope === "extended" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}>Mở rộng ({kanjiExtendedTotal})</button>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {lesson.kanji.map((k) => {
+                  const on = selectedKanji.has(k.char);
+                  const count = allCards.filter((c) => c.kind === "kanji" && c.kanjiChar === k.char).length;
+                  return (
+                    <button
+                      key={k.char}
+                      type="button"
+                      aria-pressed={on}
+                      aria-label={`Kanji ${k.char} — ${k.vi} (${count} từ ghép)`}
+                      onClick={() => toggleKanji(k.char)}
+                      className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${on ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                    >
+                      {on ? "✓ " : ""}<span className="jp text-sm">{k.char}</span> · {count}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -1033,21 +1045,21 @@ function Flashcards() {
 
       {pool.length === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Bạn chưa chọn nhóm từ, động từ hay từ ghép Kanji nào.</p>
-          <p className="mt-1 text-sm text-[var(--dim)]">Tick lại ít nhất 1 nhóm từ vựng, động từ hoặc từ ghép Kanji ở phần chọn phía trên để có thẻ học.</p>
+          <p className="font-semibold">Bạn chưa chọn nhóm từ / động từ / kanji nào.</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">Tick lại ít nhất 1 nhóm từ vựng, 1 động từ hoặc 1 chữ kanji ở phần chọn phía trên để có thẻ học.</p>
         </div>
       ) : deck.length === 0 || !current ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Trong bộ đã chọn chưa có thẻ nào bị đánh dấu Chưa nhớ.</p>
+          <p className="font-semibold">Trong bộ đã chọn chưa có từ nào bị đánh dấu Chưa nhớ.</p>
           <p className="mt-1 text-sm text-[var(--dim)]">
-            Hãy bấm nút ✗ ở phần Từ vựng / Động từ hoặc ngay dưới thẻ để gom thẻ chưa thuộc vào đây ôn riêng, hoặc tắt chế độ “Chỉ ôn chưa nhớ”.
+            Bấm ✗ ở Từ vựng / Động từ / Kanji để gom từ chưa thuộc vào đây, hoặc tắt “Chỉ ôn chưa nhớ”.
           </p>
         </div>
       ) : (
         <>
-          <div className="flip-scene mx-auto h-[30rem] max-w-md sm:h-[28rem]">
+          <div className="flip-scene mx-auto h-[22rem] max-w-md">
             <div
-              className={`flip-inner ${flipped ? "flipped" : ""}`}
+              className={`flip-inner cursor-pointer select-none ${flipped ? "flipped" : ""}`}
               role="button"
               aria-label={flipped ? "Lật về mặt trước" : "Lật thẻ xem nghĩa và cách dùng"}
               tabIndex={0}
@@ -1056,30 +1068,35 @@ function Flashcards() {
                 if (e.key === "Enter") setFlipped((f) => !f);
               }}
             >
+              {/* Mặt trước chỉ còn nội dung chính: từ đang ôn, không nhãn phụ / gợi ý */}
               <div className="flip-face overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6">
                 {frontIsJp ? (
-                  <>
-                    <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
-                    <span className="mt-4 inline-flex items-center gap-2">
-                    </span>
-                  </>
+                  <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
                 ) : (
-                  <>
-                    <span className="text-center text-3xl font-bold">{current.vi}</span>
-                  </>
+                  <span className="text-center text-3xl font-bold">{current.vi}</span>
                 )}
+                <span aria-hidden="true" className="absolute bottom-3 right-3.5 text-[var(--dim)] opacity-60">
+                  <RotateCcw size={16} />
+                </span>
               </div>
               <div className="flip-face flip-back overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface2)] p-5" style={{ justifyContent: "flex-start", alignItems: "stretch" }}>
+                <span aria-hidden="true" className="absolute bottom-3 right-3.5 text-[var(--dim)] opacity-60">
+                  <RotateCcw size={16} />
+                </span>
                 {frontIsJp ? (
-                  <p className="w-full text-center">
-                    <span className="text-2xl font-bold">{current.vi}</span>
-                    <span className="jp mt-1 block text-base text-[var(--peach)]">{current.jp}（{current.reading}）</span>
-                  </p>
+                  <>
+                    <p className="w-full text-center">
+                      <span className="text-2xl font-bold">{current.vi}</span>
+                      <span className="jp mt-1 block text-base text-[var(--peach)]">{current.jp}（{current.reading}）</span>
+                    </p>
+                  </>
                 ) : (
-                  <div className="w-full text-center">
-                    <WordJp jp={current.jp} reading={current.reading} className="text-3xl font-bold" />
-                    <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
-                  </div>
+                  <>
+                    <p className="w-full text-center">
+                      <WordJp jp={current.jp} reading={current.reading} className="text-3xl font-bold" />
+                      <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
+                    </p>
+                  </>
                 )}
                 {current.kind === "verb" ? renderVerbDetail(current) : null}
                 {current.kind === "kanji" ? renderKanjiDetail(current) : null}
@@ -1100,22 +1117,7 @@ function Flashcards() {
               {Math.min(index + 1, deck.length)} / {deck.length}
             </span>
             <div onClick={(e) => e.stopPropagation()}>
-              <span className="inline-flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => markAndNext("known")}
-                  className="inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 text-sm font-semibold min-h-10 bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
-                >
-                  <Check size={17} /> Đã nhớ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => markAndNext("unknown")}
-                  className="inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 text-sm font-semibold min-h-10 bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
-                >
-                  <X size={17} /> Chưa nhớ
-                </button>
-              </span>
+              <MarkBtns wordId={current.id} labeled onMark={advanceAfterMark} />
             </div>
             <button
               type="button"
@@ -1152,8 +1154,17 @@ function Flashcards() {
 
 function KanjiSection() {
   const { lesson } = useLesson();
-  const [replay, setReplay] = useState(0);
-  const { hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi } = useMaskState();
+  const [hideJp, setHideJp] = useState(false);
+  const [hideVi, setHideVi] = useState(false);
+  const [revealed, setRevealed] = useState<Set<string>>(new Set());
+
+  const toggleReveal = (key: string) =>
+    setRevealed((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
 
   const totals = useMemo(() => {
     let all = 0;
@@ -1172,22 +1183,78 @@ function KanjiSection() {
         title="Kanji"
         sub={`Chỉ học kanji xuất hiện trong từ vựng của bài này. ${totals.inLesson}/${totals.all} từ ghép (${totals.pct}%) là từ bạn đã học ở phần Từ vựng và Động từ của chính bài.`}
       />
-      <StickyMaskBar hint="Đang ẩn thì bấm vào ô ・・・・ để xem lại từng từ ghép hoặc nghĩa.">
-        <MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ ghép" />
-        <MaskButton active={hideVi} onClick={toggleHideVi} label="Ẩn nghĩa từ ghép" />
-      </StickyMaskBar>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          aria-pressed={hideJp}
+          onClick={() => setHideJp((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideJp ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideJp ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn từ ghép
+        </button>
+        <button
+          type="button"
+          aria-pressed={hideVi}
+          onClick={() => setHideVi((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideVi ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"}`}
+        >
+          {hideVi ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn nghĩa từ ghép
+        </button>
+        <span className="inline-flex items-center text-xs text-[var(--dim)]">
+          Đang ẩn thì bấm vào ô ・・・・ để xem lại từng từ ghép / nghĩa. Bấm vào chữ kanji lớn để xem lại hiệu ứng viết. Ôn bằng thẻ ở mục Flashcard → Chỉ từ ghép kanji.
+        </span>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {lesson.kanji.map((k) => (
-          <article key={k.char} className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
+        {lesson.kanji.map((k, i) => (
+          <KanjiCard
+            key={k.char}
+            k={k}
+            index={i}
+            hideJp={hideJp}
+            hideVi={hideVi}
+            revealed={revealed}
+            onToggleReveal={toggleReveal}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function KanjiCard({
+  k,
+  index,
+  hideJp,
+  hideVi,
+  revealed,
+  onToggleReveal,
+}: {
+  k: KanjiItem;
+  index: number;
+  hideJp: boolean;
+  hideVi: boolean;
+  revealed: Set<string>;
+  onToggleReveal: (key: string) => void;
+}) {
+  // Mỗi lần bấm vào chữ lớn, tăng writeRun để chạy lại hiệu ứng "viết".
+  const [writeRun, setWriteRun] = useState(0);
+  return (
+          <article
+            className="kanji-card rounded-[var(--radius)] bg-[var(--surface)] p-4"
+            style={{ "--i": index } as CSSProperties}
+          >
             <div className="flex items-start gap-4">
-              <span
-                key={`${k.char}-${replay}`}
-                className="kanji-write"
-                onClick={() => setReplay((r) => r + 1)}
-                title="Bấm để xem lại hiệu ứng viết chữ"
+              <button
+                type="button"
+                aria-label={`Xem lại hiệu ứng viết chữ ${k.char}`}
+                title="Bấm để xem lại hiệu ứng viết"
+                onClick={() => setWriteRun((n) => n + 1)}
+                className="shrink-0 rounded-[var(--radius)] px-1"
               >
-                {k.char}
-              </span>
+                <span key={writeRun} className="kanji-write jp text-5xl font-bold leading-none">
+                  {k.char}
+                </span>
+              </button>
               <div className="min-w-0">
                 <p className="jp text-sm text-[var(--peach)]">
                   {k.on} ・ {k.kun}
@@ -1196,53 +1263,53 @@ function KanjiSection() {
               </div>
             </div>
             <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
-              {k.compounds.map((c) => {
-                const jpKey = `${k.char}:${c.jp}:jp`;
-                const viKey = `${k.char}:${c.jp}:vi`;
-                const jpHidden = hideJp && !revealed.has(jpKey);
-                const viHidden = hideVi && !revealed.has(viKey);
+              {k.compounds.map((c, j) => {
+                const baseKey = `${k.char}:${c.jp}`;
+                const jpHidden = hideJp && !revealed.has(`${baseKey}:jp`);
+                const viHidden = hideVi && !revealed.has(`${baseKey}:vi`);
                 return (
-                  <li key={c.jp} className="flex items-center gap-2">
-                    <span className="inline-flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
+                <li
+                  key={c.jp}
+                  className="kanji-compound flex items-center gap-2"
+                  style={{ "--j": j } as CSSProperties}
+                >
+                  <span className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      aria-label={jpHidden ? `Hiện từ ghép: ${c.jp}` : undefined}
+                      onClick={() => jpHidden && onToggleReveal(`${baseKey}:jp`)}
+                      className="text-left"
+                    >
                       {jpHidden ? (
-                        <button
-                          type="button"
-                          aria-label={`Hiện từ ghép: ${c.jp}`}
-                          onClick={() => toggleReveal(jpKey)}
-                          className="text-left"
-                        >
-                          <span className="jp text-base tracking-widest text-[var(--dim)]">・・・・</span>
-                        </button>
+                        <span className="jp text-base tracking-widest text-[var(--dim)]">・・・・</span>
                       ) : (
                         <WordJp jp={c.jp} reading={c.reading} className="text-base" />
                       )}
+                    </button>{" "}
+                    <button
+                      type="button"
+                      aria-label={viHidden ? `Hiện nghĩa: ${c.jp}` : undefined}
+                      onClick={() => viHidden && onToggleReveal(`${baseKey}:vi`)}
+                      className="text-left"
+                    >
                       {viHidden ? (
-                        <button
-                          type="button"
-                          aria-label={`Hiện nghĩa: ${c.jp}`}
-                          onClick={() => toggleReveal(viKey)}
-                          className="text-left"
-                        >
-                          <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>
-                        </button>
+                        <span className="text-sm tracking-widest text-[var(--dim)]">・・・・</span>
                       ) : (
                         <span className="text-sm text-[var(--dim)]">{c.vi}</span>
                       )}
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
-                    >
-                      {c.inLesson ? "Từ của bài" : "Mở rộng"}
-                    </span>
-                    <SpeakBtn text={c.jp} label={`Nghe từ ${c.jp}`} size={15} />
-                  </li>
+                    </button>
+                  </span>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${c.inLesson ? "bg-[var(--good)] text-white" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                  >
+                    {c.inLesson ? "Từ của bài" : "Mở rộng"}
+                  </span>
+                  <SpeakBtn text={c.jp} label={`Nghe từ ${c.jp}`} size={15} />
+                </li>
                 );
               })}
             </ul>
           </article>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -1382,6 +1449,10 @@ function DialogueSection() {
   const [playing, setPlaying] = useState(false);
   const tokenRef = useRef(0);
   const lineRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  // Khung chức năng ghim ngay dưới thanh tab chính: đo chiều cao thật của
+  // thanh tab (nó xuống dòng khác nhau theo bề ngang màn hình) để ghim đúng.
+  const [barTop, setBarTop] = useState(64);
 
   const mutedRole: "teacher" | "student" | null =
     roleMode === "playStudent" ? "student" : roleMode === "playTeacher" ? "teacher" : null;
@@ -1406,10 +1477,24 @@ function DialogueSection() {
   }, []);
 
   useEffect(() => {
-    if (current >= 0) {
-      lineRefs.current[current]?.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
-  }, [current]);
+    const measure = () => {
+      const nav = document.querySelector('nav[aria-label="Các phần của bài học"]');
+      if (nav) setBarTop(Math.round(nav.getBoundingClientRect().height));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  // Tự cuộn tới câu đang đọc: đưa câu đang đọc ra giữa màn hình.
+  // Cách cũ dùng scrollIntoView block:"nearest" — câu chỉ hơi khuất ở mép
+  // dưới là trình duyệt coi như "đã thấy" và không cuộn, nên đọc tới cuối
+  // danh sách thì câu đang đọc trôi khỏi màn hình. block:"center" thì câu
+  // nào đang đọc cũng được kéo vào giữa, vẫn nằm dưới khung chức năng ghim.
+  useEffect(() => {
+    if (current < 0 || !playing) return;
+    lineRefs.current[current]?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [current, playing]);
 
   const playAll = async () => {
     if (playing) {
@@ -1527,8 +1612,14 @@ function DialogueSection() {
         </div>
       </div>
 
-      {/* Điều khiển */}
-      <div className="dialogue-toolbar-sticky mb-4 flex flex-wrap items-center gap-2">
+      {/* Điều khiển: khung ghim đứng dưới thanh tab khi cuộn xuống, để thao
+          tác (dừng / dịch / ẩn chữ / tốc độ...) lúc nào cũng trong tầm tay. */}
+      <div
+        ref={barRef}
+        className="sticky z-10 mb-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/95 p-3 shadow-lg backdrop-blur"
+        style={{ top: barTop + 6 }}
+      >
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => void playAll()}
@@ -1540,7 +1631,7 @@ function DialogueSection() {
           type="button"
           aria-pressed={showVi}
           onClick={() => setShowVi((v) => !v)}
-          className={`rounded-full px-3.5 py-2 text-sm font-semibold ${showVi ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          className={`rounded-full px-3.5 py-2 text-sm font-semibold ${showVi ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)]"}`}
         >
           Dịch Việt
         </button>
@@ -1548,22 +1639,23 @@ function DialogueSection() {
           type="button"
           aria-pressed={hideText}
           onClick={() => setHideText((v) => !v)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideText ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${hideText ? "bg-[var(--peach)] text-[var(--on-accent)]" : "bg-[var(--surface2)]"}`}
         >
           {hideText ? <Eye size={16} /> : <EyeOff size={16} />} Ẩn chữ
         </button>
-        <label className="inline-flex items-center gap-1.5 text-sm">
-          <span className="text-[var(--dim)]">Tốc độ {speed}x</span>
+        <label className="inline-flex items-center gap-2 text-sm">
+          <span className="text-[var(--dim)]">Tốc độ</span>
           <input
             type="range"
+            aria-label="Tốc độ phát hội thoại"
             min={0.5}
             max={1.5}
             step={0.05}
             value={speed}
             onChange={(e) => setSpeed(Number(e.target.value))}
-            className="speed-slider"
-            aria-label="Tốc độ phát hội thoại"
+            className="w-28 cursor-pointer accent-[var(--accent)] sm:w-36"
           />
+          <span className="w-11 shrink-0 font-semibold">{Number(speed.toFixed(2))}x</span>
         </label>
         <label className="inline-flex items-center gap-1.5 text-sm">
           <span className="text-[var(--dim)]">Vai</span>
@@ -1571,7 +1663,7 @@ function DialogueSection() {
             aria-label="Chế độ nhập vai"
             value={roleMode}
             onChange={(e) => setRoleMode(e.target.value as RoleMode)}
-            className="rounded-full bg-[var(--surface)] px-2.5 py-2 font-semibold"
+            className="rounded-full bg-[var(--surface2)] px-2.5 py-2 font-semibold"
           >
             <option value="both">Nghe cả hai vai</option>
             <option value="playStudent">Đóng vai {dlg.studentName} (tự nói)</option>
@@ -1584,7 +1676,7 @@ function DialogueSection() {
             aria-label="Khoảng nghỉ giữa các câu hội thoại"
             value={gap}
             onChange={(e) => setGap(Number(e.target.value))}
-            className="rounded-full bg-[var(--surface)] px-2.5 py-2 font-semibold"
+            className="rounded-full bg-[var(--surface2)] px-2.5 py-2 font-semibold"
           >
             {GAPS.map((g) => (
               <option key={g} value={g}>{g}s</option>
@@ -1601,7 +1693,7 @@ function DialogueSection() {
                 setVoiceURI(e.target.value);
                 setPreferredVoice(e.target.value || null);
               }}
-              className="max-w-44 rounded-full bg-[var(--surface)] px-2.5 py-2 font-semibold"
+              className="max-w-44 rounded-full bg-[var(--surface2)] px-2.5 py-2 font-semibold"
             >
               <option value="">Mặc định (giọng hay nhất)</option>
               {voices.map((v) => (
@@ -1612,52 +1704,54 @@ function DialogueSection() {
         ) : null}
       </div>
       {mutedRole ? (
-        <p className="-mt-2 mb-3 text-sm text-[var(--peach)]">
+        <p className="mt-2.5 text-sm text-[var(--peach)]">
           Đang ở chế độ nhập vai: tới lượt {nameOf(mutedRole)} thì máy sẽ im lặng — bạn tự nói câu đó, máy chờ rồi mới đọc tiếp.
         </p>
       ) : null}
+      </div>
 
       <ol className="space-y-3">
         {dlg.lines.map((line, i) => {
           const isStudent = line.who === "student";
           return (
-            <li
-              key={i}
-              ref={(el) => {
-                lineRefs.current[i] = el;
-              }}
-              className={`flex items-end gap-2 ${isStudent ? "flex-row-reverse" : ""}`}
-            >
-              <img
-                src={imgOf(line.who)}
-                alt=""
-                className="h-10 w-10 shrink-0 rounded-full object-cover"
-              />
-              <div className={`min-w-0 max-w-[78%] ${isStudent ? "text-right" : ""}`}>
-                <p className="jp mb-1 px-1 text-xs font-bold text-[var(--peach)]">{nameOf(line.who)}</p>
-                <div
-                  className={`inline-block rounded-2xl px-3.5 py-2.5 text-left transition ${isStudent ? "rounded-br-sm" : "rounded-bl-sm"
-                    } ${i === current ? "ring-2 ring-[var(--accent)]" : ""}`}
-                  style={{
-                    background: isStudent
-                      ? "color-mix(in srgb, var(--accent) 20%, var(--surface))"
-                      : "var(--surface)",
-                  }}
-                >
-                  {hideText ? (
-                    <p className="tracking-widest text-[var(--dim)]">・・・・・・</p>
-                  ) : (
-                    <>
-                      <p className="text-base leading-relaxed">
-                        <Furi text={line.jp} />
-                      </p>
-                      {showVi ? <p className="mt-0.5 text-sm text-[var(--dim)]">{line.vi}</p> : null}
-                    </>
-                  )}
-                </div>
+          <li
+            key={i}
+            ref={(el) => {
+              lineRefs.current[i] = el;
+            }}
+            className={`flex items-end gap-2 ${isStudent ? "flex-row-reverse" : ""}`}
+          >
+            <img
+              src={imgOf(line.who)}
+              alt=""
+              className="h-10 w-10 shrink-0 rounded-full object-cover"
+            />
+            <div className={`min-w-0 max-w-[78%] ${isStudent ? "text-right" : ""}`}>
+              <p className="jp mb-1 px-1 text-xs font-bold text-[var(--peach)]">{nameOf(line.who)}</p>
+              <div
+                className={`inline-block rounded-2xl px-3.5 py-2.5 text-left transition ${
+                  isStudent ? "rounded-br-sm" : "rounded-bl-sm"
+                } ${i === current ? "ring-2 ring-[var(--accent)]" : ""}`}
+                style={{
+                  background: isStudent
+                    ? "color-mix(in srgb, var(--accent) 20%, var(--surface))"
+                    : "var(--surface)",
+                }}
+              >
+                {hideText ? (
+                  <p className="tracking-widest text-[var(--dim)]">・・・・・・</p>
+                ) : (
+                  <>
+                    <p className="text-base leading-relaxed">
+                      <Furi text={line.jp} />
+                    </p>
+                    {showVi ? <p className="mt-0.5 text-sm text-[var(--dim)]">{line.vi}</p> : null}
+                  </>
+                )}
               </div>
-              <SpeakBtn text={line.jp} label={`Nghe lại câu ${i + 1} của ${nameOf(line.who)}`} rate={speed} size={16} role={line.who === "teacher" ? "A" : "B"} />
-            </li>
+            </div>
+            <SpeakBtn text={line.jp} label={`Nghe lại câu ${i + 1} của ${nameOf(line.who)}`} rate={speed} size={16} role={line.who === "teacher" ? "A" : "B"} />
+          </li>
           );
         })}
       </ol>
@@ -1678,7 +1772,7 @@ function ListeningSection() {
       <SectionTitle
         no=""
         title="Luyện nghe 3 lượt"
-        sub="Lượt 1: nghe không nhìn chữ, chọn ý chính. Lượt 2: hiện chữ để đối chiếu. Lượt 3: nghe lại và nói theo. Câu nghe chỉ dùng từ của bài này."
+        sub="3 lượt: nghe không nhìn chữ → đối chiếu chữ → nghe lại và nói theo."
       />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <label className="inline-flex items-center gap-1.5 text-sm">
@@ -1755,12 +1849,13 @@ function ListeningSection() {
                       type="button"
                       aria-pressed={isPicked}
                       onClick={() => setChosen((c) => ({ ...c, [item.id]: oi }))}
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== undefined && isAnswer
-                        ? "bg-[var(--good)] text-white"
-                        : isPicked
-                          ? "bg-[var(--bad)] text-white"
-                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                        }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
+                        pick !== undefined && isAnswer
+                          ? "bg-[var(--good)] text-white"
+                          : isPicked
+                            ? "bg-[var(--bad)] text-white"
+                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                      }`}
                     >
                       {opt}
                     </button>
@@ -1828,7 +1923,7 @@ function SpeakingSection() {
       <SectionTitle
         no=""
         title="Luyện nói · Shadowing"
-        sub="Nghe 1 câu, máy dừng lại để bạn nhắc theo thật to, rồi mới sang câu tiếp theo. Chọn 1 hội thoại để luyện."
+        sub="Nghe 1 câu, nhắc theo thật to, rồi mới sang câu tiếp theo."
       />
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
         {dialogues.map((d, i) => (
@@ -1875,16 +1970,44 @@ function SpeakingSection() {
 
 function ReadingSection() {
   const { lesson } = useLesson();
-  const reading = lesson.reading;
-  const [chosen, setChosen] = useState<Record<number, number>>({});
+  const readings = useMemo(
+    () => [lesson.reading, ...(EXTRA_READINGS[lesson.id] ?? [])],
+    [lesson],
+  );
+  const [readingIdx, setReadingIdx] = useState(0);
+  const reading = readings[Math.min(readingIdx, readings.length - 1)] ?? lesson.reading;
+  const [chosenByReading, setChosenByReading] = useState<Record<number, Record<number, number>>>({});
+  const chosen = chosenByReading[readingIdx] ?? {};
+  const setChosen = (updater: (c: Record<number, number>) => Record<number, number>) =>
+    setChosenByReading((all) => ({ ...all, [readingIdx]: updater(all[readingIdx] ?? {}) }));
   return (
     <section aria-label="Đọc hiểu">
-      <SectionTitle no="" title={`Đọc hiểu · ${reading.title}`} sub="Bài đọc chỉ dùng từ vựng, động từ và ngữ pháp của bài này (cộng vài từ của các bài trước để ôn lại)." />
+      <SectionTitle no="" title={`Đọc hiểu · ${reading.title}`} sub="Chỉ dùng từ của bài này và các bài trước." />
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Chọn bài đọc">
+        {readings.map((r, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={i === readingIdx}
+            onClick={() => setReadingIdx(i)}
+            className={`rounded-full px-3.5 py-2 text-sm font-bold ${
+              i === readingIdx
+                ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                : "bg-[var(--surface)] text-[var(--text)]"
+            }`}
+          >
+            Bài đọc {i + 1}
+          </button>
+        ))}
+        <span className="inline-flex items-center rounded-full bg-[var(--surface2)] px-3 py-2 text-xs font-semibold text-[var(--dim)]">
+          {readings.length} bài đọc · mỗi bài 3 câu hỏi
+        </span>
+      </div>
       <article className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
         <div className="mb-3 flex justify-end">
           <button
             type="button"
-            onClick={() => void speakQueue(reading.paragraphs, 0.95, () => { })}
+            onClick={() => void speakQueue(reading.paragraphs, 0.95, () => {})}
             className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3.5 py-2 text-sm font-semibold"
           >
             <Volume2 size={16} /> Nghe cả bài đọc
@@ -1914,12 +2037,13 @@ function ReadingSection() {
                       type="button"
                       aria-pressed={isPicked}
                       onClick={() => setChosen((c) => ({ ...c, [qi]: oi }))}
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== undefined && isAnswer
-                        ? "bg-[var(--good)] text-white"
-                        : isPicked
-                          ? "bg-[var(--bad)] text-white"
-                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                        }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
+                        pick !== undefined && isAnswer
+                          ? "bg-[var(--good)] text-white"
+                          : isPicked
+                            ? "bg-[var(--bad)] text-white"
+                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                      }`}
                     >
                       <Furi text={opt} />
                     </button>
@@ -1936,6 +2060,27 @@ function ReadingSection() {
           );
         })}
       </div>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          disabled={readingIdx === 0}
+          onClick={() => setReadingIdx((i) => Math.max(0, i - 1))}
+          className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-bold disabled:opacity-40"
+        >
+          <ChevronLeft size={15} /> Bài đọc trước
+        </button>
+        <span className="text-sm font-semibold text-[var(--dim)]">
+          Bài {readingIdx + 1} / {readings.length}
+        </span>
+        <button
+          type="button"
+          disabled={readingIdx >= readings.length - 1}
+          onClick={() => setReadingIdx((i) => Math.min(readings.length - 1, i + 1))}
+          className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-bold disabled:opacity-40"
+        >
+          Bài đọc tiếp <ChevronRight size={15} />
+        </button>
+      </div>
     </section>
   );
 }
@@ -1947,6 +2092,13 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
   const quiz = lesson.quiz;
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
   const [saved, setSaved] = useState(false);
+  const saveScore = {
+    isPending: false,
+    mutate: (args: { score: number; total: number }) => {
+      setSaved(true);
+      onSaveScore(args.score, args.total);
+    },
+  };
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const score = answers.reduce<number>(
@@ -1956,11 +2108,10 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
   const allAnswered = answeredCount === quiz.length;
 
   useEffect(() => {
-    if (allAnswered && !saved) {
-      setSaved(true);
-      onSaveScore(score, quiz.length);
+    if (allAnswered && !saved && !saveScore.isPending) {
+      saveScore.mutate({ score, total: quiz.length });
     }
-  }, [allAnswered, saved, onSaveScore, score, quiz.length]);
+  }, [allAnswered, saved, saveScore, score, quiz.length]);
 
   const reset = () => {
     setAnswers(quiz.map(() => null));
@@ -1972,7 +2123,7 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
       <SectionTitle
         no=""
         title="Bài tập thêm · 10 câu"
-        sub="4 dạng câu hỏi: chọn nghĩa, chọn kanji theo cách đọc, điền vào câu, phân biệt chữ gần giống. Chọn xong là hiện giải thích ngay. Điểm cao nhất được lưu lại."
+        sub="Chọn xong là hiện giải thích ngay. Điểm cao nhất được lưu lại."
       />
       {bestScore !== null ? (
         <p className="mb-4 inline-block rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold">
@@ -2001,12 +2152,13 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
                       onClick={() =>
                         setAnswers((prev) => prev.map((a, i) => (i === qi ? oi : a)))
                       }
-                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${pick !== null && isAnswer
-                        ? "bg-[var(--good)] text-white"
-                        : isPicked
-                          ? "bg-[var(--bad)] text-white"
-                          : "bg-[var(--surface2)] hover:bg-[var(--border)]"
-                        }`}
+                      className={`rounded-[var(--radius)] px-3 py-2.5 text-left text-sm font-semibold transition ${
+                        pick !== null && isAnswer
+                          ? "bg-[var(--good)] text-white"
+                          : isPicked
+                            ? "bg-[var(--bad)] text-white"
+                            : "bg-[var(--surface2)] hover:bg-[var(--border)]"
+                      }`}
                     >
                       <Furi text={opt} />
                     </button>
@@ -2060,7 +2212,7 @@ function RoadmapSection() {
       <SectionTitle
         no=""
         title="Lộ trình đầy đủ · 16 bài · N5 → N4+"
-        sub="Số bài dãn ra từ 11 bài cũ thành 16 bài vì tách các bài bị dồn (Bệnh viện / Hành chính, cụm bài 12–15 cũ) và thêm Bài 16 cầu nối N4+. Mỗi bài nhẹ hơn (chỉ còn phần lõi đúng chủ đề), tổng lượng kiến thức không giảm — xem bảng đối chiếu ngay dưới đây."
+        sub="Mục tiêu của lộ trình — đối chiếu với chuẩn N4 ở bảng dưới."
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
@@ -2080,16 +2232,11 @@ function RoadmapSection() {
       <div className="mb-4 rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4">
         <h3 className="flex items-center gap-2 font-bold">
           <ShieldCheck size={19} className="text-[var(--accent)]" />
-          Cam kết N4+ được đảm bảo bằng cách nào — không phải hứa bằng lời
+          Cam kết N4+
         </h3>
         <p className="mt-2 text-sm leading-relaxed">
-          Các con số ở trang này là <strong>mục tiêu bắt buộc</strong> của lộ trình đầy đủ: khi làm đủ
-          16 bài đúng theo bảng này, phần <strong>nội dung</strong> sẽ bao phủ đủ chuẩn N4 và có thêm phần
-          cầu nối lên N4+ — và điều đó kiểm chứng được bằng checklist đo được ở bảng dưới, không phải bằng cảm tính.
-          Cả 16 bài đã làm xong đầy đủ trong trang này theo đúng các mục tiêu đó — về
-          Trang chủ để chọn bài và học ngay. Nói thẳng phần còn lại: bạn có <em>đạt</em> N4+ hay không còn phụ thuộc
-          vào việc học đều và ôn lại theo vòng lặp (đánh dấu Chưa nhớ → ôn riêng bằng flashcard), phần đó
-          không ai học thay bạn được.
+          Cả 16 bài đã làm đủ theo các mục tiêu này — kiểm chứng được bằng bảng dưới.
+          Đạt N4+ hay không còn tùy bạn học đều và ôn lại; phần đó không ai học thay được.
         </p>
       </div>
 
@@ -2113,8 +2260,7 @@ function RoadmapSection() {
         <Flag size={18} className="text-[var(--accent)]" /> Danh sách 16 bài
       </h3>
       <p className="mb-3 text-sm text-[var(--dim)]">
-        Thứ tự giữ đúng bản đã đề xuất. Cả 16 bài đều đã làm xong đầy đủ theo đúng format của
-        Bài 1 (bài mẫu) — về Trang chủ để chọn bài và học ngay.
+        Cả 16 bài đã xong theo format Bài 1 — về Trang chủ để học.
       </p>
       <ol className="space-y-2.5">
         {ROADMAP_LESSONS.map((l) => (
@@ -2147,8 +2293,8 @@ function RoadmapSection() {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
-          <h3 className="font-bold">Đã chốt · Format mẫu (điểm 2 — đúng)</h3>
-          <p className="mt-1 text-sm text-[var(--dim)]">Mọi bài còn lại áp dụng y hệt format của Bài 1 này:</p>
+          <h3 className="font-bold">Format mẫu của mỗi bài</h3>
+          <p className="mt-1 text-sm text-[var(--dim)]">Mọi bài đều theo format của Bài 1:</p>
           <ul className="mt-2.5 space-y-2">
             {FORMAT_CHECKLIST.map((f) => (
               <li key={f} className="flex gap-2 text-sm leading-relaxed">
@@ -2159,8 +2305,8 @@ function RoadmapSection() {
           </ul>
         </div>
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
-          <h3 className="font-bold">Đã chốt · Giữ cấu trúc repo (điểm 3 — đúng)</h3>
-          <p className="mt-1 text-sm text-[var(--dim)]">Làm trên repo nihon-go hiện tại, không viết lại từ đầu:</p>
+          <h3 className="font-bold">Cấu trúc repo được giữ</h3>
+          <p className="mt-1 text-sm text-[var(--dim)]">Làm trên repo nihon-go hiện tại:</p>
           <ul className="mt-2.5 space-y-2">
             {REPO_KEEP.map((f) => (
               <li key={f} className="flex gap-2 text-sm leading-relaxed">
@@ -2183,14 +2329,13 @@ function RepoGuideSection() {
       <SectionTitle
         no=""
         title="Hướng dẫn cập nhật lên repo của bạn"
-        sub="Điểm 4 đã chốt: làm xong rồi mới hướng dẫn — và đây là bản hướng dẫn. Bạn là người tự đẩy code lên GitHub của mình (qua Pull Request), không ai push thẳng vào repo của bạn. Bạn chỉ cần máy Windows đã có sẵn Node.js, Git và VS Code."
+        sub="7 bước tự đẩy code lên GitHub của bạn, qua nhánh riêng rồi mới merge vào main."
       />
       <div className="mb-4 flex items-start gap-2.5 rounded-[var(--radius)] bg-[var(--surface)] p-4 text-sm leading-relaxed">
         <GitBranch size={18} className="mt-0.5 shrink-0 text-[var(--accent)]" />
         <p>
-          Repo áp dụng: <strong>github.com/minhmq2244/nihon-go</strong>. Nguyên tắc an toàn xuyên suốt cả
-          7 bước: làm trên <strong>nhánh riêng</strong> trước, build thử thành công trên máy bạn rồi mới
-          merge vào <strong>main</strong> — nên bản web đang chạy không bao giờ bị vỡ giữa chừng.
+          Repo: <strong>github.com/minhmq2244/nihon-go</strong> — làm trên <strong>nhánh riêng</strong>,
+          build thử OK rồi mới merge vào <strong>main</strong>.
         </p>
       </div>
       <ol className="space-y-3">
@@ -2216,10 +2361,1745 @@ function RepoGuideSection() {
           <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-[var(--good)]" /><span>Danh sách file thay đổi trong Pull Request khớp với danh sách file đi kèm trong zip — không thừa file lạ, không thiếu file nào.</span></li>
         </ul>
         <p className="mt-3 text-sm text-[var(--dim)]">
-          Kẹt ở bước nào thì chụp màn hình đúng dòng lỗi / màn hình đó gửi lại — sẽ được hướng dẫn xử lý
-          đúng bước đó, bạn không cần tự đoán.
+          Kẹt ở bước nào, chụp màn hình lỗi gửi lại để được hướng dẫn đúng bước đó.
         </p>
       </div>
+    </section>
+  );
+}
+
+/* ------------- Tham chiếu chéo: từ trong sổ ↔ từ trong 16 bài ------------- */
+
+interface LessonWordRef {
+  lessonId: string;
+  lessonNo: number;
+  lessonTitle: string;
+  section: "tuvung" | "dongtu";
+  jp: string;
+  vi: string;
+}
+
+function normalizeJpKey(s: string): string {
+  return s.replace(/[\s　]/g, "").trim();
+}
+
+/** Tra cứu mọi từ & động từ của 16 bài theo mặt chữ và cách đọc (động từ tra
+ *  thêm được cả thể ます / thể て), để từ vớt ngoài đời đối chiếu ngược về bài. */
+const LESSON_WORD_INDEX: Map<string, LessonWordRef> = (() => {
+  const map = new Map<string, LessonWordRef>();
+  const put = (key: string, ref: LessonWordRef) => {
+    const k = normalizeJpKey(key);
+    if (k && !map.has(k)) map.set(k, ref);
+  };
+  for (const lesson of LESSONS) {
+    for (const g of lesson.vocabGroups) {
+      for (const item of g.items) {
+        const ref: LessonWordRef = {
+          lessonId: lesson.id,
+          lessonNo: lesson.no,
+          lessonTitle: lesson.titleVi,
+          section: "tuvung",
+          jp: item.jp,
+          vi: item.vi,
+        };
+        put(item.jp, ref);
+        put(item.reading, ref);
+      }
+    }
+    for (const v of lesson.verbs) {
+      const ref: LessonWordRef = {
+        lessonId: lesson.id,
+        lessonNo: lesson.no,
+        lessonTitle: lesson.titleVi,
+        section: "dongtu",
+        jp: v.jp,
+        vi: v.vi,
+      };
+      put(v.jp, ref);
+      put(v.reading, ref);
+      put(v.masu, ref);
+      put(v.te, ref);
+    }
+  }
+  return map;
+})();
+
+function findLessonWord(jp: string, reading: string): LessonWordRef | null {
+  const j = normalizeJpKey(jp);
+  if (j) {
+    const hit = LESSON_WORD_INDEX.get(j);
+    if (hit) return hit;
+  }
+  const r = normalizeJpKey(reading);
+  if (r) {
+    const hit = LESSON_WORD_INDEX.get(r);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function isWordDue(w: PersonalWord, nowMs: number): boolean {
+  return w.dueAt === null || w.dueAt <= nowMs;
+}
+
+/* Gom sổ từ theo ngày thêm vào (giờ địa phương của máy người học).
+   Sang 00:00 là ngày mới bắt đầu: từ thêm hôm nay nằm ở nhóm hôm nay,
+   toàn bộ từ của hôm qua tự khép lại trong nhóm của ngày hôm qua —
+   không cần thao tác tay và không cần việc chạy nền nào cả. */
+function localDayKey(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function formatDayDate(ms: number): string {
+  const d = new Date(ms);
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+}
+
+const WEEKDAY_VI = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"] as const;
+
+function dayRelativeLabel(ms: number, nowMs: number): string {
+  const key = localDayKey(ms);
+  if (key === localDayKey(nowMs)) return "Hôm nay";
+  const yesterday = new Date(nowMs);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (key === localDayKey(yesterday.getTime())) return "Hôm qua";
+  return WEEKDAY_VI[new Date(ms).getDay()] ?? "";
+}
+
+interface DayGroup {
+  key: string;
+  /** Mốc thời gian đại diện cho ngày (từ mới nhất trong nhóm) để lấy nhãn ngày. */
+  sampleMs: number;
+  words: PersonalWord[];
+}
+
+function groupWordsByDay(list: PersonalWord[]): DayGroup[] {
+  const map = new Map<string, DayGroup>();
+  for (const w of list) {
+    const key = localDayKey(w.createdAt);
+    const g = map.get(key);
+    if (g) {
+      g.words.push(w);
+      if (w.createdAt > g.sampleMs) g.sampleMs = w.createdAt;
+    } else {
+      map.set(key, { key, sampleMs: w.createdAt, words: [w] });
+    }
+  }
+  return [...map.values()].sort((a, b) => b.sampleMs - a.sampleMs);
+}
+
+function LessonRefChip({
+  jp,
+  reading,
+  onOpen,
+}: {
+  jp: string;
+  reading: string;
+  onOpen: (ref: LessonWordRef) => void;
+}) {
+  const ref = findLessonWord(jp, reading);
+  if (!ref) return null;
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span className="inline-flex items-center gap-1 font-semibold text-[var(--good)]">
+        <BookOpen size={13} /> Có trong Bài {ref.lessonNo} · {ref.lessonTitle}
+      </span>
+      <button
+        type="button"
+        onClick={() => onOpen(ref)}
+        className="rounded-full bg-[var(--surface2)] px-2 py-0.5 font-bold text-[var(--accent)]"
+      >
+        Vào bài ôn
+      </button>
+    </span>
+  );
+}
+
+/* ---------------- Định dạng Import NIHONGO_WORDS_v1 ----------------
+   Chuẩn import chính thức của Sổ từ: 1 mảng JSON, mỗi phần tử 1 từ, đúng
+   7 trường jp / reading / vi / exampleJp / exampleVi / source / note —
+   chỉ jp và vi bắt buộc. Dự phòng: CSV với dòng header đúng 7 tên trường.
+   Chuẩn này cũng sống ngay trong web (mục Định dạng & mẫu cho AI bên dưới)
+   để người học copy đưa cho bất kỳ AI nào khác soạn giúp. */
+
+interface ImportRow {
+  jp: string;
+  reading: string;
+  vi: string;
+  exampleJp: string;
+  exampleVi: string;
+  source: string;
+  note: string;
+}
+
+const IMPORT_FIELDS: { name: keyof ImportRow; required: boolean; desc: string; example: string }[] = [
+  { name: "jp", required: true, desc: "Từ tiếng Nhật, giữ nguyên kanji/kana", example: "懐かしい" },
+  { name: "reading", required: false, desc: "Cách đọc hiragana", example: "なつかしい" },
+  { name: "vi", required: true, desc: "Nghĩa tiếng Việt", example: "nhớ nhung, hoài niệm" },
+  { name: "exampleJp", required: false, desc: "Câu ví dụ tiếng Nhật", example: "昔の写真を見ると懐かしい気持ちになる。" },
+  { name: "exampleVi", required: false, desc: "Dịch câu ví dụ sang tiếng Việt", example: "Nhìn ảnh cũ, tôi thấy nhớ nhung." },
+  { name: "source", required: false, desc: "Nguồn gặp từ: tên clip, bài học, truyện, nhạc…", example: "Clip YouTube: …" },
+  { name: "note", required: false, desc: "Ghi chú riêng", example: "Hay dùng khi nói về kỷ niệm" },
+];
+
+const IMPORT_SAMPLE_JSON = `[
+  {
+    "jp": "懐かしい",
+    "reading": "なつかしい",
+    "vi": "nhớ nhung, hoài niệm",
+    "exampleJp": "昔の写真を見ると懐かしい気持ちになる。",
+    "exampleVi": "Nhìn ảnh cũ, tôi thấy nhớ nhung.",
+    "source": "Clip YouTube: ...",
+    "note": ""
+  }
+]`;
+
+const IMPORT_SAMPLE_CSV = `jp,reading,vi,exampleJp,exampleVi,source,note
+懐かしい,なつかしい,"nhớ nhung, hoài niệm",昔の写真を見ると懐かしい気持ちになる。,Nhìn ảnh cũ tôi thấy nhớ nhung.,Clip YouTube: ...,`;
+
+const IMPORT_AI_PROMPT =
+  "Đây là format import chuẩn NIHONGO_WORDS_v1 của tôi: 1 mảng JSON, mỗi từ 1 object gồm đúng 7 trường jp, reading, vi, exampleJp, exampleVi, source, note — chỉ jp và vi là bắt buộc, trường nào không có thì để \"\". Khi tôi nói “tạo format import”, hãy chỉ trả về 1 khối JSON đúng format đó cho các từ tôi vừa hỏi, không thêm giải thích, không thêm từ khác.";
+
+const IMPORT_SPEC_MD = `# Format Import — Sổ từ của tôi (Nihongo)
+
+Chuẩn này dùng để import từ mới vào mục **Sổ từ của tôi** trong web Nihongo.
+Bất kỳ AI nào cũng làm được, chỉ cần đưa file này cho AI đó.
+
+## Cách dùng từ bây giờ
+
+1. Bạn kêu AI giải thích từ mới như bình thường.
+2. Bạn chỉ cần nói: **“Tạo format import cho từ này”**
+3. AI trả về đúng 1 khối JSON theo mẫu dưới đây, bạn copy nguyên khối đó.
+4. Trong web Nihongo, mở **Sổ từ của tôi → Import**, dán JSON vào, bấm xem trước rồi bấm Import là xong.
+
+Không cần gõ lại từng ô, không cần điền đủ mọi trường mới lưu được.
+
+## Định dạng chuẩn: NIHONGO_WORDS_v1
+
+- Định dạng: JSON, là 1 mảng \`[]\`, mỗi phần tử là 1 từ.
+- Chỉ có đúng 7 trường dưới đây, không thêm, không đổi tên.
+- Chỉ 2 trường bắt buộc: \`jp\` và \`vi\`. Các trường còn lại không có thì để \`""\`.
+
+| Trường | Bắt buộc | Nghĩa |
+|---|---|---|
+| \`jp\` | Có | Từ tiếng Nhật, giữ nguyên kanji/kana |
+| \`reading\` | Không | Cách đọc hiragana |
+| \`vi\` | Có | Nghĩa tiếng Việt |
+| \`exampleJp\` | Không | Câu ví dụ tiếng Nhật |
+| \`exampleVi\` | Không | Dịch câu ví dụ sang tiếng Việt |
+| \`source\` | Không | Nguồn gặp từ này: tên clip, bài học, truyện, nhạc... |
+| \`note\` | Không | Ghi chú riêng |
+
+## Mẫu JSON — copy nguyên khối này
+
+\`\`\`json
+${IMPORT_SAMPLE_JSON}
+\`\`\`
+
+## Dạng CSV (dự phòng, nếu không dùng JSON)
+
+- Dòng đầu tiên bắt buộc là header, đúng thứ tự này:
+  \`jp,reading,vi,exampleJp,exampleVi,source,note\`
+- Mỗi từ là 1 dòng. Ô nào có dấu phẩy hoặc dấu \`"\` thì bọc trong dấu \`"..." \`.
+- Ô trống thì để trống, không ghi \`null\`.
+
+## Quy tắc cho AI khi tạo format import
+
+Khi người dùng nói “tạo format import”, “làm format import cho từ này”, hoặc đưa file này cho AI khác, AI phải:
+
+1. Chỉ trả về 1 khối JSON duy nhất theo đúng mẫu trên, không thêm giải thích, không thêm tiêu đề, không thêm markdown thừa ngoài khối code JSON.
+2. Điền \`jp\` và \`vi\` đầy đủ. \`reading\` điền cách đọc hiragana nếu biết, không biết thì để \`""\`, không đoán bừa.
+3. \`exampleJp\` lấy câu ví dụ đã giải thích cho người dùng, nếu có. \`exampleVi\` dịch đúng câu đó.
+4. \`source\` ghi đúng nguồn người dùng nói, ví dụ tên clip / link clip / tên bài. Không có thì để \`""\`.
+5. Nếu có nhiều từ, cho tất cả vào cùng 1 mảng JSON, mỗi từ 1 object.
+6. Không tự thêm từ khác, không tự sửa nghĩa đã chốt với người dùng.
+
+## Câu lệnh mẫu đưa cho AI khác
+
+> Đây là format import chuẩn NIHONGO_WORDS_v1 của tôi (xem file FORMAT-IMPORT-SO-TU.md). Khi tôi nói “tạo format import”, hãy chỉ trả về 1 khối JSON đúng format đó cho các từ tôi vừa hỏi, không thêm giải thích.
+`;
+
+function coerceImportRow(raw: unknown): ImportRow | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+  const o = raw as Record<string, unknown>;
+  const s = (v: unknown) => (v === null || v === undefined ? "" : String(v).trim());
+  return {
+    jp: s(o.jp),
+    reading: s(o.reading),
+    vi: s(o.vi),
+    exampleJp: s(o.exampleJp),
+    exampleVi: s(o.exampleVi),
+    source: s(o.source),
+    note: s(o.note),
+  };
+}
+
+function extractJsonRows(text: string): ImportRow[] | null {
+  const candidates: string[] = [];
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (fence?.[1]) candidates.push(fence[1].trim());
+  candidates.push(text.trim());
+  const open = text.indexOf("[");
+  const close = text.lastIndexOf("]");
+  if (open >= 0 && close > open) candidates.push(text.slice(open, close + 1));
+  const objOpen = text.indexOf("{");
+  const objClose = text.lastIndexOf("}");
+  if (objOpen >= 0 && objClose > objOpen) candidates.push(text.slice(objOpen, objClose + 1));
+  for (const c of candidates) {
+    try {
+      const parsed: unknown = JSON.parse(c);
+      const arr: unknown[] = Array.isArray(parsed)
+        ? parsed
+        : typeof parsed === "object" && parsed !== null && Array.isArray((parsed as { words?: unknown }).words)
+          ? ((parsed as { words: unknown[] }).words as unknown[])
+          : typeof parsed === "object" && parsed !== null
+            ? [parsed]
+            : [];
+      if (arr.length === 0) continue;
+      const rows = arr.map(coerceImportRow).filter((r): r is ImportRow => r !== null);
+      if (rows.length > 0) return rows;
+    } catch {
+      /* thử ứng viên tiếp theo */
+    }
+  }
+  return null;
+}
+
+function parseDelimitedRows(text: string): string[][] {
+  const firstLine = text.split(/\r?\n/, 1)[0] ?? "";
+  const delim = firstLine.includes("\t") ? "\t" : ",";
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let inQuotes = false;
+  const pushCell = () => {
+    row.push(cell);
+    cell = "";
+  };
+  const pushRow = () => {
+    pushCell();
+    rows.push(row);
+    row = [];
+  };
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]!;
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i += 1;
+        } else inQuotes = false;
+      } else cell += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === delim) {
+      pushCell();
+    } else if (ch === "\n") {
+      pushRow();
+    } else if (ch !== "\r") {
+      cell += ch;
+    }
+  }
+  if (cell !== "" || row.length > 0) pushRow();
+  return rows.filter((r) => r.some((c) => c.trim() !== ""));
+}
+
+function extractCsvRows(text: string): ImportRow[] | null {
+  const table = parseDelimitedRows(text);
+  if (table.length < 2) return null;
+  const header = (table[0] ?? []).map((h) => h.trim());
+  const idx = (name: string) => header.indexOf(name);
+  const iJp = idx("jp");
+  const iVi = idx("vi");
+  if (iJp < 0 || iVi < 0) return null;
+  const get = (r: string[], name: string) => {
+    const i = idx(name);
+    return i >= 0 ? (r[i] ?? "").trim() : "";
+  };
+  return table.slice(1).map((r) => ({
+    jp: (r[iJp] ?? "").trim(),
+    reading: get(r, "reading"),
+    vi: (r[iVi] ?? "").trim(),
+    exampleJp: get(r, "exampleJp"),
+    exampleVi: get(r, "exampleVi"),
+    source: get(r, "source"),
+    note: get(r, "note"),
+  }));
+}
+
+interface ParsedImport {
+  rows: ImportRow[];
+  format: "json" | "csv" | null;
+  error: string | null;
+}
+
+function parseImportText(text: string): ParsedImport {
+  const t = text.trim();
+  if (!t) return { rows: [], format: null, error: null };
+  const looksJson = t.startsWith("[") || t.startsWith("{") || t.includes("```");
+  if (looksJson) {
+    const rows = extractJsonRows(t);
+    if (rows) return { rows, format: "json", error: null };
+    return {
+      rows: [],
+      format: null,
+      error:
+        "Chưa đọc được khối JSON này. Hãy dán đúng 1 mảng JSON [ { \"jp\": …, \"vi\": … } ] theo chuẩn NIHONGO_WORDS_v1 — xem mục “Định dạng & mẫu cho AI” ngay bên dưới nếu cần mẫu.",
+    };
+  }
+  const rows = extractCsvRows(t);
+  if (rows) return { rows, format: "csv", error: null };
+  return {
+    rows: [],
+    format: null,
+    error:
+      "Chưa nhận ra định dạng. Web chỉ nhận JSON (chuẩn NIHONGO_WORDS_v1) hoặc CSV có dòng đầu là jp,reading,vi,exampleJp,exampleVi,source,note.",
+  };
+}
+
+type ImportRowStatus =
+  | { kind: "new" }
+  | { kind: "dup-notebook" }
+  | { kind: "dup-file" }
+  | { kind: "invalid"; reason: string };
+
+function importRowStatus(
+  row: ImportRow,
+  notebookKeys: Set<string>,
+  seenInFile: Set<string>,
+): ImportRowStatus {
+  if (!row.jp) return { kind: "invalid", reason: "Thiếu jp" };
+  if (!row.vi) return { kind: "invalid", reason: "Thiếu vi" };
+  if (
+    row.jp.length > 80 ||
+    row.reading.length > 80 ||
+    row.vi.length > 200 ||
+    row.exampleJp.length > 300 ||
+    row.exampleVi.length > 300 ||
+    row.source.length > 200 ||
+    row.note.length > 500
+  )
+    return { kind: "invalid", reason: "Có ô dài quá giới hạn của sổ" };
+  const key = normalizeJpKey(row.jp);
+  if (notebookKeys.has(key)) return { kind: "dup-notebook" };
+  if (seenInFile.has(key)) return { kind: "dup-file" };
+  return { kind: "new" };
+}
+
+function downloadTextFile(filename: string, text: string, mime: string) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function CopyTextBtn({
+  text,
+  label,
+  copiedLabel = "Đã copy ✓",
+}: {
+  text: string;
+  label: string;
+  copiedLabel?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setFailed(false);
+        const done = () => {
+          setCopied(true);
+          window.setTimeout(() => setCopied(false), 2000);
+        };
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => setFailed(true));
+        } else setFailed(true);
+      }}
+      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3.5 py-2 text-sm font-bold"
+    >
+      <Copy size={15} /> {failed ? "Copy không được — hãy bôi đen copy tay" : copied ? copiedLabel : label}
+    </button>
+  );
+}
+
+function ImportPanel({ words, onImport }: { words: PersonalWord[]; onImport: (rows: ImportRow[]) => { added: number; skipped: number } }) {
+  const [tab, setTab] = useState<"import" | "format">("import");
+  const [text, setText] = useState("");
+  const [notice, setNotice] = useState("");
+  const fileRef = useRef<HTMLInputElement | null>(null);
+
+  const parsed = useMemo(() => parseImportText(text), [text]);
+  const notebookKeys = useMemo(
+    () => new Set(words.map((w) => normalizeJpKey(w.jp))),
+    [words],
+  );
+  const preview = useMemo(() => {
+    const seen = new Set<string>();
+    return parsed.rows.map((row) => {
+      const status = importRowStatus(row, notebookKeys, seen);
+      if (status.kind === "new") seen.add(normalizeJpKey(row.jp));
+      return { row, status };
+    });
+  }, [parsed.rows, notebookKeys]);
+  const newRows = preview.filter((p) => p.status.kind === "new").map((p) => p.row);
+  const dupCount = preview.filter(
+    (p) => p.status.kind === "dup-notebook" || p.status.kind === "dup-file",
+  ).length;
+  const invalidCount = preview.filter((p) => p.status.kind === "invalid").length;
+
+  const importMutation = {
+    isPending: false,
+    mutate: (rows: ImportRow[]) => {
+      try {
+        const res = onImport(rows);
+        setText("");
+        setNotice(
+          `Đã import ${res.added} từ vào sổ${res.skipped > 0 ? `, bỏ qua ${res.skipped} từ trùng` : ""}. Từ mới đang đến hạn ôn — bấm “Ôn ngay” ở trên để học luôn.`,
+        );
+      } catch {
+        setNotice("Import không thành công — bạn kiểm tra lại nội dung rồi thử lại nhé.");
+      }
+    },
+  };
+
+  const exportJson = useMemo(
+    () =>
+      JSON.stringify(
+        words.map((w) => ({
+          jp: w.jp,
+          reading: w.reading,
+          vi: w.vi,
+          exampleJp: w.exampleJp,
+          exampleVi: w.exampleVi,
+          source: w.source,
+          note: w.note,
+        })),
+        null,
+        2,
+      ),
+    [words],
+  );
+
+  const onPickFile = (file: File | undefined) => {
+    if (!file) return;
+    file
+      .text()
+      .then((t) => {
+        setText(t);
+        setNotice(`Đã nạp file “${file.name}” — xem trước ở dưới rồi bấm Import.`);
+      })
+      .catch(() => setNotice("Không đọc được file này, bạn thử dán nội dung vào ô bên dưới nhé."));
+  };
+
+  const smallBtn =
+    "inline-flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3.5 py-2 text-sm font-bold";
+
+  return (
+    <div className="mt-5 rounded-[var(--radius)] bg-[var(--surface)] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="flex items-center gap-2 font-bold">
+          <Upload size={19} className="text-[var(--accent)]" /> Import từ AI — chuẩn NIHONGO_WORDS_v1
+        </h3>
+        <span className="ml-auto flex gap-1 rounded-full bg-[var(--surface2)] p-1">
+          <button
+            type="button"
+            aria-pressed={tab === "import"}
+            onClick={() => setTab("import")}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${tab === "import" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)]"}`}
+          >
+            Import
+          </button>
+          <button
+            type="button"
+            aria-pressed={tab === "format"}
+            onClick={() => setTab("format")}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${tab === "format" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)]"}`}
+          >
+            Định dạng &amp; mẫu cho AI
+          </button>
+        </span>
+      </div>
+
+      {tab === "import" ? (
+        <>
+          <p className="mt-2 text-sm text-[var(--dim)]">
+            Kêu AI: <strong className="text-[var(--text)]">“Tạo format import cho từ này”</strong> → copy khối JSON → dán vào đây.
+          </p>
+          <label htmlFor="import-text" className="mt-3 block text-sm font-bold">
+            Dán khối JSON (hoặc CSV) vào đây
+          </label>
+          <textarea
+            id="import-text"
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              setNotice("");
+            }}
+            rows={8}
+            spellCheck={false}
+            placeholder={'[\n  {\n    "jp": "懐かしい",\n    "reading": "なつかしい",\n    "vi": "nhớ nhung, hoài niệm",\n    "exampleJp": "",\n    "exampleVi": "",\n    "source": "",\n    "note": ""\n  }\n]'}
+            className="jp mt-1.5 w-full rounded-[var(--radius)] bg-[var(--surface2)] px-3.5 py-2.5 font-mono text-sm leading-relaxed outline-none ring-[var(--accent)] focus:ring-2"
+          />
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className={smallBtn}
+              onClick={() => {
+                if (navigator.clipboard?.readText) {
+                  navigator.clipboard
+                    .readText()
+                    .then((t) => {
+                      if (t.trim()) setText(t);
+                      else setNotice("Clipboard đang trống — copy khối JSON từ AI trước đã nhé.");
+                    })
+                    .catch(() => setNotice("Trình duyệt không cho đọc clipboard — hãy dán tay bằng Ctrl+V vào ô trên."));
+                } else setNotice("Trình duyệt không hỗ trợ nút này — hãy dán tay bằng Ctrl+V vào ô trên.");
+              }}
+            >
+              <Copy size={15} /> Dán từ clipboard
+            </button>
+            <button type="button" className={smallBtn} onClick={() => fileRef.current?.click()}>
+              <Upload size={15} /> Chọn file .json / .csv
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".json,.csv,.txt,application/json,text/csv,text/plain"
+              aria-label="Chọn file import (.json hoặc .csv)"
+              className="hidden"
+              onChange={(e) => {
+                onPickFile(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+            {text ? (
+              <button
+                type="button"
+                className={smallBtn}
+                onClick={() => {
+                  setText("");
+                  setNotice("");
+                }}
+              >
+                <X size={15} /> Xóa nội dung
+              </button>
+            ) : null}
+            <span className="ml-auto flex flex-wrap gap-2">
+              <CopyTextBtn text={exportJson} label={`Copy sổ ra JSON (${words.length} từ)`} />
+              <button
+                type="button"
+                disabled={words.length === 0}
+                onClick={() => downloadTextFile("nihongo-so-tu-NIHONGO_WORDS_v1.json", exportJson, "application/json")}
+                className={`${smallBtn} disabled:opacity-50`}
+              >
+                <Download size={15} /> Xuất sổ (JSON)
+              </button>
+            </span>
+          </div>
+
+          {parsed.error ? (
+            <p className="mt-3 rounded-[var(--radius)] bg-[var(--surface2)] p-3 text-sm font-semibold text-[var(--bad)]" role="alert">
+              {parsed.error}
+            </p>
+          ) : null}
+
+          {parsed.rows.length > 0 ? (
+            <div className="mt-3">
+              <p className="text-sm font-semibold">
+                Xem trước — đọc được {parsed.rows.length} từ ({parsed.format === "csv" ? "CSV" : "JSON"}):{" "}
+                <span className="text-[var(--good)]">{newRows.length} từ mới</span>
+                {dupCount > 0 ? <span className="text-[var(--dim)]"> · {dupCount} trùng sẽ bỏ qua</span> : null}
+                {invalidCount > 0 ? <span className="text-[var(--bad)]"> · {invalidCount} dòng lỗi sẽ bỏ qua</span> : null}
+              </p>
+              <ul className="mt-2 max-h-72 space-y-1.5 overflow-y-auto pr-1">
+                {preview.map((p, i) => (
+                  <li
+                    key={i}
+                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded-[var(--radius)] bg-[var(--surface2)] px-3 py-2 text-sm"
+                  >
+                    <span className="jp font-bold">{p.row.jp || "—"}</span>
+                    {p.row.reading ? <span className="jp text-[var(--dim)]">{p.row.reading}</span> : null}
+                    <span className="min-w-0 flex-1">{p.row.vi || "—"}</span>
+                    {p.status.kind === "new" ? (
+                      <span className="rounded-full bg-[var(--good)] px-2 py-0.5 text-xs font-bold text-white">Mới</span>
+                    ) : p.status.kind === "dup-notebook" ? (
+                      <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-xs font-bold text-[var(--dim)]">Đã có trong sổ</span>
+                    ) : p.status.kind === "dup-file" ? (
+                      <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-xs font-bold text-[var(--dim)]">Trùng trong file</span>
+                    ) : (
+                      <span className="rounded-full bg-[var(--bad)] px-2 py-0.5 text-xs font-bold text-white">Lỗi: {p.status.reason}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                disabled={newRows.length === 0 || importMutation.isPending}
+                onClick={() => importMutation.mutate(newRows.slice(0, 200))}
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)] disabled:opacity-50"
+              >
+                <Upload size={16} /> Import {newRows.length} từ mới vào sổ
+              </button>
+              {newRows.length > 200 ? (
+                <span className="ml-2 text-sm text-[var(--dim)]">Mỗi lần import tối đa 200 từ — phần còn lại dán import tiếp nhé.</span>
+              ) : null}
+            </div>
+          ) : null}
+
+          {notice ? (
+            <p className="mt-3 text-sm font-semibold text-[var(--accent)]" role="status">
+              {notice}
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-[var(--dim)]">
+            Chuẩn import của web này. Copy hướng dẫn bên dưới đưa cho AI nào cũng soạn đúng được.
+          </p>
+
+          <h4 className="mt-4 font-bold">7 trường của NIHONGO_WORDS_v1</h4>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[540px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-[var(--dim)]">
+                  <th className="py-1.5 pr-3 font-bold">Trường</th>
+                  <th className="py-1.5 pr-3 font-bold">Bắt buộc</th>
+                  <th className="py-1.5 pr-3 font-bold">Nghĩa</th>
+                  <th className="py-1.5 font-bold">Ví dụ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {IMPORT_FIELDS.map((f) => (
+                  <tr key={f.name} className="border-b border-[var(--border)] align-top">
+                    <td className="py-1.5 pr-3 font-mono font-bold">{f.name}</td>
+                    <td className="py-1.5 pr-3">{f.required ? "Có" : "Không — để \"\""}</td>
+                    <td className="py-1.5 pr-3">{f.desc}</td>
+                    <td className="jp py-1.5">{f.example}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h4 className="mt-4 font-bold">Mẫu JSON — AI trả về đúng dạng này</h4>
+          <pre className="jp mt-1.5 overflow-x-auto rounded-[var(--radius)] bg-[var(--surface2)] p-3.5 font-mono text-sm leading-relaxed">{IMPORT_SAMPLE_JSON}</pre>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <CopyTextBtn text={IMPORT_SAMPLE_JSON} label="Copy mẫu JSON" />
+            <button
+              type="button"
+              className={smallBtn}
+              onClick={() => downloadTextFile("mau-import.json", IMPORT_SAMPLE_JSON, "application/json")}
+            >
+              <Download size={15} /> Tải mau-import.json
+            </button>
+          </div>
+
+          <h4 className="mt-4 font-bold">Dạng CSV (dự phòng)</h4>
+          <p className="mt-1 text-sm text-[var(--dim)]">
+            Dòng đầu là header <span className="font-mono">jp,reading,vi,exampleJp,exampleVi,source,note</span> — mỗi từ 1 dòng.
+          </p>
+          <pre className="jp mt-1.5 overflow-x-auto rounded-[var(--radius)] bg-[var(--surface2)] p-3.5 font-mono text-sm leading-relaxed">{IMPORT_SAMPLE_CSV}</pre>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <CopyTextBtn text={IMPORT_SAMPLE_CSV} label="Copy mẫu CSV" />
+            <button
+              type="button"
+              className={smallBtn}
+              onClick={() => downloadTextFile("mau-import.csv", IMPORT_SAMPLE_CSV, "text/csv")}
+            >
+              <Download size={15} /> Tải mau-import.csv
+            </button>
+          </div>
+
+          <h4 className="mt-4 font-bold">Đưa cho AI khác — copy 1 trong 2 thứ này</h4>
+          <p className="mt-1 text-sm text-[var(--dim)]">
+            <strong className="text-[var(--text)]">Câu lệnh ngắn</strong> — dán kèm câu hỏi của bạn:
+          </p>
+          <p className="mt-1.5 rounded-[var(--radius)] bg-[var(--surface2)] p-3.5 text-sm leading-relaxed">{IMPORT_AI_PROMPT}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <CopyTextBtn text={IMPORT_AI_PROMPT} label="Copy câu lệnh cho AI" />
+          </div>
+          <p className="mt-3 text-sm text-[var(--dim)]">
+            <strong className="text-[var(--text)]">Toàn bộ file hướng dẫn (Markdown)</strong>:
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <CopyTextBtn text={IMPORT_SPEC_MD} label="Copy toàn bộ hướng dẫn" />
+            <button
+              type="button"
+              className={smallBtn}
+              onClick={() => downloadTextFile("FORMAT-IMPORT-SO-TU.md", IMPORT_SPEC_MD, "text/markdown")}
+            >
+              <Download size={15} /> Tải FORMAT-IMPORT-SO-TU.md
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* --------------------------- Sổ từ của tôi --------------------------- */
+
+interface PersonalFormState {
+  jp: string;
+  reading: string;
+  vi: string;
+  exampleJp: string;
+  exampleVi: string;
+  source: string;
+  note: string;
+}
+
+const EMPTY_PERSONAL_FORM: PersonalFormState = {
+  jp: "",
+  reading: "",
+  vi: "",
+  exampleJp: "",
+  exampleVi: "",
+  source: "",
+  note: "",
+};
+
+function PersonalMarkBtns({
+  word,
+  labeled,
+  onMark,
+  onSetStatus,
+}: {
+  word: PersonalWord;
+  labeled?: boolean;
+  onMark?: (status: "known" | "unknown") => void;
+  onSetStatus: (id: string, status: "known" | "unknown" | null) => void;
+}) {
+  const [notice, setNotice] = useState("");
+  const statusMutation = {
+    mutate: (args: { id: string; status: "known" | "unknown" | null }) => {
+      try {
+        onSetStatus(args.id, args.status);
+      } catch {
+        setNotice("Không lưu được đánh dấu, bạn thử lại nhé.");
+      }
+    },
+  };
+  const cur = word.status;
+  const base =
+    "inline-flex items-center justify-center gap-1 rounded-full font-semibold transition";
+  const sizeCls = labeled ? "px-4 py-2 text-sm min-h-10" : "h-9 w-9";
+  return (
+    <span className="inline-flex shrink-0 flex-col items-end gap-1">
+      <span className="inline-flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          aria-label={`Đánh dấu đã nhớ: ${word.jp}`}
+          aria-pressed={cur === "known"}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (cur === "known") {
+              statusMutation.mutate({ id: word.id, status: null });
+            } else {
+              statusMutation.mutate({ id: word.id, status: "known" });
+              onMark?.("known");
+            }
+          }}
+          className={`${base} ${sizeCls} ${
+            cur === "known"
+              ? "bg-[var(--good)] text-white"
+              : "bg-[var(--surface2)] text-[var(--good)] hover:bg-[var(--border)]"
+          }`}
+        >
+          <Check size={17} />
+          {labeled ? "Đã nhớ" : null}
+        </button>
+        <button
+          type="button"
+          aria-label={`Đánh dấu chưa nhớ: ${word.jp}`}
+          aria-pressed={cur === "unknown"}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (cur === "unknown") {
+              statusMutation.mutate({ id: word.id, status: null });
+            } else {
+              statusMutation.mutate({ id: word.id, status: "unknown" });
+              onMark?.("unknown");
+            }
+          }}
+          className={`${base} ${sizeCls} ${
+            cur === "unknown"
+              ? "bg-[var(--bad)] text-white"
+              : "bg-[var(--surface2)] text-[var(--bad)] hover:bg-[var(--border)]"
+          }`}
+        >
+          <X size={17} />
+          {labeled ? "Chưa nhớ" : null}
+        </button>
+      </span>
+      {notice ? <span className="text-xs text-[var(--bad)]">{notice}</span> : null}
+    </span>
+  );
+}
+
+function NotebookSection({
+  words,
+  onOpenLessonWord,
+  onAddWord,
+  onUpdateWord,
+  onDeleteWord,
+  onSetWordStatus,
+  onImportWords,
+}: {
+  words: PersonalWord[];
+  onOpenLessonWord: (ref: LessonWordRef) => void;
+  onAddWord: (form: PersonalFormState) => void;
+  onUpdateWord: (form: PersonalFormState & { id: string }) => void;
+  onDeleteWord: (id: string) => void;
+  onSetWordStatus: (id: string, status: "known" | "unknown" | null) => void;
+  onImportWords: (rows: ImportRow[]) => { added: number; skipped: number };
+}) {
+  const formRef = useRef<HTMLDivElement | null>(null);
+  const [form, setForm] = useState<PersonalFormState>(EMPTY_PERSONAL_FORM);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [jpError, setJpError] = useState("");
+  const [viError, setViError] = useState("");
+  const [formNotice, setFormNotice] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "known" | "unknown" | "unmarked" | "due">("all");
+  const [mode, setMode] = useState<"list" | "flashcards">("list");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [listNotice, setListNotice] = useState("");
+  // Thu / mở từng nhóm ngày trong danh sách. Mặc định: nhóm Hôm nay mở,
+  // các ngày cũ tự thu lại thành một khối “Ngày DD/MM/YYYY” sau khi qua 00h;
+  // người học bấm vào tiêu đề ngày để mở ra xem lại bất cứ lúc nào.
+  const [dayOpenOverrides, setDayOpenOverrides] = useState<Record<string, boolean>>({});
+
+  // Flashcard state
+  const [fcOnlyUnknown, setFcOnlyUnknown] = useState(false);
+  const [fcOnlyDue, setFcOnlyDue] = useState(false);
+  const [fcDirection, setFcDirection] = useState<"jp-vi" | "vi-jp">("jp-vi");
+  const [fcShuffledIds, setFcShuffledIds] = useState<string[] | null>(null);
+  const [fcIndex, setFcIndex] = useState(0);
+  const [fcFlipped, setFcFlipped] = useState(false);
+
+  const addMutation = {
+    isPending: false,
+    mutate: (args: PersonalFormState) => {
+      try {
+        onAddWord(args);
+        setForm(EMPTY_PERSONAL_FORM);
+        setFormNotice("Đã lưu vào sổ.");
+      } catch {
+        setFormNotice("Không lưu được từ này — kiểm tra lại các ô rồi thử lại nhé.");
+      }
+    },
+  };
+  const updateMutation = {
+    isPending: false,
+    mutate: (args: PersonalFormState & { id: string }) => {
+      try {
+        onUpdateWord(args);
+        setForm(EMPTY_PERSONAL_FORM);
+        setEditingId(null);
+        setFormNotice("Đã sửa xong từ này.");
+      } catch {
+        setFormNotice("Không sửa được từ này — kiểm tra lại các ô rồi thử lại nhé.");
+      }
+    },
+  };
+  const deleteMutation = {
+    isPending: false,
+    mutate: (id: string) => {
+      try {
+        onDeleteWord(id);
+        setConfirmDeleteId(null);
+      } catch {
+        setListNotice("Không xóa được từ này, bạn thử lại nhé.");
+      }
+    },
+  };
+
+  const knownCount = words.filter((w) => w.status === "known").length;
+  const unknownCount = words.filter((w) => w.status === "unknown").length;
+  const nowMs = Date.now();
+  const dueCount = words.filter((w) => isWordDue(w, nowMs)).length;
+
+  const formLessonRef = useMemo(
+    () => (form.jp.trim() ? findLessonWord(form.jp, form.reading) : null),
+    [form.jp, form.reading],
+  );
+  const formDuplicate = useMemo(() => {
+    const j = normalizeJpKey(form.jp);
+    if (!j) return null;
+    return words.find((w) => w.id !== editingId && normalizeJpKey(w.jp) === j) ?? null;
+  }, [words, form.jp, editingId]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return words.filter((w) => {
+      if (statusFilter === "known" && w.status !== "known") return false;
+      if (statusFilter === "unknown" && w.status !== "unknown") return false;
+      if (statusFilter === "unmarked" && w.status !== null) return false;
+      if (statusFilter === "due" && !isWordDue(w, Date.now())) return false;
+      if (!q) return true;
+      return [w.jp, w.reading, w.vi, w.exampleJp, w.exampleVi, w.source, w.note]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [words, search, statusFilter]);
+
+  const dayGroups = useMemo(() => groupWordsByDay(filtered), [filtered]);
+  const hasActiveFilter = search.trim() !== "" || statusFilter !== "all";
+  const isDayOpen = (g: DayGroup): boolean => {
+    const override = dayOpenOverrides[g.key];
+    if (override !== undefined) return override;
+    // Đang tìm / lọc thì mở hết để thấy ngay từ khớp; bình thường chỉ
+    // mở nhóm Hôm nay, ngày cũ giữ dạng đã gom.
+    if (hasActiveFilter) return true;
+    return g.key === localDayKey(Date.now());
+  };
+
+  const fcDeck = useMemo(() => {
+    const base = words.filter(
+      (w) =>
+        (!fcOnlyUnknown || w.status === "unknown") &&
+        (!fcOnlyDue || isWordDue(w, Date.now())),
+    );
+    if (!fcShuffledIds) return base;
+    const byId = new Map(base.map((w) => [w.id, w]));
+    const ordered = fcShuffledIds
+      .map((id) => byId.get(id))
+      .filter((w): w is PersonalWord => !!w);
+    const rest = base.filter((w) => !fcShuffledIds.includes(w.id));
+    return [...ordered, ...rest];
+  }, [words, fcOnlyUnknown, fcOnlyDue, fcShuffledIds]);
+
+  useEffect(() => {
+    if (fcIndex >= fcDeck.length) setFcIndex(Math.max(0, fcDeck.length - 1));
+  }, [fcDeck.length, fcIndex]);
+
+  const fcCurrent = fcDeck[Math.min(fcIndex, Math.max(0, fcDeck.length - 1))];
+  const fcLessonRef = fcCurrent ? findLessonWord(fcCurrent.jp, fcCurrent.reading) : null;
+
+  const submitForm = () => {
+    setFormNotice("");
+    let ok = true;
+    if (!form.jp.trim()) {
+      setJpError("Hãy nhập từ tiếng Nhật bạn vừa gặp.");
+      ok = false;
+    } else setJpError("");
+    if (!form.vi.trim()) {
+      setViError("Hãy nhập nghĩa tiếng Việt của từ đó.");
+      ok = false;
+    } else setViError("");
+    if (!ok) return;
+    if (editingId) updateMutation.mutate({ ...form, id: editingId });
+    else addMutation.mutate(form);
+  };
+
+  const startEdit = (w: PersonalWord) => {
+    setEditingId(w.id);
+    setForm({
+      jp: w.jp,
+      reading: w.reading,
+      vi: w.vi,
+      exampleJp: w.exampleJp,
+      exampleVi: w.exampleVi,
+      source: w.source,
+      note: w.note,
+    });
+    setJpError("");
+    setViError("");
+    setFormNotice("");
+    setMode("list");
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setForm(EMPTY_PERSONAL_FORM);
+    setJpError("");
+    setViError("");
+  };
+
+  const fcGo = (dir: 1 | -1) => {
+    if (fcDeck.length === 0) return;
+    setFcFlipped(false);
+    setFcIndex((i) => (i + dir + fcDeck.length) % fcDeck.length);
+  };
+
+  // Bấm Đã nhớ / Chưa nhớ là tự chuyển sang thẻ sau. Khi đang lọc
+  // “Chỉ ôn chưa nhớ” / “Chỉ ôn đến hạn”, thẻ vừa đánh dấu có thể rời bộ —
+  // lúc đó thẻ kế tự trượt vào vị trí hiện tại nên không cộng index;
+  // trạng thái từ được tải lại bất đồng bộ nên chờ dữ liệu mới rồi mới biết
+  // thẻ còn trong bộ hay không, vì vậy kiểm tra theo bộ lọc đang bật.
+  const fcAdvanceAfterMark = (status: "known" | "unknown") => {
+    setFcFlipped(false);
+    if (fcDeck.length <= 1) return;
+    const leavesDeck = (fcOnlyUnknown && status === "known") || fcOnlyDue;
+    if (leavesDeck) return;
+    setFcIndex((i) => (i + 1) % fcDeck.length);
+  };
+
+  const fcShuffle = () => {
+    const ids = fcDeck.map((w) => w.id);
+    for (let i = ids.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+    }
+    setFcShuffledIds(ids);
+    setFcIndex(0);
+    setFcFlipped(false);
+  };
+
+  // Phím tắt khi đang ôn bằng flashcard sổ từ: ← → chuyển thẻ, Space lật
+  // thẻ — giống flashcard trong bài. Nút vừa bấm bằng chuột đã được nhả
+  // focus (onClickCapture ở section) nên Space không bấm lại nút đó nữa;
+  // ở đây vẫn bỏ qua khi đang gõ trong ô nhập / đang focus vào nút bằng Tab.
+  useEffect(() => {
+    if (mode !== "flashcards") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") fcGo(1);
+      else if (e.key === "ArrowLeft") fcGo(-1);
+      else if (e.code === "Space") {
+        const t = e.target as HTMLElement | null;
+        if (t && (t.tagName === "BUTTON" || t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return;
+        e.preventDefault();
+        setFcFlipped((f) => !f);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const inputCls =
+    "w-full rounded-[var(--radius)] bg-[var(--surface2)] px-3.5 py-2.5 text-base outline-none ring-[var(--accent)] focus:ring-2";
+  const labelCls = "mb-1 block text-sm font-bold";
+
+  return (
+    <section aria-label="Sổ từ của tôi — từ mới gặp ở ngoài bài học" onClickCapture={blurClickedButton}>
+      <h2 className="flex items-center gap-2 text-2xl font-extrabold">
+        <NotebookPen className="text-[var(--accent)]" size={26} /> Sổ từ của tôi
+      </h2>
+      <p className="mt-1.5 text-sm text-[var(--dim)]">
+        Từ vớt được từ clip, nhạc, truyện… — lưu vào đây kèm câu gốc. Web tự hẹn lịch ôn cho từng từ.
+      </p>
+
+      {/* Chế độ ôn tập: giải thích bằng hình — ít chữ, nhìn là hiểu */}
+      <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface)] p-4">
+        <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--accent)]">
+          <CalendarClock size={14} /> CHẾ ĐỘ ÔN TẬP — WEB TỰ HẸN LỊCH
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+          <span className="rounded-full bg-[var(--accent)] px-3 py-1.5 text-[var(--on-accent)]">Từ mới → ôn ngay</span>
+          <ArrowRight size={15} className="shrink-0 text-[var(--dim)]" />
+          <span className="rounded-full bg-[var(--surface2)] px-3 py-1.5">✓ Đã nhớ → +2 ngày</span>
+          <ArrowRight size={15} className="shrink-0 text-[var(--dim)]" />
+          <span className="rounded-full bg-[var(--surface2)] px-3 py-1.5">+5</span>
+          <ArrowRight size={15} className="shrink-0 text-[var(--dim)]" />
+          <span className="rounded-full bg-[var(--surface2)] px-3 py-1.5">+12</span>
+          <ArrowRight size={15} className="shrink-0 text-[var(--dim)]" />
+          <span className="rounded-full bg-[var(--surface2)] px-3 py-1.5">+30</span>
+          <ArrowRight size={15} className="shrink-0 text-[var(--dim)]" />
+          <span className="rounded-full bg-[var(--surface2)] px-3 py-1.5">+60 ngày</span>
+        </div>
+        <p className="mt-2.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+          <span className="rounded-full bg-[var(--bad)] px-3 py-1.5 text-white">✗ Chưa nhớ → mai ôn lại</span>
+          <span className="font-normal text-[var(--dim)]">Từ đến hạn tự gom vào mục “Ôn hôm nay” — bạn chỉ việc mở sổ và ôn.</span>
+        </p>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2 text-sm">
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+          Trong sổ <span className="text-[var(--accent)]">{words.length}</span> từ
+        </span>
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+          Hôm nay <span className="text-[var(--accent)]">{words.filter((w) => localDayKey(w.createdAt) === localDayKey(nowMs)).length}</span> từ
+        </span>
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+          Đã nhớ <span className="text-[var(--good)]">{knownCount}</span> từ
+        </span>
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+          Chưa nhớ <span className="text-[var(--bad)]">{unknownCount}</span> từ
+        </span>
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+          Đến hạn ôn <span className="text-[var(--bad)]">{dueCount}</span> từ
+        </span>
+      </div>
+
+      <ImportPanel words={words} onImport={onImportWords} />
+
+      {words.length > 0 ? (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4">
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--accent)]">
+              <CalendarClock size={14} /> ÔN HÔM NAY — LỊCH ÔN CÁCH QUÃNG
+            </p>
+            <p className="mt-0.5 font-bold">
+              {dueCount > 0
+                ? `Có ${dueCount} từ đến hạn ôn hôm nay`
+                : "Đã ôn hết phần hôm nay rồi"}
+            </p>
+          </div>
+          {dueCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMode("flashcards");
+                setFcOnlyDue(true);
+                setFcIndex(0);
+                setFcFlipped(false);
+                setFcShuffledIds(null);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
+            >
+              <CalendarClock size={16} /> Ôn ngay {dueCount} từ
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Form lưu từ mới */}
+      <div ref={formRef} className="mt-5 rounded-[var(--radius)] bg-[var(--surface)] p-4 sm:p-5">
+        <h3 className="flex items-center gap-2 font-bold">
+          <BookmarkPlus size={19} className="text-[var(--accent)]" />
+          {editingId ? "Sửa từ trong sổ" : "Lưu từ mới vừa gặp"}
+        </h3>
+        <p className="mt-1 text-sm text-[var(--dim)]">
+          Chỉ cần 2 ô có dấu *. Thêm câu gốc + nguồn sẽ nhớ lâu hơn.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="pw-jp" className={labelCls}>Từ tiếng Nhật *</label>
+            <input
+              {...FIELDS.addPersonalWord.jp}
+              id="pw-jp"
+              value={form.jp}
+              onChange={(e) => setForm((f) => ({ ...f, jp: e.target.value }))}
+              placeholder="例：懐かしい"
+              className={`${inputCls} jp`}
+            />
+            {jpError ? <p className="mt-1 text-sm text-[var(--bad)]">{jpError}</p> : null}
+            {formLessonRef ? (
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm leading-relaxed text-[var(--good)]">
+                <BookOpen size={14} className="shrink-0" />
+                <span>
+                  Từ này đã có trong Bài {formLessonRef.lessonNo} · {formLessonRef.lessonTitle} ({formLessonRef.vi}).
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onOpenLessonWord(formLessonRef)}
+                  className="font-bold text-[var(--accent)] underline"
+                >
+                  Vào bài ôn luôn
+                </button>
+              </p>
+            ) : null}
+            {formDuplicate ? (
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-sm leading-relaxed text-[var(--bad)]">
+                <span>Từ này đã có trong sổ rồi (lưu ngày {new Date(formDuplicate.createdAt).toLocaleDateString("vi-VN")}).</span>
+                <button
+                  type="button"
+                  onClick={() => startEdit(formDuplicate)}
+                  className="font-bold underline"
+                >
+                  Sửa từ cũ
+                </button>
+              </p>
+            ) : null}
+          </div>
+          <div>
+            <label htmlFor="pw-reading" className={labelCls}>Cách đọc (kana)</label>
+            <input
+              {...FIELDS.addPersonalWord.reading}
+              id="pw-reading"
+              value={form.reading}
+              onChange={(e) => setForm((f) => ({ ...f, reading: e.target.value }))}
+              placeholder="例：なつかしい"
+              className={`${inputCls} jp`}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="pw-vi" className={labelCls}>Nghĩa tiếng Việt *</label>
+            <input
+              {...FIELDS.addPersonalWord.vi}
+              id="pw-vi"
+              value={form.vi}
+              onChange={(e) => setForm((f) => ({ ...f, vi: e.target.value }))}
+              placeholder="Ví dụ: hoài niệm, gợi nhớ ngày xưa"
+              className={inputCls}
+            />
+            {viError ? <p className="mt-1 text-sm text-[var(--bad)]">{viError}</p> : null}
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="pw-exjp" className={labelCls}>Câu gốc — câu trong clip / ngoài đời có từ này</label>
+            <input
+              {...FIELDS.addPersonalWord.exampleJp}
+              id="pw-exjp"
+              value={form.exampleJp}
+              onChange={(e) => setForm((f) => ({ ...f, exampleJp: e.target.value }))}
+              placeholder="例：この歌、懐かしいね。"
+              className={`${inputCls} jp`}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="pw-exvi" className={labelCls}>Nghĩa của câu gốc</label>
+            <input
+              {...FIELDS.addPersonalWord.exampleVi}
+              id="pw-exvi"
+              value={form.exampleVi}
+              onChange={(e) => setForm((f) => ({ ...f, exampleVi: e.target.value }))}
+              placeholder="Ví dụ: Bài hát này gợi nhớ quá nhỉ."
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label htmlFor="pw-source" className={labelCls}>Bạn gặp ở đâu?</label>
+            <input
+              {...FIELDS.addPersonalWord.source}
+              id="pw-source"
+              value={form.source}
+              onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
+              placeholder="Ví dụ: Clip trên YouTube, đoạn 0:32"
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label htmlFor="pw-note" className={labelCls}>Ghi chú riêng</label>
+            <input
+              {...FIELDS.addPersonalWord.note}
+              id="pw-note"
+              value={form.note}
+              onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))}
+              placeholder="Ví dụ: hay dùng khi nhớ chuyện cũ"
+              className={inputCls}
+            />
+          </div>
+        </div>
+        {formNotice ? (
+          <p className="mt-3 text-sm font-semibold text-[var(--accent)]" role="status">{formNotice}</p>
+        ) : null}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={submitForm}
+            disabled={addMutation.isPending || updateMutation.isPending}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)] disabled:opacity-50"
+          >
+            <Plus size={16} /> {editingId ? "Lưu thay đổi" : "Lưu vào sổ"}
+          </button>
+          {editingId ? (
+            <button
+              type="button"
+              onClick={cancelEdit}
+              className="rounded-full bg-[var(--surface2)] px-4 py-2.5 text-sm font-bold"
+            >
+              Hủy sửa
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Tìm kiếm + lọc + chế độ xem */}
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <label className="relative min-w-52 flex-1 sm:max-w-xs">
+          <span className="sr-only">Tìm trong sổ từ</span>
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--dim)]" />
+          <input
+            type="search"
+            aria-label="Tìm trong sổ từ"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Tìm theo từ, nghĩa, nguồn…"
+            className="w-full rounded-full bg-[var(--surface)] py-2.5 pl-9 pr-3.5 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+          />
+        </label>
+        {(
+          [
+            { id: "all", label: "Tất cả" },
+            { id: "due", label: `Đến hạn ôn (${dueCount})` },
+            { id: "unknown", label: "Chưa nhớ" },
+            { id: "known", label: "Đã nhớ" },
+            { id: "unmarked", label: "Chưa đánh dấu" },
+          ] as const
+        ).map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={statusFilter === f.id}
+            onClick={() => setStatusFilter(f.id)}
+            className={`rounded-full px-3.5 py-2 text-sm font-semibold ${statusFilter === f.id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+          >
+            {f.label}
+          </button>
+        ))}
+        <span className="ml-auto flex gap-1 rounded-full bg-[var(--surface)] p-1">
+          <button
+            type="button"
+            aria-pressed={mode === "list"}
+            onClick={() => setMode("list")}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${mode === "list" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)]"}`}
+          >
+            Danh sách
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "flashcards"}
+            onClick={() => { setMode("flashcards"); setFcFlipped(false); setFcIndex(0); }}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${mode === "flashcards" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)]"}`}
+          >
+            Flashcard ôn tập
+          </button>
+        </span>
+      </div>
+      {listNotice ? <p className="mt-2 text-sm text-[var(--bad)]">{listNotice}</p> : null}
+
+      {mode === "list" ? (
+        words.length === 0 ? (
+          <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+            <p className="font-semibold">Sổ đang trống.</p>
+            <p className="mt-1 text-sm text-[var(--dim)]">Gặp từ hay trong clip, quay lại đây lưu vào form phía trên.</p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+            <p className="font-semibold">Không có từ nào khớp với tìm kiếm / bộ lọc này.</p>
+            <p className="mt-1 text-sm text-[var(--dim)]">Thử xóa chữ trong ô tìm hoặc chọn bộ lọc khác nhé.</p>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-5">
+            {dayGroups.length > 1 ? (
+              <div className="flex flex-wrap items-center gap-1.5" aria-label="Nhảy tới một ngày trong sổ">
+                <span className="text-xs font-bold text-[var(--dim)]">Theo ngày:</span>
+                {dayGroups.map((g) => (
+                  <button
+                    key={g.key}
+                    type="button"
+                    onClick={() => {
+                      setDayOpenOverrides((prev) => ({ ...prev, [g.key]: true }));
+                      requestAnimationFrame(() => {
+                        document
+                          .getElementById(`pw-day-${g.key}`)
+                          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      });
+                    }}
+                    className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--accent)]"
+                  >
+                    Ngày {formatDayDate(g.sampleMs)} ({g.words.length})
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDayOpenOverrides(
+                      Object.fromEntries(dayGroups.map((g) => [g.key, true])),
+                    )
+                  }
+                  className="rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold"
+                >
+                  Mở hết các ngày
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDayOpenOverrides(
+                      Object.fromEntries(
+                        dayGroups.map((g) => [g.key, g.key === localDayKey(Date.now())]),
+                      ),
+                    )
+                  }
+                  className="rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold"
+                >
+                  Chỉ mở hôm nay
+                </button>
+              </div>
+            ) : null}
+            {dayGroups.map((g) => {
+              const open = isDayOpen(g);
+              const gKnown = g.words.filter((w) => w.status === "known").length;
+              const gUnknown = g.words.filter((w) => w.status === "unknown").length;
+              const gDue = g.words.filter((w) => isWordDue(w, nowMs)).length;
+              const isToday = g.key === localDayKey(nowMs);
+              return (
+                <section key={g.key} id={`pw-day-${g.key}`} aria-label={`Từ thêm vào ngày ${formatDayDate(g.sampleMs)}`} className="scroll-mt-4">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-label={`${open ? "Thu gọn" : "Mở ra"} nhóm ngày ${formatDayDate(g.sampleMs)} — ${g.words.length} từ`}
+                    onClick={() =>
+                      setDayOpenOverrides((prev) => ({ ...prev, [g.key]: !open }))
+                    }
+                    className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-left"
+                  >
+                    <CalendarDays size={19} className="shrink-0 text-[var(--accent)]" />
+                    <span className="text-base font-extrabold">
+                      Ngày {formatDayDate(g.sampleMs)}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-bold ${isToday ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--dim)]"}`}
+                    >
+                      {dayRelativeLabel(g.sampleMs, nowMs)}
+                    </span>
+                    <span className="text-sm font-semibold text-[var(--dim)]">
+                      {g.words.length} từ
+                      {gKnown > 0 ? ` · ${gKnown} đã nhớ` : ""}
+                      {gUnknown > 0 ? ` · ${gUnknown} chưa nhớ` : ""}
+                      {gDue > 0 ? ` · ${gDue} đến hạn ôn` : ""}
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      className={`ml-auto shrink-0 text-[var(--dim)] transition-transform ${open ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {open ? (
+                    <ul className="mt-2.5 space-y-2.5">
+                      {g.words.map((w) => (
+              <li key={w.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+                <div className="flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <WordJp jp={w.jp} reading={w.reading || w.jp} className="text-lg font-medium" />
+                    <span className="block text-sm text-[var(--peach)]">{w.vi}</span>
+                  </div>
+                  <SpeakBtn text={w.jp} label={`Nghe từ ${w.jp}`} />
+                  <PersonalMarkBtns word={w} onSetStatus={onSetWordStatus} />
+                </div>
+                {w.exampleJp ? (
+                  <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
+                    <p className="min-w-0 flex-1 text-sm leading-relaxed">
+                      <Furi text={w.exampleJp} />
+                      {w.exampleVi ? <span className="mt-0.5 block text-[var(--dim)]">{w.exampleVi}</span> : null}
+                    </p>
+                    <SpeakBtn text={w.exampleJp} label={`Nghe câu gốc của ${w.jp}`} size={16} />
+                  </div>
+                ) : null}
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--dim)]">
+                  {w.source ? (
+                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent)]">
+                      <Clapperboard size={13} /> {w.source}
+                    </span>
+                  ) : null}
+                  <span>Thêm lúc {new Date(w.createdAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+                  {w.status ? (
+                    <span className={`font-bold ${w.status === "known" ? "text-[var(--good)]" : "text-[var(--bad)]"}`}>
+                      {w.status === "known" ? "Đã nhớ" : "Chưa nhớ"}
+                    </span>
+                  ) : null}
+                  {isWordDue(w, nowMs) ? (
+                    <span className="inline-flex items-center gap-1 font-bold text-[var(--bad)]">
+                      <CalendarClock size={13} /> Đến hạn ôn
+                    </span>
+                  ) : w.dueAt ? (
+                    <span>Ôn tiếp: {new Date(w.dueAt).toLocaleDateString("vi-VN")}</span>
+                  ) : null}
+                  {w.reviewCount > 0 ? <span>Đã qua {w.reviewCount} vòng ôn</span> : null}
+                  <LessonRefChip jp={w.jp} reading={w.reading} onOpen={onOpenLessonWord} />
+                </div>
+                {w.note ? (
+                  <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[var(--dim)]">
+                    <Lightbulb size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" /> {w.note}
+                  </p>
+                ) : null}
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => startEdit(w)}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold"
+                  >
+                    <Pencil size={13} /> Sửa
+                  </button>
+                  {confirmDeleteId === w.id ? (
+                    <>
+                      <span className="inline-flex items-center text-xs font-semibold text-[var(--bad)]">Xóa hẳn từ này?</span>
+                      <button
+                        type="button"
+                        onClick={() => deleteMutation.mutate(w.id)}
+                        disabled={deleteMutation.isPending}
+                        className="rounded-full bg-[var(--bad)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                      >
+                        Xóa thật
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold"
+                      >
+                        Giữ lại
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(w.id)}
+                      className="inline-flex items-center gap-1 rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold text-[var(--bad)]"
+                    >
+                      <Trash2 size={13} /> Xóa
+                    </button>
+                  )}
+                </div>
+              </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        )
+      ) : words.length === 0 ? (
+        <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+          <p className="font-semibold">Chưa có từ nào trong sổ để làm flashcard.</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">Lưu vài từ mới ở form phía trên trước, rồi quay lại đây ôn bằng flashcard nhé.</p>
+        </div>
+      ) : fcDeck.length === 0 || !fcCurrent ? (
+        <div className="mt-4 rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+          <p className="font-semibold">
+            {fcOnlyDue && dueCount === 0
+              ? "Không còn từ nào đến hạn ôn — bạn đã ôn hết phần hôm nay rồi."
+              : "Chưa có từ nào khớp với bộ lọc thẻ hiện tại."}
+          </p>
+          <p className="mt-1 text-sm text-[var(--dim)]">Tắt các bộ lọc bên dưới để ôn tất cả, hoặc đánh dấu ✗ cho vài từ ở Danh sách trước.</p>
+          <button
+            type="button"
+            onClick={() => { setFcOnlyUnknown(false); setFcOnlyDue(false); }}
+            className="mt-3 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--on-accent)]"
+          >
+            Ôn tất cả {words.length} từ
+          </button>
+        </div>
+      ) : (
+        <div className="mt-4">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold text-[var(--dim)]">Bộ thẻ sổ từ: {fcDeck.length} thẻ</span>
+            <button
+              type="button"
+              aria-pressed={fcOnlyDue}
+              onClick={() => { setFcOnlyDue((v) => !v); setFcIndex(0); setFcFlipped(false); setFcShuffledIds(null); }}
+              className={`rounded-full px-3.5 py-2 text-sm font-semibold ${fcOnlyDue ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+            >
+              Chỉ ôn đến hạn ({dueCount})
+            </button>
+            <button
+              type="button"
+              aria-pressed={fcOnlyUnknown}
+              onClick={() => { setFcOnlyUnknown((v) => !v); setFcIndex(0); setFcFlipped(false); setFcShuffledIds(null); }}
+              className={`rounded-full px-3.5 py-2 text-sm font-semibold ${fcOnlyUnknown ? "bg-[var(--bad)] text-white" : "bg-[var(--surface)]"}`}
+            >
+              Chỉ ôn chưa nhớ ({words.filter((w) => w.status === "unknown").length})
+            </button>
+            <button
+              type="button"
+              onClick={fcShuffle}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold"
+            >
+              <Shuffle size={16} /> Trộn thẻ
+            </button>
+            <button
+              type="button"
+              onClick={() => { setFcDirection((d) => (d === "jp-vi" ? "vi-jp" : "jp-vi")); setFcFlipped(false); }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold"
+            >
+              <RotateCcw size={16} /> {fcDirection === "jp-vi" ? "Mặt trước: Nhật → Việt" : "Mặt trước: Việt → Nhật"}
+            </button>
+          </div>
+          <div className="flip-scene mx-auto h-96 max-w-md">
+            <div
+              className={`flip-inner cursor-pointer select-none ${fcFlipped ? "flipped" : ""}`}
+              role="button"
+              aria-label={fcFlipped ? "Lật về mặt trước" : "Lật thẻ xem nghĩa và câu gốc"}
+              tabIndex={0}
+              onClick={() => setFcFlipped((f) => !f)}
+              onKeyDown={(e) => { if (e.key === "Enter") setFcFlipped((f) => !f); }}
+            >
+              {/* Mặt trước chỉ còn nội dung chính: từ đang ôn */}
+              <div className="flip-face overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6">
+                {fcDirection === "jp-vi" ? (
+                  <WordJp jp={fcCurrent.jp} reading={fcCurrent.reading || fcCurrent.jp} className="text-4xl font-bold" />
+                ) : (
+                  <span className="text-center text-3xl font-bold">{fcCurrent.vi}</span>
+                )}
+                <span aria-hidden="true" className="absolute bottom-3 right-3.5 text-[var(--dim)] opacity-60">
+                  <RotateCcw size={16} />
+                </span>
+              </div>
+              <div className="flip-face flip-back overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface2)] p-5" style={{ justifyContent: "flex-start", alignItems: "stretch" }}>
+                <span aria-hidden="true" className="absolute bottom-3 right-3.5 text-[var(--dim)] opacity-60">
+                  <RotateCcw size={16} />
+                </span>
+                {fcDirection === "jp-vi" ? (
+                  <p className="w-full text-center">
+                    <span className="text-2xl font-bold">{fcCurrent.vi}</span>
+                    <span className="jp mt-1 block text-base text-[var(--peach)]">
+                      {fcCurrent.jp}{fcCurrent.reading ? `（${fcCurrent.reading}）` : ""}
+                    </span>
+                  </p>
+                ) : (
+                  <p className="w-full text-center">
+                    <WordJp jp={fcCurrent.jp} reading={fcCurrent.reading || fcCurrent.jp} className="text-3xl font-bold" />
+                    <span className="mt-2 block"><SpeakBtn text={fcCurrent.jp} label={`Nghe từ ${fcCurrent.jp}`} /></span>
+                  </p>
+                )}
+                {fcCurrent.exampleJp ? (
+                  <div className="mt-3 w-full rounded-[var(--radius)] bg-[var(--surface)] p-3 text-left">
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--dim)]">Câu gốc bạn đã gặp</p>
+                    <div className="mt-1 flex items-start gap-2">
+                      <p className="min-w-0 flex-1 text-sm leading-relaxed">
+                        <Furi text={fcCurrent.exampleJp} />
+                        {fcCurrent.exampleVi ? <span className="mt-0.5 block text-xs text-[var(--dim)]">{fcCurrent.exampleVi}</span> : null}
+                      </p>
+                      <SpeakBtn text={fcCurrent.exampleJp} label={`Nghe câu gốc của ${fcCurrent.jp}`} size={15} />
+                    </div>
+                  </div>
+                ) : null}
+                {fcCurrent.source ? (
+                  <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
+                    <Clapperboard size={13} /> {fcCurrent.source}
+                  </p>
+                ) : null}
+                {fcLessonRef ? (
+                  <p className="mt-2 text-left text-xs">
+                    <span onClick={(e) => e.stopPropagation()}>
+                      <LessonRefChip jp={fcCurrent.jp} reading={fcCurrent.reading} onOpen={onOpenLessonWord} />
+                    </span>
+                  </p>
+                ) : null}
+                {fcCurrent.note ? <p className="mt-1.5 text-sm text-[var(--dim)]">{fcCurrent.note}</p> : null}
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto mt-4 flex max-w-md items-center justify-between gap-2">
+            <button
+              type="button"
+              aria-label="Thẻ trước trong sổ từ"
+              onClick={() => fcGo(-1)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--surface)]"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <span className="text-sm font-semibold text-[var(--dim)]">
+              {Math.min(fcIndex + 1, fcDeck.length)} / {fcDeck.length}
+            </span>
+            <div onClick={(e) => e.stopPropagation()}>
+              <PersonalMarkBtns word={fcCurrent} labeled onMark={fcAdvanceAfterMark} onSetStatus={onSetWordStatus} />
+            </div>
+            <button
+              type="button"
+              aria-label="Thẻ sau trong sổ từ"
+              onClick={() => fcGo(1)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--surface)]"
+            >
+              <ChevronRight size={22} />
+            </button>
+          </div>
+          <p className="mt-3 text-center text-xs text-[var(--dim)]">
+            Bấm vào thẻ hoặc nhấn Space để lật thẻ · ← → để chuyển thẻ.
+          </p>
+        </div>
+      )}
     </section>
   );
 }
@@ -2230,6 +4110,7 @@ function HomeSection({
   marks,
   bestScore,
   bestTotal,
+  personalWords,
   onOpenLesson,
   onOpenRoadmap,
   onOpenGuide,
@@ -2238,6 +4119,7 @@ function HomeSection({
   marks: Record<string, Mark>;
   bestScore: number | null;
   bestTotal: number | null;
+  personalWords: PersonalWord[];
   onOpenLesson: (id: string) => void;
   onOpenRoadmap: () => void;
   onOpenGuide: () => void;
@@ -2255,9 +4137,8 @@ function HomeSection({
   return (
     <section aria-label="Trang chủ — lộ trình 16 bài">
       <h2 className="text-2xl font-extrabold">Lộ trình học của bạn · N5 → N4+</h2>
-      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
-        16 bài theo đúng thứ tự từ dễ đến khó: học hết bài này mới sang bài sau, mỗi bài đều ôn lại
-        từ của các bài trước. Bấm vào một bài trong lộ trình bên dưới để vào học bài đó.
+      <p className="mt-1.5 text-sm text-[var(--dim)]">
+        Học theo thứ tự từ bài 1 đến 16. Bấm vào một bài để học.
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -2287,7 +4168,6 @@ function HomeSection({
             {doneLessons}
             <span className="text-base font-bold text-[var(--dim)]"> / {LESSONS.length} bài</span>
           </p>
-          <p className="mt-1 text-sm text-[var(--dim)]">Một bài tính là thuộc hết khi mọi từ &amp; động từ của bài đều được đánh dấu Đã nhớ.</p>
         </div>
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-4">
           <p className="text-xs font-bold tracking-wide text-[var(--dim)]">QUIZ CAO NHẤT</p>
@@ -2301,8 +4181,36 @@ function HomeSection({
               <span className="text-base font-bold text-[var(--dim)]">Chưa làm bài quiz nào</span>
             )}
           </p>
-          <p className="mt-1 text-sm text-[var(--dim)]">Điểm quiz cao nhất trong các lần làm Bài tập thêm của mọi bài.</p>
         </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[var(--radius)] bg-[var(--surface)] p-4">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--accent)]">
+            <NotebookPen size={14} /> SỔ TỪ CỦA TÔI — TỪ VỚT ĐƯỢC TỪ CLIP &amp; NGOÀI ĐỜI
+          </p>
+          <p className="mt-0.5 font-bold">
+            {personalWords.length > 0
+              ? `Bạn đã lưu ${personalWords.length} từ riêng · ${personalWords.filter((w) => w.status === "known").length} đã nhớ · ${personalWords.filter((w) => w.status === "unknown").length} chưa nhớ`
+              : "Xem clip thấy từ hay? Lưu ngay vào đây, đừng để trôi mất"}
+          </p>
+          <p className="mt-0.5 text-sm text-[var(--dim)]">
+            Từ gặp trong clip, nhạc, truyện — gom vào đây kèm câu gốc, ôn bằng flashcard riêng.
+            {(() => {
+              const due = personalWords.filter((w) => isWordDue(w, Date.now())).length;
+              return due > 0 ? (
+                <span className="font-bold text-[var(--bad)]"> Hôm nay có {due} từ trong sổ đến hạn ôn.</span>
+              ) : null;
+            })()}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenNotebook}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
+        >
+          <BookmarkPlus size={16} /> {personalWords.length > 0 ? "Mở sổ từ" : "Lưu từ đầu tiên"}
+        </button>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4">
@@ -2321,7 +4229,7 @@ function HomeSection({
         <button
           type="button"
           onClick={() => onOpenLesson(nextUp.lesson.id)}
-          className="arrow-flip inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--on-accent)]"
         >
           {nextUp.known > 0 ? "Học tiếp bài này" : "Vào học bài này"} <ArrowRight size={16} />
         </button>
@@ -2342,12 +4250,13 @@ function HomeSection({
               ) : null}
               <span
                 aria-hidden="true"
-                className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${done
-                  ? "bg-[var(--good)] text-white"
-                  : started
-                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                    : "bg-[var(--surface2)] text-[var(--dim)]"
-                  }`}
+                className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+                  done
+                    ? "bg-[var(--good)] text-white"
+                    : started
+                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                      : "bg-[var(--surface2)] text-[var(--dim)]"
+                }`}
               >
                 {done ? <Check size={16} /> : l.no}
               </span>
@@ -2377,6 +4286,7 @@ function HomeSection({
                   <span className="rounded-full bg-[var(--surface2)] px-2 py-1">{l.kanji.length} kanji</span>
                   <span className="rounded-full bg-[var(--surface2)] px-2 py-1">{l.grammar.length} mẫu ngữ pháp</span>
                   <span className="rounded-full bg-[var(--surface2)] px-2 py-1">{l.dialogues.length} hội thoại</span>
+                  <span className="rounded-full bg-[var(--surface2)] px-2 py-1">{1 + (EXTRA_READINGS[l.id]?.length ?? 0)} bài đọc</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   <div
@@ -2426,20 +4336,13 @@ function HomeSection({
           <GitBranch size={16} className="text-[var(--accent)]" /> Hướng dẫn cập nhật lên repo GitHub
         </button>
       </div>
-      <button
-        type="button"
-        onClick={onOpenNotebook}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-4 py-2.5 text-sm font-bold"
-      >
-        <SquarePen size={16} className="text-[var(--accent)]" /> Sổ từ của tôi
-      </button>
     </section>
   );
 }
 
 /* ------------------------------ App chính ------------------------------ */
 
-type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan" | "sotu";
+type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan";
 type HocSection = "muctieu" | "tuvung" | "flashcard" | "dongtu" | "kanji" | "sodem" | "nguphap" | "loi";
 
 const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
@@ -2454,9 +4357,10 @@ const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
 ];
 
 export function App() {
-  // Ban standalone cho repo GitHub: tien do hoc luu bang localStorage
-  // cua trinh duyet (thay cho server cua ban demo Muse). Khoa luu:
-  // nihongo16-marks / nihongo16-furigana / nihongo16-best-quiz.
+  // Ban standalone cho may local: tien do hoc, diem quiz, cai dat furigana
+  // va So tu deu luu bang localStorage cua trinh duyet, khong can server.
+  // Cac khoa luu: nihongo16-marks / nihongo16-furigana /
+  // nihongo16-best-quiz / nihongo16-personal-words.
   const [marks, setMarks] = useState<Record<string, Mark>>(() => {
     try {
       const raw = localStorage.getItem("nihongo16-marks");
@@ -2472,6 +4376,24 @@ export function App() {
       return raw ? (JSON.parse(raw) as { score: number; total: number }) : null;
     } catch { return null; }
   });
+  const [personalWords, setPersonalWordsState] = useState<PersonalWord[]>(() => {
+    try {
+      const raw = localStorage.getItem("nihongo16-personal-words");
+      return raw ? (JSON.parse(raw) as PersonalWord[]) : [];
+    } catch { return []; }
+  });
+
+  const progress = {
+    data: { marks, bestScore: best?.score ?? null, bestTotal: best?.total ?? null, furigana },
+    isPending: false,
+    isError: false,
+  };
+  const personalQuery = {
+    data: { words: personalWords },
+    isPending: false,
+    isError: false,
+    refetch: () => {},
+  };
 
   const setMark = useCallback((id: string, status: Mark | null) => {
     setMarks((prev) => {
@@ -2486,6 +4408,7 @@ export function App() {
     setFuriganaState(on);
     try { localStorage.setItem("nihongo16-furigana", on ? "on" : "off"); } catch { /* ignore */ }
   }, []);
+  const furiganaMutation = { mutate: (on: boolean) => setFurigana(on) };
 
   const saveBestScore = useCallback((score: number, total: number) => {
     setBest((prev) => {
@@ -2495,6 +4418,76 @@ export function App() {
       return next;
     });
   }, []);
+
+  const savePersonalWords = (next: PersonalWord[]) => {
+    setPersonalWordsState(next);
+    try { localStorage.setItem("nihongo16-personal-words", JSON.stringify(next)); } catch { /* ignore */ }
+  };
+
+  const addPersonalWord = (form: PersonalFormState) => {
+    const now = Date.now();
+    const word: PersonalWord = {
+      id: `pw-${now}-${Math.random().toString(36).slice(2, 8)}`,
+      jp: form.jp.trim(), reading: form.reading.trim(), vi: form.vi.trim(),
+      exampleJp: form.exampleJp.trim(), exampleVi: form.exampleVi.trim(),
+      source: form.source.trim(), note: form.note.trim(),
+      status: null, reviewCount: 0, lastReviewedAt: null,
+      dueAt: now, createdAt: now,
+    };
+    savePersonalWords([word, ...personalWords]);
+  };
+  const updatePersonalWord = (args: PersonalFormState & { id: string }) => {
+    savePersonalWords(personalWords.map((w) => (w.id === args.id ? {
+      ...w,
+      jp: args.jp.trim(), reading: args.reading.trim(), vi: args.vi.trim(),
+      exampleJp: args.exampleJp.trim(), exampleVi: args.exampleVi.trim(),
+      source: args.source.trim(), note: args.note.trim(),
+    } : w)));
+  };
+  const deletePersonalWord = (id: string) => {
+    savePersonalWords(personalWords.filter((w) => w.id !== id));
+  };
+  const setPersonalWordStatus = (id: string, status: "known" | "unknown" | null) => {
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    savePersonalWords(personalWords.map((w) => {
+      if (w.id !== id) return w;
+      if (status === "known") {
+        const streak = w.reviewCount + 1;
+        const intervals = [2, 5, 12, 30, 60];
+        const days = intervals[Math.min(streak - 1, intervals.length - 1)] ?? 60;
+        return { ...w, status, reviewCount: streak, lastReviewedAt: now, dueAt: now + days * dayMs };
+      }
+      if (status === "unknown") {
+        return { ...w, status, reviewCount: 0, lastReviewedAt: now, dueAt: now + dayMs };
+      }
+      return { ...w, status: null, dueAt: now };
+    }));
+  };
+  const importPersonalWords = (rows: ImportRow[]): { added: number; skipped: number } => {
+    const seen = new Set(personalWords.map((w) => w.jp.replace(/[\s\u3000]/g, "")));
+    const now = Date.now();
+    let added = 0;
+    let skipped = 0;
+    const fresh: PersonalWord[] = [];
+    rows.forEach((row, i) => {
+      const key = row.jp.replace(/[\s\u3000]/g, "");
+      if (!key || seen.has(key)) { skipped += 1; return; }
+      seen.add(key);
+      const stamp = now + (rows.length - i);
+      fresh.push({
+        id: `pw-${now}-${i}-${Math.random().toString(36).slice(2, 8)}`,
+        jp: row.jp.trim(), reading: row.reading.trim(), vi: row.vi.trim(),
+        exampleJp: row.exampleJp.trim(), exampleVi: row.exampleVi.trim(),
+        source: row.source.trim(), note: row.note.trim(),
+        status: null, reviewCount: 0, lastReviewedAt: null,
+        dueAt: stamp, createdAt: stamp,
+      });
+      added += 1;
+    });
+    if (fresh.length > 0) savePersonalWords([...fresh, ...personalWords]);
+    return { added, skipped };
+  };
 
   const [lessonId, setLessonId] = useState<string>(LESSONS[0]!.id);
   const lesson = LESSONS.find((l) => l.id === lessonId) ?? LESSONS[0]!;
@@ -2509,12 +4502,19 @@ export function App() {
   const [hocSection, setHocSection] = useState<HocSection>("muctieu");
 
   // Trang chủ (lộ trình) là màn hình mở đầu; bấm vào 1 bài mới vào trang bài học.
-  const [view, setView] = useState<"home" | "lesson">("home");
+  const [view, setView] = useState<"home" | "lesson" | "notebook">("home");
 
   const openLesson = useCallback((id: string) => {
     setLessonId(id);
     setTab("hoc");
     setHocSection("muctieu");
+    setView("lesson");
+  }, []);
+
+  const openLessonWord = useCallback((ref: LessonWordRef) => {
+    setLessonId(ref.lessonId);
+    setTab("hoc");
+    setHocSection(ref.section);
     setView("lesson");
   }, []);
 
@@ -2552,21 +4552,6 @@ export function App() {
   const knownCount = lesson.allWords.filter((w) => marks[w.id] === "known").length;
   const unknownCount = lesson.allWords.filter((w) => marks[w.id] === "unknown").length;
 
-  const navRef = useRef<HTMLElement | null>(null);
-  const [navH, setNavH] = useState(53);
-
-  useEffect(() => {
-    if (view !== "lesson") return;
-    const el = navRef.current;
-    if (!el) return;
-    const measure = () => setNavH(Math.ceil(el.getBoundingClientRect().height));
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [view, tab]);
-
   const mainTabs: { id: MainTab; label: string; icon: ReactNode }[] = [
     { id: "hoc", label: "Học", icon: <BookOpen size={17} /> },
     { id: "nghe", label: "Luyện nghe", icon: <Headphones size={17} /> },
@@ -2576,20 +4561,35 @@ export function App() {
     { id: "baitap", label: "Bài tập thêm", icon: <SquarePen size={17} /> },
     { id: "lotrinh", label: "Lộ trình N4+", icon: <MapIcon size={17} /> },
     { id: "huongdan", label: "Hướng dẫn lên repo", icon: <GitBranch size={17} /> },
-    { id: "sotu", label: "Sổ từ", icon: <SquarePen size={17} /> },
   ];
 
   return (
     <LessonCtx.Provider value={ctxValue}>
-      <div
-        className="min-h-screen bg-[var(--bg)] text-[var(--text)]"
-        style={{ "--lesson-nav-h": `${navH}px` } as CSSProperties}
-      >
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <header className="mx-auto max-w-5xl px-4 pt-5">
-          {view === "home" ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <BrandMark />
-              <div className="flex items-center gap-2">
+          {view === "home" || view === "notebook" ? (
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              {view === "notebook" ? (
+                <button
+                  type="button"
+                  onClick={() => setView("home")}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 font-bold"
+                >
+                  <Home size={16} className="text-[var(--accent)]" /> Trang chủ · Lộ trình
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setView("notebook")}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 font-bold"
+                >
+                  <NotebookPen size={16} className="text-[var(--accent)]" /> Sổ từ của tôi
+                  {personalWords.length > 0 ? (
+                    <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-extrabold text-[var(--on-accent)]">{personalWords.length}</span>
+                  ) : null}
+                </button>
+              )}
+              <span className="ml-auto flex items-center gap-2">
                 <button
                   type="button"
                   aria-pressed={isDark}
@@ -2603,17 +4603,16 @@ export function App() {
                 <button
                   type="button"
                   aria-pressed={furigana}
-                  onClick={() => setFurigana(!furigana)}
+                  onClick={() => furiganaMutation.mutate(!furigana)}
                   className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
                 >
                   Furigana: {furigana ? "Bật" : "Tắt"}
                 </button>
-              </div>
+              </span>
             </div>
           ) : (
             <>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <BrandMark onClick={() => setView("home")} />
+              <span className="mb-3 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setView("home")}
@@ -2621,7 +4620,17 @@ export function App() {
                 >
                   <Home size={16} className="text-[var(--accent)]" /> Trang chủ · Lộ trình
                 </button>
-              </div>
+                <button
+                  type="button"
+                  onClick={() => setView("notebook")}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-bold"
+                >
+                  <NotebookPen size={16} className="text-[var(--accent)]" /> Sổ từ của tôi
+                  {personalWords.length > 0 ? (
+                    <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-extrabold text-[var(--on-accent)]">{personalWords.length}</span>
+                  ) : null}
+                </button>
+              </span>
               <p className="text-sm font-semibold tracking-wide text-[var(--peach)]">
                 <Furi text={lesson.jpKicker} />
               </p>
@@ -2678,78 +4687,87 @@ export function App() {
           )}
           {view === "lesson" ? (
             <>
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-                  Đã nhớ <span className="text-[var(--good)]">{knownCount}</span>/{lesson.allWords.length} từ
-                </span>
-                <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-                  Chưa nhớ <span className="text-[var(--bad)]">{unknownCount}</span> từ
-                </span>
-                {best !== null ? (
-                  <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
-                    Quiz cao nhất <span className="text-[var(--accent)]">{best.score}/{best.total}</span>
-                  </span>
-                ) : null}
-                <button
-                  type="button"
-                  aria-pressed={isDark}
-                  aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
-                  onClick={() => setTheme(isDark ? "light" : "dark")}
-                  className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-                >
-                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
-                  {isDark ? "Sáng" : "Tối"}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={furigana}
-                  onClick={() => setFurigana(!furigana)}
-                  className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
-                >
-                  Furigana: {furigana ? "Bật" : "Tắt"}
-                </button>
-              </div>
-              <div
-                className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface)]"
-                role="progressbar"
-                aria-valuenow={knownCount}
-                aria-valuemin={0}
-                aria-valuemax={lesson.allWords.length}
-                aria-label="Tiến độ từ đã nhớ"
-              >
-                <div
-                  className="h-full rounded-full bg-[var(--good)] transition-all"
-                  style={{ width: `${(knownCount / lesson.allWords.length) * 100}%` }}
-                />
-              </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+              Đã nhớ <span className="text-[var(--good)]">{knownCount}</span>/{lesson.allWords.length} từ
+            </span>
+            <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+              Chưa nhớ <span className="text-[var(--bad)]">{unknownCount}</span> từ
+            </span>
+            {progress.data && progress.data.bestScore !== null ? (
+              <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 font-semibold">
+                Quiz cao nhất <span className="text-[var(--accent)]">{progress.data.bestScore}/{progress.data.bestTotal}</span>
+              </span>
+            ) : null}
+            <button
+              type="button"
+              aria-pressed={isDark}
+              aria-label={isDark ? "Tắt dark mode, chuyển sang sáng" : "Bật dark mode"}
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-semibold ${isDark ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+              {isDark ? "Sáng" : "Tối"}
+            </button>
+            <button
+              type="button"
+              aria-pressed={furigana}
+              onClick={() => furiganaMutation.mutate(!furigana)}
+              className={`rounded-full px-3.5 py-2 font-semibold ${furigana ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+            >
+              Furigana: {furigana ? "Bật" : "Tắt"}
+            </button>
+          </div>
+          <div
+            className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface)]"
+            role="progressbar"
+            aria-valuenow={knownCount}
+            aria-valuemin={0}
+            aria-valuemax={lesson.allWords.length}
+            aria-label="Tiến độ từ đã nhớ"
+          >
+            <div
+              className="h-full rounded-full bg-[var(--good)] transition-all"
+              style={{ width: `${(knownCount / lesson.allWords.length) * 100}%` }}
+            />
+          </div>
             </>
           ) : null}
         </header>
 
         {view === "lesson" ? (
-          <nav ref={navRef} aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
-            <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
-              {mainTabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={tab === t.id}
-                  onClick={() => setTab(t.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${tab === t.id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)] hover:text-[var(--text)]"}`}
-                >
-                  {t.icon} {t.label}
-                </button>
-              ))}
-            </div>
-          </nav>
+        <nav aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
+          <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
+            {mainTabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap ${tab === t.id ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)] hover:text-[var(--text)]"}`}
+              >
+                {t.icon} {t.label}
+              </button>
+            ))}
+          </div>
+        </nav>
         ) : null}
 
         <main className="mx-auto max-w-5xl px-4 pt-5 pb-10">
+          {progress.isPending ? (
+            <p className="py-10 text-center text-[var(--dim)]">Đang tải tiến độ học…</p>
+          ) : progress.isError ? (
+            <p className="py-10 text-center text-[var(--bad)]">
+              Không tải được tiến độ đã lưu. Nội dung bài học vẫn mở được, bạn thử tải lại trang nhé.
+            </p>
+          ) : null}
+
           {view === "home" ? (
             <HomeSection
               marks={marks}
-              bestScore={best?.score ?? null}
-              bestTotal={best?.total ?? null}
+              bestScore={progress.data?.bestScore ?? null}
+              bestTotal={progress.data?.bestTotal ?? null}
+              personalWords={personalWords}
               onOpenLesson={openLesson}
               onOpenRoadmap={() => {
                 setView("lesson");
@@ -2759,17 +4777,33 @@ export function App() {
                 setView("lesson");
                 setTab("huongdan");
               }}
-              onOpenNotebook={() => {
-                setView("lesson");
-                setTab("sotu");
-              }}
+              onOpenNotebook={() => setView("notebook")}
             />
+          ) : null}
+
+          {view === "notebook" ? (
+            personalQuery.isPending ? (
+              <p className="py-10 text-center text-[var(--dim)]">Đang tải sổ từ của bạn…</p>
+            ) : personalQuery.isError ? (
+              <div className="py-10 text-center">
+                <p className="text-[var(--bad)]">Không tải được sổ từ đã lưu.</p>
+                <button
+                  type="button"
+                  onClick={() => void personalQuery.refetch()}
+                  className="mt-3 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--on-accent)]"
+                >
+                  Thử tải lại sổ từ
+                </button>
+              </div>
+            ) : (
+              <NotebookSection words={personalWords} onOpenLessonWord={openLessonWord} onAddWord={addPersonalWord} onUpdateWord={updatePersonalWord} onDeleteWord={deletePersonalWord} onSetWordStatus={setPersonalWordStatus} onImportWords={importPersonalWords} />
+            )
           ) : null}
 
           {view === "lesson" && tab === "hoc" ? (
             <div className="md:flex md:gap-6">
               <nav aria-label="Mục lục bài học" className="mb-4 shrink-0 md:mb-0 md:w-52">
-                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-[calc(var(--lesson-nav-h,53px)+0.75rem)] md:flex-col md:flex-nowrap">
+                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-16 md:flex-col md:flex-nowrap">
                   {HOC_SECTIONS.map((s) => (
                     <button
                       key={s.id}
@@ -2802,22 +4836,13 @@ export function App() {
           {view === "lesson" && tab === "baitap" ? (
             <QuizSection
               key={lesson.id}
-              bestScore={best?.score ?? null}
-              bestTotal={best?.total ?? null}
+              bestScore={progress.data?.bestScore ?? null}
+              bestTotal={progress.data?.bestTotal ?? null}
               onSaveScore={saveBestScore}
             />
           ) : null}
           {view === "lesson" && tab === "lotrinh" ? <RoadmapSection /> : null}
           {view === "lesson" && tab === "huongdan" ? <RepoGuideSection /> : null}
-          {view === "lesson" && tab === "sotu" ? (
-            <PersonalNotebook
-              lessons={LESSONS}
-              onJumpToLesson={(no) => {
-                const target = LESSONS.find((l) => l.no === no);
-                if (target) openLesson(target.id);
-              }}
-            />
-          ) : null}
         </main>
       </div>
     </LessonCtx.Provider>
