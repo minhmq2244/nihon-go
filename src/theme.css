@@ -116,18 +116,32 @@ ruby rt {
   }
 }
 
-/* Thẻ flashcard lật 3D */
+/* Thẻ flashcard lật 3D: bấm vào thẻ là lật qua mặt sau với chuyển động
+   xoay rõ, nảy nhẹ ở cuối vòng xoay và bóng đổ cho cảm giác thẻ thật. */
 .flip-scene {
-  perspective: 1200px;
+  perspective: 1600px;
 }
 .flip-inner {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.45s ease;
+  transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.5, 1);
+  will-change: transform;
 }
 .flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-scene:active .flip-inner {
+  filter: brightness(0.97);
+}
+/* Thẻ lật không dùng hiệu ứng thu nhỏ khi nhấn của nút thường (khai báo
+   ngoài layer nên thắng quy tắc [role="button"]:active trong @layer base):
+   nhấn vào thẻ chỉ lật, không giật scale. */
+.flip-inner:not(.flipped):active {
+  transform: none;
+}
+.flip-inner.flipped:active {
   transform: rotateY(180deg);
 }
 .flip-face {
@@ -139,6 +153,7 @@ ruby rt {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.1);
 }
 .flip-back {
   transform: rotateY(180deg);
@@ -150,132 +165,114 @@ ruby rt {
   }
 }
 
-/* Tactile Spring & Lift cho mọi nút bấm + hiệu ứng sheen/nhịp phản hồi */
-@keyframes btn-mark-pop {
+/* Kanji: thẻ hiện dần theo thứ tự, chữ lớn hiện ra như đang viết (quét từ
+   trái sang phải), từng từ ghép trượt vào sau. Bấm vào chữ lớn để xem lại. */
+.kanji-card {
+  animation: kanji-card-in 0.5s ease both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes kanji-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.kanji-write {
+  display: inline-block;
+  animation: kanji-write 1.15s ease-out both;
+}
+@keyframes kanji-write {
   0% {
-    transform: scale(0.9);
+    clip-path: inset(-12% 106% -12% 0);
+    opacity: 0.3;
+    transform: translateX(-5px);
   }
   55% {
-    transform: scale(1.08);
+    opacity: 1;
   }
   100% {
-    transform: scale(1);
+    clip-path: inset(-12% -6% -12% 0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.kanji-compound {
+  animation: kanji-compound-in 0.4s ease both;
+  animation-delay: calc(200ms + var(--j, 0) * 60ms);
+}
+@keyframes kanji-compound-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-@keyframes btn-speak-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 9px transparent;
+@media (prefers-reduced-motion: reduce) {
+  .kanji-card,
+  .kanji-write,
+  .kanji-compound {
+    animation: none;
   }
 }
 
+/* Phone tap targets: at least 32px tall. */
 @layer base {
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
     min-height: 2rem;
   }
 
-  button:not(:disabled) {
-    cursor: pointer;
+  /* Hiệu ứng bấm: mọi nút / phần tử bấm được thu nhỏ nhẹ và tối đi một chút
+     ngay khi nhấn, rồi nảy lại (spring) khi thả ra — áp cho toàn web.
+     Nằm trong @layer base nên không ghi đè transform lật thẻ của .flip-inner
+     (khai báo ngoài layer) và không phá các utility của Tailwind. */
+  button, a, [role="button"], select, summary {
+    -webkit-tap-highlight-color: transparent;
     transition:
-      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 180ms ease,
-      color 180ms ease,
-      border-color 180ms ease,
-      opacity 180ms ease;
-    will-change: transform;
+      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter 0.12s ease,
+      box-shadow 0.18s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      opacity 0.15s ease;
   }
+  button:active, a:active, [role="button"]:active, select:active, summary:active {
+    transform: scale(0.93);
+    filter: brightness(0.95);
+  }
+  button:disabled, button:disabled:active {
+    transform: none;
+    filter: none;
+  }
+}
 
+/* Chuột/trackpad: nhấc nhẹ nút khi di chuột qua, nhấn xuống thì thu nhỏ. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
   button:not(:disabled):active {
-    transform: translateY(0) scale(0.96);
-    transition-duration: 90ms;
+    transform: scale(0.93);
   }
-
-  button:not(:disabled):focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky) {
-    position: relative;
-    overflow: hidden;
-  }
-
-  button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 20%,
-      color-mix(in srgb, #ffffff 28%, transparent) 50%,
-      transparent 80%
-    );
-    transform: translateX(-140%);
-    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-}
-
-@media (hover: hover) {
-  @layer base {
-    button:not(:disabled):hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 6px 16px -6px color-mix(in srgb, var(--accent) 26%, transparent),
-        0 2px 6px -2px rgb(15 23 42 / 0.08);
-    }
-
-    button:not(:disabled):active {
-      transform: translateY(0) scale(0.96);
-    }
-
-    button[class*="bg-[var(--accent)]"]:not(:disabled):not(.fixed):not(.absolute):not(.sticky):hover::after {
-      transform: translateX(140%);
-    }
-
-    .btn-speak:not(:disabled):hover svg {
-      transform: scale(1.1);
-    }
-  }
-}
-
-.btn-speak svg {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-speak-pulse {
-  animation: btn-speak-ring 450ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-mark-pop {
-  animation: btn-mark-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   @layer base {
-    button:not(:disabled),
-    button[class*="bg-[var(--accent)]"]:not(:disabled)::after {
+    button, a, [role="button"], select, summary {
       transition: none;
-      will-change: auto;
     }
-
-    button:not(:disabled):hover,
-    button:not(:disabled):active {
+    button:active, a:active, [role="button"]:active, select:active, summary:active,
+    button:not(:disabled):hover {
       transform: none;
-      box-shadow: none;
+      filter: none;
     }
-  }
-
-  .btn-speak svg {
-    transition: none;
-  }
-
-  .btn-speak-pulse,
-  .btn-mark-pop {
-    animation: none;
   }
 }
