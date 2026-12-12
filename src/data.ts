@@ -691,7 +691,7 @@ export const QUIZ: QuizQuestion[] = [
   { type: "Điền vào câu", q: "私《わたし》は ＿＿ です。(Tôi là học sinh)", options: ["先生《せんせい》", "学校《がっこう》", "学生《がくせい》", "教室《きょうしつ》"], answer: 2, explain: "学生 (がくせい) = học sinh. Không tự gọi mình là 先生." },
 ];
 
-/* ================= LỘ TRÌNH ĐẦY ĐỦ N5 → N4+ (đã chốt) =================
+/* ================= LỘ TRÌNH N5 → N4 + CẦU NỐI N4+ =================
    Điểm 1 còn thiếu ở lần chốt trước được giữ đúng thứ tự đã đề xuất,
    chỉ gộp lại cho gọn thành 16 bài. Điểm 2 và 3 user đã xác nhận "đúng":
    - Điểm 2: Format Bài 1 này là mẫu chuẩn cho mọi bài còn lại.

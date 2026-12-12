@@ -2206,15 +2206,15 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
   );
 }
 
-/* --------------------- Lộ trình đầy đủ & cam kết N4+ --------------------- */
+/* --------------------- Lộ trình N5 → N4 và cầu nối N4+ --------------------- */
 
 function RoadmapSection() {
   return (
-    <section aria-label="Lộ trình đầy đủ N5 đến N4+">
+    <section aria-label="Lộ trình N5 đến N4 và cầu nối N4+">
       <SectionTitle
         no=""
-        title="Lộ trình đầy đủ · 16 bài · N5 → N4+"
-        sub="Mục tiêu của lộ trình — đối chiếu với chuẩn N4 ở bảng dưới."
+        title="Lộ trình · 16 bài · N5 → N4 + cầu nối N4+"
+        sub="Lộ trình hướng tới N4; phần cầu nối mở rộng một số nội dung đầu N3."
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
@@ -2234,11 +2234,11 @@ function RoadmapSection() {
       <div className="mb-4 rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4">
         <h3 className="flex items-center gap-2 font-bold">
           <ShieldCheck size={19} className="text-[var(--accent)]" />
-          Cam kết N4+
+          Phạm vi khóa học
         </h3>
         <p className="mt-2 text-sm leading-relaxed">
-          Cả 16 bài đã làm đủ theo các mục tiêu này — kiểm chứng được bằng bảng dưới.
-          Đạt N4+ hay không còn tùy bạn học đều và ôn lại; phần đó không ai học thay được.
+          16 bài tạo thành lộ trình tự học N5 đến N4 theo chủ đề đời sống. Bài 16 thêm phần cầu nối N4+;
+          các mục tiêu bên dưới là checklist nội dung, không phải chứng nhận bạn đã đạt JLPT.
         </p>
       </div>
 
@@ -4138,7 +4138,7 @@ function HomeSection({
 
   return (
     <section aria-label="Trang chủ — lộ trình 16 bài">
-      <h2 className="text-2xl font-extrabold">Lộ trình học của bạn · N5 → N4+</h2>
+      <h2 className="text-2xl font-extrabold">Lộ trình học của bạn · N5 → N4 + cầu nối N4+</h2>
       <p className="mt-1.5 text-sm text-[var(--dim)]">
         Học theo thứ tự từ bài 1 đến 16. Bấm vào một bài để học.
       </p>
