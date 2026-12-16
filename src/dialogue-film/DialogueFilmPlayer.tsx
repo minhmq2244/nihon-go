@@ -765,7 +765,7 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
               <div className="dlg-fin-flower" aria-hidden="true">
                 ✿
               </div>
-              <h2>Học xong 40 câu!</h2>
+              <h2>Học xong {lesson.lines.length} câu!</h2>
               <p>
                 Bài {lesson.no} · {lesson.title} — {lesson.sub}
               </p>

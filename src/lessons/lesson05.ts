@@ -18,6 +18,7 @@ const EXTRA_DIALOGUES: Dialogue[] = JPD_DIALOGUES
       vi: line.vi,
     })),
   }));
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[4]!;
@@ -569,6 +570,94 @@ export const LESSON_05: LessonContent = makeLesson({
         "exVi": "Tôi đã học cách nấu cà ri từ mẹ.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l5-exp-oomori",
+        "jp": "大盛り",
+        "reading": "おおもり",
+        "vi": "phần cỡ lớn (thêm cơm/mì)",
+        "ex": "お腹《なか》が 空《す》いているので 大盛《おおも》りに します。",
+        "exVi": "Vì đói nên tôi chọn phần cỡ lớn.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-okawari",
+        "jp": "おかわり",
+        "reading": "おかわり",
+        "vi": "gọi thêm / xin thêm (cơm, nước)",
+        "ex": "ご飯《はん》の おかわりは 無料《むりょう》ですか。",
+        "exVi": "Xin thêm cơm có miễn phí không ạ?",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-manseki",
+        "jp": "満席",
+        "reading": "まんせき",
+        "vi": "hết chỗ / kín bàn",
+        "ex": "今《いま》 満席《まんせき》なので、十分《じゅっぷん》 待《ま》ちます。",
+        "exVi": "Hiện tại kín bàn rồi nên đợi 10 phút.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-counter",
+        "jp": "カウンター席",
+        "reading": "カウンターせき",
+        "vi": "ghế ngồi quầy bar/bếp",
+        "ex": "一人《ひとり》なので カウンター席《せき》に 座《すわ》ります。",
+        "exVi": "Vì đi một mình nên tôi ngồi ghế quầy.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-warikan",
+        "jp": "割り勘",
+        "reading": "わりかん",
+        "vi": "chia đều tiền ăn",
+        "ex": "みんなで 食《た》べたから 割《わ》り勘《かん》に しよう。",
+        "exVi": "Cùng ăn nên tụi mình chia đều tiền nhé.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-okaikei",
+        "jp": "お会計",
+        "reading": "おかいけい",
+        "vi": "tính tiền / thanh toán ở quán",
+        "ex": "すみません、お会計《かいけい》を お願《ねが》いします。",
+        "exVi": "Xin lỗi, cho tôi thanh toán ạ.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-mochikaeri",
+        "jp": "お持ち帰り",
+        "reading": "おもちかえり",
+        "vi": "mang về (take-out)",
+        "ex": "残《のこ》った 料理《りょうり》は お持《も》ち帰《かえ》り できますか。",
+        "exVi": "Món còn dư có gói mang về được không ạ?",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-koushoku",
+        "jp": "胡椒",
+        "reading": "こしょう",
+        "vi": "hạt tiêu",
+        "ex": "少《すこ》し 胡椒《こしょう》を かけると おいしいです。",
+        "exVi": "Rắc thêm chút tiêu sẽ ngon hơn.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1017,6 +1106,28 @@ export const LESSON_05: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l5-exp-phr-3",
+        "jp": "別々に払ってもいいですか",
+        "reading": "べつべつにはらってもいいですか",
+        "vi": "Bọn tôi trả tiền riêng từng người được không?",
+        "ex": "すみません、お会計《かいけい》は 別々《べつべつ》に 払《はら》ってもいいですか。",
+        "exVi": "Xin lỗi, thanh toán tách riêng từng phần được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l5-exp-phr-4",
+        "jp": "パクチー抜きでお願いします",
+        "reading": "パクチーぬきでおねがいします",
+        "vi": "Làm ơn bỏ rau mùi ra giúp tôi.",
+        "ex": "すみません、これ パクチー抜《ぬ》きで お願《ねが》いします。",
+        "exVi": "Xin lỗi, món này cho tôi không bỏ rau mùi ạ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1917,6 +2028,44 @@ export const LESSON_05: LessonContent = makeLesson({
         "exVi": "Tôi xử lý xong hết giấy tờ trước chiều tối."
       }
     ]
+  },
+  {
+    "id": "l5-exp-vb-warikan",
+    "jp": "分ける",
+    "reading": "わける",
+    "group": "II",
+    "particle": "[Cái gì] を 分ける",
+    "structure": "[Món / hóa đơn] を 分けます",
+    "masu": "分けます",
+    "te": "分けて",
+    "usage": "Chia phần đồ ăn cho mọi người hoặc chia hóa đơn trả riêng.",
+    "vi": "chia phần / tách ra",
+    "ex": "大《おお》きい ピザを みんなで 分《わ》けて 食《た》べます。",
+    "exVi": "Cả nhóm chia nhau ăn chiếc pizza lớn.",
+    "useCases": [
+      {
+        "label": "Chia đồ ăn",
+        "phrase": "みんなで分ける",
+        "meaning": "Chia món ăn thành nhiều phần nhỏ.",
+        "ex": "この 唐揚《からあ》げを 三人《さんにん》で 分《わ》けましょう。",
+        "exVi": "Mình chia đĩa gà rán này cho 3 người nhé."
+      },
+      {
+        "label": "Tách tiền thanh toán",
+        "phrase": "お会計を分ける",
+        "meaning": "Trả tiền riêng từng người ở quầy.",
+        "ex": "レジで お会計《かいけい》を 別々《べつべつ》に 分《わ》けられますか。",
+        "exVi": "Ở quầy có tách hóa đơn riêng được không ạ?"
+      },
+      {
+        "label": "Chia đũa / đĩa",
+        "phrase": "お皿に分ける",
+        "meaning": "Gắp thức ăn ra đĩa nhỏ cá nhân.",
+        "ex": "取《と》り皿《ざら》に 料理《りょうり》を 分《わ》けてあげました。",
+        "exVi": "Tôi đã chia thức ăn ra đĩa nhỏ cho mọi người."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2344,7 +2493,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "コーヒーに 砂糖《さとう》を 入《い》れないで 飲《の》みます。",
-    "dialogueVi": "Tôi uống cà phê mà không cho đường."
+    "dialogueVi": "Tôi uống cà phê mà không cho đường.",
+    "priority": 1
   },
   {
     "id": "l5-g-2",
@@ -2362,7 +2512,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "妹《いもうと》に 昼《ひる》ご飯《はん》を 作《つく》ってあげました。",
-    "dialogueVi": "Tôi đã nấu bữa trưa cho em gái."
+    "dialogueVi": "Tôi đã nấu bữa trưa cho em gái.",
+    "priority": 1
   },
   {
     "id": "l5-g-3",
@@ -2380,61 +2531,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 甘《あま》い お菓子《かし》が 好《す》きです。",
-    "dialogueVi": "Tôi thích bánh kẹo ngọt."
-  },
-  {
-    "id": "l5-g-4",
-    "title": "〜が嫌いです",
-    "formula": "N + が嫌いです",
-    "useVi": "Dùng để nói thứ mình không thích hoặc ghét.",
-    "examples": [
-      {
-        "jp": "辛《から》い 料理《りょうり》は 少《すこ》し 嫌《きら》いです。",
-        "vi": "Tôi hơi không thích món ăn cay."
-      },
-      {
-        "jp": "混《こ》んで いる 電車《でんしゃ》が 嫌《きら》いです。",
-        "vi": "Tôi ghét đi tàu điện đông đúc."
-      }
-    ],
-    "dialogueJp": "辛《から》い 料理《りょうり》は 少《すこ》し 嫌《きら》いです。",
-    "dialogueVi": "Tôi hơi không thích món ăn cay."
-  },
-  {
-    "id": "l5-g-5",
-    "title": "〜が上手です",
-    "formula": "N / V-ること + が上手です",
-    "useVi": "Dùng để khen ai đó giỏi hoặc khéo léo một kỹ năng nào đó.",
-    "examples": [
-      {
-        "jp": "姉《あね》は 日本《にほん》 料理《りょうり》を 作《つく》るのが 上手《じょうず》です。",
-        "vi": "Chị gái tôi nấu món Nhật rất khéo."
-      },
-      {
-        "jp": "田中《たなか》さんは 絵《え》を 描《か》くのが 上手《じょうず》です。",
-        "vi": "Anh Tanaka vẽ tranh rất giỏi."
-      }
-    ],
-    "dialogueJp": "姉《あね》は 日本《にほん》 料理《りょうり》を 作《つく》るのが 上手《じょうず》です。",
-    "dialogueVi": "Chị gái tôi nấu món Nhật rất khéo."
-  },
-  {
-    "id": "l5-g-6",
-    "title": "〜が下手です",
-    "formula": "N / V-ること + が下手です",
-    "useVi": "Dùng để nói khiêm tốn mình còn kém ở một kỹ năng (tránh chê trực tiếp người khác).",
-    "examples": [
-      {
-        "jp": "私《わたし》は まだ 料理《りょうり》が 下手《へた》です。",
-        "vi": "Tôi nấu ăn vẫn còn kém lắm."
-      },
-      {
-        "jp": "説明《せつめい》が 下手《へた》で すみません。",
-        "vi": "Xin lỗi vì tôi giải thích hơi vụng về."
-      }
-    ],
-    "dialogueJp": "私《わたし》は まだ 料理《りょうり》が 下手《へた》です。",
-    "dialogueVi": "Tôi nấu ăn vẫn còn kém lắm."
+    "dialogueVi": "Tôi thích bánh kẹo ngọt.",
+    "priority": 1
   },
   {
     "id": "l5-g-7",
@@ -2452,7 +2550,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この カレーは 辛《から》すぎます。",
-    "dialogueVi": "Món cà ri này cay quá mức rồi."
+    "dialogueVi": "Món cà ri này cay quá mức rồi.",
+    "priority": 1
   },
   {
     "id": "l5-g-8",
@@ -2470,7 +2569,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "本場《ほんば》の お寿司《すし》を 食《た》べてみたいです。",
-    "dialogueVi": "Tôi muốn ăn thử món sushi chính gốc."
+    "dialogueVi": "Tôi muốn ăn thử món sushi chính gốc.",
+    "priority": 1
   },
   {
     "id": "l5-g-9",
@@ -2488,7 +2588,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 天《てん》ぷら 定食《ていしょく》に します。",
-    "dialogueVi": "Tôi chọn suất cơm tempura."
+    "dialogueVi": "Tôi chọn suất cơm tempura.",
+    "priority": 1
   },
   {
     "id": "l5-g-10",
@@ -2506,7 +2607,8 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "コンビニで コピーを したいです。",
-    "dialogueVi": "Tôi muốn photo tài liệu ở konbini."
+    "dialogueVi": "Tôi muốn photo tài liệu ở konbini.",
+    "priority": 2
   },
   {
     "id": "l5-g-11",
@@ -2524,9 +2626,71 @@ export const LESSON_05: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
-    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
+    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ.",
+    "priority": 2
+  },
+  {
+    "id": "l5-g-4",
+    "title": "〜が嫌いです",
+    "formula": "N + が嫌いです",
+    "useVi": "Dùng để nói thứ mình không thích hoặc ghét.",
+    "examples": [
+      {
+        "jp": "辛《から》い 料理《りょうり》は 少《すこ》し 嫌《きら》いです。",
+        "vi": "Tôi hơi không thích món ăn cay."
+      },
+      {
+        "jp": "混《こ》んで いる 電車《でんしゃ》が 嫌《きら》いです。",
+        "vi": "Tôi ghét đi tàu điện đông đúc."
+      }
+    ],
+    "dialogueJp": "辛《から》い 料理《りょうり》は 少《すこ》し 嫌《きら》いです。",
+    "dialogueVi": "Tôi hơi không thích món ăn cay.",
+    "priority": 3
+  },
+  {
+    "id": "l5-g-5",
+    "title": "〜が上手です",
+    "formula": "N / V-ること + が上手です",
+    "useVi": "Dùng để khen ai đó giỏi hoặc khéo léo một kỹ năng nào đó.",
+    "examples": [
+      {
+        "jp": "姉《あね》は 日本《にほん》 料理《りょうり》を 作《つく》るのが 上手《じょうず》です。",
+        "vi": "Chị gái tôi nấu món Nhật rất khéo."
+      },
+      {
+        "jp": "田中《たなか》さんは 絵《え》を 描《か》くのが 上手《じょうず》です。",
+        "vi": "Anh Tanaka vẽ tranh rất giỏi."
+      }
+    ],
+    "dialogueJp": "姉《あね》は 日本《にほん》 料理《りょうり》を 作《つく》るのが 上手《じょうず》です。",
+    "dialogueVi": "Chị gái tôi nấu món Nhật rất khéo.",
+    "priority": 3
+  },
+  {
+    "id": "l5-g-6",
+    "title": "〜が下手です",
+    "formula": "N / V-ること + が下手です",
+    "useVi": "Dùng để nói khiêm tốn mình còn kém ở một kỹ năng (tránh chê trực tiếp người khác).",
+    "examples": [
+      {
+        "jp": "私《わたし》は まだ 料理《りょうり》が 下手《へた》です。",
+        "vi": "Tôi nấu ăn vẫn còn kém lắm."
+      },
+      {
+        "jp": "説明《せつめい》が 下手《へた》で すみません。",
+        "vi": "Xin lỗi vì tôi giải thích hơi vụng về."
+      }
+    ],
+    "dialogueJp": "私《わたし》は まだ 料理《りょうり》が 下手《へた》です。",
+    "dialogueVi": "Tôi nấu ăn vẫn còn kém lắm.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["ageru-kureru-morau"]!,
+    COMPARISON_TABLES["te-forms-aux"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: [...BASE.dialogues, ...EXTRA_DIALOGUES],
   listening: BASE.listening,

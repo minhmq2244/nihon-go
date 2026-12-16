@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[7]!;
@@ -550,6 +551,28 @@ export const LESSON_08: LessonContent = makeLesson({
         "exVi": "Giấy chứng nhận là 200 yên.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l8-exp-bangoufuda",
+        "jp": "番号札",
+        "reading": "ばんごうふだ",
+        "vi": "phiếu lấy số thứ tự",
+        "ex": "機械《きかい》から 番号札《ばんごうふだ》を 取《と》って 待《ま》ちます。",
+        "exVi": "Lấy phiếu số thứ tự từ máy rồi ngồi chờ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l8-exp-fuzaihyou",
+        "jp": "不在連絡票",
+        "reading": "ふざいれんらくひょう",
+        "vi": "giấy báo giao hàng khi vắng nhà",
+        "ex": "ポストに 不在連絡票《ふざいれんらくひょう》が 入《はい》っていました。",
+        "exVi": "Trong hòm thư có giấy báo giao hàng lúc vắng nhà.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -976,6 +999,28 @@ export const LESSON_08: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l8-exp-phr-1",
+        "jp": "住民票を一通ください",
+        "reading": "じゅうみんひょうをいっつうください",
+        "vi": "Cho tôi xin 1 bản giấy xác nhận cư trú.",
+        "ex": "すみません、マイナンバー入《い》りの 住民票《じゅうみんひょう》を 一通《いっつう》 ください。",
+        "exVi": "Xin lỗi, cho tôi 1 bản giấy cư trú có ghi mã MyNumber ạ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l8-exp-phr-3",
+        "jp": "ここに住所を書いてください",
+        "reading": "ここにじゅうしょをかいてください",
+        "vi": "Hãy viết địa chỉ vào đây.",
+        "ex": "申請書《しんせいしょ》の この 欄《らん》に 住所《じゅうしょ》を 書《か》いてください。",
+        "exVi": "Hãy điền địa chỉ vào ô này trên tờ đơn.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -1946,6 +1991,44 @@ export const LESSON_08: LessonContent = makeLesson({
         "exVi": "Tôi mang bánh ngọt làm quà sang nhà bạn."
       }
     ]
+  },
+  {
+    "id": "l8-exp-vb-toru",
+    "jp": "取る",
+    "reading": "とる",
+    "group": "I",
+    "particle": "[Giấy tờ / số] を 取る",
+    "structure": "窓口《まどぐち》で [Giấy tờ] を 取ります",
+    "masu": "取ります",
+    "te": "取って",
+    "usage": "Lấy phiếu số thứ tự, xin cấp giấy xác nhận cư trú hoặc chụp bản sao.",
+    "vi": "lấy / xin cấp",
+    "ex": "市役所《しやくしょ》で 住民票《じゅうみんひょう》を 取《と》ってきました。",
+    "exVi": "Tôi đã đi lấy giấy xác nhận cư trú ở tòa thị chính.",
+    "useCases": [
+      {
+        "label": "Lấy số thứ tự",
+        "phrase": "番号札を取る",
+        "meaning": "Bấm lấy số trước khi chờ gọi tên.",
+        "ex": "まず 入口《いりぐち》で 番号札《ばんごうふだ》を 取《と》ってください。",
+        "exVi": "Trước tiên hãy lấy số thứ tự ở lối vào."
+      },
+      {
+        "label": "Xin cấp giấy cư trú",
+        "phrase": "住民票を取る",
+        "meaning": "Xin cấp giấy xác nhận địa chỉ.",
+        "ex": "口座《こうざ》を 作《つく》るために 住民票《じゅうみんひょう》を 取《と》ります。",
+        "exVi": "Tôi xin cấp giấy cư trú để đi mở tài khoản."
+      },
+      {
+        "label": "Lấy dấu xác nhận",
+        "phrase": "ハンコをもらう・取る",
+        "meaning": "Hoàn tất thủ tục đóng dấu.",
+        "ex": "窓口《まどぐち》で 確認《かくにん》の スタンプを 取《と》ります。",
+        "exVi": "Xin dấu xác nhận ở quầy giao dịch."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2391,7 +2474,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "窓口《まどぐち》の 人《ひと》が 申請書《しんせいしょ》の 書《か》き方《かた》を 教《おし》えてくれました。",
-    "dialogueVi": "Nhân viên ở quầy đã chỉ giúp tôi cách điền đơn."
+    "dialogueVi": "Nhân viên ở quầy đã chỉ giúp tôi cách điền đơn.",
+    "priority": 1
   },
   {
     "id": "l8-g-2",
@@ -2409,7 +2493,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "先輩《せんぱい》に 在留《ざいりゅう》カードの コピーを 取《と》ってもらいました。",
-    "dialogueVi": "Tôi đã nhờ anh khóa trên photo giúp thẻ lưu trú."
+    "dialogueVi": "Tôi đã nhờ anh khóa trên photo giúp thẻ lưu trú.",
+    "priority": 1
   },
   {
     "id": "l8-g-3",
@@ -2427,7 +2512,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "明日《あした》 印鑑《いんかん》が 必要《ひつよう》かどうか 窓口《まどぐち》で 確認《かくにん》します。",
-    "dialogueVi": "Tôi xác nhận ở quầy xem ngày mai có cần con dấu hay không."
+    "dialogueVi": "Tôi xác nhận ở quầy xem ngày mai có cần con dấu hay không.",
+    "priority": 1
   },
   {
     "id": "l8-g-4",
@@ -2445,7 +2531,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "遅刻《ちこく》しない ように 早《はや》く 家《いえ》を 出《で》ます。",
-    "dialogueVi": "Tôi ra khỏi nhà sớm để không bị muộn."
+    "dialogueVi": "Tôi ra khỏi nhà sớm để không bị muộn.",
+    "priority": 1
   },
   {
     "id": "l8-g-5",
@@ -2463,7 +2550,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "大家《おおや》さんは「夜《よる》は 静《しず》かに」と 言《い》いました。",
-    "dialogueVi": "Chủ nhà bảo: 'Ban đêm hãy giữ yên tĩnh'."
+    "dialogueVi": "Chủ nhà bảo: 'Ban đêm hãy giữ yên tĩnh'.",
+    "priority": 1
   },
   {
     "id": "l8-g-6",
@@ -2481,7 +2569,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "明日《あした》は 病院《びょういん》へ 来《こ》なくてもいいです。",
-    "dialogueVi": "Ngày mai bạn không cần đến bệnh viện nữa đâu."
+    "dialogueVi": "Ngày mai bạn không cần đến bệnh viện nữa đâu.",
+    "priority": 1
   },
   {
     "id": "l8-g-7",
@@ -2499,7 +2588,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "カードで 払《はら》ってもいいですか。",
-    "dialogueVi": "Tôi trả bằng thẻ có được không ạ?"
+    "dialogueVi": "Tôi trả bằng thẻ có được không ạ?",
+    "priority": 2
   },
   {
     "id": "l8-g-8",
@@ -2517,7 +2607,8 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "引《ひ》っ越《こ》しの 前《まえ》に 荷物《にもつ》を まとめ ておきます。",
-    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý."
+    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý.",
+    "priority": 2
   },
   {
     "id": "l8-g-9",
@@ -2535,9 +2626,14 @@ export const LESSON_08: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
-    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật."
+    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["ageru-kureru-morau"]!,
+    COMPARISON_TABLES["te-forms-aux"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Giữ nguyên mục lục 1-9 luôn hiển thị dưới thanh điều hướng khi cuộn xuống"
+  "task": "Hoàn tất kiểm thử trình duyệt thật Bài 1, Bài 2, Bài 16; typecheck, build và git diff --check PASS"
 }

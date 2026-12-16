@@ -2,6 +2,8 @@ export type {
   Dialogue,
   DialogueLine,
   GrammarAnswer,
+  GrammarComparisonRow,
+  GrammarComparisonTable,
   GrammarExample,
   GrammarItem,
   GrammarPractice,
@@ -57,16 +59,49 @@ const GRAMMAR_ALIAS_MAP: Record<string, string> = {
   "〜は〜です": "〜は〜です",
   "〜てください": "〜てください",
   "〜ましょう": "〜ましょう",
-  "xinphéplàmgì:〜てもいいですか": "〜てもいいですか",
-  "〜てもいいですか": "〜てもいいですか",
-  "bắtbuộcphảilàm:〜なければなりません": "〜なければなりません",
+  "〜ので": "〜ので",
+  "〜から": "〜から",
+  "〜けど": "〜けど",
+  "〜のに": "〜のに",
+  "〜たら": "〜たら",
+  "〜てもいい": "〜てもいい",
+  "〜てもいいですか": "〜てもいい",
+  "xinphéplàmgì:〜てもいいですか": "〜てもいい",
+  "〜てはいけない": "〜てはいけない",
+  "〜てはいけません": "〜てはいけない",
+  "〜なければならない": "〜なければなりません",
   "〜なければなりません": "〜なければなりません",
-  "lờikhuyênnênlàm:〜たほうがいいです": "〜たほうがいいです",
-  "〜たほうがいいです": "〜たほうがいいです",
-  "nhờđừnglàmgì:〜ないでください": "〜ないでください",
-  "〜ないでください": "〜ないでください",
-  "saukhilàmgì:〜てから": "〜てから",
+  "bắtbuộcphảilàm:〜なければなりません": "〜なければなりません",
+  "〜たほうがいい": "〜たほうがいい",
+  "〜たほうがいいです": "〜たほうがいい",
+  "lờikhuyênnênlàm:〜たほうがいいです": "〜たほうがいい",
+  "〜と思う": "〜と思います",
+  "〜と思います": "〜と思います",
+  "〜と言いました": "〜と言いました",
+  "〜と言っていました": "〜と言っていました",
+  "〜たい": "〜たい",
+  "〜たいです": "〜たい",
+  "〜たくない": "〜たくない",
+  "〜たくないです": "〜たくない",
+  "〜ことができる": "〜ことができます",
+  "〜ことができます": "〜ことができます",
+  "〜ながら": "〜ながら",
+  "〜あとで": "〜あとで",
+  "〜後で": "〜あとで",
+  "〜まえに": "〜まえに",
+  "〜前に": "〜まえに",
   "〜てから": "〜てから",
+  "saukhilàmgì:〜てから": "〜てから",
+  "〜たり〜たり": "〜たり〜たり",
+  "〜たりたり": "〜たり〜たり",
+  "〜たり": "〜たり〜たり",
+  "〜てる": "〜てる",
+  "〜ています": "〜ています",
+  "〜ちゃう": "〜ちゃう",
+  "〜てしまいます": "〜てしまいます",
+  "〜なきゃ": "〜なきゃ",
+  "〜ないでください": "〜ないでください",
+  "nhờđừnglàmgì:〜ないでください": "〜ないでください",
   "soSánh:より・のほうが・いちばん": "comparison-yori-houga",
   "sosánh:より・のほうが・いちばん": "comparison-yori-houga",
   "〜より": "〜より",
@@ -77,9 +112,7 @@ const GRAMMAR_ALIAS_MAP: Record<string, string> = {
   "あげる・くれる・もらう": "ageru-morau-kureru",
   "nốivếcâubằngがvàから": "〜から",
   "からvàで—haicáchnêulýdo": "〜から",
-  "〜から": "〜から",
   "đốichiếuthânmậtvớiけど": "〜けど",
-  "〜けど": "〜けど",
   "cáchnốicácloạitừvớiとき": "〜とき",
   "〜とき": "〜とき",
   "くらい/ぐらい": "〜ぐらい",
@@ -92,9 +125,9 @@ const GRAMMAR_ALIAS_MAP: Record<string, string> = {
   "〜にします": "〜にします",
   "〜へ行きます": "〜へ行きます",
   "trợ từへ・から・まで": "〜へ行きます",
-  "〜ことができます": "〜ことができます",
-  "〜たり〜たり": "〜たり〜たり",
-  "〜たり": "〜たり〜たり",
+  "〜がほしいです": "〜がほしいです",
+  "〜ましょうか": "〜ましょうか",
+  "〜ませんか": "〜ませんか",
 };
 
 export function grammarCanonicalKey(title: string): string {
@@ -165,12 +198,14 @@ export function annotateLessonsWithNewFlags(rawLessons: LessonContent[]): Lesson
       return { ...kItem, isReview: isRev };
     });
 
-    const grammar = lesson.grammar.map((gItem) => {
-      const gk = grammarCanonicalKey(gItem.title);
-      const isRev = isLesson1 ? false : seenGrammar.has(gk);
-      seenGrammar.add(gk);
-      return { ...gItem, isReview: isRev };
-    });
+    const grammar = lesson.grammar
+      .map((gItem) => {
+        const gk = grammarCanonicalKey(gItem.title);
+        const isRev = isLesson1 ? false : seenGrammar.has(gk);
+        seenGrammar.add(gk);
+        return { ...gItem, priority: gItem.priority ?? (2 as const), isReview: isRev };
+      })
+      .sort((a, b) => (a.priority ?? 2) - (b.priority ?? 2));
 
     return {
       ...lesson,

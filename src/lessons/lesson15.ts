@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[14]!;
@@ -580,6 +581,39 @@ export const LESSON_15: LessonContent = makeLesson({
         "exVi": "Cũng có ý kiến phản đối.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l15-exp-shingaku",
+        "jp": "進学",
+        "reading": "しんがく",
+        "vi": "học lên (cao đẳng / đại học)",
+        "ex": "来年《らいねん》の 大学《だいがく》 進学《しんがく》に 向《む》けて 準備《じゅんび》しています。",
+        "exVi": "Tôi đang chuẩn bị để học lên đại học năm sau.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l15-exp-shuushoku",
+        "jp": "就職",
+        "reading": "しゅうしょく",
+        "vi": "tìm việc làm chính thức / đi làm",
+        "ex": "卒業《そつぎょう》したら 東京《とうきょう》で 就職《しゅうしょく》する 予定《よてい》です。",
+        "exVi": "Tốt nghiệp xong tôi dự định xin việc ở Tokyo.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l15-exp-meritto",
+        "jp": "メリット",
+        "reading": "メリット",
+        "vi": "điểm lợi / ưu điểm",
+        "ex": "両方《りょうほう》の メリットと デメリットを 比《くら》べます。",
+        "exVi": "Tôi so sánh ưu điểm và nhược điểm của cả hai phương án.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -995,6 +1029,17 @@ export const LESSON_15: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l15-exp-phr-2",
+        "jp": "来年から毎日続けることにしました",
+        "reading": "らいねんからまいにちつづけることにしました",
+        "vi": "Tôi quyết định từ năm sau sẽ duy trì mỗi ngày.",
+        "ex": "朝《あさ》 二十分《にじゅっぷん》 漢字《かんじ》を 書《か》くことに しました。",
+        "exVi": "Tôi đã quyết định mỗi sáng viết Kanji 20 phút.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2035,6 +2080,44 @@ export const LESSON_15: LessonContent = makeLesson({
         "exVi": "Nếu không có ai phản đối thì chúng ta tiến hành theo lịch này."
       }
     ]
+  },
+  {
+    "id": "l15-exp-vb-chousen",
+    "jp": "挑戦する",
+    "reading": "ちょうせんする",
+    "group": "III",
+    "particle": "[Mục tiêu] に 挑戦する",
+    "structure": "[Kỳ thi / việc mới] に 挑戦します",
+    "masu": "挑戦します",
+    "te": "挑戦して",
+    "usage": "Thử sức với mục tiêu khó hơn như thi JLPT, phỏng vấn tiếng Nhật hoặc làm thêm mới.",
+    "vi": "thử sức / chinh phục",
+    "ex": "十二月《じゅうにがつ》の N4試験《しけん》に 挑戦《ちょうせん》しようと 思《おも》っています。",
+    "exVi": "Tôi đang định thử sức thi N4 vào tháng 12.",
+    "useCases": [
+      {
+        "label": "Thử sức thi JLPT",
+        "phrase": "試験に挑戦する",
+        "meaning": "Đăng ký dự thi cấp độ cao hơn.",
+        "ex": "今年《ことし》は N4に 挑戦《ちょうせん》する つもりです。",
+        "exVi": "Năm nay tôi dự định thi thử sức bằng N4."
+      },
+      {
+        "label": "Thử công việc mới",
+        "phrase": "新しい仕事に挑戦する",
+        "meaning": "Mạnh dạn nhận nhiệm vụ chưa làm bao giờ.",
+        "ex": "日本語《にほんご》を 使《つか》う 接客《せっきゃく》に 挑戦《ちょうせん》してみたいです。",
+        "exVi": "Tôi muốn thử sức việc phục vụ khách dùng tiếng Nhật."
+      },
+      {
+        "label": "Không bỏ cuộc",
+        "phrase": "何度でも挑戦する",
+        "meaning": "Kiên trì luyện tập đến khi đạt.",
+        "ex": "難《むずか》しくても あきらめずに 挑戦《ちょうせん》し続《つづ》けます。",
+        "exVi": "Dù khó tôi cũng không bỏ cuộc mà tiếp tục thử sức."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2456,7 +2539,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "今年《ことし》こそ N4の 試験《しけん》に 合格《ごうかく》しよう。",
-    "dialogueVi": "Năm nay nhất định phải thi đỗ N4 thôi."
+    "dialogueVi": "Năm nay nhất định phải thi đỗ N4 thôi.",
+    "priority": 1
   },
   {
     "id": "l15-g-2",
@@ -2474,7 +2558,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "来年《らいねん》、日本《にほん》の 大学院《だいがくいん》へ 進学《しんがく》しようと 思《おも》っています。",
-    "dialogueVi": "Tôi đang dự định sang năm sẽ học lên cao học ở Nhật."
+    "dialogueVi": "Tôi đang dự định sang năm sẽ học lên cao học ở Nhật.",
+    "priority": 1
   },
   {
     "id": "l15-g-3",
@@ -2492,7 +2577,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "来月《らいげつ》 家族《かぞく》と 相談《そうだん》して 引《ひ》っ越《こ》す ことに しました。",
-    "dialogueVi": "Tháng sau tôi đã quyết định bàn với gia đình rồi chuyển nhà."
+    "dialogueVi": "Tháng sau tôi đã quyết định bàn với gia đình rồi chuyển nhà.",
+    "priority": 1
   },
   {
     "id": "l15-g-4",
@@ -2510,7 +2596,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "寝《ね》る 前《まえ》に 明日《あした》の 予定《よてい》を 確認《かくにん》する ことに しています。",
-    "dialogueVi": "Tôi luôn giữ thói quen kiểm tra lịch ngày mai trước khi đi ngủ."
+    "dialogueVi": "Tôi luôn giữ thói quen kiểm tra lịch ngày mai trước khi đi ngủ.",
+    "priority": 1
   },
   {
     "id": "l15-g-5",
@@ -2528,7 +2615,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "友達《ともだち》に 私《わたし》の 意見《いけん》も 聞《き》いてほしいです。",
-    "dialogueVi": "Tôi muốn bạn cũng lắng nghe ý kiến của mình."
+    "dialogueVi": "Tôi muốn bạn cũng lắng nghe ý kiến của mình.",
+    "priority": 1
   },
   {
     "id": "l15-g-6",
@@ -2546,7 +2634,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "卒業後《そつぎょうご》は 東京《とうきょう》で 就職《しゅうしょく》する つもりです。",
-    "dialogueVi": "Sau khi tốt nghiệp tôi dự định sẽ xin việc tại Tokyo."
+    "dialogueVi": "Sau khi tốt nghiệp tôi dự định sẽ xin việc tại Tokyo.",
+    "priority": 1
   },
   {
     "id": "l15-g-7",
@@ -2564,25 +2653,8 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この カバンは 丈夫《じょうぶ》だと 思《おも》います。",
-    "dialogueVi": "Tôi nghĩ chiếc cặp này bền đấy."
-  },
-  {
-    "id": "l15-g-8",
-    "title": "〜ために",
-    "formula": "V-る / N の + ために",
-    "useVi": "Dùng để biểu thị mục đích ('để làm ~') hoặc nguyên nhân ('vì ~').",
-    "examples": [
-      {
-        "jp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
-        "vi": "Tôi đang tiết kiệm tiền để đi du học Nhật."
-      },
-      {
-        "jp": "台風《たいふう》の ために 飛行機《ひこうき》が 遅《おく》れました。",
-        "vi": "Vì bão nên chuyến bay bị trễ."
-      }
-    ],
-    "dialogueJp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
-    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật."
+    "dialogueVi": "Tôi nghĩ chiếc cặp này bền đấy.",
+    "priority": 2
   },
   {
     "id": "l15-g-9",
@@ -2600,9 +2672,32 @@ export const LESSON_15: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "来月《らいげつ》から 寮《りょう》の 門限《もんげん》が 十一時《じゅういちじ》に なることに なりました。",
-    "dialogueVi": "Từ tháng sau giờ giới nghiêm ký túc xá được quy định thành 11 giờ."
+    "dialogueVi": "Từ tháng sau giờ giới nghiêm ký túc xá được quy định thành 11 giờ.",
+    "priority": 2
+  },
+  {
+    "id": "l15-g-8",
+    "title": "〜ために",
+    "formula": "V-る / N の + ために",
+    "useVi": "Dùng để biểu thị mục đích ('để làm ~') hoặc nguyên nhân ('vì ~').",
+    "examples": [
+      {
+        "jp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
+        "vi": "Tôi đang tiết kiệm tiền để đi du học Nhật."
+      },
+      {
+        "jp": "台風《たいふう》の ために 飛行機《ひこうき》が 遅《おく》れました。",
+        "vi": "Vì bão nên chuyến bay bị trễ."
+      }
+    ],
+    "dialogueJp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
+    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["tekara-atode-maeni"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

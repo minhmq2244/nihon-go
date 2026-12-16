@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[5]!;
@@ -510,6 +511,50 @@ export const LESSON_06: LessonContent = makeLesson({
         "exVi": "Sản phẩm mới mùa thu đã ra mắt.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l6-exp-zeikomi",
+        "jp": "税込",
+        "reading": "ぜいこみ",
+        "vi": "đã bao gồm thuế",
+        "ex": "この 値段《ねだん》は 税込《ぜいこみ》 三千円《さんぜんえん》です。",
+        "exVi": "Giá này đã bao gồm thuế là 3.000 yên.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l6-exp-menzei",
+        "jp": "免税",
+        "reading": "めんぜい",
+        "vi": "miễn thuế (tax-free)",
+        "ex": "パスポートを 見《み》せると 免税《めんぜい》に なります。",
+        "exVi": "Xuất trình hộ chiếu sẽ được miễn thuế.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l6-exp-hoshousho",
+        "jp": "保証書",
+        "reading": "ほしょうしょ",
+        "vi": "phiếu bảo hành",
+        "ex": "故障《こしょう》に 備《そな》えて 保証書《ほしょうしょ》を 残《のこ》しておきます。",
+        "exVi": "Tôi giữ lại phiếu bảo hành phòng khi hỏng.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l6-exp-chuuou",
+        "jp": "生地",
+        "reading": "きじ",
+        "vi": "chất liệu vải",
+        "ex": "この シャツは 綿《めん》の 生地《きじ》なので 涼《すず》しいです。",
+        "exVi": "Chiếc áo này vải cotton nên mặc mát.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -991,6 +1036,39 @@ export const LESSON_06: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l6-exp-phr-1",
+        "jp": "試着してもいいですか",
+        "reading": "しちゃくしてもいいですか",
+        "vi": "Tôi mặc thử cái này được không ạ?",
+        "ex": "すみません、この コートを 試着《しちゃく》してもいいですか。",
+        "exVi": "Xin lỗi, tôi mặc thử chiếc áo khoác này được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l6-exp-phr-2",
+        "jp": "もう少し大きいサイズはありますか",
+        "reading": "もうすこしおおきいサイズはありますか",
+        "vi": "Có cỡ lớn hơn một chút không ạ?",
+        "ex": "きついので、もう少《すこ》し 大《おお》きい サイズは ありますか。",
+        "exVi": "Hơi chật nên có cỡ lớn hơn chút nữa không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l6-exp-phr-3",
+        "jp": "プレゼント用に包んでください",
+        "reading": "プレゼントようにつつんでください",
+        "vi": "Gói giúp tôi làm quà tặng nhé.",
+        "ex": "友達《ともだち》への 誕生日《たんじょうび》なので プレゼント用《よう》に 包《つつ》んでください。",
+        "exVi": "Vì là quà sinh nhật cho bạn nên gói quà giúp tôi nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2014,6 +2092,44 @@ export const LESSON_06: LessonContent = makeLesson({
         "exVi": "Tôi đã đưa quà lưu niệm cho bạn cùng lớp."
       }
     ]
+  },
+  {
+    "id": "l6-exp-vb-shichaku",
+    "jp": "試着する",
+    "reading": "しちゃくする",
+    "group": "III",
+    "particle": "[Quần áo] を 試着する",
+    "structure": "試着室《しちゃくしつ》で [Quần áo] を 試着します",
+    "masu": "試着します",
+    "te": "試着して",
+    "usage": "Mặc thử quần áo, váy hoặc áo khoác tại cửa hàng trước khi mua.",
+    "vi": "mặc thử đồ",
+    "ex": "サイズを 確《たし》かめるため、試着《しちゃく》してみます。",
+    "exVi": "Tôi mặc thử để kiểm tra kích cỡ.",
+    "useCases": [
+      {
+        "label": "Xin mặc thử",
+        "phrase": "試着してもいいですか",
+        "meaning": "Hỏi nhân viên trước khi vào phòng thử.",
+        "ex": "この ジャケットを 試着《しちゃく》してもいいですか。",
+        "exVi": "Tôi mặc thử chiếc áo khoác này được không?"
+      },
+      {
+        "label": "Thử hai cỡ để so",
+        "phrase": "SとMを試着する",
+        "meaning": "So sánh độ vừa của hai cỡ.",
+        "ex": "Sと Mを 両方《りょうほう》 試着《しちゃく》してから 決《き》めます。",
+        "exVi": "Tôi mặc thử cả cỡ S và M rồi mới quyết định."
+      },
+      {
+        "label": "Cảm nhận sau khi thử",
+        "phrase": "試着したらぴったり",
+        "meaning": "Thấy vừa vặn sau khi thử.",
+        "ex": "試着《しちゃく》してみたら、ちょうど ぴったりでした。",
+        "exVi": "Mặc thử xong thấy vừa khít luôn."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2435,7 +2551,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "駅《えき》に 着《つ》いたら、電話《でんわ》してください。",
-    "dialogueVi": "Khi tới ga thì hãy gọi điện cho tôi nhé."
+    "dialogueVi": "Khi tới ga thì hãy gọi điện cho tôi nhé.",
+    "priority": 1
   },
   {
     "id": "l6-g-2",
@@ -2453,7 +2570,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 道《みち》を まっすぐ 行《い》けば、駅《えき》が 見《み》えます。",
-    "dialogueVi": "Nếu đi thẳng con đường này thì sẽ thấy nhà ga."
+    "dialogueVi": "Nếu đi thẳng con đường này thì sẽ thấy nhà ga.",
+    "priority": 1
   },
   {
     "id": "l6-g-3",
@@ -2471,7 +2589,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "おにぎりなら、あちらの 棚《たな》に ありますよ。",
-    "dialogueVi": "Nếu là cơm nắm thì ở kệ đằng kia ạ."
+    "dialogueVi": "Nếu là cơm nắm thì ở kệ đằng kia ạ.",
+    "priority": 1
   },
   {
     "id": "l6-g-4",
@@ -2489,7 +2608,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "セールで 安《やす》くても、使《つか》わない 物《もの》は 買《か》いません。",
-    "dialogueVi": "Dù giảm giá rẻ nhưng đồ không dùng thì tôi không mua."
+    "dialogueVi": "Dù giảm giá rẻ nhưng đồ không dùng thì tôi không mua.",
+    "priority": 1
   },
   {
     "id": "l6-g-5",
@@ -2507,43 +2627,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "高《たか》い 靴《くつ》を 買《か》ったのに、すぐ 壊《こわ》れました。",
-    "dialogueVi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay."
-  },
-  {
-    "id": "l6-g-6",
-    "title": "〜と同じ",
-    "formula": "N₁ は N₂ と同じです",
-    "useVi": "Dùng để nói hai đối tượng giống nhau về màu sắc, kích cỡ hay tính chất.",
-    "examples": [
-      {
-        "jp": "この カバンは 友達《ともだち》のと 同《おな》じ 色《いろ》です。",
-        "vi": "Chiếc cặp này cùng màu với cái của bạn tôi."
-      },
-      {
-        "jp": "サイズも 値段《ねだん》も 昨日《きのう》のと 同《おな》じです。",
-        "vi": "Cả kích cỡ lẫn giá tiền đều giống hệt cái hôm qua."
-      }
-    ],
-    "dialogueJp": "この カバンは 友達《ともだち》のと 同《おな》じ 色《いろ》です。",
-    "dialogueVi": "Chiếc cặp này cùng màu với cái của bạn tôi."
-  },
-  {
-    "id": "l6-g-7",
-    "title": "〜と違います",
-    "formula": "N₁ は N₂ と違います",
-    "useVi": "Dùng để chỉ điểm khác biệt giữa hai vật, hai nơi hoặc hai ý kiến.",
-    "examples": [
-      {
-        "jp": "写真《しゃしん》と 実物《じつぶつ》の 色《いろ》が 少《すこ》し 違《ちが》います。",
-        "vi": "Màu thật hơi khác một chút so với trong ảnh."
-      },
-      {
-        "jp": "日本《にほん》の ルールは ベトナムと 違《ちが》います。",
-        "vi": "Quy định ở Nhật khác với ở Việt Nam."
-      }
-    ],
-    "dialogueJp": "写真《しゃしん》と 実物《じつぶつ》の 色《いろ》が 少《すこ》し 違《ちが》います。",
-    "dialogueVi": "Màu thật hơi khác một chút so với trong ảnh."
+    "dialogueVi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay.",
+    "priority": 1
   },
   {
     "id": "l6-g-8",
@@ -2561,7 +2646,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この ケーキは とても おいしそうですね。",
-    "dialogueVi": "Cái bánh ngọt này trông có vẻ ngon quá nhỉ."
+    "dialogueVi": "Cái bánh ngọt này trông có vẻ ngon quá nhỉ.",
+    "priority": 1
   },
   {
     "id": "l6-g-9",
@@ -2579,7 +2665,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "友達《ともだち》の 誕生日《たんじょうび》に 時計《とけい》を あげました。",
-    "dialogueVi": "Tôi đã tặng đồng hồ vào sinh nhật bạn."
+    "dialogueVi": "Tôi đã tặng đồng hồ vào sinh nhật bạn.",
+    "priority": 2
   },
   {
     "id": "l6-g-10",
@@ -2597,7 +2684,8 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "昨日《きのう》の 店《みせ》は この 店《みせ》より 安《やす》いです。",
-    "dialogueVi": "Cửa hàng hôm qua rẻ hơn cửa hàng này."
+    "dialogueVi": "Cửa hàng hôm qua rẻ hơn cửa hàng này.",
+    "priority": 2
   },
   {
     "id": "l6-g-11",
@@ -2615,9 +2703,54 @@ export const LESSON_06: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "黒《くろ》より 白《しろ》のほうが 似合《にあ》いますよ。",
-    "dialogueVi": "Màu trắng hợp với bạn hơn màu đen đấy."
+    "dialogueVi": "Màu trắng hợp với bạn hơn màu đen đấy.",
+    "priority": 2
+  },
+  {
+    "id": "l6-g-6",
+    "title": "〜と同じ",
+    "formula": "N₁ は N₂ と同じです",
+    "useVi": "Dùng để nói hai đối tượng giống nhau về màu sắc, kích cỡ hay tính chất.",
+    "examples": [
+      {
+        "jp": "この カバンは 友達《ともだち》のと 同《おな》じ 色《いろ》です。",
+        "vi": "Chiếc cặp này cùng màu với cái của bạn tôi."
+      },
+      {
+        "jp": "サイズも 値段《ねだん》も 昨日《きのう》のと 同《おな》じです。",
+        "vi": "Cả kích cỡ lẫn giá tiền đều giống hệt cái hôm qua."
+      }
+    ],
+    "dialogueJp": "この カバンは 友達《ともだち》のと 同《おな》じ 色《いろ》です。",
+    "dialogueVi": "Chiếc cặp này cùng màu với cái của bạn tôi.",
+    "priority": 3
+  },
+  {
+    "id": "l6-g-7",
+    "title": "〜と違います",
+    "formula": "N₁ は N₂ と違います",
+    "useVi": "Dùng để chỉ điểm khác biệt giữa hai vật, hai nơi hoặc hai ý kiến.",
+    "examples": [
+      {
+        "jp": "写真《しゃしん》と 実物《じつぶつ》の 色《いろ》が 少《すこ》し 違《ちが》います。",
+        "vi": "Màu thật hơi khác một chút so với trong ảnh."
+      },
+      {
+        "jp": "日本《にほん》の ルールは ベトナムと 違《ちが》います。",
+        "vi": "Quy định ở Nhật khác với ở Việt Nam."
+      }
+    ],
+    "dialogueJp": "写真《しゃしん》と 実物《じつぶつ》の 色《いろ》が 少《すこ》し 違《ちが》います。",
+    "dialogueVi": "Màu thật hơi khác một chút so với trong ảnh.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["tara-ba-to-nara"]!,
+    COMPARISON_TABLES["kedo-noni-temo"]!,
+    COMPARISON_TABLES["conjecture-hearsay"]!,
+    COMPARISON_TABLES["ageru-kureru-morau"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

@@ -18,6 +18,7 @@ const EXTRA_DIALOGUES: Dialogue[] = JPD_DIALOGUES
       vi: line.vi,
     })),
   }));
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[1]!;
@@ -559,6 +560,94 @@ export const LESSON_02: LessonContent = makeLesson({
         "exVi": "Máy rút tiền tự động",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l2-exp-oden",
+        "jp": "おでん",
+        "reading": "おでん",
+        "vi": "món hầm oden (bán cạnh quầy)",
+        "ex": "寒《さむ》い 日《ひ》は レジ横《よこ》の おでんを 買《か》います。",
+        "exVi": "Ngày lạnh tôi mua oden ở cạnh quầy thu ngân.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-nikuman",
+        "jp": "肉まん",
+        "reading": "にくまん",
+        "vi": "bánh bao nhân thịt (tủ hấp)",
+        "ex": "コンビニの 肉《にく》まんを 一《ひと》つ ください。",
+        "exVi": "Cho tôi một cái bánh bao nhân thịt.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-pointcard",
+        "jp": "ポイントカード",
+        "reading": "ポイントカード",
+        "vi": "thẻ tích điểm",
+        "ex": "ポイントカードを お持《も》ちですか。",
+        "exVi": "Quý khách có mang thẻ tích điểm không ạ?",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-rejibukuro",
+        "jp": "レジ袋",
+        "reading": "レジぶくろ",
+        "vi": "túi ni-lông tính tiền",
+        "ex": "レジ袋《ぶくろ》は いりません。",
+        "exVi": "Tôi không cần túi ni-lông đâu.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-hashi",
+        "jp": "割り箸",
+        "reading": "わりばし",
+        "vi": "đũa dùng một lần",
+        "ex": "お弁当《べんとう》に 割《わ》り箸《ばし》を 一《いっ》本《ぽん》 つけてください。",
+        "exVi": "Cho tôi xin thêm một đôi đũa kèm cơm hộp.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-oshibori",
+        "jp": "おしぼり",
+        "reading": "おしぼり",
+        "vi": "khăn ướt lau tay",
+        "ex": "店員《てんいん》が おしぼりを 渡《わた》してくれました。",
+        "exVi": "Nhân viên đã đưa cho tôi khăn ướt.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-shoumikigen",
+        "jp": "賞味期限",
+        "reading": "しょうみきげん",
+        "vi": "hạn sử dụng (ngon nhất)",
+        "ex": "買《か》う 前《まえ》に 賞味期限《しょうみきげん》を 見《み》ます。",
+        "exVi": "Trước khi mua tôi xem hạn sử dụng.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-cashless",
+        "jp": "電子マネー",
+        "reading": "でんしマネー",
+        "vi": "tiền điện tử / thanh toán thẻ IC",
+        "ex": "電子《でんし》マネーで 払《はら》ってもいいですか。",
+        "exVi": "Tôi trả bằng tiền điện tử được không ạ?",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1117,6 +1206,39 @@ export const LESSON_02: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l2-exp-phr-2",
+        "jp": "袋はいりません",
+        "reading": "ふくろはいりません",
+        "vi": "Tôi không cần túi đựng đâu.",
+        "ex": "エコバッグが あるので、袋《ふくろ》は いりません。",
+        "exVi": "Vì tôi có túi vải rồi nên không cần túi ni-lông.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-phr-4",
+        "jp": "ここで食べます",
+        "reading": "ここでたべます",
+        "vi": "Tôi ăn tại chỗ (thuế 10%).",
+        "ex": "店内《てんない》の 席《せき》が あるので、ここで 食《た》べます。",
+        "exVi": "Vì có chỗ ngồi trong cửa hàng nên tôi ăn tại chỗ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l2-exp-phr-5",
+        "jp": "コピー機の使い方を教えてください",
+        "reading": "コピーきのつかいかたをおしえてください",
+        "vi": "Chỉ giúp tôi cách dùng máy photo với.",
+        "ex": "すみません、コピー機《き》の 使《つか》い方《かた》を 教《おし》えてください。",
+        "exVi": "Xin lỗi, chỉ giúp tôi cách dùng máy photo với ạ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2154,6 +2276,82 @@ export const LESSON_02: LessonContent = makeLesson({
         "exVi": "Tối đến thì kéo kín rèm lại."
       }
     ]
+  },
+  {
+    "id": "l2-exp-vb-insatsu",
+    "jp": "印刷する",
+    "reading": "いんさつする",
+    "group": "III",
+    "particle": "[Tài liệu] を 印刷する",
+    "structure": "コピー機《き》で [Tài liệu] を 印刷します",
+    "masu": "印刷します",
+    "te": "印刷して",
+    "usage": "In tài liệu hoặc ảnh từ điện thoại/USB tại máy đa năng ở konbini.",
+    "vi": "in ấn",
+    "ex": "コンビニで レポートを 印刷《いんさつ》します。",
+    "exVi": "Tôi in báo cáo ở konbini.",
+    "useCases": [
+      {
+        "label": "In bài tập / giấy tờ",
+        "phrase": "書類を印刷する",
+        "meaning": "In tài liệu PDF ở máy photo konbini.",
+        "ex": "USBを 持《も》って コピー機《き》で 印刷《いんさつ》しました。",
+        "exVi": "Tôi mang USB ra máy photo để in."
+      },
+      {
+        "label": "In ảnh",
+        "phrase": "写真を印刷する",
+        "meaning": "In ảnh thẻ hoặc ảnh kỷ niệm.",
+        "ex": "スマホから 写真《しゃしん》を 印刷《いんさつ》できます。",
+        "exVi": "Có thể in ảnh từ điện thoại."
+      },
+      {
+        "label": "In vé",
+        "phrase": "チケットを印刷する",
+        "meaning": "Lấy vé đã đặt online tại quầy.",
+        "ex": "レジで 予約《よやく》した チケットを 印刷《いんさつ》しました。",
+        "exVi": "Tôi đã in vé đặt trước tại quầy."
+      }
+    ],
+    "isExpanded": true
+  },
+  {
+    "id": "l2-exp-vb-charge",
+    "jp": "チャージする",
+    "reading": "チャージする",
+    "group": "III",
+    "particle": "[Thẻ] に [Tiền] を チャージする",
+    "structure": "レジで [Thẻ] に チャージします",
+    "masu": "チャージします",
+    "te": "チャージして",
+    "usage": "Nạp thêm tiền vào thẻ IC (Suica/PASMO) hoặc ví điện tử tại quầy thu ngân/ATM.",
+    "vi": "nạp tiền (vào thẻ)",
+    "ex": "レジで Suicaに 千円《せんえん》 チャージします。",
+    "exVi": "Tôi nạp 1.000 yên vào thẻ Suica ở quầy thu ngân.",
+    "useCases": [
+      {
+        "label": "Nạp tại quầy thu ngân",
+        "phrase": "レジでチャージする",
+        "meaning": "Nhờ nhân viên konbini nạp tiền mặt vào thẻ.",
+        "ex": "すみません、千円《せんえん》 チャージを お願《ねが》いします。",
+        "exVi": "Xin lỗi, nạp giúp tôi 1.000 yên vào thẻ."
+      },
+      {
+        "label": "Nạp tại máy ATM",
+        "phrase": "ATMでチャージする",
+        "meaning": "Tự thao tác nạp tiền trên cây ATM ở konbini.",
+        "ex": "残高《ざんだか》が 少《すく》ないので ATMで チャージします。",
+        "exVi": "Vì số dư ít nên tôi nạp thêm ở cây ATM."
+      },
+      {
+        "label": "Kiểm tra số dư sau nạp",
+        "phrase": "チャージしてから払う",
+        "meaning": "Nạp đủ tiền rồi mới quẹt thanh toán.",
+        "ex": "カードに チャージしてから 弁当《べんとう》を 買《か》います。",
+        "exVi": "Nạp tiền vào thẻ xong rồi mới mua cơm hộp."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2587,25 +2785,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "おにぎりを 二《ふた》つ ください。",
-    "dialogueVi": "Cho tôi 2 cái cơm nắm."
-  },
-  {
-    "id": "l2-g-2",
-    "title": "〜がほしいです",
-    "formula": "N + がほしいです",
-    "useVi": "Dùng để bày tỏ mong muốn có được một đồ vật nào đó.",
-    "examples": [
-      {
-        "jp": "新《あたら》しい 傘《かさ》が ほしいです。",
-        "vi": "Tôi muốn có một chiếc ô mới."
-      },
-      {
-        "jp": "冷《つめ》たい 水《みず》が ほしいです。",
-        "vi": "Tôi muốn uống nước lạnh."
-      }
-    ],
-    "dialogueJp": "新《あたら》しい 傘《かさ》が ほしいです。",
-    "dialogueVi": "Tôi muốn có một chiếc ô mới."
+    "dialogueVi": "Cho tôi 2 cái cơm nắm.",
+    "priority": 1
   },
   {
     "id": "l2-g-3",
@@ -2623,7 +2804,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "コンビニで コピーを したいです。",
-    "dialogueVi": "Tôi muốn photo tài liệu ở konbini."
+    "dialogueVi": "Tôi muốn photo tài liệu ở konbini.",
+    "priority": 1
   },
   {
     "id": "l2-g-4",
@@ -2641,7 +2823,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "おにぎりを 温《あたた》めましょうか。",
-    "dialogueVi": "Tôi hâm nóng cơm nắm giúp quý khách nhé?"
+    "dialogueVi": "Tôi hâm nóng cơm nắm giúp quý khách nhé?",
+    "priority": 1
   },
   {
     "id": "l2-g-5",
@@ -2659,7 +2842,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "一緒《いっしょ》に お茶《ちゃ》を 飲《の》みませんか。",
-    "dialogueVi": "Cùng uống trà không bạn?"
+    "dialogueVi": "Cùng uống trà không bạn?",
+    "priority": 1
   },
   {
     "id": "l2-g-6",
@@ -2677,97 +2861,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "荷物《にもつ》が 重《おも》いので、宅配便《たくはいびん》で 送《おく》ります。",
-    "dialogueVi": "Vì hành lý nặng nên tôi gửi bằng chuyển phát nhanh."
-  },
-  {
-    "id": "l2-g-7",
-    "title": "〜たり〜たり",
-    "formula": "V₁-たり V₂-たり します",
-    "useVi": "Dùng để liệt kê vài hành động tiêu biểu trong số nhiều việc đã làm.",
-    "examples": [
-      {
-        "jp": "週末《しゅうまつ》は 掃除《そうじ》したり 洗濯《せんたく》したり します。",
-        "vi": "Cuối tuần tôi dọn dẹp, giặt giũ và làm nhiều việc khác."
-      },
-      {
-        "jp": "休《やす》みの 日《ひ》は 買《か》い物《もの》を したり 映画《えいが》を 見《み》たり します。",
-        "vi": "Ngày nghỉ tôi đi mua sắm, xem phim này nọ."
-      }
-    ],
-    "dialogueJp": "週末《しゅうまつ》は 掃除《そうじ》したり 洗濯《せんたく》したり します。",
-    "dialogueVi": "Cuối tuần tôi dọn dẹp, giặt giũ và làm nhiều việc khác."
-  },
-  {
-    "id": "l2-g-8",
-    "title": "〜ながら",
-    "formula": "V₁-ます (bỏ ます) + ながら、V₂",
-    "useVi": "Dùng để diễn tả hai hành động xảy ra đồng thời bởi cùng một người.",
-    "examples": [
-      {
-        "jp": "音楽《おんがく》を 聞《き》きながら 歩《ある》きます。",
-        "vi": "Tôi vừa nghe nhạc vừa đi bộ."
-      },
-      {
-        "jp": "地図《ちず》を 見《み》ながら 駅《えき》へ 行《い》きます。",
-        "vi": "Tôi vừa xem bản đồ vừa đi ra ga."
-      }
-    ],
-    "dialogueJp": "音楽《おんがく》を 聞《き》きながら 歩《ある》きます。",
-    "dialogueVi": "Tôi vừa nghe nhạc vừa đi bộ."
-  },
-  {
-    "id": "l2-g-9",
-    "title": "〜前に",
-    "formula": "V-る / N の + 前に",
-    "useVi": "Dùng để chỉ một việc được thực hiện trước một hành động hoặc mốc thời gian khác.",
-    "examples": [
-      {
-        "jp": "出《で》かける 前《まえ》に 天気予報《てんきよほう》を 見《み》ます。",
-        "vi": "Trước khi ra ngoài tôi xem dự báo thời tiết."
-      },
-      {
-        "jp": "レジに 並《なら》ぶ 前《まえ》に ポイントカードを 出《だ》しておきます。",
-        "vi": "Trước khi xếp hàng tính tiền tôi lấy sẵn thẻ điểm."
-      }
-    ],
-    "dialogueJp": "出《で》かける 前《まえ》に 天気予報《てんきよほう》を 見《み》ます。",
-    "dialogueVi": "Trước khi ra ngoài tôi xem dự báo thời tiết."
-  },
-  {
-    "id": "l2-g-10",
-    "title": "〜後で",
-    "formula": "V-た / N の + 後で",
-    "useVi": "Dùng để chỉ hành động xảy ra sau khi một việc khác kết thúc.",
-    "examples": [
-      {
-        "jp": "仕事《しごと》が 終《お》わった 後《あと》で コンビニへ 行《い》きます。",
-        "vi": "Sau khi tan làm tôi ghé cửa hàng tiện lợi."
-      },
-      {
-        "jp": "薬《くすり》は 食事《しょくご》の 後《あと》で 飲《の》んでください。",
-        "vi": "Hãy uống thuốc sau bữa ăn."
-      }
-    ],
-    "dialogueJp": "仕事《しごと》が 終《お》わった 後《あと》で コンビニへ 行《い》きます。",
-    "dialogueVi": "Sau khi tan làm tôi ghé cửa hàng tiện lợi."
-  },
-  {
-    "id": "l2-g-11",
-    "title": "〜てはいけません",
-    "formula": "V-て + はいけません",
-    "useVi": "Dùng để biểu thị điều bị cấm hoặc không được phép làm.",
-    "examples": [
-      {
-        "jp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
-        "vi": "Không được hút thuốc trong căn phòng này."
-      },
-      {
-        "jp": "病院《びょういん》の 中《なか》で 大《おお》きい 声《こえ》を 出《だ》してはいけません。",
-        "vi": "Không được nói to trong bệnh viện."
-      }
-    ],
-    "dialogueJp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
-    "dialogueVi": "Không được hút thuốc trong căn phòng này."
+    "dialogueVi": "Vì hành lý nặng nên tôi gửi bằng chuyển phát nhanh.",
+    "priority": 1
   },
   {
     "id": "l2-g-12",
@@ -2785,7 +2880,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この お弁当《べんとう》を 温《あたた》めてください。",
-    "dialogueVi": "Làm ơn hâm nóng hộp cơm này giúp tôi."
+    "dialogueVi": "Làm ơn hâm nóng hộp cơm này giúp tôi.",
+    "priority": 1
   },
   {
     "id": "l2-g-13",
@@ -2803,7 +2899,8 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "カードで 払《はら》ってもいいですか。",
-    "dialogueVi": "Tôi trả bằng thẻ có được không ạ?"
+    "dialogueVi": "Tôi trả bằng thẻ có được không ạ?",
+    "priority": 1
   },
   {
     "id": "l2-g-14",
@@ -2821,9 +2918,129 @@ export const LESSON_02: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "安《やす》いですから、二《ふた》つ 買《か》います。",
-    "dialogueVi": "Vì rẻ nên tôi mua hai cái."
+    "dialogueVi": "Vì rẻ nên tôi mua hai cái.",
+    "priority": 1
+  },
+  {
+    "id": "l2-g-2",
+    "title": "〜がほしいです",
+    "formula": "N + がほしいです",
+    "useVi": "Dùng để bày tỏ mong muốn có được một đồ vật nào đó.",
+    "examples": [
+      {
+        "jp": "新《あたら》しい 傘《かさ》が ほしいです。",
+        "vi": "Tôi muốn có một chiếc ô mới."
+      },
+      {
+        "jp": "冷《つめ》たい 水《みず》が ほしいです。",
+        "vi": "Tôi muốn uống nước lạnh."
+      }
+    ],
+    "dialogueJp": "新《あたら》しい 傘《かさ》が ほしいです。",
+    "dialogueVi": "Tôi muốn có một chiếc ô mới.",
+    "priority": 2
+  },
+  {
+    "id": "l2-g-7",
+    "title": "〜たり〜たり",
+    "formula": "V₁-たり V₂-たり します",
+    "useVi": "Dùng để liệt kê vài hành động tiêu biểu trong số nhiều việc đã làm.",
+    "examples": [
+      {
+        "jp": "週末《しゅうまつ》は 掃除《そうじ》したり 洗濯《せんたく》したり します。",
+        "vi": "Cuối tuần tôi dọn dẹp, giặt giũ và làm nhiều việc khác."
+      },
+      {
+        "jp": "休《やす》みの 日《ひ》は 買《か》い物《もの》を したり 映画《えいが》を 見《み》たり します。",
+        "vi": "Ngày nghỉ tôi đi mua sắm, xem phim này nọ."
+      }
+    ],
+    "dialogueJp": "週末《しゅうまつ》は 掃除《そうじ》したり 洗濯《せんたく》したり します。",
+    "dialogueVi": "Cuối tuần tôi dọn dẹp, giặt giũ và làm nhiều việc khác.",
+    "priority": 2
+  },
+  {
+    "id": "l2-g-9",
+    "title": "〜前に",
+    "formula": "V-る / N の + 前に",
+    "useVi": "Dùng để chỉ một việc được thực hiện trước một hành động hoặc mốc thời gian khác.",
+    "examples": [
+      {
+        "jp": "出《で》かける 前《まえ》に 天気予報《てんきよほう》を 見《み》ます。",
+        "vi": "Trước khi ra ngoài tôi xem dự báo thời tiết."
+      },
+      {
+        "jp": "レジに 並《なら》ぶ 前《まえ》に ポイントカードを 出《だ》しておきます。",
+        "vi": "Trước khi xếp hàng tính tiền tôi lấy sẵn thẻ điểm."
+      }
+    ],
+    "dialogueJp": "出《で》かける 前《まえ》に 天気予報《てんきよほう》を 見《み》ます。",
+    "dialogueVi": "Trước khi ra ngoài tôi xem dự báo thời tiết.",
+    "priority": 2
+  },
+  {
+    "id": "l2-g-10",
+    "title": "〜後で",
+    "formula": "V-た / N の + 後で",
+    "useVi": "Dùng để chỉ hành động xảy ra sau khi một việc khác kết thúc.",
+    "examples": [
+      {
+        "jp": "仕事《しごと》が 終《お》わった 後《あと》で コンビニへ 行《い》きます。",
+        "vi": "Sau khi tan làm tôi ghé cửa hàng tiện lợi."
+      },
+      {
+        "jp": "薬《くすり》は 食事《しょくご》の 後《あと》で 飲《の》んでください。",
+        "vi": "Hãy uống thuốc sau bữa ăn."
+      }
+    ],
+    "dialogueJp": "仕事《しごと》が 終《お》わった 後《あと》で コンビニへ 行《い》きます。",
+    "dialogueVi": "Sau khi tan làm tôi ghé cửa hàng tiện lợi.",
+    "priority": 2
+  },
+  {
+    "id": "l2-g-11",
+    "title": "〜てはいけません",
+    "formula": "V-て + はいけません",
+    "useVi": "Dùng để biểu thị điều bị cấm hoặc không được phép làm.",
+    "examples": [
+      {
+        "jp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
+        "vi": "Không được hút thuốc trong căn phòng này."
+      },
+      {
+        "jp": "病院《びょういん》の 中《なか》で 大《おお》きい 声《こえ》を 出《だ》してはいけません。",
+        "vi": "Không được nói to trong bệnh viện."
+      }
+    ],
+    "dialogueJp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
+    "dialogueVi": "Không được hút thuốc trong căn phòng này.",
+    "priority": 2
+  },
+  {
+    "id": "l2-g-8",
+    "title": "〜ながら",
+    "formula": "V₁-ます (bỏ ます) + ながら、V₂",
+    "useVi": "Dùng để diễn tả hai hành động xảy ra đồng thời bởi cùng một người.",
+    "examples": [
+      {
+        "jp": "音楽《おんがく》を 聞《き》きながら 歩《ある》きます。",
+        "vi": "Tôi vừa nghe nhạc vừa đi bộ."
+      },
+      {
+        "jp": "地図《ちず》を 見《み》ながら 駅《えき》へ 行《い》きます。",
+        "vi": "Tôi vừa xem bản đồ vừa đi ra ga."
+      }
+    ],
+    "dialogueJp": "音楽《おんがく》を 聞《き》きながら 歩《ある》きます。",
+    "dialogueVi": "Tôi vừa nghe nhạc vừa đi bộ.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["node-kara"]!,
+    COMPARISON_TABLES["tekara-atode-maeni"]!,
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: [...BASE.dialogues, ...EXTRA_DIALOGUES],
   listening: BASE.listening,

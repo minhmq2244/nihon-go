@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[9]!;
@@ -510,6 +511,17 @@ export const LESSON_10: LessonContent = makeLesson({
         "exVi": "Số tài khoản là 1234567.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l10-exp-hikiotoshi",
+        "jp": "引き落とし",
+        "reading": "ひきおとし",
+        "vi": "trừ tiền tự động từ tài khoản",
+        "ex": "電気代《でんきだい》は 毎月《まいつき》 口座《こうざ》から 引《ひ》き落《お》としに なります。",
+        "exVi": "Tiền điện hằng tháng được tự động trừ từ tài khoản.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -903,6 +915,39 @@ export const LESSON_10: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l10-exp-phr-1",
+        "jp": "口座を開設したいのですが",
+        "reading": "こうざをかいせつしたいのですが",
+        "vi": "Tôi muốn mở tài khoản ngân hàng ạ.",
+        "ex": "すみません、新《あたら》しく 口座《こうざ》を 開設《かいせつ》したいのですが。",
+        "exVi": "Xin lỗi, tôi muốn mở mới một tài khoản ngân hàng ạ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l10-exp-phr-2",
+        "jp": "キャッシュカードをなくしました",
+        "reading": "キャッシュカードをなくしました",
+        "vi": "Tôi làm mất thẻ rút tiền ATM rồi.",
+        "ex": "カードを なくしたので、すぐ 止《と》めていただけますか。",
+        "exVi": "Vì tôi làm mất thẻ nên khóa giúp tôi ngay được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l10-exp-phr-3",
+        "jp": "振込の方法を教えてください",
+        "reading": "ふりこみのほうほうをおしえてください",
+        "vi": "Chỉ giúp tôi cách chuyển khoản với.",
+        "ex": "この ATMで 家賃《やちん》の 振込《ふりこみ》の 方法《ほうほう》を 教《おし》えてください。",
+        "exVi": "Chỉ giúp tôi cách chuyển khoản tiền nhà trên cây ATM này ạ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1933,6 +1978,44 @@ export const LESSON_10: LessonContent = makeLesson({
         "exVi": "Sản phẩm mới được bày ngay ngắn trên kệ."
       }
     ]
+  },
+  {
+    "id": "l10-exp-vb-tomeru-card",
+    "jp": "止める",
+    "reading": "とめる",
+    "group": "II",
+    "particle": "[Thẻ / dịch vụ] を 止める",
+    "structure": "カードを 止めます",
+    "masu": "止めます",
+    "te": "止めて",
+    "usage": "Khóa thẻ ngân hàng khi bị mất, hoặc tạm dừng dịch vụ/vòi nước.",
+    "vi": "khóa / dừng lại",
+    "ex": "カードを なくしたら、すぐ 銀行《ぎんこう》に 電話《でんわ》して 止《と》めます。",
+    "exVi": "Mất thẻ là phải gọi ngân hàng khóa ngay.",
+    "useCases": [
+      {
+        "label": "Khóa thẻ bị mất",
+        "phrase": "カードを止める",
+        "meaning": "Tạm khóa thẻ để tránh bị rút trộm tiền.",
+        "ex": "財布《さいふ》を 落《お》としたので すぐ カードを 止《と》めてもらいました。",
+        "exVi": "Vì rơi ví nên tôi đã nhờ khóa thẻ ngay."
+      },
+      {
+        "label": "Tắt nước / ga",
+        "phrase": "水を止める",
+        "meaning": "Khóa van khi sửa hoặc chuyển nhà.",
+        "ex": "引《ひ》っ越《こ》す 前《まえ》に 電気《でんき》と ガスを 止《と》めます。",
+        "exVi": "Trước khi chuyển nhà thì cắt điện và ga."
+      },
+      {
+        "label": "Dừng xe đạp",
+        "phrase": "自転車を止める",
+        "meaning": "Dựng xe đúng nơi quy định.",
+        "ex": "駅《えき》の 駐輪場《ちゅうりんじょう》に 自転車《じてんしゃ》を 止《と》めました。",
+        "exVi": "Tôi đã dựng xe ở bãi gửi xe nhà ga."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2360,7 +2443,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "電車《でんしゃ》の 中《なか》で 銀行《ぎんこう》カードを 盗《ぬす》まれました。",
-    "dialogueVi": "Tôi bị lấy cắp thẻ ngân hàng trên tàu điện."
+    "dialogueVi": "Tôi bị lấy cắp thẻ ngân hàng trên tàu điện.",
+    "priority": 1
   },
   {
     "id": "l10-g-2",
@@ -2378,7 +2462,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "係員《かかりいん》に 口座《こうざ》の 開設《かいせつ》に ついて お伺《うかが》いしました。",
-    "dialogueVi": "Tôi đã hỏi thăm nhân viên về việc mở tài khoản."
+    "dialogueVi": "Tôi đã hỏi thăm nhân viên về việc mở tài khoản.",
+    "priority": 1
   },
   {
     "id": "l10-g-3",
@@ -2396,7 +2481,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "ここに 暗証番号《あんしょうばんごう》を 入力《にゅうりょく》して いただけますか。",
-    "dialogueVi": "Quý khách vui lòng nhập mã PIN vào đây giúp tôi được không ạ?"
+    "dialogueVi": "Quý khách vui lòng nhập mã PIN vào đây giúp tôi được không ạ?",
+    "priority": 1
   },
   {
     "id": "l10-g-4",
@@ -2414,7 +2500,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "もうすぐ 荷物《にもつ》が 届《とど》く はずです。",
-    "dialogueVi": "Chắc chắn kiện hàng sắp được giao tới rồi."
+    "dialogueVi": "Chắc chắn kiện hàng sắp được giao tới rồi.",
+    "priority": 1
   },
   {
     "id": "l10-g-5",
@@ -2432,7 +2519,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "暗証番号《あんしょうばんごう》を どこで 変更《へんこう》するか 分《わ》かりません。",
-    "dialogueVi": "Tôi không biết đổi mã PIN ở đâu."
+    "dialogueVi": "Tôi không biết đổi mã PIN ở đâu.",
+    "priority": 1
   },
   {
     "id": "l10-g-6",
@@ -2450,25 +2538,8 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "部屋《へや》の 鍵《かぎ》を なくして しまいました。",
-    "dialogueVi": "Tôi lỡ làm mất chìa khóa phòng mất rồi."
-  },
-  {
-    "id": "l10-g-7",
-    "title": "〜なければなりません",
-    "formula": "V-ない (bỏ い) + ければなりません",
-    "useVi": "Dùng để nói nghĩa vụ hoặc quy định bắt buộc phải thực hiện.",
-    "examples": [
-      {
-        "jp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
-        "vi": "Phải đổ rác vào đúng ngày quy định."
-      },
-      {
-        "jp": "病院《びょういん》へ 保険証《ほけんしょう》を 持《も》って 行《い》かなければなりません。",
-        "vi": "Phải mang thẻ bảo hiểm khi đi bệnh viện."
-      }
-    ],
-    "dialogueJp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
-    "dialogueVi": "Phải đổ rác vào đúng ngày quy định."
+    "dialogueVi": "Tôi lỡ làm mất chìa khóa phòng mất rồi.",
+    "priority": 2
   },
   {
     "id": "l10-g-8",
@@ -2486,9 +2557,32 @@ export const LESSON_10: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "明日《あした》 印鑑《いんかん》が 必要《ひつよう》かどうか 窓口《まどぐち》で 確認《かくにん》します。",
-    "dialogueVi": "Tôi xác nhận ở quầy xem ngày mai có cần con dấu hay không."
+    "dialogueVi": "Tôi xác nhận ở quầy xem ngày mai có cần con dấu hay không.",
+    "priority": 2
+  },
+  {
+    "id": "l10-g-7",
+    "title": "〜なければなりません",
+    "formula": "V-ない (bỏ い) + ければなりません",
+    "useVi": "Dùng để nói nghĩa vụ hoặc quy định bắt buộc phải thực hiện.",
+    "examples": [
+      {
+        "jp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
+        "vi": "Phải đổ rác vào đúng ngày quy định."
+      },
+      {
+        "jp": "病院《びょういん》へ 保険証《ほけんしょう》を 持《も》って 行《い》かなければなりません。",
+        "vi": "Phải mang thẻ bảo hiểm khi đi bệnh viện."
+      }
+    ],
+    "dialogueJp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
+    "dialogueVi": "Phải đổ rác vào đúng ngày quy định.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["te-forms-aux"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

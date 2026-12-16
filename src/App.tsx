@@ -399,6 +399,11 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
                 )}
               </button>
               {!reference ? <ReviewBadge isReview={item.isReview} /> : null}
+              {!reference && (item.layer === "n4" || item.label === "N4") ? (
+                <span className="rounded-full bg-[var(--teal-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--teal)]">
+                  N4
+                </span>
+              ) : null}
               {pos === "adjective" && item.adjectiveType ? (
                 <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
                   {item.adjectiveType}
@@ -1498,6 +1503,29 @@ function NumbersSection() {
 
 /* ------------------------------ Ngữ pháp ------------------------------ */
 
+function PriorityBadge({ priority }: { priority?: 1 | 2 | 3 }) {
+  const p = priority ?? 2;
+  if (p === 1) {
+    return (
+      <span className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+        Ưu tiên 1
+      </span>
+    );
+  }
+  if (p === 2) {
+    return (
+      <span className="rounded-full bg-[var(--teal-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--teal)]">
+        Ưu tiên 2
+      </span>
+    );
+  }
+  return (
+    <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-bold text-[var(--dim)]">
+      Ưu tiên 3
+    </span>
+  );
+}
+
 function GrammarSection() {
   const { lesson } = useLesson();
   const [starred, setStarred] = useState<Set<string>>(() => {
@@ -1505,6 +1533,7 @@ function GrammarSection() {
   });
   const [starredOnly, setStarredOnly] = useState(false);
   const [newOnly, setNewOnly] = useState(false);
+  const [priorityFilter, setPriorityFilter] = useState<0 | 1 | 2 | 3>(0);
   const toggleStar = (id: string) => setStarred((current) => {
     const next = new Set(current);
     if (next.has(id)) next.delete(id); else next.add(id);
@@ -1512,24 +1541,102 @@ function GrammarSection() {
     return next;
   });
   const newCount = lesson.grammar.filter((g) => !g.isReview).length;
+  const p1Count = lesson.grammar.filter((g) => (g.priority ?? 2) === 1).length;
+  const p2Count = lesson.grammar.filter((g) => (g.priority ?? 2) === 2).length;
+  const p3Count = lesson.grammar.filter((g) => (g.priority ?? 2) === 3).length;
   const items = lesson.grammar.filter(
-    (g) => (!starredOnly || starred.has(g.id)) && (!newOnly || !g.isReview),
+    (g) =>
+      (!starredOnly || starred.has(g.id)) &&
+      (!newOnly || !g.isReview) &&
+      (priorityFilter === 0 || (g.priority ?? 2) === priorityFilter),
   );
+  const tables = lesson.comparisonTables ?? [];
   return (
     <section aria-label="Ngữ pháp">
       <SectionTitle
         no="5"
         title={newCount < lesson.grammar.length ? `Ngữ pháp (${lesson.grammar.length} · ${newCount} mới)` : `Ngữ pháp (${lesson.grammar.length})`}
       />
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <button type="button" aria-pressed={priorityFilter === 0} onClick={() => setPriorityFilter(0)} className={`rounded-full px-3.5 py-2 text-sm font-semibold ${priorityFilter === 0 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}>Tất cả ({lesson.grammar.length})</button>
+        {p1Count > 0 ? <button type="button" aria-pressed={priorityFilter === 1} onClick={() => setPriorityFilter(1)} className={`rounded-full px-3.5 py-2 text-sm font-semibold ${priorityFilter === 1 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}>Ưu tiên 1 ({p1Count})</button> : null}
+        {p2Count > 0 ? <button type="button" aria-pressed={priorityFilter === 2} onClick={() => setPriorityFilter(2)} className={`rounded-full px-3.5 py-2 text-sm font-semibold ${priorityFilter === 2 ? "bg-[var(--teal)] text-white" : "bg-[var(--surface)]"}`}>Ưu tiên 2 ({p2Count})</button> : null}
+        {p3Count > 0 ? <button type="button" aria-pressed={priorityFilter === 3} onClick={() => setPriorityFilter(3)} className={`rounded-full px-3.5 py-2 text-sm font-semibold ${priorityFilter === 3 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}>Ưu tiên 3 ({p3Count})</button> : null}
+      </div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button type="button" aria-pressed={starredOnly} onClick={() => setStarredOnly((value) => !value)} className={`rounded-full px-4 py-2 text-sm font-semibold ${starredOnly ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}>{starredOnly ? "★" : "☆"} Chỉ học đã gắn sao ({starred.size})</button>
         {newCount < lesson.grammar.length ? (
           <button type="button" aria-pressed={newOnly} onClick={() => setNewOnly((value) => !value)} className={`rounded-full px-4 py-2 text-sm font-semibold ${newOnly ? "bg-[var(--teal)] text-white" : "bg-[var(--surface)]"}`}>Chỉ mục Mới ({newCount})</button>
         ) : null}
       </div>
+      {tables.length > 0 ? (
+        <details open className="mb-5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+          <summary className="cursor-pointer font-bold text-[var(--accent)]">
+            Bảng so sánh mẫu dễ nhầm ({tables.length})
+          </summary>
+          <div className="mt-3 space-y-4">
+            {tables.map((tbl) => (
+              <div key={tbl.id} className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface2)]">
+                <h3 className="border-b border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-bold text-[var(--accent)]">
+                  {tbl.title}
+                </h3>
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] text-xs uppercase tracking-wide text-[var(--dim)]">
+                        <th className="px-3 py-2 font-bold">Mẫu</th>
+                        <th className="px-3 py-2 font-bold">Công thức</th>
+                        <th className="px-3 py-2 font-bold">Dùng khi nào</th>
+                        <th className="px-3 py-2 font-bold">Khác nhau chỗ nào</th>
+                        <th className="px-3 py-2 font-bold">Ví dụ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tbl.rows.map((row, ri) => (
+                        <tr key={ri} className="border-b border-[var(--border)] last:border-b-0 bg-[var(--surface)] align-top">
+                          <td className="jp px-3 py-2.5 font-bold text-[var(--peach)] whitespace-nowrap">{row.pattern}</td>
+                          <td className="jp px-3 py-2.5 font-medium">{row.formula}</td>
+                          <td className="px-3 py-2.5">{row.whenToUse}</td>
+                          <td className="px-3 py-2.5 text-[var(--dim)]">{row.difference}</td>
+                          <td className="px-3 py-2.5">
+                            <div className="flex items-start gap-2">
+                              <div className="min-w-0 flex-1">
+                                <p className="jp font-medium"><Furi text={row.exampleJp} /></p>
+                                <p className="mt-0.5 text-xs text-[var(--dim)]">{row.exampleVi}</p>
+                              </div>
+                              <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="space-y-2 p-2.5 md:hidden">
+                  {tbl.rows.map((row, ri) => (
+                    <div key={ri} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3 text-sm">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="jp font-bold text-[var(--peach)]">{row.pattern}</span>
+                        <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
+                      </div>
+                      <p className="jp mt-1 text-xs font-semibold text-[var(--accent)]">{row.formula}</p>
+                      <p className="mt-1.5 text-xs"><span className="font-bold">Dùng khi nào:</span> {row.whenToUse}</p>
+                      <p className="mt-1 text-xs text-[var(--dim)]"><span className="font-bold text-[var(--text)]">Khác nhau:</span> {row.difference}</p>
+                      <div className="mt-2 border-t border-[var(--border)] pt-1.5">
+                        <p className="jp text-sm font-medium"><Furi text={row.exampleJp} /></p>
+                        <p className="text-xs text-[var(--dim)]">{row.exampleVi}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      ) : null}
       {items.length === 0 ? <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">{starredOnly ? "Chưa gắn sao mẫu nào. Bấm ☆ ở mẫu muốn học riêng." : "Không có mẫu ngữ pháp phù hợp bộ lọc."}</p> : <div className="space-y-4">
         {items.map((g, i) => <article key={g.id} className={`overflow-hidden rounded-[var(--radius)] border bg-[var(--surface)] ${starred.has(g.id) ? "border-[var(--accent)]" : "border-[var(--border)]"}`}>
-          <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><ReviewBadge isReview={g.isReview} /></div><h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3></div><button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-xl text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button></header>
+          <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><PriorityBadge priority={g.priority} /><ReviewBadge isReview={g.isReview} /></div><h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3></div><button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-xl text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button></header>
           <div className="space-y-3 p-4">
             <div className="rounded-[var(--radius)] bg-[var(--surface2)] p-3"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Công thức</p><p className="jp mt-1 text-lg font-semibold">{g.formula}</p></div>
             <div><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Dùng để</p><p className="mt-1 leading-relaxed">{g.useVi}</p></div>

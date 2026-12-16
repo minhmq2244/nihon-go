@@ -18,6 +18,7 @@ const EXTRA_DIALOGUES: Dialogue[] = JPD_DIALOGUES
       vi: line.vi,
     })),
   }));
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[2]!;
@@ -569,6 +570,50 @@ export const LESSON_03: LessonContent = makeLesson({
         "exVi": "Phía tây là trường học.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l3-exp-bansen",
+        "jp": "〜番線",
+        "reading": "〜ばんせん",
+        "vi": "đường ray / làn tàu số ~",
+        "ex": "東京《とうきょう》行《ゆ》きは 三番線《さんばんせん》から 出《で》ます。",
+        "exVi": "Tàu đi Tokyo xuất phát từ làn số 3.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-kakueki",
+        "jp": "各駅停車",
+        "reading": "かくえきていしゃ",
+        "vi": "tàu thường (dừng mọi ga)",
+        "ex": "急《いそ》がないときは 各駅停車《かくえきていしゃ》に 乗《の》ります。",
+        "exVi": "Khi không vội tôi đi tàu dừng từng ga.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-juutai",
+        "jp": "渋滞",
+        "reading": "じゅうたい",
+        "vi": "tắc đường / kẹt xe",
+        "ex": "道路《どうろ》が 渋滞《じゅうたい》しているので、電車《でんしゃ》に します。",
+        "exVi": "Vì đường tắc xe nên tôi đi tàu điện.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-hodou",
+        "jp": "歩道",
+        "reading": "ほどう",
+        "vi": "vỉa hè / lối đi bộ",
+        "ex": "自転車《じてんしゃ》は 歩道《ほどう》に 気《き》をつけて 走《はし》ります。",
+        "exVi": "Đi xe đạp phải chú ý người đi bộ trên vỉa hè.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1050,6 +1095,50 @@ export const LESSON_03: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l3-exp-phr-1",
+        "jp": "この電車は新宿に止まりますか",
+        "reading": "このでんしゃはしんじゅくにとまりますか",
+        "vi": "Tàu này có dừng ở Shinjuku không ạ?",
+        "ex": "すみません、この 電車《でんしゃ》は 新宿《しんじゅく》に 止《と》まりますか。",
+        "exVi": "Xin lỗi, tàu này có dừng ở ga Shinjuku không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-phr-2",
+        "jp": "乗り過ごしちゃいました",
+        "reading": "のりすごしちゃいました",
+        "vi": "Tôi đi lố mất ga rồi.",
+        "ex": "寝《ね》てしまって、駅《えき》を 乗《の》り過《す》ごしちゃいました。",
+        "exVi": "Ngủ quên nên tôi đi quá mất ga rồi.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-phr-3",
+        "jp": "次の駅で乗り換えます",
+        "reading": "つぎのえきでのりかえます",
+        "vi": "Đổi tuyến ở ga tiếp theo.",
+        "ex": "急行《きゅうこう》に 乗《の》るため、次《つぎ》の 駅《えき》で 乗《の》り換《か》えます。",
+        "exVi": "Để đi tàu nhanh nên tôi đổi tuyến ở ga tiếp theo.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l3-exp-phr-4",
+        "jp": "終電に間に合いますか",
+        "reading": "しゅうでんにまにあいますか",
+        "vi": "Có kịp chuyến tàu cuối không?",
+        "ex": "今《いま》から 走《はし》れば、終電《しゅうでん》に 間《ま》に合《あ》いますか。",
+        "exVi": "Bây giờ chạy thì có kịp chuyến tàu cuối không?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1961,6 +2050,82 @@ export const LESSON_03: LessonContent = makeLesson({
         "exVi": "Tôi thử hỏi mọi người xem kế hoạch nào hay."
       }
     ]
+  },
+  {
+    "id": "l3-exp-vb-norisugosu",
+    "jp": "乗り過ごす",
+    "reading": "のりすごす",
+    "group": "I",
+    "particle": "[Ga] を 乗り過ごす",
+    "structure": "[Tên ga] を 乗り過ごします",
+    "masu": "乗り過ごします",
+    "te": "乗り過ごして",
+    "usage": "Ngồi quá trạm/quá ga cần xuống do ngủ quên hoặc mải xem điện thoại.",
+    "vi": "đi quá ga / lố trạm",
+    "ex": "本《ほん》を 読《よ》んでいて、駅《えき》を 乗《の》り過《す》ごしました。",
+    "exVi": "Mải đọc sách nên tôi đi quá mất ga.",
+    "useCases": [
+      {
+        "label": "Lố ga tàu điện",
+        "phrase": "駅を乗り過ごす",
+        "meaning": "Quên xuống ở ga đích.",
+        "ex": "疲《つか》れて 寝《ね》たので、二駅《ふたえき》 乗《の》り過《す》ごしました。",
+        "exVi": "Vì mệt ngủ quên nên tôi đi quá 2 ga."
+      },
+      {
+        "label": "Lố trạm xe buýt",
+        "phrase": "バス停を乗り過ごす",
+        "meaning": "Quên bấm chuông xuống xe buýt.",
+        "ex": "バス停《てい》を 乗《の》り過《す》ごしたので 歩《ある》いて 戻《もど》ります。",
+        "exVi": "Vì lỡ đi quá trạm xe buýt nên tôi đi bộ ngược lại."
+      },
+      {
+        "label": "Tránh đi lố",
+        "phrase": "乗り過ごさないようにする",
+        "meaning": "Cẩn thận nhìn bảng điện tử.",
+        "ex": "終電《しゅうでん》だから 乗《の》り過《す》ごさないでね。",
+        "exVi": "Là chuyến tàu cuối nên đừng đi quá ga nhé."
+      }
+    ],
+    "isExpanded": true
+  },
+  {
+    "id": "l3-exp-vb-matsu",
+    "jp": "待つ",
+    "reading": "まつ",
+    "group": "I",
+    "particle": "[Ai / tàu] を 待つ",
+    "structure": "[Nơi] で [Ai / phương tiện] を 待ちます",
+    "masu": "待ちます",
+    "te": "待って",
+    "usage": "Chờ tàu ở sân ga, chờ bạn ở cửa soát vé hoặc chờ đèn xanh.",
+    "vi": "chờ đợi",
+    "ex": "ホームで 十分《じゅっぷん》 電車《でんしゃ》を 待《ま》ちました。",
+    "exVi": "Tôi đã đợi tàu 10 phút ở sân ga.",
+    "useCases": [
+      {
+        "label": "Chờ bạn ở cổng soát vé",
+        "phrase": "改札口で待つ",
+        "meaning": "Đứng đợi bạn ra từ ga.",
+        "ex": "北口《きたぐち》の 改札《かいさつ》で 待《ま》っていますね。",
+        "exVi": "Tôi đợi ở cửa soát vé cổng Bắc nhé."
+      },
+      {
+        "label": "Chờ tàu đến",
+        "phrase": "電車を待つ",
+        "meaning": "Xếp hàng chờ tàu ở sân ga.",
+        "ex": "黄色《きいろ》い 線《せん》の 内側《うちがわ》で 電車《でんしゃ》を 待《ま》ちます。",
+        "exVi": "Đứng đợi tàu phía trong vạch vàng."
+      },
+      {
+        "label": "Chờ đèn đỏ",
+        "phrase": "信号を待つ",
+        "meaning": "Đứng chờ đèn giao thông chuyển xanh.",
+        "ex": "交差点《こうさてん》で 青信号《あおしんごう》を 待《ま》ってから 渡《わた》ります。",
+        "exVi": "Chờ đèn xanh ở ngã tư rồi mới sang đường."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2412,7 +2577,8 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "電車《でんしゃ》で 空港《くうこう》へ 行《い》きます。",
-    "dialogueVi": "Tôi đi đến sân bay bằng tàu điện."
+    "dialogueVi": "Tôi đi đến sân bay bằng tàu điện.",
+    "priority": 1
   },
   {
     "id": "l3-g-2",
@@ -2430,7 +2596,8 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "駅《えき》へ 切符《きっぷ》を 買《か》いに 行《い》きます。",
-    "dialogueVi": "Tôi ra ga để mua vé tàu."
+    "dialogueVi": "Tôi ra ga để mua vé tàu.",
+    "priority": 1
   },
   {
     "id": "l3-g-3",
@@ -2448,25 +2615,8 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "東京駅《とうきょうえき》で 中央線《ちゅうおうせん》に 乗《の》り換《か》えます。",
-    "dialogueVi": "Tôi đổi sang tuyến Chuo tại ga Tokyo."
-  },
-  {
-    "id": "l3-g-4",
-    "title": "〜ごろ",
-    "formula": "Mốc thời gian + ごろ",
-    "useVi": "Dùng để nói ước chừng vào khoảng thời điểm cụ thể nào đó.",
-    "examples": [
-      {
-        "jp": "毎日《まいにち》 八時《はちじ》ごろ 駅《えき》を 出発《しゅっぱつ》します。",
-        "vi": "Mỗi ngày tôi xuất phát ở ga khoảng 8 giờ."
-      },
-      {
-        "jp": "来週《らいしゅう》の 水曜日《すいようび》ごろ 荷物《にもつ》が 届《とど》きます。",
-        "vi": "Khoảng thứ Tư tuần sau hàng sẽ giao tới."
-      }
-    ],
-    "dialogueJp": "毎日《まいにち》 八時《はちじ》ごろ 駅《えき》を 出発《しゅっぱつ》します。",
-    "dialogueVi": "Mỗi ngày tôi xuất phát ở ga khoảng 8 giờ."
+    "dialogueVi": "Tôi đổi sang tuyến Chuo tại ga Tokyo.",
+    "priority": 1
   },
   {
     "id": "l3-g-5",
@@ -2484,7 +2634,8 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "五時《ごじ》までに 申請書《しんせいしょ》を 出《だ》さなければなりません。",
-    "dialogueVi": "Phải nộp đơn xin trước 5 giờ."
+    "dialogueVi": "Phải nộp đơn xin trước 5 giờ.",
+    "priority": 1
   },
   {
     "id": "l3-g-6",
@@ -2502,79 +2653,8 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "窓口《まどぐち》で カードで 払《はら》う ことが できます。",
-    "dialogueVi": "Ở quầy có thể thanh toán bằng thẻ."
-  },
-  {
-    "id": "l3-g-7",
-    "title": "〜から〜まで",
-    "formula": "N₁ から N₂ まで",
-    "useVi": "Dùng để diễn tả điểm xuất phát – điểm đến hoặc khoảng thời gian.",
-    "examples": [
-      {
-        "jp": "学校《がっこう》から 駅《えき》まで 歩《ある》いて 十分《じゅっぷん》です。",
-        "vi": "Từ trường đến ga đi bộ mất 10 phút."
-      },
-      {
-        "jp": "この 銀行《ぎんこう》は 九時《くじ》から 三時《さんじ》までです。",
-        "vi": "Ngân hàng này mở từ 9 giờ đến 3 giờ."
-      }
-    ],
-    "dialogueJp": "学校《がっこう》から 駅《えき》まで 歩《ある》いて 十分《じゅっぷん》です。",
-    "dialogueVi": "Từ trường đến ga đi bộ mất 10 phút."
-  },
-  {
-    "id": "l3-g-8",
-    "title": "〜より〜のほうが",
-    "formula": "A より B のほうが + いA/なA",
-    "useVi": "Dùng để so sánh B nổi trội hơn A về một tính chất nào đó.",
-    "examples": [
-      {
-        "jp": "バスより 電車《でんしゃ》のほうが 速《はや》いです。",
-        "vi": "Tàu điện nhanh hơn xe buýt."
-      },
-      {
-        "jp": "現金《げんきん》より カードのほうが 便利《べんり》です。",
-        "vi": "Thẻ tiện lợi hơn tiền mặt."
-      }
-    ],
-    "dialogueJp": "バスより 電車《でんしゃ》のほうが 速《はや》いです。",
-    "dialogueVi": "Tàu điện nhanh hơn xe buýt."
-  },
-  {
-    "id": "l3-g-9",
-    "title": "〜の中で一番",
-    "formula": "N₁ の中で N₂ が 一番 + Tính từ",
-    "useVi": "Dùng để chọn ra đối tượng đứng đầu về một đặc điểm trong một phạm vi.",
-    "examples": [
-      {
-        "jp": "日本《にほん》の 料理《りょうり》の 中《なか》で お寿司《すし》が 一番《いちばん》 好《す》きです。",
-        "vi": "Trong các món Nhật tôi thích sushi nhất."
-      },
-      {
-        "jp": "四季《しき》の 中《なか》で 秋《あき》が 一番《いちばん》 涼《すず》しいです。",
-        "vi": "Trong bốn mùa mùa thu mát mẻ nhất."
-      }
-    ],
-    "dialogueJp": "日本《にほん》の 料理《りょうり》の 中《なか》で お寿司《すし》が 一番《いちばん》 好《す》きです。",
-    "dialogueVi": "Trong các món Nhật tôi thích sushi nhất."
-  },
-  {
-    "id": "l3-g-10",
-    "title": "〜ぐらい",
-    "formula": "Số lượng / Khoảng thời gian + ぐらい",
-    "useVi": "Dùng tương tự くらい để ước chừng thời gian, giá cả hay số lượng.",
-    "examples": [
-      {
-        "jp": "家《いえ》から 駅《えき》まで 二十分《にじゅっぷん》ぐらい かかります。",
-        "vi": "Từ nhà đến ga mất khoảng 20 phút."
-      },
-      {
-        "jp": "全部《ぜんぶ》で 三千円《さんぜんえん》ぐらいでした。",
-        "vi": "Tổng cộng hết khoảng 3000 yên."
-      }
-    ],
-    "dialogueJp": "家《いえ》から 駅《えき》まで 二十分《にじゅっぷん》ぐらい かかります。",
-    "dialogueVi": "Từ nhà đến ga mất khoảng 20 phút."
+    "dialogueVi": "Ở quầy có thể thanh toán bằng thẻ.",
+    "priority": 1
   },
   {
     "id": "l3-g-11",
@@ -2592,9 +2672,109 @@ export const LESSON_03: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "切符《きっぷ》を 買《か》ってから、改札《かいさつ》を 通《とお》ります。",
-    "dialogueVi": "Mua vé xong rồi mới đi qua cổng soát vé."
+    "dialogueVi": "Mua vé xong rồi mới đi qua cổng soát vé.",
+    "priority": 1
+  },
+  {
+    "id": "l3-g-7",
+    "title": "〜から〜まで",
+    "formula": "N₁ から N₂ まで",
+    "useVi": "Dùng để diễn tả điểm xuất phát – điểm đến hoặc khoảng thời gian.",
+    "examples": [
+      {
+        "jp": "学校《がっこう》から 駅《えき》まで 歩《ある》いて 十分《じゅっぷん》です。",
+        "vi": "Từ trường đến ga đi bộ mất 10 phút."
+      },
+      {
+        "jp": "この 銀行《ぎんこう》は 九時《くじ》から 三時《さんじ》までです。",
+        "vi": "Ngân hàng này mở từ 9 giờ đến 3 giờ."
+      }
+    ],
+    "dialogueJp": "学校《がっこう》から 駅《えき》まで 歩《ある》いて 十分《じゅっぷん》です。",
+    "dialogueVi": "Từ trường đến ga đi bộ mất 10 phút.",
+    "priority": 2
+  },
+  {
+    "id": "l3-g-8",
+    "title": "〜より〜のほうが",
+    "formula": "A より B のほうが + いA/なA",
+    "useVi": "Dùng để so sánh B nổi trội hơn A về một tính chất nào đó.",
+    "examples": [
+      {
+        "jp": "バスより 電車《でんしゃ》のほうが 速《はや》いです。",
+        "vi": "Tàu điện nhanh hơn xe buýt."
+      },
+      {
+        "jp": "現金《げんきん》より カードのほうが 便利《べんり》です。",
+        "vi": "Thẻ tiện lợi hơn tiền mặt."
+      }
+    ],
+    "dialogueJp": "バスより 電車《でんしゃ》のほうが 速《はや》いです。",
+    "dialogueVi": "Tàu điện nhanh hơn xe buýt.",
+    "priority": 2
+  },
+  {
+    "id": "l3-g-9",
+    "title": "〜の中で一番",
+    "formula": "N₁ の中で N₂ が 一番 + Tính từ",
+    "useVi": "Dùng để chọn ra đối tượng đứng đầu về một đặc điểm trong một phạm vi.",
+    "examples": [
+      {
+        "jp": "日本《にほん》の 料理《りょうり》の 中《なか》で お寿司《すし》が 一番《いちばん》 好《す》きです。",
+        "vi": "Trong các món Nhật tôi thích sushi nhất."
+      },
+      {
+        "jp": "四季《しき》の 中《なか》で 秋《あき》が 一番《いちばん》 涼《すず》しいです。",
+        "vi": "Trong bốn mùa mùa thu mát mẻ nhất."
+      }
+    ],
+    "dialogueJp": "日本《にほん》の 料理《りょうり》の 中《なか》で お寿司《すし》が 一番《いちばん》 好《す》きです。",
+    "dialogueVi": "Trong các món Nhật tôi thích sushi nhất.",
+    "priority": 2
+  },
+  {
+    "id": "l3-g-4",
+    "title": "〜ごろ",
+    "formula": "Mốc thời gian + ごろ",
+    "useVi": "Dùng để nói ước chừng vào khoảng thời điểm cụ thể nào đó.",
+    "examples": [
+      {
+        "jp": "毎日《まいにち》 八時《はちじ》ごろ 駅《えき》を 出発《しゅっぱつ》します。",
+        "vi": "Mỗi ngày tôi xuất phát ở ga khoảng 8 giờ."
+      },
+      {
+        "jp": "来週《らいしゅう》の 水曜日《すいようび》ごろ 荷物《にもつ》が 届《とど》きます。",
+        "vi": "Khoảng thứ Tư tuần sau hàng sẽ giao tới."
+      }
+    ],
+    "dialogueJp": "毎日《まいにち》 八時《はちじ》ごろ 駅《えき》を 出発《しゅっぱつ》します。",
+    "dialogueVi": "Mỗi ngày tôi xuất phát ở ga khoảng 8 giờ.",
+    "priority": 3
+  },
+  {
+    "id": "l3-g-10",
+    "title": "〜ぐらい",
+    "formula": "Số lượng / Khoảng thời gian + ぐらい",
+    "useVi": "Dùng tương tự くらい để ước chừng thời gian, giá cả hay số lượng.",
+    "examples": [
+      {
+        "jp": "家《いえ》から 駅《えき》まで 二十分《にじゅっぷん》ぐらい かかります。",
+        "vi": "Từ nhà đến ga mất khoảng 20 phút."
+      },
+      {
+        "jp": "全部《ぜんぶ》で 三千円《さんぜんえん》ぐらいでした。",
+        "vi": "Tổng cộng hết khoảng 3000 yên."
+      }
+    ],
+    "dialogueJp": "家《いえ》から 駅《えき》まで 二十分《にじゅっぷん》ぐらい かかります。",
+    "dialogueVi": "Từ nhà đến ga mất khoảng 20 phút.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["ni-de-e"]!,
+    COMPARISON_TABLES["tekara-atode-maeni"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: [...BASE.dialogues, ...EXTRA_DIALOGUES],
   listening: BASE.listening,

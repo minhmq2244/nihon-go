@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[13]!;
@@ -640,6 +641,39 @@ export const LESSON_14: LessonContent = makeLesson({
         "exVi": "Thể thao",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l14-exp-kizu",
+        "jp": "傷",
+        "reading": "きず",
+        "vi": "vết xước / vết trầy",
+        "ex": "かばんの 角《かど》に 少《すこ》し 傷《きず》が ついています。",
+        "exVi": "Ở góc cặp sách có một vết xước nhỏ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l14-exp-yogore",
+        "jp": "汚れ",
+        "reading": "よごれ",
+        "vi": "vết bẩn",
+        "ex": "シャツの 襟《えり》に 汚《よご》れが 残《のこ》っています。",
+        "exVi": "Trên cổ áo sơ mi vẫn còn vết bẩn.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l14-exp-chuuouhin",
+        "jp": "中古品",
+        "reading": "ちゅうこひん",
+        "vi": "đồ cũ / hàng đã qua sử dụng",
+        "ex": "新品《しんぴん》より 中古品《ちゅうこひん》の ほうが 半額《はんがく》くらい 安《やす》いです。",
+        "exVi": "Đồ cũ rẻ hơn đồ mới khoảng một nửa.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1132,6 +1166,17 @@ export const LESSON_14: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l14-exp-phr-2",
+        "jp": "思っていたよりずっと便利です",
+        "reading": "おもっていたよりずっとべんりです",
+        "vi": "Tiện lợi hơn hẳn so với tôi tưởng.",
+        "ex": "この アプリは 思《おも》っていたより ずっと 使《つか》いやすいです。",
+        "exVi": "Ứng dụng này dễ dùng hơn hẳn mình nghĩ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2286,6 +2331,44 @@ export const LESSON_14: LessonContent = makeLesson({
         "exVi": "Phác họa hình ảnh tương lai trong tâm trí."
       }
     ]
+  },
+  {
+    "id": "l14-exp-vb-niau",
+    "jp": "似合う",
+    "reading": "にあう",
+    "group": "I",
+    "particle": "[Ai] に [Đồ] が 似合う",
+    "structure": "[Người] に [Áo / kiểu tóc] が 似合います",
+    "masu": "似合います",
+    "te": "似合って",
+    "usage": "Khen trang phục, màu sắc hoặc kiểu tóc hợp với dáng/mặt ai đó.",
+    "vi": "hợp / vừa hợp",
+    "ex": "その 眼鏡《めがね》、ユイさんに よく 似合《にあ》っていますね。",
+    "exVi": "Cặp kính đó hợp với Yui lắm đấy.",
+    "useCases": [
+      {
+        "label": "Khen quần áo hợp",
+        "phrase": "色がよく似合う",
+        "meaning": "Màu sắc hoặc kiểu áo hợp dáng người.",
+        "ex": "青《あお》い シャツが とても 似合《にあ》いますね。",
+        "exVi": "Chiếc áo xanh rất hợp với bạn."
+      },
+      {
+        "label": "Khen kiểu tóc mới",
+        "phrase": "髪型が似合う",
+        "meaning": "Cắt tóc mới trông rất hợp.",
+        "ex": "短《みじか》い 髪《かみ》も よく 似合《にあ》うよ。",
+        "exVi": "Tóc ngắn cũng hợp với cậu lắm đấy."
+      },
+      {
+        "label": "Chọn đồ hợp với mình",
+        "phrase": "自分に似合う服を探す",
+        "meaning": "Tìm phong cách phù hợp.",
+        "ex": "いろいろ 試着《しちゃく》して 自分《じぶん》に 似合《にあ》う ものを 選《えら》びます。",
+        "exVi": "Mặc thử nhiều kiểu để chọn cái hợp với mình."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2677,7 +2760,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "山田《やまだ》さんは この 映画《えいが》が とても 面白《おもしろ》いと 言《い》っていました。",
-    "dialogueVi": "Anh Yamada nói rằng bộ phim này rất hay."
+    "dialogueVi": "Anh Yamada nói rằng bộ phim này rất hay.",
+    "priority": 1
   },
   {
     "id": "l14-g-2",
@@ -2695,7 +2779,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "毎日《まいにち》 練習《れんしゅう》して、漢字《かんじ》が 読《よ》めるように なりました。",
-    "dialogueVi": "Luyện tập mỗi ngày nên tôi đã đọc được chữ Hán rồi."
+    "dialogueVi": "Luyện tập mỗi ngày nên tôi đã đọc được chữ Hán rồi.",
+    "priority": 1
   },
   {
     "id": "l14-g-3",
@@ -2713,7 +2798,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "彼女《かのじょ》は 厳《きび》しそうに 見《み》えますが、本当《ほんとう》は とても 優《やさ》しいです。",
-    "dialogueVi": "Cô ấy trông vẻ ngoài có vẻ nghiêm khắc nhưng thực ra rất hiền."
+    "dialogueVi": "Cô ấy trông vẻ ngoài có vẻ nghiêm khắc nhưng thực ra rất hiền.",
+    "priority": 1
   },
   {
     "id": "l14-g-4",
@@ -2731,7 +2817,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この カバンは 丈夫《じょうぶ》だと 思《おも》います。",
-    "dialogueVi": "Tôi nghĩ chiếc cặp này bền đấy."
+    "dialogueVi": "Tôi nghĩ chiếc cặp này bền đấy.",
+    "priority": 1
   },
   {
     "id": "l14-g-5",
@@ -2749,7 +2836,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この カバンは 友達《ともだち》のと 同《おな》じ 色《いろ》です。",
-    "dialogueVi": "Chiếc cặp này cùng màu với cái của bạn tôi."
+    "dialogueVi": "Chiếc cặp này cùng màu với cái của bạn tôi.",
+    "priority": 2
   },
   {
     "id": "l14-g-6",
@@ -2767,7 +2855,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "写真《しゃしん》と 実物《じつぶつ》の 色《いろ》が 少《すこ》し 違《ちが》います。",
-    "dialogueVi": "Màu thật hơi khác một chút so với trong ảnh."
+    "dialogueVi": "Màu thật hơi khác một chút so với trong ảnh.",
+    "priority": 2
   },
   {
     "id": "l14-g-7",
@@ -2785,7 +2874,8 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 部屋《へや》は 駅《えき》に 近《ちか》くて 住《す》みやすいです。",
-    "dialogueVi": "Phòng này gần ga nên rất dễ sống."
+    "dialogueVi": "Phòng này gần ga nên rất dễ sống.",
+    "priority": 3
   },
   {
     "id": "l14-g-8",
@@ -2803,9 +2893,13 @@ export const LESSON_14: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 靴《くつ》は 少《すこ》し 歩《ある》きにくいです。",
-    "dialogueVi": "Đôi giày này hơi khó đi bộ."
+    "dialogueVi": "Đôi giày này hơi khó đi bộ.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["conjecture-hearsay"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

@@ -18,6 +18,7 @@ const EXTRA_DIALOGUES: Dialogue[] = JPD_DIALOGUES
       vi: line.vi,
     })),
   }));
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[3]!;
@@ -569,6 +570,83 @@ export const LESSON_04: LessonContent = makeLesson({
         "exVi": "Hãy để xe đạp đúng nơi quy định ở bãi xe.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l4-exp-shuumon",
+        "jp": "ワンルーム",
+        "reading": "ワンルーム",
+        "vi": "phòng trọ studio (1 phòng khép kín)",
+        "ex": "駅《えき》に 近《ちか》い ワンルームに 住《す》んでいます。",
+        "exVi": "Tôi đang sống ở phòng studio gần ga.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-interphone",
+        "jp": "インターホン",
+        "reading": "インターホン",
+        "vi": "chuông cửa có màn hình",
+        "ex": "荷物《にもつ》が 来《き》て インターホンが 鳴《な》りました。",
+        "exVi": "Có bưu kiện tới nên chuông cửa reo.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-kyuutouki",
+        "jp": "給湯器",
+        "reading": "きゅうとうき",
+        "vi": "máy nước nóng",
+        "ex": "お湯《ゆ》が 出《で》ないので 給湯器《きゅうとうき》を 確認《かくにん》します。",
+        "exVi": "Không có nước nóng nên tôi kiểm tra máy nước nóng.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-kankisen",
+        "jp": "換気扇",
+        "reading": "かんきせん",
+        "vi": "quạt thông gió",
+        "ex": "料理《りょうり》を するとき 換気扇《かんきせん》を 回《まわ》します。",
+        "exVi": "Khi nấu ăn nhớ bật quạt thông gió.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-moerugomi",
+        "jp": "燃えるゴミ",
+        "reading": "もえるゴミ",
+        "vi": "rác đốt được",
+        "ex": "火曜日《かようび》の 朝《あさ》 燃《も》えるゴミを 出《だ》します。",
+        "exVi": "Sáng thứ Ba đem rác đốt được ra bỏ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-shigengomi",
+        "jp": "資源ゴミ",
+        "reading": "しげんゴミ",
+        "vi": "rác tái chế (chai nhựa, lon, giấy)",
+        "ex": "ペットボトルは 資源《しげん》ゴミの 日《ひ》に 出《だ》します。",
+        "exVi": "Chai nhựa đem vứt vào ngày thu rác tái chế.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-posuto",
+        "jp": "ポスト",
+        "reading": "ポスト",
+        "vi": "hòm thư (ở sảnh tòa nhà)",
+        "ex": "毎日《まいにち》 ポストに 手紙《てがみ》が 届《とど》いていないか 見《み》ます。",
+        "exVi": "Hằng ngày tôi xem hòm thư có thư gửi tới không.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -1039,6 +1117,50 @@ export const LESSON_04: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l4-exp-phr-1",
+        "jp": "ゴミ出しの曜日を教えてください",
+        "reading": "ごみだしのようびをおしえてください",
+        "vi": "Cho tôi hỏi ngày đổ rác với ạ.",
+        "ex": "すみません、この アパートの ゴミ出《だ》しの 曜日《ようび》を 教《おし》えてください。",
+        "exVi": "Xin lỗi, chỉ giúp tôi các ngày đổ rác của khu nhà này.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-phr-2",
+        "jp": "お湯が出ません",
+        "reading": "おゆがでません",
+        "vi": "Nước nóng không chảy ra ạ.",
+        "ex": "昨夜《ゆうべ》から 給湯器《きゅうとうき》の お湯《ゆ》が 出《で》ません。",
+        "exVi": "Từ tối qua máy nước nóng không ra nước nóng.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-phr-3",
+        "jp": "鍵を部屋に忘れました",
+        "reading": "かぎをへやにわすれました",
+        "vi": "Tôi để quên chìa khóa trong phòng rồi.",
+        "ex": "管理会社《かんりがいしゃ》さん、鍵《かぎ》を 部屋《へや》に 忘《わす》れました。",
+        "exVi": "Công ty quản lý ơi, tôi quên chìa khóa trong phòng mất rồi.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l4-exp-phr-4",
+        "jp": "修理をお願いできますか",
+        "reading": "しゅうりをおねがいできますか",
+        "vi": "Nhờ bên mình sửa giúp được không ạ?",
+        "ex": "エアコンが 壊《こわ》れたので、修理《しゅうり》を お願《ねが》いできますか。",
+        "exVi": "Vì máy lạnh hỏng nên nhờ sửa giúp được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2167,6 +2289,82 @@ export const LESSON_04: LessonContent = makeLesson({
         "exVi": "Tôi bật sẵn đèn phòng."
       }
     ]
+  },
+  {
+    "id": "l4-exp-vb-kagikakeru",
+    "jp": "鍵をかける",
+    "reading": "かぎをかける",
+    "group": "II",
+    "particle": "[Cửa] に 鍵をかける",
+    "structure": "[Cửa / xe] に 鍵をかけます",
+    "masu": "鍵をかけます",
+    "te": "鍵をかけて",
+    "usage": "Khóa cửa nhà, khóa phòng hoặc khóa xe đạp.",
+    "vi": "khóa cửa / khóa xe",
+    "ex": "寝《ね》る 前《まえ》に 玄関《げんかん》に 鍵《かぎ》を かけます。",
+    "exVi": "Trước khi ngủ tôi khóa cửa chính.",
+    "useCases": [
+      {
+        "label": "Khóa cửa khi ra ngoài",
+        "phrase": "ドアに鍵をかける",
+        "meaning": "Đảm bảo an toàn trước khi rời nhà.",
+        "ex": "家《いえ》を 出《で》るとき 必《かなら》ず 鍵《かぎ》を かけます。",
+        "exVi": "Khi ra khỏi nhà nhất định phải khóa cửa."
+      },
+      {
+        "label": "Khóa xe đạp",
+        "phrase": "自転車に鍵をかける",
+        "meaning": "Khóa xe đạp tránh bị lấy mất.",
+        "ex": "駐輪場《ちゅうりんじょう》に 止《と》めたら 鍵《かぎ》を かけましょう。",
+        "exVi": "Đỗ ở bãi xe xong thì khóa xe lại nhé."
+      },
+      {
+        "label": "Quên khóa cửa",
+        "phrase": "鍵をかけ忘れる",
+        "meaning": "Sơ ý quên khóa cửa.",
+        "ex": "あ、ドアに 鍵《かぎ》を かけ忘《わす》れちゃった。",
+        "exVi": "Á, mình quên mất chưa khóa cửa rồi."
+      }
+    ],
+    "isExpanded": true
+  },
+  {
+    "id": "l4-exp-vb-kankisuru",
+    "jp": "換気する",
+    "reading": "かんきする",
+    "group": "III",
+    "particle": "[Phòng] を 換気する",
+    "structure": "部屋《へや》を 換気します",
+    "masu": "換気します",
+    "te": "換気して",
+    "usage": "Mở cửa sổ hoặc bật quạt thông gió cho thoáng khí trong phòng.",
+    "vi": "thông gió / mở cho thoáng khí",
+    "ex": "朝《あさ》、窓《まど》を 開《あ》けて 部屋《へや》を 換気《かんき》します。",
+    "exVi": "Buổi sáng tôi mở cửa sổ thông gió cho phòng.",
+    "useCases": [
+      {
+        "label": "Mở cửa thông gió buổi sáng",
+        "phrase": "朝、換気する",
+        "meaning": "Trao đổi không khí sạch trong phòng.",
+        "ex": "掃除《そうじ》の 前《まえ》に 部屋《へや》を 換気《かんき》しておきます。",
+        "exVi": "Trước khi dọn phòng tôi mở cửa thông gió sẵn."
+      },
+      {
+        "label": "Thông gió khi nấu ăn",
+        "phrase": "キッチンを換気する",
+        "meaning": "Bật quạt hút mùi trong bếp.",
+        "ex": "煙《けむり》が 出《で》るので しっかり 換気《かんき》しましょう。",
+        "exVi": "Vì có khói nên hãy thông gió kỹ nhé."
+      },
+      {
+        "label": "Chống ẩm mốc mùa mưa",
+        "phrase": "毎日換気する",
+        "meaning": "Giữ phòng khô thoáng.",
+        "ex": "カビを 防《ふせ》ぐため、毎日《まいにち》 換気《かんき》します。",
+        "exVi": "Để tránh ẩm mốc, mỗi ngày tôi đều thông gió."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2564,7 +2762,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "風《かぜ》が 強《つよ》くて ドアが 閉《し》まりました。",
-    "dialogueVi": "Gió mạnh nên cửa tự đóng lại."
+    "dialogueVi": "Gió mạnh nên cửa tự đóng lại.",
+    "priority": 1
   },
   {
     "id": "l4-g-2",
@@ -2582,7 +2781,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 駅《えき》の 近《ちか》くの アパートに 住《す》んでいます。",
-    "dialogueVi": "Tôi đang sống ở căn hộ gần nhà ga."
+    "dialogueVi": "Tôi đang sống ở căn hộ gần nhà ga.",
+    "priority": 1
   },
   {
     "id": "l4-g-3",
@@ -2600,7 +2800,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "台所《だいどころ》の 水道《すいどう》から 水《みず》が 漏《も》れています。",
-    "dialogueVi": "Nước đang bị rò từ vòi nước nhà bếp."
+    "dialogueVi": "Nước đang bị rò từ vòi nước nhà bếp.",
+    "priority": 1
   },
   {
     "id": "l4-g-4",
@@ -2618,7 +2819,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "机《つくえ》の 上《うえ》に 申込書《もうしこみしょ》が 置《お》いてあります。",
-    "dialogueVi": "Trên bàn có đặt sẵn đơn đăng ký."
+    "dialogueVi": "Trên bàn có đặt sẵn đơn đăng ký.",
+    "priority": 1
   },
   {
     "id": "l4-g-5",
@@ -2636,7 +2838,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "引《ひ》っ越《こ》しの 前《まえ》に 荷物《にもつ》を まとめ ておきます。",
-    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý."
+    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý.",
+    "priority": 1
   },
   {
     "id": "l4-g-6",
@@ -2654,7 +2857,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "部屋《へや》の 鍵《かぎ》を なくして しまいました。",
-    "dialogueVi": "Tôi lỡ làm mất chìa khóa phòng mất rồi."
+    "dialogueVi": "Tôi lỡ làm mất chìa khóa phòng mất rồi.",
+    "priority": 1
   },
   {
     "id": "l4-g-7",
@@ -2672,43 +2876,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
-    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
-  },
-  {
-    "id": "l4-g-8",
-    "title": "〜てきます",
-    "formula": "V-て + きます",
-    "useVi": "Dùng để chỉ sự thay đổi tiến gần tới hiện tại hoặc đi đâu làm gì rồi quay lại.",
-    "examples": [
-      {
-        "jp": "最近《さいきん》、だんだん 暖《あたた》かく なってきました。",
-        "vi": "Gần đây trời bắt đầu ấm dần lên rồi."
-      },
-      {
-        "jp": "ちょっと コンビニで 水《みず》を 買《か》ってきます。",
-        "vi": "Tôi ra konbini mua chai nước rồi quay lại ngay."
-      }
-    ],
-    "dialogueJp": "最近《さいきん》、だんだん 暖《あたた》かく なってきました。",
-    "dialogueVi": "Gần đây trời bắt đầu ấm dần lên rồi."
-  },
-  {
-    "id": "l4-g-9",
-    "title": "〜ていきます",
-    "formula": "V-て + いきます",
-    "useVi": "Dùng để chỉ sự thay đổi tiếp tục về tương lai hoặc làm gì rồi đi xa dần.",
-    "examples": [
-      {
-        "jp": "これからも 日本語《にほんご》の 勉強《べんきょう》を 続《つづ》けていきます。",
-        "vi": "Từ nay tôi sẽ tiếp tục việc học tiếng Nhật."
-      },
-      {
-        "jp": "傘《かさ》を 持《も》って 行《い》きます。",
-        "vi": "Tôi mang theo ô đi."
-      }
-    ],
-    "dialogueJp": "これからも 日本語《にほんご》の 勉強《べんきょう》を 続《つづ》けていきます。",
-    "dialogueVi": "Từ nay tôi sẽ tiếp tục việc học tiếng Nhật."
+    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ.",
+    "priority": 1
   },
   {
     "id": "l4-g-10",
@@ -2726,7 +2895,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 部屋《へや》は 駅《えき》に 近《ちか》くて 住《す》みやすいです。",
-    "dialogueVi": "Phòng này gần ga nên rất dễ sống."
+    "dialogueVi": "Phòng này gần ga nên rất dễ sống.",
+    "priority": 2
   },
   {
     "id": "l4-g-11",
@@ -2744,7 +2914,8 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 靴《くつ》は 少《すこ》し 歩《ある》きにくいです。",
-    "dialogueVi": "Đôi giày này hơi khó đi bộ."
+    "dialogueVi": "Đôi giày này hơi khó đi bộ.",
+    "priority": 2
   },
   {
     "id": "l4-g-12",
@@ -2762,9 +2933,51 @@ export const LESSON_04: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "お会計《かいけい》の とき、レシートを もらいます。",
-    "dialogueVi": "Lúc thanh toán tôi nhận hóa đơn."
+    "dialogueVi": "Lúc thanh toán tôi nhận hóa đơn.",
+    "priority": 2
+  },
+  {
+    "id": "l4-g-8",
+    "title": "〜てきます",
+    "formula": "V-て + きます",
+    "useVi": "Dùng để chỉ sự thay đổi tiến gần tới hiện tại hoặc đi đâu làm gì rồi quay lại.",
+    "examples": [
+      {
+        "jp": "最近《さいきん》、だんだん 暖《あたた》かく なってきました。",
+        "vi": "Gần đây trời bắt đầu ấm dần lên rồi."
+      },
+      {
+        "jp": "ちょっと コンビニで 水《みず》を 買《か》ってきます。",
+        "vi": "Tôi ra konbini mua chai nước rồi quay lại ngay."
+      }
+    ],
+    "dialogueJp": "最近《さいきん》、だんだん 暖《あたた》かく なってきました。",
+    "dialogueVi": "Gần đây trời bắt đầu ấm dần lên rồi.",
+    "priority": 3
+  },
+  {
+    "id": "l4-g-9",
+    "title": "〜ていきます",
+    "formula": "V-て + いきます",
+    "useVi": "Dùng để chỉ sự thay đổi tiếp tục về tương lai hoặc làm gì rồi đi xa dần.",
+    "examples": [
+      {
+        "jp": "これからも 日本語《にほんご》の 勉強《べんきょう》を 続《つづ》けていきます。",
+        "vi": "Từ nay tôi sẽ tiếp tục việc học tiếng Nhật."
+      },
+      {
+        "jp": "傘《かさ》を 持《も》って 行《い》きます。",
+        "vi": "Tôi mang theo ô đi."
+      }
+    ],
+    "dialogueJp": "これからも 日本語《にほんご》の 勉強《べんきょう》を 続《つづ》けていきます。",
+    "dialogueVi": "Từ nay tôi sẽ tiếp tục việc học tiếng Nhật.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["te-forms-aux"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: [...BASE.dialogues, ...EXTRA_DIALOGUES],
   listening: BASE.listening,

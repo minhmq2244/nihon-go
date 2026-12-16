@@ -1126,6 +1126,553 @@ export const LESSON1_CHUNKS_DICT: Record<string, ChunkExplain> = {
     "t": "Gọi tên trước = “này Yui,”",
     "u": "Gọi bạn để hỏi tiếp chuyện của bạn ấy.",
     "e": "ユイ、言った？— Yui, nói chưa?"
+  },
+  "koumonNoMaeDe": {
+    "d": "<ruby>校門<rt>こうもん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で",
+    "r": "こうもんのまえで · kōmon no mae de",
+    "v": "ở trước cổng trường",
+    "g": "Danh từ + の前 + で: chỉ vị trí diễn ra hành động chờ đợi.",
+    "t": "校 (trường) + 門 (cổng) = 校門 (cổng trường).",
+    "u": "Hẹn gặp bạn hoặc mô tả vị trí ngoài cổng trường.",
+    "e": "校門の前で友達を待ちます。— Tôi đợi bạn trước cổng trường.",
+    "hot": 1
+  },
+  "mattetaYo": {
+    "d": "<ruby>待<rt>ま</rt></ruby>ってたよ。",
+    "r": "まってたよ · matteta yo",
+    "v": "tớ đã đang đợi đấy.",
+    "g": "待っていた → 待ってた (rút gọn thân mật ていた → てた).",
+    "t": "Bỏ chữ い trong 〜ている/〜ていた khi nói thân mật.",
+    "u": "Nói với bạn thân là mình đã đứng đợi sẵn rồi.",
+    "e": "ずっと待ってたよ！— Tớ đợi mãi đấy!",
+    "hot": 1
+  },
+  "basuGaOkuretaNode": {
+    "d": "バスが<ruby>遅<rt>おく</rt></ruby>れたので、",
+    "r": "ばすが おくれたので · basu ga okureta node",
+    "v": "vì xe buýt bị trễ nên",
+    "g": "Thể thường + ので: nêu nguyên nhân khách quan, giải thích nhẹ nhàng lịch sự.",
+    "t": "ので mềm hơn から, hay dùng khi xin lỗi hay trình bày lý do.",
+    "u": "Giải thích lý do đến muộn, vắng mặt hoặc nhờ giúp đỡ.",
+    "e": "バスが遅れたので、遅刻しました。— Vì xe buýt trễ nên em đến muộn.",
+    "hot": 1
+  },
+  "chikokuShichattaNo": {
+    "d": "<ruby>遅刻<rt>ちこく</rt></ruby>しちゃったの。",
+    "r": "ちこくしちゃったの · chikoku shichatta no",
+    "v": "nên mình trễ mất rồi.",
+    "g": "してしまう → しちゃう / しちゃった (rút gọn 'lỡ mất rồi') + の (nữ tính/giải thích).",
+    "t": "ちゃった = lỡ làm gì ngoài ý muốn.",
+    "u": "Thú nhận chuyện lỡ trễ giờ hoặc lỡ quên đồ.",
+    "e": "宿題を忘れちゃったの。— Tớ lỡ quên bài tập mất rồi.",
+    "hot": 1
+  },
+  "getabakoDe": {
+    "d": "<ruby>下駄箱<rt>げたばこ</rt></ruby>で",
+    "r": "げたばこで · getabako de",
+    "v": "ở tủ giày",
+    "g": "Nơi hành động + で: diễn tả việc thay giày diễn ra tại khu tủ giày.",
+    "t": "下駄 (guốc/giày) + 箱 (hộp/tủ) = tủ giày ở trường Nhật.",
+    "u": "Nói về chỗ cởi giày ngoài và đổi dép đi trong trường.",
+    "e": "下駄箱に靴を入れます。— Tôi cất giày vào tủ giày."
+  },
+  "uwabakiHaiteKara": {
+    "d": "<ruby>上履<rt>うわば</rt></ruby>きを<ruby>履<rt>は</rt></ruby>いてから、",
+    "r": "うわばきを はいてから · uwabaki o haite kara",
+    "v": "đi dép trong trường xong rồi",
+    "g": "V-て + から: làm xong hẳn việc A rồi mới sang việc B.",
+    "t": "履く (đi giày dép) → thể て là 履いて + から.",
+    "u": "Diễn tả trình tự bắt buộc trước khi vào lớp ở trường Nhật.",
+    "e": "靴を履き替えてから、教室に入ります。— Đổi giày xong rồi mới vào lớp.",
+    "hot": 1
+  },
+  "kyoushitsuNiHairou": {
+    "d": "<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ろう。",
+    "r": "きょうしつに はいろう · kyōshitsu ni hairō",
+    "v": "mình vào phòng học thôi.",
+    "g": "Đích đến + に + 入る (thể ý chí 入ろう = chúng mình cùng vào nhé).",
+    "t": "Thể ý chí thân mật thay cho 〜ましょう.",
+    "u": "Rủ bạn cùng bước vào phòng học, thư viện, nhà ăn.",
+    "e": "早く教室に入ろう。— Mau vào lớp học thôi."
+  },
+  "roukaYaKaidanO": {
+    "d": "<ruby>廊下<rt>ろうか</rt></ruby>や<ruby>階段<rt>かいだん</rt></ruby>を",
+    "r": "ろうかや かいだんを · rōka ya kaidan o",
+    "v": "trên hành lang hay cầu thang",
+    "g": "N₁ や N₂ (liệt kê tiêu biểu) + を (nơi di chuyển/đi qua).",
+    "t": "Động từ di chuyển (走る・歩く) dùng trợ từ を cho không gian đi qua.",
+    "u": "Nói về không gian đi lại trong tòa nhà trường học.",
+    "e": "階段を上がります。— Tôi đi lên cầu thang."
+  },
+  "hashitteWaIkenaiYone": {
+    "d": "<ruby>走<rt>はし</rt></ruby>ってはいけないよね。",
+    "r": "はしってはいけないよね · hashitte wa ikenai yone",
+    "v": "không được chạy đâu đúng không.",
+    "g": "V-て + はいけない: cấm đoán không được phép làm (+ よね xác nhận với người nghe).",
+    "t": "てはいけない = cấm làm; thân mật rút gọn là ちゃだめ.",
+    "u": "Nhắc nhau tuân thủ nội quy trường học, lớp học.",
+    "e": "廊下を走ってはいけません。— Không được chạy ở hành lang.",
+    "hot": 1
+  },
+  "aruiteAgarou": {
+    "d": "<ruby>歩<rt>ある</rt></ruby>いて<ruby>上<rt>あ</rt></ruby>がろう。",
+    "r": "あるいて あがろう · aruite agarō",
+    "v": "mình đi bộ lên nhé.",
+    "g": "V₁-て + V₂: đi bằng cách đi bộ rồi bước lên cầu thang.",
+    "t": "歩く → 歩いて (đi bộ); 上がる → 上がろう (cùng đi lên).",
+    "u": "Rủ bạn đi bộ chậm rãi lên tầng lớp học.",
+    "e": "階段を歩いて上がります。— Tôi đi bộ lên cầu thang."
+  },
+  "kyouMadeDattaKedo": {
+    "d": "<ruby>今日<rt>きょう</rt></ruby>までだったけど、",
+    "r": "きょうまでだったけど · kyō made datta kedo",
+    "v": "hạn đến hôm nay đấy nhưng",
+    "g": "Danh từ + だった (quá khứ thể thường) + けど (nhưng — nối ý tương phản nhẹ).",
+    "t": "けど là 'nhưng' thân mật hay dùng nhất trong giao tiếp.",
+    "u": "Nhắc hạn nộp rồi chuyển sang hỏi bạn làm xong chưa.",
+    "e": "宿題は今日までだったけど、忘れた。— Bài tập hạn hôm nay nhưng mình quên rồi.",
+    "hot": 1
+  },
+  "kinouOsokuMadeBenkyouNoni": {
+    "d": "<ruby>昨日<rt>きのう</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くまで<ruby>勉強<rt>べんきょう</rt></ruby>したのに、",
+    "r": "きのう おそくまで べんきょうしたのに · kinō osoku made benkyō shita noni",
+    "v": "hôm qua học đến khuya rồi vậy mà",
+    "g": "Thể thường + のに: vậy mà / thế mà (trái với mong đợi, mang ý tiếc nuối).",
+    "t": "のに khác けど ở chỗ có cảm giác 'uổng công / trái khoáy'.",
+    "u": "Than thở khi đã cố gắng nhưng kết quả lại gặp sự cố.",
+    "e": "早く起きたのに、遅刻した。— Dậy sớm vậy mà vẫn trễ.",
+    "hot": 1
+  },
+  "kabanNiWasuretaNo": {
+    "d": "かばんに<ruby>忘<rt>わす</rt></ruby>れたの！",
+    "r": "かばんに わすれたの · kaban ni wasureta no",
+    "v": "mình bỏ quên mất trong cặp (ở nhà) rồi!",
+    "g": "Nơi để quên + に + 忘れた (quá khứ thể thường) + の (giải thích).",
+    "t": "Quên đồ ở đâu thì nơi đó dùng に hoặc へ.",
+    "u": "Giải thích lý do chưa mang bài tập hoặc quên đồ.",
+    "e": "机にノートを忘れました。— Tôi để quên vở ở bàn học."
+  },
+  "hontouNiQ": {
+    "d": "<ruby>本当<rt>ほんとう</rt></ruby>に？",
+    "r": "ほんとうに · hontō ni",
+    "v": "thật sao?",
+    "g": "本当 + に + ？: hỏi xác nhận lại khi ngạc nhiên.",
+    "t": "Nghe tin bất ngờ là bật ngay 本当に？",
+    "u": "Phản ứng tự nhiên khi nghe bạn kể sự cố.",
+    "e": "本当に？信じられない！— Thật á? Không thể tin nổi!"
+  },
+  "teishutsuShinakereba": {
+    "d": "<ruby>今日<rt>きょう</rt></ruby>はどうしても<ruby>提出<rt>ていしゅつ</rt></ruby>しなければなりませんよ。",
+    "r": "きょうは どうしても ていしゅつしなければなりませんよ",
+    "v": "hôm nay nhất định phải nộp bài đấy nhé.",
+    "g": "V-ない (bỏ い) + ければなりません: bắt buộc phải làm theo quy định.",
+    "t": "する → しない → しなければなりません (phải làm).",
+    "u": "Nhấn mạnh nghĩa vụ nộp bài tập đúng hạn.",
+    "e": "宿題を提出しなければなりません。— Phải nộp bài tập về nhà.",
+    "hot": 1
+  },
+  "okoraretakunaiKara": {
+    "d": "<ruby>怒<rt>おこ</rt></ruby>られたくないから、",
+    "r": "おこられたくないから · okoraretakunai kara",
+    "v": "vì mình không muốn bị mắng nên",
+    "g": "V-ます (bỏ ます) + たくない (không muốn) + から (vì lý do chủ quan).",
+    "t": "たい (muốn) ↔ たくない (không muốn); 怒られる = bị mắng.",
+    "u": "Nêu điều mình không mong muốn và lý do lo lắng.",
+    "e": "遅刻したくないから、早く出ます。— Vì không muốn đi muộn nên tôi đi sớm.",
+    "hot": 1
+  },
+  "sugokuShinpai": {
+    "d": "すごく<ruby>心配<rt>しんぱい</rt></ruby>…。",
+    "r": "すごく しんぱい · sugoku shinpai",
+    "v": "lo quá đi…",
+    "g": "すごく (rất / cực kỳ) + Tính từ な (心配).",
+    "t": "すごく trong văn nói thay cho とても.",
+    "u": "Bày tỏ cảm xúc lo lắng trước khi gặp thầy cô.",
+    "e": "試験がすごく心配です。— Tôi lo kỳ thi quá."
+  },
+  "shokuinshitsuDeSenseiNi": {
+    "d": "<ruby>職員室<rt>しょくいんしつ</rt></ruby>で<ruby>先生<rt>せんせい</rt></ruby>に",
+    "r": "しょくいんしつで せんせいに · shokuinshitsu de sensei ni",
+    "v": "với thầy/cô ở phòng giáo viên",
+    "g": "Địa điểm + で (nơi trao đổi) + Người + に (đối tượng hỏi ý kiến).",
+    "t": "職員室 = phòng giáo viên — nơi học sinh vào nộp bài & hỏi bài.",
+    "u": "Chỉ địa điểm gặp giáo viên sau giờ học.",
+    "e": "職員室で先生に質問します。— Em hỏi thầy cô ở phòng giáo viên."
+  },
+  "soudanHouToOmouYo": {
+    "d": "<ruby>相談<rt>そうだん</rt></ruby>したほうがいいと<ruby>思<rt>おも</rt></ruby>うよ。",
+    "r": "そうだんしたほうがいいと おもうよ",
+    "v": "tớ nghĩ cậu nên trao đổi (với cô) đấy.",
+    "g": "V-た + ほうがいい (nên làm) + と思う (tôi nghĩ là).",
+    "t": "Kết hợp lời khuyên + ý kiến cá nhân giúp câu nói mềm mại hơn.",
+    "u": "Khuyên bạn nên chủ động xin ý kiến thầy cô.",
+    "e": "早く先生に相談したほうがいいと思う。— Mình nghĩ nên trao đổi sớm với cô.",
+    "hot": 1
+  },
+  "jibunNoPenMitsukerarenaiKara": {
+    "d": "<ruby>自分<rt>じぶん</rt></ruby>のペンが<ruby>見<rt>み</rt></ruby>つけられないから。",
+    "r": "じぶんの ぺんが みつけられないから",
+    "v": "vì mình không tìm thấy bút của mình.",
+    "g": "見つける (tìm thấy) → 見つけられない (không tìm được) + から (vì).",
+    "t": "から đứng cuối câu nêu lý do vừa nhờ ở vế trước.",
+    "u": "Giải thích lý do khi mượn đồ bạn trong lớp.",
+    "e": "辞書がないから、貸してください。— Vì không có từ điển nên cho tớ mượn nhé.",
+    "hot": 1
+  },
+  "jugyouHajimaruMaeNi": {
+    "d": "<ruby>授業<rt>じゅぎょう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>に、",
+    "r": "じゅぎょうが はじまるまえに · jugyō ga hajimaru mae ni",
+    "v": "trước khi tiết học bắt đầu,",
+    "g": "V-る + 前に: trước khi hành động diễn ra (luôn dùng V-る kể cả ở quá khứ).",
+    "t": "Nhớ cặp đối lập: 前に (trước khi) ↔ 後で (sau khi).",
+    "u": "Nhắc việc cần làm trước lúc vào tiết.",
+    "e": "教室に入る前に、靴を履き替えます。— Trước khi vào lớp thì đổi giày.",
+    "hot": 1
+  },
+  "keijibanMiteOitaHou": {
+    "d": "<ruby>掲示板<rt>けいじばん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ておいたほうがいいよ。",
+    "r": "けいじばんを みておいたほうがいいよ",
+    "v": "cậu nên xem qua bảng thông báo sẵn đi.",
+    "g": "V-ておく (làm sẵn trước) → V-ておいたほうがいい (nên làm sẵn thì hơn).",
+    "t": "掲示板 = bảng thông báo dán lịch học, phòng thi ở hành lang.",
+    "u": "Khuyên bạn kiểm tra thông báo trường lớp.",
+    "e": "掲示板を確認しておいたほうがいいよ。— Nên xem trước bảng thông báo đấy.",
+    "hot": 1
+  },
+  "naniKaKaiteAruNo": {
+    "d": "<ruby>何<rt>なに</rt></ruby>か<ruby>書<rt>か</rt></ruby>いてあるの？",
+    "r": "なにか かいてあるの · nani ka kaite aru no",
+    "v": "trên đó có viết gì vậy?",
+    "g": "何か (cái gì đó) + V-てある (trạng thái được viết sẵn).",
+    "t": "書いてある = được ai đó viết sẵn trên bảng/giấy.",
+    "u": "Hỏi xem trên bảng thông báo có tin gì mới không.",
+    "e": "黒板に予定が書いてあります。— Trên bảng có ghi sẵn lịch trình."
+  },
+  "chottoMiNiIkitaiNa": {
+    "d": "ちょっと<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいな。",
+    "r": "ちょっと みに いきたいな · chotto mi ni ikitai na",
+    "v": "mình muốn đi xem thử một chút.",
+    "g": "V-ます bỏ ます + に行く (đi để làm gì) + たいな (muốn làm quá).",
+    "t": "見に行く = đi xem; 聞きに行く = đi hỏi.",
+    "u": "Nói mong muốn đi xem bảng thông báo hoặc tìm hiểu.",
+    "e": "図書館へ本を借りに行きたいです。— Tôi muốn đi thư viện mượn sách.",
+    "hot": 1
+  },
+  "toshokanPasokonShiraberuKoto": {
+    "d": "<ruby>図書館<rt>としょかん</rt></ruby>でパソコンを<ruby>使<rt>つか</rt></ruby>って<ruby>調<rt>しら</rt></ruby>べることができるって",
+    "r": "としょかんで ぱそこんをつかって しらべることができるって",
+    "v": "nghe bảo có thể dùng máy tính ở thư viện để tra cứu đấy",
+    "g": "V-る + ことができる: có thể làm việc gì đó (+ って tường thuật thân mật).",
+    "t": "ことができる = có thể / được phép làm.",
+    "u": "Nói về khả năng hoặc tiện ích được phép dùng ở thư viện.",
+    "e": "図書館で辞書を使うことができます。— Có thể dùng từ điển ở thư viện.",
+    "hot": 1
+  },
+  "kaiteAttaYo": {
+    "d": "<ruby>書<rt>か</rt></ruby>いてあったよ。",
+    "r": "かいてあったよ · kaite atta yo",
+    "v": "nó ghi sẵn thế đấy.",
+    "g": "V-てあった: đã được viết sẵn từ trước (chứng kiến trên bảng).",
+    "t": "書いてある (hiện tại thấy ghi) → 書いてあった (hồi nãy thấy ghi).",
+    "u": "Kể lại nội dung mình vừa đọc trên bảng thông báo.",
+    "e": "掲示板に休みと書いてあったよ。— Trên bảng có ghi là được nghỉ đấy."
+  },
+  "souNanda": {
+    "d": "そうなんだ！",
+    "r": "sō nan da",
+    "v": "ra là thế à!",
+    "g": "そうなんだ: phản ứng thân mật khi vừa hiểu ra thông tin mới.",
+    "t": "Lịch sự: そうなんですか. Thân mật: そうなんだ.",
+    "u": "Đáp lại lời giải thích của bạn bè.",
+    "e": "へえ、そうなんだ！— Ồ, ra thế à!"
+  },
+  "honSagasitariMemoTottari": {
+    "d": "<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>したり、メモを<ruby>取<rt>と</rt></ruby>ったりしよう。",
+    "r": "としょかんで ほんを さがしたり、めもを とったりしよう",
+    "v": "tụi mình lúc tìm sách ở thư viện, lúc ghi chú lại nhé.",
+    "g": "V₁-たり、V₂-たり する/しよう: liệt kê các hành động tiêu biểu xen kẽ nhau.",
+    "t": "Đổi từ thể た + り (探した→探したり, 取った→取ったり).",
+    "u": "Rủ bạn làm chuỗi hoạt động ôn tập/tra cứu ở thư viện.",
+    "e": "週末は本を読んだり、復習したりします。— Cuối tuần lúc đọc sách lúc ôn bài.",
+    "hot": 1
+  },
+  "senseiSetsumeiKikinagara": {
+    "d": "<ruby>先生<rt>せんせい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながら、",
+    "r": "せんせいの せつめいを ききながら · sensei no setsumei o kikinagara",
+    "v": "vừa nghe cô giảng giải vừa",
+    "g": "V-ます (bỏ ます) + ながら: một người làm 2 việc cùng một lúc.",
+    "t": "聞きます → 聞きながら (vừa nghe vừa...).",
+    "u": "Mô tả thói quen học tập hoặc sinh hoạt làm song song.",
+    "e": "音楽を聞きながら勉強します。— Tôi vừa nghe nhạc vừa học.",
+    "hot": 1
+  },
+  "nootoNiKakuToWakariyasui": {
+    "d": "ノートに<ruby>書<rt>か</rt></ruby>くとわかりやすいよ。",
+    "r": "のーとに かくと わかりやすいよ",
+    "v": "ghi vào vở thì dễ hiểu lắm đấy.",
+    "g": "V-る + と (hễ làm X thì kết quả Y) + わかりやすい (dễ hiểu).",
+    "t": "わかりやすい = dễ hiểu ↔ わかりにくい = khó hiểu.",
+    "u": "Chia sẻ mẹo học tập hiệu quả với bạn.",
+    "e": "例を書くとわかりやすいです。— Viết ví dụ ra thì dễ hiểu."
+  },
+  "shokudouDeKareeTabetai": {
+    "d": "<ruby>食堂<rt>しょくどう</rt></ruby>でカレーを<ruby>食<rt>た</rt></ruby>べたいな。",
+    "r": "しょくどうで かれーを たべたいな",
+    "v": "muốn ăn cà-ri ở nhà ăn quá.",
+    "g": "Địa điểm + で + Món + を + V-たいな (mong muốn ăn uống).",
+    "t": "食堂 = nhà ăn trường học / căng-tin.",
+    "u": "Rủ bạn đi ăn trưa ở nhà ăn trường.",
+    "e": "昼休みに食堂でカレーを食べます。— Giờ nghỉ trưa ăn cà-ri ở nhà ăn.",
+    "hot": 1
+  },
+  "renIsshoShokudou": {
+    "d": "レン、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食堂<rt>しょくどう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>かない？",
+    "r": "れん、いっしょに しょくどうへ いかない",
+    "v": "Ren, cùng xuống nhà ăn không?",
+    "g": "一緒に + Nơi + へ + V-ない？: rủ bạn thân đi đâu cùng (thân mật của 〜ませんか).",
+    "t": "Thân mật của 行きませんか là 行かない？ (lên giọng).",
+    "u": "Rủ bạn cùng đi ăn trưa, đi thư viện, đi về.",
+    "e": "一緒に帰りませんか / 帰らない？— Cùng về không?"
+  },
+  "komuMaeNiNarabou": {
+    "d": "<ruby>混<rt>こ</rt></ruby>む<ruby>前<rt>まえ</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぼう。",
+    "r": "こむまえに ならぼう · komu mae ni narabō",
+    "v": "xếp hàng trước khi đông đi.",
+    "g": "V-る + 前に (trước khi) + 並ぼう (cùng xếp hàng nhé).",
+    "t": "混む (đông đúc) → 混む前に (trước lúc đông người).",
+    "u": "Giục bạn đi sớm xếp hàng ở nhà ăn hoặc cổng trường.",
+    "e": "食堂が混む前に並びましょう。— Xếp hàng trước khi nhà ăn đông nhé.",
+    "hot": 1
+  },
+  "moshiSekiGaAiteitara": {
+    "d": "もし<ruby>席<rt>せき</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いていたら、",
+    "r": "もし せきが あいていたら · moshi seki ga aiteitara",
+    "v": "nếu mà chỗ ngồi còn trống thì",
+    "g": "もし 〜 V-たら: điều kiện giả định ('nếu ... thì ...').",
+    "t": "空いている (đang trống) → 空いていたら (nếu đang trống).",
+    "u": "Nêu điều kiện khi tìm bàn ở nhà ăn hoặc thư viện.",
+    "e": "時間があったら、図書館へ行こう。— Nếu có thời gian thì ra thư viện nhé.",
+    "hot": 1
+  },
+  "madoNoChikakuNiSuwarou": {
+    "d": "<ruby>窓<rt>まど</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>座<rt>すわ</rt></ruby>ろうよ。",
+    "r": "まどの ちかくに すわろうよ · mado no chikaku ni suwarō yo",
+    "v": "ngồi gần cửa sổ nhé.",
+    "g": "Vị trí + に + 座ろうよ (rủ cùng ngồi vào chỗ đó).",
+    "t": "座る (ngồi) đi với trợ từ に chỉ vị trí ngồi xuống.",
+    "u": "Chọn chỗ ngồi trong lớp, nhà ăn hay thư viện.",
+    "e": "静かな席に座りましょう。— Mình ngồi chỗ yên tĩnh nhé."
+  },
+  "tabeowatteKara": {
+    "d": "<ruby>食<rt>た</rt></ruby>べ<ruby>終<rt>お</rt></ruby>わってから、",
+    "r": "たべおわってから · tabeowatte kara",
+    "v": "ăn xong rồi thì",
+    "g": "V-て + から: sau khi làm xong việc A mới làm việc B.",
+    "t": "食べ終わる (ăn xong) → 食べ終わってから.",
+    "u": "Nhắc việc cần làm tiếp ngay sau bữa ăn.",
+    "e": "食べ終わってから片付けます。— Ăn xong rồi dọn dẹp.",
+    "hot": 1
+  },
+  "osaraKatazukeyouNe": {
+    "d": "お<ruby>皿<rt>さら</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>けようね。",
+    "r": "おさらを かたづけようね · osara o katazukeyō ne",
+    "v": "tụi mình dọn đĩa gọn gàng nhé.",
+    "g": "Vật + を + 片付ける (dọn dẹp) ở thể ý chí 片付けようね.",
+    "t": "Ở nhà ăn Nhật tự bưng khay và tự dọn đĩa sau khi ăn xong.",
+    "u": "Rủ bạn cùng trả khay bát đĩa ở nhà ăn trường.",
+    "e": "机の上を片付けましょう。— Hãy dọn gọn mặt bàn nhé."
+  },
+  "areYuiKaoiroWarui": {
+    "d": "あれ、ユイ、<ruby>少<rt>すこ</rt></ruby>し<ruby>顔色<rt>かおいろ</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いよ。",
+    "r": "あれ、ゆい、すこし かおいろが わるいよ",
+    "v": "ơ, Yui, sắc mặt cậu hơi kém đấy.",
+    "g": "顔色が悪い: sắc mặt nhợt nhạt / trông không khỏe.",
+    "t": "顔 (khuôn mặt) + 色 (màu sắc) = sắc mặt.",
+    "u": "Hỏi thăm khi thấy bạn mệt hoặc có vẻ ốm.",
+    "e": "顔色が悪いですね。大丈夫ですか。— Trông sắc mặt không tốt nhỉ. Ổn không?"
+  },
+  "chottoAtamaGaItaiKedo": {
+    "d": "ちょっと<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いけど、",
+    "r": "ちょっと あたまが いたいけど · chotto atama ga itai kedo",
+    "v": "mình hơi đau đầu một chút nhưng",
+    "g": "Bộ phận + が + 痛い (đau) + けど (nhưng).",
+    "t": "頭が痛い (đau đầu), 喉が痛い (đau họng).",
+    "u": "Nói nhẹ triệu chứng của bản thân trước khi trấn an bạn.",
+    "e": "少し疲れたけど、大丈夫です。— Hơi mệt chút nhưng không sao.",
+    "hot": 1
+  },
+  "hirugohanTabetara": {
+    "d": "<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたら",
+    "r": "ひるごはんを たべたら · hirugohan o tabetara",
+    "v": "nếu ăn cơm trưa xong thì",
+    "g": "V-た + ら: khi / nếu làm xong việc đó thì...",
+    "t": "食べた (đã ăn) + ら = ăn xong thì / nếu ăn.",
+    "u": "Dự đoán tình trạng sau khi ăn hoặc nghỉ.",
+    "e": "薬を飲んだら良くなりますよ。— Uống thuốc xong sẽ đỡ thôi.",
+    "hot": 1
+  },
+  "genkiNiNaruToOmou": {
+    "d": "<ruby>元気<rt>げんき</rt></ruby>になると<ruby>思<rt>おも</rt></ruby>う。",
+    "r": "げんきになると おもう · genki ni naru to omou",
+    "v": "mình nghĩ sẽ khỏe lại thôi.",
+    "g": "なA + になる (trở nên) + と思う (tôi nghĩ rằng).",
+    "t": "元気になる = khỏe lại, hồi phục tinh thần.",
+    "u": "Nêu dự đoán lạc quan của bản thân.",
+    "e": "明日は晴れると思います。— Tôi nghĩ mai trời sẽ nắng.",
+    "hot": 1
+  },
+  "muriShinaide": {
+    "d": "<ruby>無理<rt>むり</rt></ruby>しないで。",
+    "r": "むりしないで · muri shinaide",
+    "v": "đừng cố quá sức nhé.",
+    "g": "V-ないで: đừng làm (rút gọn thân mật của 〜ないでください).",
+    "t": "無理 (quá sức) + しないで = đừng cố quá.",
+    "u": "Khuyên bạn khi thấy bạn mệt hoặc bị ốm.",
+    "e": "あまり無理しないでくださいね。— Đừng cố quá sức nhé."
+  },
+  "gogoMoItakattara": {
+    "d": "<ruby>午後<rt>ごご</rt></ruby>も<ruby>痛<rt>いた</rt></ruby>かったら、",
+    "r": "ごごも いたかったら · gogo mo itakattara",
+    "v": "nếu buổi chiều vẫn còn đau thì",
+    "g": "いA (bỏ い) + かったら: tính từ chia điều kiện 'nếu...'.",
+    "t": "痛い → 痛かった → 痛かったら (nếu đau).",
+    "u": "Đưa ra điều kiện giả định với tính từ.",
+    "e": "難しかったら、先生に聞きましょう。— Nếu khó thì hỏi cô nhé.",
+    "hot": 1
+  },
+  "hokenshitsuYasundemoIi": {
+    "d": "<ruby>保健室<rt>ほけんしつ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>んでもいいんだよ。",
+    "r": "ほけんしつで やすんでもいいんだよ",
+    "v": "cậu xuống phòng y tế nghỉ cũng được đấy.",
+    "g": "V-て + もいい (cũng được phép) + んだよ (nhắc nhở ân cần).",
+    "t": "保健室 = phòng y tế của trường.",
+    "u": "Nhắc bạn được quyền nghỉ ngơi khi không khỏe.",
+    "e": "保健室に行ってもいいですか。— Em xuống phòng y tế được không ạ?",
+    "hot": 1
+  },
+  "yasashikuteTasukaruYo": {
+    "d": "<ruby>優<rt>やさ</rt></ruby>しくて<ruby>助<rt>たす</rt></ruby>かるよ。",
+    "r": "やさしくて たすかるよ · yasashikute tasukaru yo",
+    "v": "cậu tốt bụng quá, đỡ cho mình nhiều lắm.",
+    "g": "いA (bỏ い) + くて (nối nguyên nhân nhẹ) + 助かる (được giúp đỡ, nhẹ cả người).",
+    "t": "助かるよ = 'may quá / đỡ cho mình quá'.",
+    "u": "Cảm ơn bạn bè đã quan tâm hoặc giúp đỡ mình.",
+    "e": "手伝ってくれて助かるよ！— Cậu giúp tớ đỡ quá đi!"
+  },
+  "shokuinshitsuNoSenseiNiItta": {
+    "d": "<ruby>職員室<rt>しょくいんしつ</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>に<ruby>言<rt>い</rt></ruby>った？",
+    "r": "しょくいんしつの せんせいに いった",
+    "v": "cậu nói với cô ở phòng giáo viên chưa?",
+    "g": "N₁ の N₂ (cô ở phòng giáo viên) + に + 言った？ (hỏi đã nói chưa).",
+    "t": "言った？ lên giọng cuối câu là câu hỏi thân mật.",
+    "u": "Hỏi bạn xem đã báo cáo / trao đổi với thầy cô chưa.",
+    "e": "先生に質問した？— Cậu hỏi cô chưa?"
+  },
+  "toIimashita": {
+    "d": "と<ruby>言<rt>い</rt></ruby>いました。",
+    "r": "といいました · to iimashita",
+    "v": "(cô) đã nói như vậy đấy.",
+    "g": "「Lời nói」 / Thể thường + と言いました: tường thuật lại lời ai đó đã nói.",
+    "t": "と đóng khung phần lời trích dẫn trước 言う.",
+    "u": "Kể lại dặn dò của thầy cô, nhân viên hay bạn bè.",
+    "e": "先生は「明日テストをします」と言いました。— Cô bảo 'Mai sẽ kiểm tra'.",
+    "hot": 1
+  },
+  "ieKaetteKara": {
+    "d": "<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>ってから、",
+    "r": "いえへ かえってから · ie e kaette kara",
+    "v": "về đến nhà xong rồi thì",
+    "g": "V-て + から: làm xong hành động về nhà rồi mới làm bài tập.",
+    "t": "帰る → 帰って + から = về nhà rồi mới...",
+    "u": "Nêu trình tự thời gian sau khi tan học về nhà.",
+    "e": "手を洗ってからご飯を食べます。— Rửa tay xong rồi mới ăn cơm.",
+    "hot": 1
+  },
+  "suguShukudaiShinakya": {
+    "d": "すぐ<ruby>宿題<rt>しゅくだい</rt></ruby>をしなきゃね。",
+    "r": "すぐ しゅくだいを しなきゃね · sugu shukudai o shinakya ne",
+    "v": "phải làm bài tập ngay đấy nhé.",
+    "g": "しなきゃ = しなければならない rút gọn ('phải làm thôi').",
+    "t": "〜なきゃ là dạng nói nhanh hay gặp nhất thay cho 〜なければなりません.",
+    "u": "Tự nhắc mình hoặc nhắc bạn phải làm việc cần thiết.",
+    "e": "早く帰らなきゃ！— Phải về nhanh thôi!",
+    "hot": 1
+  },
+  "houkagoKouteiNi": {
+    "d": "<ruby>放課後<rt>ほうかご</rt></ruby>に<ruby>校庭<rt>こうてい</rt></ruby>に",
+    "r": "ほうかごに こうていに · hōkago ni kōtei ni",
+    "v": "sau giờ học, ở sân trường",
+    "g": "Thời gian + に + Địa điểm + に (nơi tập hợp).",
+    "t": "放課後 = sau giờ tan học; 校庭 = sân trường.",
+    "u": "Báo thời gian và địa điểm tập trung ở trường.",
+    "e": "放課後に校庭で遊びます。— Sau giờ học chơi ở sân trường."
+  },
+  "atsumaranakerebaNaranai": {
+    "d": "<ruby>集<rt>あつ</rt></ruby>まらなければならないんだよ。",
+    "r": "あつまらなければならないんだよ",
+    "v": "tớ bắt buộc phải tập trung đấy.",
+    "g": "集まる → 集まらない → 集まらなければならない (bắt buộc phải tập trung).",
+    "t": "V-ない bỏ い + ければならない = bắt buộc phải làm.",
+    "u": "Giải thích lý do không thể đi ngay vì có lịch bắt buộc.",
+    "e": "九時に集まらなければなりません。— Phải tập trung lúc 9 giờ.",
+    "hot": 1
+  },
+  "undoujouHashiruBukatsu": {
+    "d": "あ、<ruby>運動場<rt>うんどうじょう</rt></ruby>で<ruby>走<rt>はし</rt></ruby>る<ruby>部活<rt>ぶかつ</rt></ruby>だったね。",
+    "r": "あ、うんどうじょうで はしる ぶかつだったね",
+    "v": "à, là câu lạc bộ chạy ở sân vận động nhỉ.",
+    "g": "Động từ thể thường (走る) bổ nghĩa trực tiếp cho danh từ (部活).",
+    "t": "運動場 = sân vận động / sân thể dục của trường.",
+    "u": "Nhớ ra lịch sinh hoạt câu lạc bộ của bạn.",
+    "e": "放課後は運動場で練習します。— Sau giờ học tập ở sân vận động."
+  },
+  "owattaraToshokanBenkyou": {
+    "d": "<ruby>終<rt>お</rt></ruby>わったら<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>しようか。",
+    "r": "おわったら としょかんで べんきょうしようか",
+    "v": "xong rồi thì tụi mình học ở thư viện nhé?",
+    "g": "終わったら (khi xong rồi thì) + 勉強しようか (cùng học nhé?).",
+    "t": "V-たら dùng tự nhiên để rủ hẹn sau khi xong một việc.",
+    "u": "Hẹn bạn giờ học nhóm sau hoạt động câu lạc bộ.",
+    "e": "仕事が終わったら帰りましょう。— Làm xong thì cùng về nhé.",
+    "hot": 1
+  },
+  "yojiKaraNaraIkeruToOmou": {
+    "d": "<ruby>四時<rt>よじ</rt></ruby>からなら<ruby>行<rt>い</rt></ruby>けると<ruby>思<rt>おも</rt></ruby>う。",
+    "r": "よじからなら いけると おもう · yoji kara nara ikeru to omou",
+    "v": "nếu từ 4 giờ thì mình nghĩ đi được.",
+    "g": "〜なら (nếu là mốc đó) + 行ける (có thể đi) + と思う (mình nghĩ là).",
+    "t": "4 giờ đọc là よじ (không phải よんじ).",
+    "u": "Xác nhận giờ hẹn phù hợp với lịch của mình.",
+    "e": "明日なら大丈夫だと思います。— Nếu ngày mai thì tôi nghĩ ổn đấy.",
+    "hot": 1
+  },
+  "sonoAtoDeKoumonKaerou": {
+    "d": "その<ruby>後<rt>あと</rt></ruby>で、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>校門<rt>こうもん</rt></ruby>から<ruby>帰<rt>かえ</rt></ruby>ろう。",
+    "r": "そのあとで、いっしょに こうもんから かえろう",
+    "v": "sau đó cùng ra cổng trường về nhé.",
+    "g": "その後で (sau đó) + 校門から (đi qua/từ cổng trường) + 帰ろう (cùng về).",
+    "t": "後で dùng nối các bước trong lịch trình buổi chiều.",
+    "u": "Chốt lịch học xong rồi cùng đi về.",
+    "e": "授業の後で、友達と帰ります。— Sau giờ học tôi về cùng bạn.",
+    "hot": 1
+  },
+  "soudane": {
+    "d": "そうだね。",
+    "r": "sō da ne",
+    "v": "đúng thế nhỉ.",
+    "g": "Đồng tình nhẹ nhàng với bạn.",
+    "t": "ね tạo cảm giác cùng đồng ý.",
+    "u": "Đáp trước khi chuyển ý.",
+    "e": "そうだね、そうしよう。— Ừ nhỉ, làm vậy đi."
+  },
+  "dayone": {
+    "d": "だよね。",
+    "r": "da yo ne",
+    "v": "đúng là vậy mà.",
+    "g": "Thừa nhận điều bạn vừa nhắc là đúng.",
+    "t": "Thân mật của そうですね.",
+    "u": "Đồng tình với lời khuyên của bạn.",
+    "e": "だよね、早く出さなきゃ。— Đúng rồi, phải nộp sớm thôi."
   }
 };
 
@@ -1139,48 +1686,57 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
   [
     "aYui",
     "ohayou",
-    "daijoubu",
+    "koumonNoMaeDe",
+    "mattetaYo",
     "chikoku"
   ],
   [
     "renOhayou",
-    "okureteSumimasen",
-    "basuGa",
-    "osokattaNdesu"
+    "basuGaOkuretaNode",
+    "chikokuShichattaNo"
   ],
   [
     "souka",
-    "senseiWa",
-    "mouKyoushitsu",
-    "hayaku"
+    "getabakoDe",
+    "uwabakiHaiteKara",
+    "kyoushitsuNiHairou"
   ],
   [
-    "eSoudesuka",
-    "ano",
+    [
+      "un",
+      "うん！"
+    ],
+    [
+      "a",
+      "あ、"
+    ],
+    "roukaYaKaidanO",
+    "hashitteWaIkenaiYone",
+    "aruiteAgarou"
+  ],
+  [
+    "soudane",
+    [
+      "a",
+      "あ、"
+    ],
     "shukudai",
-    "kyouMade"
-  ],
-  [
-    "unSoudayo",
+    "kyouMadeDattaKedo",
     "yuiYatta"
   ],
   [
     "etto",
-    "shukudaiWasureta",
-    "kabanNiNai"
+    "kinouOsokuMadeBenkyouNoni",
+    "kabanNiWasuretaNo"
   ],
   [
-    "ee",
-    "kinou",
-    "yoruOsokuMade",
-    "ongakuKiita",
-    "desho"
+    "hontouNiQ",
+    "teishutsuShinakereba"
   ],
   [
-    "iie",
-    "shukudaiMuzukashikute",
-    "nechatta",
-    "doushiyou"
+    "dayone",
+    "okoraretakunaiKara",
+    "sugokuShinpai"
   ],
   [
     [
@@ -1188,13 +1744,13 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
       "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。"
     ],
     "jugyouNoAtoDe",
-    "soudanHou"
+    "shokuinshitsuDeSenseiNi",
+    "soudanHouToOmouYo"
   ],
   [
     "anoRen",
     "penKashite",
-    "watashiNoPen",
-    "kakenai"
+    "jibunNoPenMitsukerarenaiKara"
   ],
   [
     "iiyo",
@@ -1206,28 +1762,31 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
     "arigatou"
   ],
   [
-    "nee",
-    "koreWakaru",
-    "toshokanKarimasu"
+    "jugyouHajimaruMaeNi",
+    "keijibanMiteOitaHou"
   ],
   [
-    "etto",
-    "karimasuWa",
-    "douiuImi"
+    "eSoudesuka",
+    "naniKaKaiteAruNo",
+    "chottoMiNiIkitaiNa"
   ],
   [
-    "karimasuWa",
-    "tomodachiNoPen",
-    "kariteKakuKoto"
+    [
+      "un",
+      "うん。"
+    ],
+    "toshokanPasokonShiraberuKoto",
+    "kaiteAttaYo"
   ],
   [
-    "soukaJaa",
-    "kashimasuWa",
-    "penKasuKoto"
+    "souNanda",
+    "jaa",
+    "honSagasitariMemoTottari"
   ],
   [
-    "sousou",
-    "yuiJouzu"
+    "iine",
+    "senseiSetsumeiKikinagara",
+    "nootoNiKakuToWakariyasui"
   ],
   [
     "ehehe",
@@ -1244,37 +1803,33 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
   [
     "yatto",
     "hiruyasumi",
-    "hirugohanTabetai"
+    "shokudouDeKareeTabetai"
   ],
   [
-    "renIssho",
-    "hirugohanTabemasenka",
-    "shokudouIkou"
+    "renIsshoShokudou",
+    "komuMaeNiNarabou"
   ],
   [
     "iine",
-    "demo",
-    "kyouWa",
-    "obentouAru"
-  ],
-  [
-    "sou",
-    "watashiMoObentou",
-    "jaa",
-    "kyoushitsuTabeyou"
+    "moshiSekiGaAiteitara",
+    "madoNoChikakuNiSuwarou"
   ],
   [
     [
       "un",
-      "うん。"
+      "うん！"
     ],
-    "aObentou",
-    "oishiiQ",
-    "naniGaAruNo"
+    "tabeowatteKara",
+    "osaraKatazukeyouNe"
   ],
   [
-    "tamagoToNiku",
-    "oishiiYo"
+    "areYuiKaoiroWarui",
+    "daijoubu"
+  ],
+  [
+    "chottoAtamaGaItaiKedo",
+    "hirugohanTabetara",
+    "genkiNiNaruToOmou"
   ],
   [
     "iinaa",
@@ -1288,13 +1843,13 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
     "tabetaiNa"
   ],
   [
-    "eUnIiyo",
-    "konoNiku",
-    "sugokuOishii"
+    "muriShinaide",
+    "gogoMoItakattara",
+    "hokenshitsuYasundemoIi"
   ],
   [
-    "deshoQ",
-    "sugokuOishiiYone"
+    "arigatou",
+    "yasashikuteTasukaruYo"
   ],
   [
     "aa",
@@ -1305,19 +1860,19 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
   [
     "yuiCall",
     "shukudaiNoKotoWa",
-    "senseiNiItta"
+    "shokuinshitsuNoSenseiNiItta"
   ],
   [
     "unIttaYo",
     "senseiWaQuote",
     "ashitaTeishutsu",
-    "toIttaNo"
+    "toIimashita"
   ],
   [
     "yokatta",
     "jaa",
-    "yoru",
-    "shukudaiShinakya"
+    "ieKaetteKara",
+    "suguShukudaiShinakya"
   ],
   [
     [
@@ -1325,18 +1880,17 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
       "うん。"
     ],
     "demo",
-    "shukudaiMadaMuzukashii",
-    "renOshiete"
+    "houkagoKouteiNi",
+    "atsumaranakerebaNaranai"
   ],
   [
-    "iiyo",
-    "jugyouNoAtoDe",
-    "toshokanBenkyouShiyouka"
+    "undoujouHashiruBukatsu",
+    "owattaraToshokanBenkyou"
   ],
   [
     "sou",
     "arigatou2",
-    "yojiKaraDeIi"
+    "yojiKaraNaraIkeruToOmou"
   ],
   [
     [
@@ -1345,8 +1899,7 @@ export const LESSON1_LINE_CHUNKS: Lesson1ChunkRef[][] = [
     ],
     "yojiRokujiMade",
     "benkyouShiyou",
-    "sonoAto",
-    "kaerou"
+    "sonoAtoDeKoumonKaerou"
   ],
   [
     "jaa",
@@ -1383,7 +1936,7 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "傘": "ô / dù",
   "切手": "Con tem",
   "封筒": "phong bì",
-  "コピー機": "máy photocopy / máy in đa năng",
+  "コピー機": "máy photocopy / in ấn",
   "トイレ": "Nhà vệ sinh (toa-lét)",
   "入口": "lối vào",
   "出口": "lối ra",
@@ -1589,7 +2142,7 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "ぴったり": "vừa vặn / vừa khít",
   "きつい": "chật / bó",
   "ゆるい": "rộng / lỏng",
-  "半額": "nửa giá / giảm một nửa",
+  "半額": "giảm một nửa giá (50%)",
   "税込み": "đã bao gồm thuế",
   "合計": "tổng cộng (tiền)",
   "プレゼント": "quà tặng",
@@ -1768,7 +2321,7 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "定期券": "vé tháng",
   "改札": "cổng soát vé",
   "時刻表": "bảng giờ tàu",
-  "番線": "đường ray số",
+  "番線": "đường ray / làn tàu số ~",
   "ホーム": "sân ga",
   "座席": "chỗ ngồi",
   "乗り換え": "chuyển tàu",
@@ -2033,7 +2586,7 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "絵": "tranh",
   "描く": "vẽ",
   "特技": "sở trường",
-  "真面目": "nghiêm túc",
+  "真面目": "nghiêm túc, chăm chỉ",
   "落とし物": "đồ thất lạc",
   "重さ": "cân nặng",
   "特徴": "đặc điểm",
@@ -2054,7 +2607,7 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "先生": "giáo viên",
   "教える": "dạy",
   "働く": "làm việc",
-  "資格": "chứng chỉ",
+  "資格": "chứng chỉ / bằng cấp",
   "迷う": "phân vân",
   "優先順位": "thứ tự ưu tiên",
   "宿題": "bài tập về nhà",
@@ -2064,12 +2617,158 @@ export const AUTO_VOCAB_DICT: Record<string, string> = {
   "番号": "số",
   "書き方": "cách viết",
   "図書館": "thư viện",
-  "不安": "lo lắng, bất an"
+  "不安": "lo lắng, bất an",
+  "電子マネー": "tiền điện tử / thẻ thanh toán IC",
+  "割り箸": "đũa dùng một lần",
+  "印刷": "in ấn",
+  "改札口": "cửa soát vé ga tàu",
+  "終電": "chuyến tàu cuối ngày",
+  "ワンルーム": "phòng trọ studio",
+  "給湯器": "máy nước nóng",
+  "換気": "thông gió",
+  "燃えるゴミ": "rác đốt được",
+  "定食": "suất cơm phần",
+  "大盛り": "cỡ lớn / nhiều cơm",
+  "割り勘": "chia đều tiền ăn",
+  "保証書": "phiếu bảo hành",
+  "体温計": "nhiệt kế",
+  "問診票": "phiếu khai triệu chứng",
+  "副作用": "tác dụng phụ",
+  "番号札": "phiếu lấy số thứ tự",
+  "書留": "thư bảo đảm",
+  "引き落とし": "trừ tiền tự động",
+  "往復": "vé khứ hồi",
+  "露天風呂": "suối nước nóng ngoài trời",
+  "降水確率": "xác suất mưa",
+  "折りたたみ傘": "ô / dù gấp gọn",
+  "土足厳禁": "cấm đi giày dép vào",
+  "マナーモード": "chế độ im lặng (rung)",
+  "髪型": "kiểu tóc",
+  "似合う": "hợp (trang phục, kiểu tóc)",
+  "進学": "học lên đại học/cao đẳng",
+  "就職": "xin việc làm chính thức",
+  "見直す": "xem lại / rà soát lại",
+  "体調管理": "chăm sóc sức khỏe",
+  "予定変更": "thay đổi lịch trình",
+  "確認漏れ": "sót kiểm tra",
+  "連絡メモ": "tin nhắn ghi chú"
 };
 
 export type PatternRule = [string, string, string, string, string, string];
 
 export const AUTO_PATTERNS: PatternRule[] = [
+  [
+    "てあげ",
+    "〜てあげる",
+    "V-て + あげる = làm giúp cho ai.",
+    "Hướng từ mình cho người khác.",
+    "Đề nghị giúp đỡ bạn bè.",
+    "僕が払ってあげるよ。— Để tớ trả giúp cho."
+  ],
+  [
+    "てくれ",
+    "〜てくれる",
+    "V-て + くれる = ai đó làm giúp cho mình.",
+    "Hướng về phía mình.",
+    "Cảm ơn người giúp mình.",
+    "親切に教えてくれるよ。— Họ chỉ dẫn tận tình cho mình đấy."
+  ],
+  [
+    "てもら",
+    "〜てもらう",
+    "V-て + もらう = nhờ ai đó làm giúp.",
+    "Chủ ngữ là mình (người nhận).",
+    "Nhờ bạn hoặc nhân viên hỗ trợ.",
+    "窓口で書いてもらおう。— Nhờ quầy viết giúp nhé."
+  ],
+  [
+    "させて|させてもらえ",
+    "〜させてください / 〜させてもらえますか",
+    "V-させて + ください / もらえますか = xin phép cho làm gì.",
+    "Động từ thể sai khiến + xin phép.",
+    "Xin phép cấp trên, quản lý.",
+    "シフトを代わらせてもらえますか。— Cho cháu đổi ca được không ạ?"
+  ],
+  [
+    "ていただけ",
+    "〜ていただけますか",
+    "V-て + いただけますか = làm giúp tôi được không ạ?",
+    "Kính ngữ hơn 〜てもらえますか.",
+    "Nhờ nhân viên, người lạ lịch sự.",
+    "作り方を教えていただけますか。— Chỉ giúp cháu cách làm được không ạ?"
+  ],
+  [
+    "たことがあ",
+    "〜たことがある",
+    "V-た + ことがある = đã từng làm gì.",
+    "Dùng quá khứ V-た + ことがある.",
+    "Kể trải nghiệm trong quá khứ.",
+    "前に行ったことがあるよ。— Tớ đã từng đi trước đây rồi."
+  ],
+  [
+    "ばよかった",
+    "〜ばよかった",
+    "V-えば + よかった = giá mà làm ... thì tốt rồi.",
+    "Thể hiện sự hối tiếc nhẹ.",
+    "Tiếc nuối vì đã không làm trước.",
+    "傘を買っておけばよかったね。— Giá mà mua sẵn ô thì tốt rồi."
+  ],
+  [
+    "と言っていました",
+    "〜と言っていました",
+    "Thể thường + と言っていました = (người thứ 3) đã nói rằng.",
+    "Tường thuật lời ai đó hay nói.",
+    "Kể lại nhận xét của người khác.",
+    "先生も「真面目だ」と言っていました。— Thầy cũng nói là rất chăm chỉ."
+  ],
+  [
+    "ようと思",
+    "〜ようと思っています",
+    "V-よう + と思っています = đang dự định làm.",
+    "Thể ý chí + と思う.",
+    "Nói kế hoạch ấp ủ từ trước.",
+    "N4を取ろうと思っています。— Tôi đang định thi lấy N4."
+  ],
+  [
+    "ことにす",
+    "〜ことにする",
+    "V-る / V-ない + ことにする = quyết định tự làm.",
+    "Quyết định cá nhân.",
+    "Chốt mục tiêu hoặc thói quen mới.",
+    "毎日復習することにしました。— Tôi quyết định mỗi ngày ôn bài."
+  ],
+  [
+    "ことにして",
+    "〜ことにしている",
+    "V-る / V-ない + ことにしている = giữ thói quen làm.",
+    "Thói quen duy trì đều đặn.",
+    "Kể nguyên tắc sinh hoạt của bản thân.",
+    "毎朝見直すことにしているよ。— Tớ giữ thói quen xem lại mỗi sáng."
+  ],
+  [
+    "と[くい]",
+    "〜とく（〜ておく）",
+    "V-ておく → V-とく = làm sẵn trước.",
+    "Rút gọn hội thoại của ておく.",
+    "Báo đã làm sẵn hoặc sẽ làm sẵn.",
+    "メモを送っとくね。— Tớ gửi sẵn ghi chú cho nhé."
+  ],
+  [
+    "じゃん",
+    "〜じゃん",
+    "Thể thường + じゃん = ...đấy chứ / ...còn gì!",
+    "Sắc thái thân mật nhấn mạnh.",
+    "Khen hoặc nhắc điều hiển nhiên.",
+    "上手になったじゃん！— Giỏi lên rồi đấy chứ!"
+  ],
+  [
+    "間に|あいだに",
+    "〜間に",
+    "V-ている/V-た/Nの + 間に = trong lúc / khoảng thời gian.",
+    "Khoảng thời gian diễn ra hành động.",
+    "Làm việc gì trong lúc chờ/rảnh.",
+    "終わった間に見直したよ。— Lúc vừa xong tiết mình rà lại rồi."
+  ],
   [
     "時半|半だ|半に",
     "〜時半",

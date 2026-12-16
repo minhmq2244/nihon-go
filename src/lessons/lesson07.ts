@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[6]!;
@@ -520,6 +521,39 @@ export const LESSON_07: LessonContent = makeLesson({
         "exVi": "Bị ngất đột ngột nên đã gọi xe cấp cứu.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l7-exp-monshinhyou",
+        "jp": "問診票",
+        "reading": "もんしんひょう",
+        "vi": "phiếu khai triệu chứng bệnh",
+        "ex": "待合室《まちあいしつ》で 問診票《もんしんひょう》に 症状《しょうじょう》を 書《か》きます。",
+        "exVi": "Điền triệu chứng vào phiếu khám ở phòng chờ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l7-exp-kayumi",
+        "jp": "かゆみ",
+        "reading": "かゆみ",
+        "vi": "cơn ngứa",
+        "ex": "腕《うで》に 赤《あか》い ぶつぶつと かゆみが あります。",
+        "exVi": "Trên tay bị nổi mẩn đỏ và ngứa.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l7-exp-fukusayou",
+        "jp": "副作用",
+        "reading": "ふくさよう",
+        "vi": "tác dụng phụ của thuốc",
+        "ex": "この 薬《くすり》は 眠《ねむ》くなる 副作用《ふくさよう》が あります。",
+        "exVi": "Thuốc này có tác dụng phụ gây buồn ngủ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -990,6 +1024,39 @@ export const LESSON_07: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l7-exp-phr-1",
+        "jp": "保険証をお持ちですか",
+        "reading": "ほけんしょうをおもちですか",
+        "vi": "Quý khách có mang thẻ bảo hiểm không ạ?",
+        "ex": "初診《しょしん》ですね。保険証《ほけんしょう》を お持《も》ちですか。",
+        "exVi": "Bạn khám lần đầu nhỉ. Bạn có mang thẻ bảo hiểm không?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l7-exp-phr-2",
+        "jp": "食後に飲んでください",
+        "reading": "しょくごにのんでください",
+        "vi": "Hãy uống sau bữa ăn.",
+        "ex": "この 薬《くすり》は 一日《いちにち》 三回《さんかい》、食後《しょくご》に 飲《の》んでください。",
+        "exVi": "Thuốc này ngày 3 lần, hãy uống sau bữa ăn.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l7-exp-phr-3",
+        "jp": "昨日から喉が痛くて熱があります",
+        "reading": "きのうからのどがいたくてねつがあります",
+        "vi": "Từ hôm qua tôi bị đau họng và sốt.",
+        "ex": "先生《せんせい》、昨日《きのう》から 喉《のど》が 痛《いた》くて 熱《ねつ》が あります。",
+        "exVi": "Bác sĩ ơi, từ hôm qua tôi đau họng và bị sốt.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -1940,6 +2007,44 @@ export const LESSON_07: LessonContent = makeLesson({
         "exVi": "Chú ý không tính nhầm tiền thừa cho khách."
       }
     ]
+  },
+  {
+    "id": "l7-exp-vb-kega",
+    "jp": "怪我をする",
+    "reading": "けがをする",
+    "group": "III",
+    "particle": "[Bộ phận] を 怪我する",
+    "structure": "[Tay / chân] を 怪我します",
+    "masu": "怪我します",
+    "te": "怪我して",
+    "usage": "Bị thương, trầy xước hoặc chấn thương khi chơi thể thao/sinh hoạt.",
+    "vi": "bị thương",
+    "ex": "階段《かいだん》で 転《ころ》んで 足《あし》を 怪我《けが》しました。",
+    "exVi": "Ngã ở cầu thang nên tôi bị thương ở chân.",
+    "useCases": [
+      {
+        "label": "Bị thương ở chân",
+        "phrase": "足を怪我する",
+        "meaning": "Trật chân hoặc trầy da khi vận động.",
+        "ex": "運動場《うんどうじょう》で 走《はし》っていて 足《あし》を 怪我《けが》しました。",
+        "exVi": "Đang chạy ở sân vận động thì bị thương ở chân."
+      },
+      {
+        "label": "Bị đứt tay",
+        "phrase": "指を怪我する",
+        "meaning": "Chấn thương nhẹ khi nấu ăn hoặc dùng dao.",
+        "ex": "包丁《ほうちょう》で 指《ゆび》を 怪我《けが》しないように 気《き》をつけます。",
+        "exVi": "Chú ý kẻo bị dao cắt vào ngón tay."
+      },
+      {
+        "label": "Đi khám vì chấn thương",
+        "phrase": "怪我で病院へ行く",
+        "meaning": "Tới phòng khám chỉnh hình kiểm tra.",
+        "ex": "大《おお》きい 怪我《けが》なら すぐ 病院《びょういん》へ 行《い》ったほうがいいです。",
+        "exVi": "Nếu bị thương nặng thì nên đi bệnh viện ngay."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2349,25 +2454,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "熱《ねつ》が あるなら、早《はや》く 病院《びょういん》へ 行《い》ったらどうですか。",
-    "dialogueVi": "Nếu bị sốt thì bạn thử đi bệnh viện sớm xem sao?"
-  },
-  {
-    "id": "l7-g-2",
-    "title": "〜なくて",
-    "formula": "V-なく + て / いA-くなく + て / なA・N-じゃなく + て",
-    "useVi": "Dùng để nêu nguyên nhân mang nghĩa phủ định dẫn đến kết quả phía sau.",
-    "examples": [
-      {
-        "jp": "頭痛《ずつう》で 眠《ねむ》れなくて、今朝《けさ》は とても だるいです。",
-        "vi": "Vì đau đầu không ngủ được nên sáng nay tôi rất uể oải."
-      },
-      {
-        "jp": "薬《くすり》が 効《き》かなくて、まだ 咳《せき》が 止《と》まりません。",
-        "vi": "Vì thuốc không hiệu nghiệm nên tôi vẫn chưa hết ho."
-      }
-    ],
-    "dialogueJp": "頭痛《ずつう》で 眠《ねむ》れなくて、今朝《けさ》は とても だるいです。",
-    "dialogueVi": "Vì đau đầu không ngủ được nên sáng nay tôi rất uể oải."
+    "dialogueVi": "Nếu bị sốt thì bạn thử đi bệnh viện sớm xem sao?",
+    "priority": 1
   },
   {
     "id": "l7-g-3",
@@ -2385,7 +2473,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "健康《けんこう》の ために 毎日《まいにち》 野菜《やさい》を 食《た》べるようにしています。",
-    "dialogueVi": "Vì sức khỏe, tôi cố gắng ăn rau mỗi ngày."
+    "dialogueVi": "Vì sức khỏe, tôi cố gắng ăn rau mỗi ngày.",
+    "priority": 1
   },
   {
     "id": "l7-g-4",
@@ -2403,7 +2492,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "昨日《きのう》から お腹《なか》が 痛《いた》いです。",
-    "dialogueVi": "Từ hôm qua tôi bị đau bụng."
+    "dialogueVi": "Từ hôm qua tôi bị đau bụng.",
+    "priority": 1
   },
   {
     "id": "l7-g-5",
@@ -2421,7 +2511,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "三十八度《さんじゅうはちど》の 熱《ねつ》が あります。",
-    "dialogueVi": "Tôi bị sốt 38 độ."
+    "dialogueVi": "Tôi bị sốt 38 độ.",
+    "priority": 1
   },
   {
     "id": "l7-g-6",
@@ -2439,7 +2530,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "日本《にほん》へ 留学《りゅうがく》する ために お金《かね》を 貯《た》めています。",
-    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật."
+    "dialogueVi": "Tôi đang tiết kiệm tiền để đi du học Nhật.",
+    "priority": 1
   },
   {
     "id": "l7-g-7",
@@ -2457,7 +2549,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "午後《ごご》から 雨《あめ》が 降《ふ》る かもしれません。",
-    "dialogueVi": "Từ chiều có lẽ trời sẽ mưa."
+    "dialogueVi": "Từ chiều có lẽ trời sẽ mưa.",
+    "priority": 1
   },
   {
     "id": "l7-g-8",
@@ -2475,25 +2568,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "お医者《いしゃ》さんに 「二日《ふつか》 休《やす》んで」と 言《い》われました。",
-    "dialogueVi": "Tôi được bác sĩ dặn là hãy nghỉ ngơi 2 ngày."
-  },
-  {
-    "id": "l7-g-9",
-    "title": "〜たほうがいいです",
-    "formula": "V-た + ほうがいいです",
-    "useVi": "Dùng để khuyên nhủ nên làm một việc nào đó cho tốt hơn.",
-    "examples": [
-      {
-        "jp": "熱《ねつ》が あるので 早《はや》く 病院《びょういん》へ 行《い》ったほうがいいです。",
-        "vi": "Vì bị sốt nên bạn nên đi bệnh viện sớm."
-      },
-      {
-        "jp": "傘《かさ》を 持《も》って 行《い》ったほうがいいですよ。",
-        "vi": "Bạn nên mang theo ô đấy."
-      }
-    ],
-    "dialogueJp": "熱《ねつ》が あるので 早《はや》く 病院《びょういん》へ 行《い》ったほうがいいです。",
-    "dialogueVi": "Vì bị sốt nên bạn nên đi bệnh viện sớm."
+    "dialogueVi": "Tôi được bác sĩ dặn là hãy nghỉ ngơi 2 ngày.",
+    "priority": 1
   },
   {
     "id": "l7-g-10",
@@ -2511,7 +2587,27 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "今日《きょう》は お風呂《ふろ》に 入《はい》らないほうがいいです。",
-    "dialogueVi": "Hôm nay bạn không nên tắm bồn đâu."
+    "dialogueVi": "Hôm nay bạn không nên tắm bồn đâu.",
+    "priority": 1
+  },
+  {
+    "id": "l7-g-9",
+    "title": "〜たほうがいいです",
+    "formula": "V-た + ほうがいいです",
+    "useVi": "Dùng để khuyên nhủ nên làm một việc nào đó cho tốt hơn.",
+    "examples": [
+      {
+        "jp": "熱《ねつ》が あるので 早《はや》く 病院《びょういん》へ 行《い》ったほうがいいです。",
+        "vi": "Vì bị sốt nên bạn nên đi bệnh viện sớm."
+      },
+      {
+        "jp": "傘《かさ》を 持《も》って 行《い》ったほうがいいですよ。",
+        "vi": "Bạn nên mang theo ô đấy."
+      }
+    ],
+    "dialogueJp": "熱《ねつ》が あるので 早《はや》く 病院《びょういん》へ 行《い》ったほうがいいです。",
+    "dialogueVi": "Vì bị sốt nên bạn nên đi bệnh viện sớm.",
+    "priority": 2
   },
   {
     "id": "l7-g-11",
@@ -2529,7 +2625,8 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
-    "dialogueVi": "Phải đổ rác vào đúng ngày quy định."
+    "dialogueVi": "Phải đổ rác vào đúng ngày quy định.",
+    "priority": 2
   },
   {
     "id": "l7-g-12",
@@ -2547,9 +2644,32 @@ export const LESSON_07: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "薬《くすり》が 終《お》わるまで 無理《むり》を しないでください。",
-    "dialogueVi": "Đừng làm việc quá sức cho đến khi uống hết thuốc."
+    "dialogueVi": "Đừng làm việc quá sức cho đến khi uống hết thuốc.",
+    "priority": 2
+  },
+  {
+    "id": "l7-g-2",
+    "title": "〜なくて",
+    "formula": "V-なく + て / いA-くなく + て / なA・N-じゃなく + て",
+    "useVi": "Dùng để nêu nguyên nhân mang nghĩa phủ định dẫn đến kết quả phía sau.",
+    "examples": [
+      {
+        "jp": "頭痛《ずつう》で 眠《ねむ》れなくて、今朝《けさ》は とても だるいです。",
+        "vi": "Vì đau đầu không ngủ được nên sáng nay tôi rất uể oải."
+      },
+      {
+        "jp": "薬《くすり》が 効《き》かなくて、まだ 咳《せき》が 止《と》まりません。",
+        "vi": "Vì thuốc không hiệu nghiệm nên tôi vẫn chưa hết ho."
+      }
+    ],
+    "dialogueJp": "頭痛《ずつう》で 眠《ねむ》れなくて、今朝《けさ》は とても だるいです。",
+    "dialogueVi": "Vì đau đầu không ngủ được nên sáng nay tôi rất uể oải.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

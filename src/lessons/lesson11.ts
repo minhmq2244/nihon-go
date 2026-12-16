@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[10]!;
@@ -560,6 +561,39 @@ export const LESSON_11: LessonContent = makeLesson({
         "exVi": "kỷ niệm / hồi ức",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l11-exp-front",
+        "jp": "フロント",
+        "reading": "フロント",
+        "vi": "quầy lễ tân khách sạn",
+        "ex": "チェックインの 前《まえ》に フロントで 荷物《にもつ》を 預《あず》けます。",
+        "exVi": "Trước giờ nhận phòng tôi gửi hành lý ở quầy lễ tân.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l11-exp-rotenburo",
+        "jp": "露天風呂",
+        "reading": "ろてんぶろ",
+        "vi": "suối nước nóng ngoài trời",
+        "ex": "旅館《りょかん》の 露天風呂《ろてんぶろ》に 入《はい》って ゆっくり しました。",
+        "exVi": "Tôi ngâm mình thư giãn ở bồn tắm ngoài trời của lữ quán.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l11-exp-panfuretto",
+        "jp": "パンフレット",
+        "reading": "パンフレット",
+        "vi": "tờ rơi hướng dẫn du lịch",
+        "ex": "観光《かんこう》 案内所《あんないじょ》で 地図《ちず》と パンフレットを もらいます。",
+        "exVi": "Tôi lấy bản đồ và tờ rơi ở trung tâm hướng dẫn du lịch.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -1019,6 +1053,39 @@ export const LESSON_11: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l11-exp-phr-1",
+        "jp": "荷物を預かってもらえますか",
+        "reading": "にもつをあずかってもらえますか",
+        "vi": "Tôi gửi nhờ hành lý ở đây được không ạ?",
+        "ex": "チェックアウトの 後《あと》ですが、荷物《にもつ》を 預《あず》かってもらえますか。",
+        "exVi": "Sau khi trả phòng rồi tôi gửi nhờ hành lý được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l11-exp-phr-2",
+        "jp": "写真を撮っていただけませんか",
+        "reading": "しゃしんをとっていただけませんか",
+        "vi": "Chụp giúp chúng tôi một tấm ảnh được không ạ?",
+        "ex": "すみません、ここで 写真《しゃしん》を 撮《と》っていただけませんか。",
+        "exVi": "Xin lỗi, chụp giúp tụi tôi tấm ảnh ở đây được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l11-exp-phr-3",
+        "jp": "チェックインは何時からですか",
+        "reading": "チェックインはなんじからですか",
+        "vi": "Mấy giờ thì được nhận phòng ạ?",
+        "ex": "今日《きょう》の チェックインは 午後《ごご》 三時《さんじ》からです。",
+        "exVi": "Giờ nhận phòng hôm nay từ 3 giờ chiều.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -2089,6 +2156,44 @@ export const LESSON_11: LessonContent = makeLesson({
         "exVi": "Hành lý đã đến sân bay an toàn."
       }
     ]
+  },
+  {
+    "id": "l11-exp-vb-azukeru",
+    "jp": "預ける",
+    "reading": "あずける",
+    "group": "II",
+    "particle": "[Hành lý] を [Nơi] に 預ける",
+    "structure": "フロントに 荷物を 預けます",
+    "masu": "預けます",
+    "te": "預けて",
+    "usage": "Gửi hành lý ở lễ tân khách sạn, tủ khóa đồ ở ga (コインロッカー) hoặc gửi tiền ngân hàng.",
+    "vi": "gửi giữ hộ",
+    "ex": "コインロッカーに 大《おお》きい かばんを 預《あず》けて 観光《かんこう》します。",
+    "exVi": "Gửi túi lớn vào tủ khóa ở ga rồi đi tham quan.",
+    "useCases": [
+      {
+        "label": "Gửi hành lý ở khách sạn",
+        "phrase": "フロントに預ける",
+        "meaning": "Gửi vali trước giờ check-in.",
+        "ex": "ホテルに 荷物《にもつ》を 預《あず》けてから お寺《てら》へ 行《い》きました。",
+        "exVi": "Gửi hành lý ở khách sạn xong tôi mới đi thăm chùa."
+      },
+      {
+        "label": "Gửi đồ ở tủ khóa ga",
+        "phrase": "ロッカーに預ける",
+        "meaning": "Đi chơi nhẹ nhàng không mang đồ nặng.",
+        "ex": "駅《えき》の ロッカーに スーツケースを 預《あず》けました。",
+        "exVi": "Tôi đã gửi vali ở tủ khóa nhà ga."
+      },
+      {
+        "label": "Gửi tiền tiết kiệm",
+        "phrase": "銀行に預ける",
+        "meaning": "Gửi tiền vào tài khoản ngân hàng.",
+        "ex": "貯金《ちょきん》は 銀行《ぎんこう》に 預《あず》けてあります。",
+        "exVi": "Tiền tiết kiệm đã được gửi trong ngân hàng."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2522,7 +2627,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "新幹線《しんかんせん》に 乗《の》るか 飛行機《ひこうき》で 行《い》くか まだ 決《き》めていません。",
-    "dialogueVi": "Tôi vẫn chưa quyết định đi bằng Shinkansen hay đi máy bay."
+    "dialogueVi": "Tôi vẫn chưa quyết định đi bằng Shinkansen hay đi máy bay.",
+    "priority": 1
   },
   {
     "id": "l11-g-2",
@@ -2540,7 +2646,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "日本《にほん》の 温泉《おんせん》に 入《はい》ったことが ありますか。",
-    "dialogueVi": "Bạn đã từng tắm suối nước nóng Nhật Bản bao giờ chưa?"
+    "dialogueVi": "Bạn đã từng tắm suối nước nóng Nhật Bản bao giờ chưa?",
+    "priority": 1
   },
   {
     "id": "l11-g-3",
@@ -2558,7 +2665,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "エアコンが 壊《こわ》れた ようです。",
-    "dialogueVi": "Có vẻ như máy lạnh bị hỏng rồi."
+    "dialogueVi": "Có vẻ như máy lạnh bị hỏng rồi.",
+    "priority": 1
   },
   {
     "id": "l11-g-4",
@@ -2576,7 +2684,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "道《みち》が 混《こ》んでいて バスが 遅《おく》れる みたいです。",
-    "dialogueVi": "Đường đông nên hình như xe buýt sẽ trễ."
+    "dialogueVi": "Đường đông nên hình như xe buýt sẽ trễ.",
+    "priority": 1
   },
   {
     "id": "l11-g-5",
@@ -2594,7 +2703,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "あそこの 定食《ていしょく》は とても おいしい らしいです。",
-    "dialogueVi": "Nghe bảo suất cơm ở quán kia ngon lắm."
+    "dialogueVi": "Nghe bảo suất cơm ở quán kia ngon lắm.",
+    "priority": 1
   },
   {
     "id": "l11-g-6",
@@ -2612,7 +2722,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
-    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
+    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ.",
+    "priority": 2
   },
   {
     "id": "l11-g-7",
@@ -2630,7 +2741,8 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "引《ひ》っ越《こ》しの 前《まえ》に 荷物《にもつ》を まとめ ておきます。",
-    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý."
+    "dialogueVi": "Trước khi chuyển nhà tôi gói sẵn hành lý.",
+    "priority": 2
   },
   {
     "id": "l11-g-8",
@@ -2648,9 +2760,13 @@ export const LESSON_11: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "コンビニで コピーを したいです。",
-    "dialogueVi": "Tôi muốn photo tài liệu ở konbini."
+    "dialogueVi": "Tôi muốn photo tài liệu ở konbini.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["conjecture-hearsay"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

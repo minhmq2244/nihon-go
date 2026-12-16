@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[15]!;
@@ -600,6 +601,72 @@ export const LESSON_16: LessonContent = makeLesson({
         "exVi": "Ai cũng có quyền đặt câu hỏi.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l16-exp-renrakumisu",
+        "jp": "連絡ミス",
+        "reading": "れんらくミス",
+        "vi": "nhầm lẫn do trao đổi thiếu thông tin",
+        "ex": "連絡《れんらく》ミスを 防《ふせ》ぐため、メモを 送《おく》っておきます。",
+        "exVi": "Để tránh nhầm lẫn thông tin, tôi gửi sẵn tin nhắn ghi chú.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-yoteihenkou",
+        "jp": "予定変更",
+        "reading": "よていへんこう",
+        "vi": "thay đổi lịch trình / kế hoạch",
+        "ex": "雨《あめ》で 予定変更《よていへんこう》に なったらしいですよ。",
+        "exVi": "Nghe nói vì trời mưa nên đổi lịch trình rồi đấy.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-taichou",
+        "jp": "体調管理",
+        "reading": "たいちょうかんり",
+        "vi": "chăm sóc và giữ gìn sức khỏe",
+        "ex": "冬《ふゆ》は 体調管理《たいちょうかんり》に 気《き》をつけなきゃいけません。",
+        "exVi": "Mùa đông phải chú ý giữ gìn sức khỏe đấy.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-kakuninmore",
+        "jp": "確認漏れ",
+        "reading": "かくにんもれ",
+        "vi": "sót kiểm tra / quên đối chiếu",
+        "ex": "提出《ていしゅつ》する 前《まえ》に 確認漏《かくにんも》れが ないか 見直《みなお》します。",
+        "exVi": "Trước khi nộp tôi rà lại xem có sót gì không.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-seikatsuhi",
+        "jp": "生活費",
+        "reading": "せいかつひ",
+        "vi": "chi phí sinh hoạt hằng tháng",
+        "ex": "アルバイト代《だい》だけで 生活費《せいかつひ》を まかなっています。",
+        "exVi": "Tôi tự trang trải sinh hoạt phí bằng tiền làm thêm.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-shinrai",
+        "jp": "信頼",
+        "reading": "しんらい",
+        "vi": "sự tin tưởng / tín nhiệm",
+        "ex": "約束《やくそく》を 守《まも》ると 周《まわ》りから 信頼《しんらい》されます。",
+        "exVi": "Giữ đúng lời hứa sẽ được mọi người tin tưởng.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1024,6 +1091,28 @@ export const LESSON_16: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Cứu nguy"
+      },
+      {
+        "id": "l16-exp-phr-1",
+        "jp": "確認しておきますね",
+        "reading": "かくにんしておきますね",
+        "vi": "Để tôi kiểm tra sẵn trước nhé.",
+        "ex": "明日《あした》の 予定《よてい》は 今日《きょう》中《じゅう》に 確認《かくにん》しておきますね。",
+        "exVi": "Lịch ngày mai tôi sẽ kiểm tra sẵn trong hôm nay nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l16-exp-phr-2",
+        "jp": "予定が変わったらすぐ連絡します",
+        "reading": "よていがかわったらすぐれんらくします",
+        "vi": "Nếu lịch thay đổi tôi sẽ báo ngay.",
+        "ex": "もし 電車《でんしゃ》が 遅《おく》れたら すぐ 連絡《れんらく》します。",
+        "exVi": "Nếu tàu trễ tôi sẽ liên lạc ngay.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
       }
     ]
   },
@@ -2224,6 +2313,44 @@ export const LESSON_16: LessonContent = makeLesson({
         "exVi": "Chú ý không tính nhầm tiền thừa cho khách."
       }
     ]
+  },
+  {
+    "id": "l16-exp-vb-minaoshu",
+    "jp": "見直す",
+    "reading": "みなおす",
+    "group": "I",
+    "particle": "[Bài / lịch] を 見直す",
+    "structure": "[Bài làm / kế hoạch] を 見直します",
+    "masu": "見直します",
+    "te": "見直して",
+    "usage": "Xem lại bài kiểm tra trước khi nộp hoặc rà soát lại kế hoạch chi tiêu/học tập.",
+    "vi": "xem lại / rà soát lại",
+    "ex": "テストを 出《だ》す 前《まえ》に もう一度《いちど》 見直《みなお》します。",
+    "exVi": "Trước khi nộp bài kiểm tra tôi rà lại một lần nữa.",
+    "useCases": [
+      {
+        "label": "Kiểm tra lại bài thi",
+        "phrase": "答えを見直す",
+        "meaning": "Dò lại đáp án xem có sai sót không.",
+        "ex": "時間《じかん》が 余《あま》ったので 漢字《かんじ》の 間違い《まちがい》を 見直《みなお》しました。",
+        "exVi": "Vì còn thừa giờ nên tôi dò lại lỗi Kanji."
+      },
+      {
+        "label": "Xem lại lịch trình",
+        "phrase": "計画を見直す",
+        "meaning": "Điều chỉnh kế hoạch cho hợp lý hơn.",
+        "ex": "無理《むり》が ないように 勉強《べんきょう》の 計画《けいかく》を 見直《みなお》します。",
+        "exVi": "Tôi điều chỉnh lại kế hoạch học để không bị quá sức."
+      },
+      {
+        "label": "Rà lại chi tiêu",
+        "phrase": "生活費を見直す",
+        "meaning": "Xem lại tiền ăn uống, mua sắm hằng tháng.",
+        "ex": "節約《せつやく》するため 毎月《まいつき》の 生活費《せいかつひ》を 見直《みなお》しました。",
+        "exVi": "Tôi rà lại chi phí sinh hoạt để tiết kiệm hơn."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2521,7 +2648,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "あ、宿題《しゅくだい》を 忘《わす》れちゃった！",
-    "dialogueVi": "Á, tớ quên mất bài tập rồi!"
+    "dialogueVi": "Á, tớ quên mất bài tập rồi!",
+    "priority": 1
   },
   {
     "id": "l16-g-2",
@@ -2539,7 +2667,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "もう 八時《はちじ》だ。早《はや》く 学校《がっこう》へ 行《い》かなきゃ。",
-    "dialogueVi": "8 giờ rồi. Phải mau đi học thôi."
+    "dialogueVi": "8 giờ rồi. Phải mau đi học thôi.",
+    "priority": 1
   },
   {
     "id": "l16-g-3",
@@ -2557,7 +2686,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "テストの 前《まえ》に 単語《たんご》を 覚《おぼ》えとくね。",
-    "dialogueVi": "Trước khi thi tớ học thuộc sẵn từ mới nhé."
+    "dialogueVi": "Trước khi thi tớ học thuộc sẵn từ mới nhé.",
+    "priority": 1
   },
   {
     "id": "l16-g-4",
@@ -2575,7 +2705,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "今《いま》、駅《えき》の 前《まえ》で 待《ま》ってるよ。",
-    "dialogueVi": "Bây giờ tớ đang đợi trước nhà ga đây."
+    "dialogueVi": "Bây giờ tớ đang đợi trước nhà ga đây.",
+    "priority": 1
   },
   {
     "id": "l16-g-5",
@@ -2593,7 +2724,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "これ、すごく 安《やす》いじゃん！",
-    "dialogueVi": "Cái này rẻ quá trời đấy thôi!"
+    "dialogueVi": "Cái này rẻ quá trời đấy thôi!",
+    "priority": 1
   },
   {
     "id": "l16-g-6",
@@ -2611,7 +2743,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "今日《きょう》の テスト、難《むずか》しいかな。",
-    "dialogueVi": "Không biết bài kiểm tra hôm nay có khó không nhỉ."
+    "dialogueVi": "Không biết bài kiểm tra hôm nay có khó không nhỉ.",
+    "priority": 1
   },
   {
     "id": "l16-g-7",
@@ -2629,7 +2762,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "電車《でんしゃ》が 遅《おく》れて 少《すこ》し 遅刻《ちこく》するかも。",
-    "dialogueVi": "Tàu trễ nên có lẽ tớ sẽ đến muộn một chút."
+    "dialogueVi": "Tàu trễ nên có lẽ tớ sẽ đến muộn một chút.",
+    "priority": 1
   },
   {
     "id": "l16-g-8",
@@ -2647,223 +2781,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "田中《たなか》さん、明日《あした》 休《やす》むって。",
-    "dialogueVi": "Nghe bảo anh Tanaka ngày mai nghỉ đấy."
-  },
-  {
-    "id": "l16-g-9",
-    "title": "〜みたいな",
-    "formula": "N + みたいな + N / みたいだ",
-    "useVi": "Dùng trong giao tiếp thay cho ような để ví von ('giống như là').",
-    "examples": [
-      {
-        "jp": "あの 店員《てんいん》さんは 先生《せんせい》みたいに 優《やさ》しいです。",
-        "vi": "Anh nhân viên kia hiền như thầy giáo vậy."
-      },
-      {
-        "jp": "春《はる》みたいに 暖《あたた》かい 日《ひ》ですね。",
-        "vi": "Hôm nay ấm như mùa xuân nhỉ."
-      }
-    ],
-    "dialogueJp": "あの 店員《てんいん》さんは 先生《せんせい》みたいに 優《やさ》しいです。",
-    "dialogueVi": "Anh nhân viên kia hiền như thầy giáo vậy."
-  },
-  {
-    "id": "l16-g-10",
-    "title": "〜っぽい",
-    "formula": "N / V-ます(bỏ ます) / いA(bỏ い) + っぽい",
-    "useVi": "Dùng để nhận xét có nét giống, mang hơi hướng hoặc dễ có xu hướng gì.",
-    "examples": [
-      {
-        "jp": "この スープは 少《すこ》し 水《みず》っぽいですね。",
-        "vi": "Món súp này hơi nhạt giống nước lã nhỉ."
-      },
-      {
-        "jp": "最近《さいきん》、よく 忘《わす》れっぽくなりました。",
-        "vi": "Gần đây tôi hay trở nên đãng trí."
-      }
-    ],
-    "dialogueJp": "この スープは 少《すこ》し 水《みず》っぽいですね。",
-    "dialogueVi": "Món súp này hơi nhạt giống nước lã nhỉ."
-  },
-  {
-    "id": "l16-g-11",
-    "title": "〜がち",
-    "formula": "N / V-ます (bỏ ます) + がち",
-    "useVi": "Dùng để diễn tả khuynh hướng xấu hay lặp đi lặp lại ('hay bị ~').",
-    "examples": [
-      {
-        "jp": "冬《ふゆ》は 風邪《かぜ》を ひきがちですから 気《き》をつけましょう。",
-        "vi": "Mùa đông hay dễ bị cảm nên hãy cẩn thận nhé."
-      },
-      {
-        "jp": "忙《いそが》しいと 朝《あさ》ご飯《はん》を 抜《ぬ》きがちです。",
-        "vi": "Hễ bận là tôi hay bỏ bữa sáng."
-      }
-    ],
-    "dialogueJp": "冬《ふゆ》は 風邪《かぜ》を ひきがちですから 気《き》をつけましょう。",
-    "dialogueVi": "Mùa đông hay dễ bị cảm nên hãy cẩn thận nhé."
-  },
-  {
-    "id": "l16-g-12",
-    "title": "〜気味",
-    "formula": "N / V-ます (bỏ ます) + 気味《ぎみ》",
-    "useVi": "Dùng để diễn tả cảm giác hơi có triệu chứng nhẹ nào đó ('hơi có vẻ ~').",
-    "examples": [
-      {
-        "jp": "昨日《きのう》から 少《すこ》し 風邪《かぜ》気味《ぎみ》です。",
-        "vi": "Từ hôm qua tôi hơi có triệu chứng cảm nhẹ."
-      },
-      {
-        "jp": "最近《さいきん》、電車《でんしゃ》が 遅《おく》れ気味《ぎみ》ですね。",
-        "vi": "Gần đây tàu hơi hay có xu hướng trễ nhỉ."
-      }
-    ],
-    "dialogueJp": "昨日《きのう》から 少《すこ》し 風邪《かぜ》気味《ぎみ》です。",
-    "dialogueVi": "Từ hôm qua tôi hơi có triệu chứng cảm nhẹ."
-  },
-  {
-    "id": "l16-g-13",
-    "title": "〜向け",
-    "formula": "N + 向け《むけ》",
-    "useVi": "Dùng để chỉ đối tượng mà sản phẩm hay tài liệu được thiết kế nhắm tới ('dành cho').",
-    "examples": [
-      {
-        "jp": "これは 留学生《りゅうがくせい》向《む》けの 案内《あんない》パンフレットです。",
-        "vi": "Đây là tờ rơi hướng dẫn dành cho du học sinh."
-      },
-      {
-        "jp": "一人暮《ひとりぐ》らし向《む》けの 便利《べんり》な 冷蔵庫《れいぞうこ》を 買《か》いました。",
-        "vi": "Tôi đã mua chiếc tủ lạnh tiện cho người sống một mình."
-      }
-    ],
-    "dialogueJp": "これは 留学生《りゅうがくせい》向《む》けの 案内《あんない》パンフレットです。",
-    "dialogueVi": "Đây là tờ rơi hướng dẫn dành cho du học sinh."
-  },
-  {
-    "id": "l16-g-14",
-    "title": "〜用",
-    "formula": "N + 用《よう》",
-    "useVi": "Dùng để chỉ mục đích sử dụng chuyên biệt của đồ vật ('dùng cho ~').",
-    "examples": [
-      {
-        "jp": "これは 仕事《しごと》用《よう》の カバンです。",
-        "vi": "Đây là chiếc cặp dùng để đi làm."
-      },
-      {
-        "jp": "海外《かいがい》旅行《りょこう》用《よう》の 保険《ほけん》に 入《はい》りました。",
-        "vi": "Tôi đã mua bảo hiểm dùng cho du lịch nước ngoài."
-      }
-    ],
-    "dialogueJp": "これは 仕事《しごと》用《よう》の カバンです。",
-    "dialogueVi": "Đây là chiếc cặp dùng để đi làm."
-  },
-  {
-    "id": "l16-g-15",
-    "title": "〜中",
-    "formula": "N + 中《ちゅう》 / じゅう",
-    "useVi": "Dùng để chỉ đang trong quá trình diễn ra việc gì (~ちゅう) hoặc khắp/suốt (~じゅう).",
-    "examples": [
-      {
-        "jp": "ただいま セール中《ちゅう》ですから 安《やす》いですよ。",
-        "vi": "Hiện đang trong đợt giảm giá nên rẻ lắm đấy."
-      },
-      {
-        "jp": "一日中《いちにちじゅう》 家《いえ》で 試験《しけん》の 準備《じゅんび》を しました。",
-        "vi": "Tôi đã ôn thi ở nhà suốt cả ngày."
-      }
-    ],
-    "dialogueJp": "ただいま セール中《ちゅう》ですから 安《やす》いですよ。",
-    "dialogueVi": "Hiện đang trong đợt giảm giá nên rẻ lắm đấy."
-  },
-  {
-    "id": "l16-g-16",
-    "title": "〜内",
-    "formula": "N / Khoảng thời gian + 内《ない》",
-    "useVi": "Dùng để chỉ phạm vi bên trong không gian hoặc thời hạn cho phép.",
-    "examples": [
-      {
-        "jp": "二日《ふつか》以内《いない》に 連絡《れんらく》します。",
-        "vi": "Tôi sẽ liên lạc lại trong vòng 2 ngày."
-      },
-      {
-        "jp": "病院《びょういん》の 構内《こうない》は 全面《ぜんめん》 禁煙《きんえん》です。",
-        "vi": "Trong khuôn viên bệnh viện cấm hút thuốc toàn bộ."
-      }
-    ],
-    "dialogueJp": "二日《ふつか》以内《いない》に 連絡《れんらく》します。",
-    "dialogueVi": "Tôi sẽ liên lạc lại trong vòng 2 ngày."
-  },
-  {
-    "id": "l16-g-17",
-    "title": "〜外",
-    "formula": "N + 外《がい》",
-    "useVi": "Dùng để chỉ phạm vi bên ngoài không gian hoặc ngoại lệ.",
-    "examples": [
-      {
-        "jp": "営業時間《えいぎょうじかん》外《がい》は 窓口《まどぐち》が 閉《し》まっています。",
-        "vi": "Ngoài giờ làm việc thì quầy giao dịch đóng cửa."
-      },
-      {
-        "jp": "予定《よてい》外《がい》の 出費《しゅっぴ》が 増《ふ》えました。",
-        "vi": "Chi tiêu ngoài dự kiến tăng lên."
-      }
-    ],
-    "dialogueJp": "営業時間《えいぎょうじかん》外《がい》は 窓口《まどぐち》が 閉《し》まっています。",
-    "dialogueVi": "Ngoài giờ làm việc thì quầy giao dịch đóng cửa."
-  },
-  {
-    "id": "l16-g-18",
-    "title": "〜前",
-    "formula": "V-る / N の + 前《まえ》に",
-    "useVi": "Dùng để chỉ thứ tự thời gian hoặc vị trí phía trước.",
-    "examples": [
-      {
-        "jp": "手続き《てつづき》の 前《まえ》に 必要《ひつよう》 書類《しょるい》を 確認《かくにん》します。",
-        "vi": "Trước khi làm thủ tục tôi kiểm tra giấy tờ cần thiết."
-      },
-      {
-        "jp": "出《で》かける 前《まえ》に 鍵《かぎ》を 確認《かくにん》してください。",
-        "vi": "Trước khi ra ngoài hãy kiểm tra chìa khóa."
-      }
-    ],
-    "dialogueJp": "手続き《てつづき》の 前《まえ》に 必要《ひつよう》 書類《しょるい》を 確認《かくにん》します。",
-    "dialogueVi": "Trước khi làm thủ tục tôi kiểm tra giấy tờ cần thiết."
-  },
-  {
-    "id": "l16-g-19",
-    "title": "〜後",
-    "formula": "V-た / N の + 後《あと》で / N + 後《ご》",
-    "useVi": "Dùng để chỉ thời điểm sau khi sự việc kết thúc.",
-    "examples": [
-      {
-        "jp": "試験《しけん》の 後《あと》で みんなと 食事《しょくじ》します。",
-        "vi": "Sau kỳ thi mọi người cùng đi ăn."
-      },
-      {
-        "jp": "一週間《いっしゅうかん》後《ご》に 新《あたら》しい カードが 届《とど》きます。",
-        "vi": "Sau một tuần thẻ mới sẽ được gửi tới."
-      }
-    ],
-    "dialogueJp": "試験《しけん》の 後《あと》で みんなと 食事《しょくじ》します。",
-    "dialogueVi": "Sau kỳ thi mọi người cùng đi ăn."
-  },
-  {
-    "id": "l16-g-20",
-    "title": "〜間",
-    "formula": "V-ている / N の + 間《あいだ》",
-    "useVi": "Dùng để chỉ suốt khoảng thời gian liên tục một việc gì diễn ra.",
-    "examples": [
-      {
-        "jp": "夏休《なつやす》みの 間《あいだ》、コンビニで アルバイトを します。",
-        "vi": "Trong suốt kỳ nghỉ hè tôi làm thêm ở konbini."
-      },
-      {
-        "jp": "留守《るす》の 間《あいだ》、大家《おおや》さんに 鍵《かぎ》を 預《あず》けました。",
-        "vi": "Trong suốt lúc vắng nhà tôi đã gửi chìa khóa cho chủ nhà."
-      }
-    ],
-    "dialogueJp": "夏休《なつやす》みの 間《あいだ》、コンビニで アルバイトを します。",
-    "dialogueVi": "Trong suốt kỳ nghỉ hè tôi làm thêm ở konbini."
+    "dialogueVi": "Nghe bảo anh Tanaka ngày mai nghỉ đấy.",
+    "priority": 1
   },
   {
     "id": "l16-g-21",
@@ -2881,7 +2800,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "温《あたた》かい うちに お弁当《べんとう》を 食《た》べましょう。",
-    "dialogueVi": "Tranh thủ lúc cơm hộp còn nóng hãy ăn đi nhé."
+    "dialogueVi": "Tranh thủ lúc cơm hộp còn nóng hãy ăn đi nhé.",
+    "priority": 1
   },
   {
     "id": "l16-g-22",
@@ -2899,7 +2819,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "寝《ね》て いる 間《あいだ》に 荷物《にもつ》が 届《とど》きました。",
-    "dialogueVi": "Trong lúc tôi đang ngủ thì bưu kiện được giao tới."
+    "dialogueVi": "Trong lúc tôi đang ngủ thì bưu kiện được giao tới.",
+    "priority": 1
   },
   {
     "id": "l16-g-23",
@@ -2917,7 +2838,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "今《いま》から 昼《ひる》ご飯《はん》を 食《た》べる ところです。",
-    "dialogueVi": "Tôi chuẩn bị ăn cơm trưa ngay bây giờ đây."
+    "dialogueVi": "Tôi chuẩn bị ăn cơm trưa ngay bây giờ đây.",
+    "priority": 1
   },
   {
     "id": "l16-g-24",
@@ -2935,7 +2857,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "先月《せんげつ》 日本《にほん》へ 来《き》た ばかりです。",
-    "dialogueVi": "Tôi chỉ mới sang Nhật hồi tháng trước thôi."
+    "dialogueVi": "Tôi chỉ mới sang Nhật hồi tháng trước thôi.",
+    "priority": 1
   },
   {
     "id": "l16-g-25",
@@ -2953,7 +2876,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "現金《げんきん》が 五百円《ごひゃくえん》だけ 残《のこ》っています。",
-    "dialogueVi": "Tiền mặt chỉ còn lại 500 yên thôi."
+    "dialogueVi": "Tiền mặt chỉ còn lại 500 yên thôi.",
+    "priority": 1
   },
   {
     "id": "l16-g-26",
@@ -2971,25 +2895,160 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "財布《さいふ》に 千円《せんえん》しか ありません。",
-    "dialogueVi": "Trong ví chỉ còn vỏn vẹn 1000 yên thôi."
+    "dialogueVi": "Trong ví chỉ còn vỏn vẹn 1000 yên thôi.",
+    "priority": 1
   },
   {
-    "id": "l16-g-27",
-    "title": "〜ほど",
-    "formula": "N / V-る + ほど",
-    "useVi": "Dùng để diễn tả mức độ cao tương đương ('đến mức ~') hoặc so sánh kém hơn.",
+    "id": "l16-g-9",
+    "title": "〜みたいな",
+    "formula": "N + みたいな + N / みたいだ",
+    "useVi": "Dùng trong giao tiếp thay cho ような để ví von ('giống như là').",
     "examples": [
       {
-        "jp": "歩《ある》けない ほど 足《あし》が 痛《いた》いです。",
-        "vi": "Chân đau đến mức không đi bộ nổi."
+        "jp": "あの 店員《てんいん》さんは 先生《せんせい》みたいに 優《やさ》しいです。",
+        "vi": "Anh nhân viên kia hiền như thầy giáo vậy."
       },
       {
-        "jp": "今年《ことし》は 去年《きょねん》ほど 寒《さむ》くないです。",
-        "vi": "Năm nay không lạnh bằng năm ngoái."
+        "jp": "春《はる》みたいに 暖《あたた》かい 日《ひ》ですね。",
+        "vi": "Hôm nay ấm như mùa xuân nhỉ."
       }
     ],
-    "dialogueJp": "歩《ある》けない ほど 足《あし》が 痛《いた》いです。",
-    "dialogueVi": "Chân đau đến mức không đi bộ nổi."
+    "dialogueJp": "あの 店員《てんいん》さんは 先生《せんせい》みたいに 優《やさ》しいです。",
+    "dialogueVi": "Anh nhân viên kia hiền như thầy giáo vậy.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-10",
+    "title": "〜っぽい",
+    "formula": "N / V-ます(bỏ ます) / いA(bỏ い) + っぽい",
+    "useVi": "Dùng để nhận xét có nét giống, mang hơi hướng hoặc dễ có xu hướng gì.",
+    "examples": [
+      {
+        "jp": "この スープは 少《すこ》し 水《みず》っぽいですね。",
+        "vi": "Món súp này hơi nhạt giống nước lã nhỉ."
+      },
+      {
+        "jp": "最近《さいきん》、よく 忘《わす》れっぽくなりました。",
+        "vi": "Gần đây tôi hay trở nên đãng trí."
+      }
+    ],
+    "dialogueJp": "この スープは 少《すこ》し 水《みず》っぽいですね。",
+    "dialogueVi": "Món súp này hơi nhạt giống nước lã nhỉ.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-13",
+    "title": "〜向け",
+    "formula": "N + 向け《むけ》",
+    "useVi": "Dùng để chỉ đối tượng mà sản phẩm hay tài liệu được thiết kế nhắm tới ('dành cho').",
+    "examples": [
+      {
+        "jp": "これは 留学生《りゅうがくせい》向《む》けの 案内《あんない》パンフレットです。",
+        "vi": "Đây là tờ rơi hướng dẫn dành cho du học sinh."
+      },
+      {
+        "jp": "一人暮《ひとりぐ》らし向《む》けの 便利《べんり》な 冷蔵庫《れいぞうこ》を 買《か》いました。",
+        "vi": "Tôi đã mua chiếc tủ lạnh tiện cho người sống một mình."
+      }
+    ],
+    "dialogueJp": "これは 留学生《りゅうがくせい》向《む》けの 案内《あんない》パンフレットです。",
+    "dialogueVi": "Đây là tờ rơi hướng dẫn dành cho du học sinh.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-14",
+    "title": "〜用",
+    "formula": "N + 用《よう》",
+    "useVi": "Dùng để chỉ mục đích sử dụng chuyên biệt của đồ vật ('dùng cho ~').",
+    "examples": [
+      {
+        "jp": "これは 仕事《しごと》用《よう》の カバンです。",
+        "vi": "Đây là chiếc cặp dùng để đi làm."
+      },
+      {
+        "jp": "海外《かいがい》旅行《りょこう》用《よう》の 保険《ほけん》に 入《はい》りました。",
+        "vi": "Tôi đã mua bảo hiểm dùng cho du lịch nước ngoài."
+      }
+    ],
+    "dialogueJp": "これは 仕事《しごと》用《よう》の カバンです。",
+    "dialogueVi": "Đây là chiếc cặp dùng để đi làm.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-15",
+    "title": "〜中",
+    "formula": "N + 中《ちゅう》 / じゅう",
+    "useVi": "Dùng để chỉ đang trong quá trình diễn ra việc gì (~ちゅう) hoặc khắp/suốt (~じゅう).",
+    "examples": [
+      {
+        "jp": "ただいま セール中《ちゅう》ですから 安《やす》いですよ。",
+        "vi": "Hiện đang trong đợt giảm giá nên rẻ lắm đấy."
+      },
+      {
+        "jp": "一日中《いちにちじゅう》 家《いえ》で 試験《しけん》の 準備《じゅんび》を しました。",
+        "vi": "Tôi đã ôn thi ở nhà suốt cả ngày."
+      }
+    ],
+    "dialogueJp": "ただいま セール中《ちゅう》ですから 安《やす》いですよ。",
+    "dialogueVi": "Hiện đang trong đợt giảm giá nên rẻ lắm đấy.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-18",
+    "title": "〜前",
+    "formula": "V-る / N の + 前《まえ》に",
+    "useVi": "Dùng để chỉ thứ tự thời gian hoặc vị trí phía trước.",
+    "examples": [
+      {
+        "jp": "手続き《てつづき》の 前《まえ》に 必要《ひつよう》 書類《しょるい》を 確認《かくにん》します。",
+        "vi": "Trước khi làm thủ tục tôi kiểm tra giấy tờ cần thiết."
+      },
+      {
+        "jp": "出《で》かける 前《まえ》に 鍵《かぎ》を 確認《かくにん》してください。",
+        "vi": "Trước khi ra ngoài hãy kiểm tra chìa khóa."
+      }
+    ],
+    "dialogueJp": "手続き《てつづき》の 前《まえ》に 必要《ひつよう》 書類《しょるい》を 確認《かくにん》します。",
+    "dialogueVi": "Trước khi làm thủ tục tôi kiểm tra giấy tờ cần thiết.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-19",
+    "title": "〜後",
+    "formula": "V-た / N の + 後《あと》で / N + 後《ご》",
+    "useVi": "Dùng để chỉ thời điểm sau khi sự việc kết thúc.",
+    "examples": [
+      {
+        "jp": "試験《しけん》の 後《あと》で みんなと 食事《しょくじ》します。",
+        "vi": "Sau kỳ thi mọi người cùng đi ăn."
+      },
+      {
+        "jp": "一週間《いっしゅうかん》後《ご》に 新《あたら》しい カードが 届《とど》きます。",
+        "vi": "Sau một tuần thẻ mới sẽ được gửi tới."
+      }
+    ],
+    "dialogueJp": "試験《しけん》の 後《あと》で みんなと 食事《しょくじ》します。",
+    "dialogueVi": "Sau kỳ thi mọi người cùng đi ăn.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-20",
+    "title": "〜間",
+    "formula": "V-ている / N の + 間《あいだ》",
+    "useVi": "Dùng để chỉ suốt khoảng thời gian liên tục một việc gì diễn ra.",
+    "examples": [
+      {
+        "jp": "夏休《なつやす》みの 間《あいだ》、コンビニで アルバイトを します。",
+        "vi": "Trong suốt kỳ nghỉ hè tôi làm thêm ở konbini."
+      },
+      {
+        "jp": "留守《るす》の 間《あいだ》、大家《おおや》さんに 鍵《かぎ》を 預《あず》けました。",
+        "vi": "Trong suốt lúc vắng nhà tôi đã gửi chìa khóa cho chủ nhà."
+      }
+    ],
+    "dialogueJp": "夏休《なつやす》みの 間《あいだ》、コンビニで アルバイトを します。",
+    "dialogueVi": "Trong suốt kỳ nghỉ hè tôi làm thêm ở konbini.",
+    "priority": 2
   },
   {
     "id": "l16-g-28",
@@ -3007,7 +3066,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "毎日《まいにち》 一時間《いちじかん》くらい 日本語《にほんご》を 復習《ふくしゅう》します。",
-    "dialogueVi": "Mỗi ngày tôi ôn tiếng Nhật khoảng 1 tiếng."
+    "dialogueVi": "Mỗi ngày tôi ôn tiếng Nhật khoảng 1 tiếng.",
+    "priority": 2
   },
   {
     "id": "l16-g-29",
@@ -3025,7 +3085,103 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "家《いえ》から 駅《えき》まで 二十分《にじゅっぷん》ぐらい かかります。",
-    "dialogueVi": "Từ nhà đến ga mất khoảng 20 phút."
+    "dialogueVi": "Từ nhà đến ga mất khoảng 20 phút.",
+    "priority": 2
+  },
+  {
+    "id": "l16-g-11",
+    "title": "〜がち",
+    "formula": "N / V-ます (bỏ ます) + がち",
+    "useVi": "Dùng để diễn tả khuynh hướng xấu hay lặp đi lặp lại ('hay bị ~').",
+    "examples": [
+      {
+        "jp": "冬《ふゆ》は 風邪《かぜ》を ひきがちですから 気《き》をつけましょう。",
+        "vi": "Mùa đông hay dễ bị cảm nên hãy cẩn thận nhé."
+      },
+      {
+        "jp": "忙《いそが》しいと 朝《あさ》ご飯《はん》を 抜《ぬ》きがちです。",
+        "vi": "Hễ bận là tôi hay bỏ bữa sáng."
+      }
+    ],
+    "dialogueJp": "冬《ふゆ》は 風邪《かぜ》を ひきがちですから 気《き》をつけましょう。",
+    "dialogueVi": "Mùa đông hay dễ bị cảm nên hãy cẩn thận nhé.",
+    "priority": 3
+  },
+  {
+    "id": "l16-g-12",
+    "title": "〜気味",
+    "formula": "N / V-ます (bỏ ます) + 気味《ぎみ》",
+    "useVi": "Dùng để diễn tả cảm giác hơi có triệu chứng nhẹ nào đó ('hơi có vẻ ~').",
+    "examples": [
+      {
+        "jp": "昨日《きのう》から 少《すこ》し 風邪《かぜ》気味《ぎみ》です。",
+        "vi": "Từ hôm qua tôi hơi có triệu chứng cảm nhẹ."
+      },
+      {
+        "jp": "最近《さいきん》、電車《でんしゃ》が 遅《おく》れ気味《ぎみ》ですね。",
+        "vi": "Gần đây tàu hơi hay có xu hướng trễ nhỉ."
+      }
+    ],
+    "dialogueJp": "昨日《きのう》から 少《すこ》し 風邪《かぜ》気味《ぎみ》です。",
+    "dialogueVi": "Từ hôm qua tôi hơi có triệu chứng cảm nhẹ.",
+    "priority": 3
+  },
+  {
+    "id": "l16-g-16",
+    "title": "〜内",
+    "formula": "N / Khoảng thời gian + 内《ない》",
+    "useVi": "Dùng để chỉ phạm vi bên trong không gian hoặc thời hạn cho phép.",
+    "examples": [
+      {
+        "jp": "二日《ふつか》以内《いない》に 連絡《れんらく》します。",
+        "vi": "Tôi sẽ liên lạc lại trong vòng 2 ngày."
+      },
+      {
+        "jp": "病院《びょういん》の 構内《こうない》は 全面《ぜんめん》 禁煙《きんえん》です。",
+        "vi": "Trong khuôn viên bệnh viện cấm hút thuốc toàn bộ."
+      }
+    ],
+    "dialogueJp": "二日《ふつか》以内《いない》に 連絡《れんらく》します。",
+    "dialogueVi": "Tôi sẽ liên lạc lại trong vòng 2 ngày.",
+    "priority": 3
+  },
+  {
+    "id": "l16-g-17",
+    "title": "〜外",
+    "formula": "N + 外《がい》",
+    "useVi": "Dùng để chỉ phạm vi bên ngoài không gian hoặc ngoại lệ.",
+    "examples": [
+      {
+        "jp": "営業時間《えいぎょうじかん》外《がい》は 窓口《まどぐち》が 閉《し》まっています。",
+        "vi": "Ngoài giờ làm việc thì quầy giao dịch đóng cửa."
+      },
+      {
+        "jp": "予定《よてい》外《がい》の 出費《しゅっぴ》が 増《ふ》えました。",
+        "vi": "Chi tiêu ngoài dự kiến tăng lên."
+      }
+    ],
+    "dialogueJp": "営業時間《えいぎょうじかん》外《がい》は 窓口《まどぐち》が 閉《し》まっています。",
+    "dialogueVi": "Ngoài giờ làm việc thì quầy giao dịch đóng cửa.",
+    "priority": 3
+  },
+  {
+    "id": "l16-g-27",
+    "title": "〜ほど",
+    "formula": "N / V-る + ほど",
+    "useVi": "Dùng để diễn tả mức độ cao tương đương ('đến mức ~') hoặc so sánh kém hơn.",
+    "examples": [
+      {
+        "jp": "歩《ある》けない ほど 足《あし》が 痛《いた》いです。",
+        "vi": "Chân đau đến mức không đi bộ nổi."
+      },
+      {
+        "jp": "今年《ことし》は 去年《きょねん》ほど 寒《さむ》くないです。",
+        "vi": "Năm nay không lạnh bằng năm ngoái."
+      }
+    ],
+    "dialogueJp": "歩《ある》けない ほど 足《あし》が 痛《いた》いです。",
+    "dialogueVi": "Chân đau đến mức không đi bộ nổi.",
+    "priority": 3
   },
   {
     "id": "l16-g-30",
@@ -3043,7 +3199,8 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "かばんに 保険証《ほけんしょう》や 印鑑《いんかん》などを 入《い》れます。",
-    "dialogueVi": "Cho thẻ bảo hiểm, con dấu v.v. vào trong cặp."
+    "dialogueVi": "Cho thẻ bảo hiểm, con dấu v.v. vào trong cặp.",
+    "priority": 3
   },
   {
     "id": "l16-g-31",
@@ -3061,9 +3218,22 @@ export const LESSON_16: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "テストの 後《あと》で 映画《えいが》なんか 見《み》に行《い》かない？",
-    "dialogueVi": "Thi xong đi xem phim hay gì đó không?"
+    "dialogueVi": "Thi xong đi xem phim hay gì đó không?",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["node-kara"]!,
+    COMPARISON_TABLES["tara-ba-to-nara"]!,
+    COMPARISON_TABLES["kedo-noni-temo"]!,
+    COMPARISON_TABLES["wa-ga"]!,
+    COMPARISON_TABLES["ni-de-e"]!,
+    COMPARISON_TABLES["tekara-atode-maeni"]!,
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+    COMPARISON_TABLES["te-forms-aux"]!,
+    COMPARISON_TABLES["conjecture-hearsay"]!,
+    COMPARISON_TABLES["ageru-kureru-morau"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[11]!;
@@ -570,6 +571,50 @@ export const LESSON_12: LessonContent = makeLesson({
         "exVi": "Mùa hè uống nước đầy đủ để tránh bị say nắng.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l12-exp-kafunshou",
+        "jp": "花粉症",
+        "reading": "かふんしょう",
+        "vi": "dị ứng phấn hoa mùa xuân",
+        "ex": "春《はる》に なると 花粉症《かふんしょう》で くしゃみが 出《で》ます。",
+        "exVi": "Sang xuân bị dị ứng phấn hoa nên hay hắt hơi.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l12-exp-oritatami",
+        "jp": "折りたたみ傘",
+        "reading": "おりたたみがさ",
+        "vi": "ô / dù gấp gọn",
+        "ex": "かばんに いつも 折《お》りたたみ傘《がさ》を 入《い》れておきます。",
+        "exVi": "Tôi luôn bỏ sẵn ô gấp gọn trong cặp.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l12-exp-kairo",
+        "jp": "カイロ",
+        "reading": "カイロ",
+        "vi": "miếng dán sưởi ấm mùa đông",
+        "ex": "冬《ふゆ》は 外《そと》が 寒《さむ》いので カイロを 貼《は》ります。",
+        "exVi": "Mùa đông ngoài trời lạnh nên tôi dán miếng sưởi.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l12-exp-mousho",
+        "jp": "猛暑",
+        "reading": "もうしょ",
+        "vi": "nắng nóng gay gắt",
+        "ex": "夏《なつ》の 猛暑《もうしょ》の ときは こまめに 水分《すいぶん》を 取《と》ります。",
+        "exVi": "Những ngày nắng nóng gay gắt phải uống nước thường xuyên.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -974,6 +1019,39 @@ export const LESSON_12: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l12-exp-phr-1",
+        "jp": "天気予報によると午後は雨だそうです",
+        "reading": "てんきよほうによるとごごはあめだそうです",
+        "vi": "Theo dự báo thời tiết thì nghe nói chiều nay mưa.",
+        "ex": "天気予報《てんきよほう》によると 午後《ごご》から 雨《あめ》だそうです。",
+        "exVi": "Theo dự báo thời tiết thì nghe bảo chiều sẽ mưa.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l12-exp-phr-2",
+        "jp": "折りたたみ傘を持っていけばよかった",
+        "reading": "おりたたみがさをもっていけばよかった",
+        "vi": "Giá mà mang theo ô gấp thì tốt rồi.",
+        "ex": "急《きゅう》に 雨《あめ》が 降《ふ》ってきた。傘《かさ》を 持《も》っていけばよかった。",
+        "exVi": "Trời bất chợt đổ mưa. Biết thế mang theo ô rồi.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l12-exp-phr-3",
+        "jp": "熱中症に気をつけてください",
+        "reading": "ねっちゅうしょうにきをつけてください",
+        "vi": "Hãy cẩn thận bị sốc nhiệt nhé.",
+        "ex": "今日《きょう》は 三十五度《さんじゅうごど》あるので 熱中症《ねっちゅうしょう》に 気《き》をつけてください。",
+        "exVi": "Hôm nay 35 độ nên cẩn thận kẻo say nắng nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1935,6 +2013,44 @@ export const LESSON_12: LessonContent = makeLesson({
         "exVi": "Xin lỗi, từ nay tôi sẽ chú ý không gây tiếng ồn."
       }
     ]
+  },
+  {
+    "id": "l12-exp-vb-kawaku",
+    "jp": "乾く",
+    "reading": "かわく",
+    "group": "I",
+    "particle": "[Quần áo / họng] が 乾く",
+    "structure": "[Đồ giặt] が 乾きます",
+    "masu": "乾きます",
+    "te": "乾いて",
+    "usage": "Quần áo khô sau khi phơi hoặc trời khô ráo/khát họng.",
+    "vi": "khô ráo",
+    "ex": "今日《きょう》は よく 晴《は》れたので 洗濯物《せんたくもの》が すぐ 乾《かわ》きます。",
+    "exVi": "Hôm nay trời nắng đẹp nên đồ giặt mau khô.",
+    "useCases": [
+      {
+        "label": "Đồ giặt khô",
+        "phrase": "洗濯物が乾く",
+        "meaning": "Phơi quần áo khô ngoài nắng.",
+        "ex": "風《かぜ》が 強《つよ》くて 洗濯物《せんたくもの》が よく 乾《かわ》きました。",
+        "exVi": "Có gió nên đồ giặt đã khô ráo."
+      },
+      {
+        "label": "Trời mùa mưa lâu khô",
+        "phrase": "なかなか乾かない",
+        "meaning": "Quần áo ẩm lâu khô vào mùa mưa.",
+        "ex": "梅雨《つゆ》なので 部屋《へや》干《ぼ》しだと なかなか 乾《かわ》きません。",
+        "exVi": "Vì mùa mưa nên phơi trong phòng lâu khô lắm."
+      },
+      {
+        "label": "Khô cổ họng",
+        "phrase": "喉が渇く",
+        "meaning": "Khát nước vào mùa hè (dùng chữ 渇).",
+        "ex": "暑《あつ》くて 喉《のど》が 渇《かわ》いたので 水《みず》を 買《か》います。",
+        "exVi": "Nóng quá khát nước nên tôi mua nước uống."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2326,7 +2442,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "雨《あめ》が 降《ふ》ってきたので、傘《かさ》を 持《も》って 来《く》ればよかったです。",
-    "dialogueVi": "Trời đổ mưa rồi, giá mà tôi mang theo ô thì tốt biết mấy."
+    "dialogueVi": "Trời đổ mưa rồi, giá mà tôi mang theo ô thì tốt biết mấy.",
+    "priority": 1
   },
   {
     "id": "l12-g-2",
@@ -2344,7 +2461,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "天気予報《てんきよほう》で 明後日《あさって》 台風《たいふう》が 来《く》ると 聞《き》きました。",
-    "dialogueVi": "Tôi nghe dự báo thời tiết nói ngày kia bão sẽ tới."
+    "dialogueVi": "Tôi nghe dự báo thời tiết nói ngày kia bão sẽ tới.",
+    "priority": 1
   },
   {
     "id": "l12-g-3",
@@ -2362,7 +2480,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "明日《あした》の 午後《ごご》は 晴《は》れるでしょう。",
-    "dialogueVi": "Chiều mai trời có lẽ sẽ nắng."
+    "dialogueVi": "Chiều mai trời có lẽ sẽ nắng.",
+    "priority": 1
   },
   {
     "id": "l12-g-4",
@@ -2380,7 +2499,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "ニュースによると、明日《あした》から 気温《きおん》が 下《さ》がるそうです。",
-    "dialogueVi": "Theo bản tin thời sự, nghe nói từ ngày mai nhiệt độ sẽ giảm."
+    "dialogueVi": "Theo bản tin thời sự, nghe nói từ ngày mai nhiệt độ sẽ giảm.",
+    "priority": 1
   },
   {
     "id": "l12-g-5",
@@ -2398,7 +2518,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "四月《しがつ》に なると、だんだん 暖《あたた》かくなります。",
-    "dialogueVi": "Sang tháng Tư trời dần trở nên ấm áp hơn."
+    "dialogueVi": "Sang tháng Tư trời dần trở nên ấm áp hơn.",
+    "priority": 1
   },
   {
     "id": "l12-g-6",
@@ -2416,25 +2537,8 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "午後《ごご》から 雨《あめ》が 降《ふ》る かもしれません。",
-    "dialogueVi": "Từ chiều có lẽ trời sẽ mưa."
-  },
-  {
-    "id": "l12-g-7",
-    "title": "〜のに",
-    "formula": "V/いA-ふつう・なA/N-な + のに",
-    "useVi": "Dùng để diễn tả sự trái ngược gây ngạc nhiên, tiếc nuối ('thế mà / vậy mà').",
-    "examples": [
-      {
-        "jp": "高《たか》い 靴《くつ》を 買《か》ったのに、すぐ 壊《こわ》れました。",
-        "vi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay."
-      },
-      {
-        "jp": "天気予報《てんきよほう》を 見《み》たのに、傘《かさ》を 忘《わす》れました。",
-        "vi": "Đã xem dự báo thời tiết rồi vậy mà vẫn quên ô."
-      }
-    ],
-    "dialogueJp": "高《たか》い 靴《くつ》を 買《か》ったのに、すぐ 壊《こわ》れました。",
-    "dialogueVi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay."
+    "dialogueVi": "Từ chiều có lẽ trời sẽ mưa.",
+    "priority": 2
   },
   {
     "id": "l12-g-8",
@@ -2452,9 +2556,33 @@ export const LESSON_12: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この ケーキは とても おいしそうですね。",
-    "dialogueVi": "Cái bánh ngọt này trông có vẻ ngon quá nhỉ."
+    "dialogueVi": "Cái bánh ngọt này trông có vẻ ngon quá nhỉ.",
+    "priority": 2
+  },
+  {
+    "id": "l12-g-7",
+    "title": "〜のに",
+    "formula": "V/いA-ふつう・なA/N-な + のに",
+    "useVi": "Dùng để diễn tả sự trái ngược gây ngạc nhiên, tiếc nuối ('thế mà / vậy mà').",
+    "examples": [
+      {
+        "jp": "高《たか》い 靴《くつ》を 買《か》ったのに、すぐ 壊《こわ》れました。",
+        "vi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay."
+      },
+      {
+        "jp": "天気予報《てんきよほう》を 見《み》たのに、傘《かさ》を 忘《わす》れました。",
+        "vi": "Đã xem dự báo thời tiết rồi vậy mà vẫn quên ô."
+      }
+    ],
+    "dialogueJp": "高《たか》い 靴《くつ》を 買《か》ったのに、すぐ 壊《こわ》れました。",
+    "dialogueVi": "Mua đôi giày đắt tiền thế mà lại hỏng ngay.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["conjecture-hearsay"]!,
+    COMPARISON_TABLES["kedo-noni-temo"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

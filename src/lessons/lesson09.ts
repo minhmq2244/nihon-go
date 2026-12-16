@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[8]!;
@@ -530,6 +531,17 @@ export const LESSON_09: LessonContent = makeLesson({
         "exVi": "Làm tài khoản ngân hàng để nhận lương.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l9-exp-makanai",
+        "jp": "まかない",
+        "reading": "まかない",
+        "vi": "bữa ăn nhân viên (ở quán)",
+        "ex": "まかないが あるので 食費《しょくひ》が 助《たす》かります。",
+        "exVi": "Vì có bữa ăn nhân viên nên đỡ tiền ăn.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -966,6 +978,39 @@ export const LESSON_09: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l9-exp-phr-1",
+        "jp": "シフトを代わってもらえますか",
+        "reading": "シフトをかわってもらえますか",
+        "vi": "Bạn đổi ca giúp mình được không?",
+        "ex": "試験《しけん》が あるので、土曜日《どようび》の シフトを 代《か》わってもらえますか。",
+        "exVi": "Vì có kỳ thi nên bạn đổi giúp mình ca thứ Bảy được không?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l9-exp-phr-2",
+        "jp": "お疲れ様でした、お先に失礼します",
+        "reading": "おつかれさまでした、おさきにしつれいします",
+        "vi": "Mọi người vất vả rồi, tôi xin phép về trước.",
+        "ex": "仕事《しごと》が 終《お》わったら「お先《さき》に 失礼《しつれい》します」と 挨拶《あいさつ》します。",
+        "exVi": "Xong ca thì chào 'Tôi xin phép về trước'.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l9-exp-phr-3",
+        "jp": "少し遅れてしまいます",
+        "reading": "すこしおくれてしまいます",
+        "vi": "Tôi sẽ đến muộn một chút mất rồi.",
+        "ex": "電車《でんしゃ》が 止《と》まったので、十分《じゅっぷん》ほど 遅《おく》れてしまいます。",
+        "exVi": "Vì tàu dừng nên tôi sẽ đến trễ khoảng 10 phút.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1937,6 +1982,44 @@ export const LESSON_09: LessonContent = makeLesson({
         "exVi": "Được xe cấp cứu chở gấp tới bệnh viện."
       }
     ]
+  },
+  {
+    "id": "l9-exp-vb-kawaru",
+    "jp": "代わる",
+    "reading": "かわる",
+    "group": "I",
+    "particle": "[Ca / người] を・に 代わる",
+    "structure": "シフトを 代わります",
+    "masu": "代わります",
+    "te": "代わって",
+    "usage": "Đổi ca làm thêm hoặc làm thay vị trí cho đồng nghiệp.",
+    "vi": "đổi ca / thay thế",
+    "ex": "急《きゅう》な 用事《ようじ》で 先輩《せんぱい》に シフトを 代《か》わってもらいました。",
+    "exVi": "Vì có việc gấp nên tôi nhờ anh chị đổi ca giúp.",
+    "useCases": [
+      {
+        "label": "Nhờ đổi ca làm",
+        "phrase": "シフトを代わってもらう",
+        "meaning": "Nhờ đồng nghiệp làm thế ca của mình.",
+        "ex": "熱《ねつ》が 出《で》たので 明日《あした》の シフトを 代《か》わってもらえますか。",
+        "exVi": "Vì bị sốt nên đổi giúp tôi ca ngày mai được không?"
+      },
+      {
+        "label": "Làm thay cho bạn",
+        "phrase": "友達の代わりに働く",
+        "meaning": "Nhận ca giúp bạn đang bận.",
+        "ex": "友達《ともだち》が 休《やす》むので 私《わたし》が 代《か》わりに 入《はい》ります。",
+        "exVi": "Bạn nghỉ nên tôi vào làm thay."
+      },
+      {
+        "label": "Đổi vị trí trực quầy",
+        "phrase": "レジを代わる",
+        "meaning": "Đổi người đứng quầy thu ngân.",
+        "ex": "休憩《きゅうけい》の 時間《じかん》なので レジを 代《か》わりましょう。",
+        "exVi": "Đến giờ nghỉ giải lao rồi, để tôi đứng quầy thay cho."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2376,7 +2459,8 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 日本語《にほんご》で 簡単《かんたん》な 接客《せっきゃく》が できます。",
-    "dialogueVi": "Tôi có thể tiếp khách cơ bản bằng tiếng Nhật."
+    "dialogueVi": "Tôi có thể tiếp khách cơ bản bằng tiếng Nhật.",
+    "priority": 1
   },
   {
     "id": "l9-g-2",
@@ -2394,7 +2478,8 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "店長《てんちょう》は アルバイトに 入口《いりぐち》の 掃除《そうじ》を させました。",
-    "dialogueVi": "Quản lý bảo nhân viên làm thêm dọn vệ sinh lối vào."
+    "dialogueVi": "Quản lý bảo nhân viên làm thêm dọn vệ sinh lối vào.",
+    "priority": 1
   },
   {
     "id": "l9-g-3",
@@ -2412,7 +2497,8 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "すみません、今日《きょう》は 五時《ごじ》で 帰《かえ》らせてください。",
-    "dialogueVi": "Xin lỗi, hôm nay cho phép tôi về lúc 5 giờ ạ."
+    "dialogueVi": "Xin lỗi, hôm nay cho phép tôi về lúc 5 giờ ạ.",
+    "priority": 1
   },
   {
     "id": "l9-g-4",
@@ -2430,7 +2516,8 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "お客様《きゃくさま》は もう お帰《かえ》りに なりました。",
-    "dialogueVi": "Quý khách đã ra về rồi ạ."
+    "dialogueVi": "Quý khách đã ra về rồi ạ.",
+    "priority": 1
   },
   {
     "id": "l9-g-5",
@@ -2448,25 +2535,8 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
-    "dialogueVi": "Không được hút thuốc trong căn phòng này."
-  },
-  {
-    "id": "l9-g-6",
-    "title": "〜てみます",
-    "formula": "V-て + みます",
-    "useVi": "Dùng để nói hành động làm thử xem kết quả hay cảm giác thế nào.",
-    "examples": [
-      {
-        "jp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
-        "vi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
-      },
-      {
-        "jp": "辛《から》くないか 少《すこ》し 味《あじ》を 見《み》てみます。",
-        "vi": "Tôi nếm thử một chút xem có cay không."
-      }
-    ],
-    "dialogueJp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
-    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
+    "dialogueVi": "Không được hút thuốc trong căn phòng này.",
+    "priority": 2
   },
   {
     "id": "l9-g-7",
@@ -2484,9 +2554,32 @@ export const LESSON_09: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
-    "dialogueVi": "Phải đổ rác vào đúng ngày quy định."
+    "dialogueVi": "Phải đổ rác vào đúng ngày quy định.",
+    "priority": 2
+  },
+  {
+    "id": "l9-g-6",
+    "title": "〜てみます",
+    "formula": "V-て + みます",
+    "useVi": "Dùng để nói hành động làm thử xem kết quả hay cảm giác thế nào.",
+    "examples": [
+      {
+        "jp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
+        "vi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ."
+      },
+      {
+        "jp": "辛《から》くないか 少《すこ》し 味《あじ》を 見《み》てみます。",
+        "vi": "Tôi nếm thử một chút xem có cay không."
+      }
+    ],
+    "dialogueJp": "この ジャケットを 試着室《しちゃくしつ》で 着《き》てみます。",
+    "dialogueVi": "Tôi thử mặc chiếc áo khoác này ở phòng thử đồ.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,

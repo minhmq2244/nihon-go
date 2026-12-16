@@ -29,6 +29,8 @@ export interface VocabItem {
   te?: string;
   /** Ghi chú ngắn: dạng danh từ của cùng từ, hoặc cách dùng. */
   note?: string;
+  /** Đánh dấu từ mở rộng mới bổ sung theo cảnh thật. */
+  isExpanded?: boolean;
 }
 
 export interface VocabGroup {
@@ -152,6 +154,8 @@ export interface VerbItem {
   /** 3 trường hợp sử dụng thông dụng kèm ví dụ thật. */
   useCases?: VerbUseCase[];
   isReview?: boolean;
+  /** Đánh dấu động từ mở rộng mới bổ sung theo cảnh thật. */
+  isExpanded?: boolean;
 }
 
 export const VERBS: VerbItem[] = [
@@ -368,6 +372,22 @@ export interface GrammarItem {
   label?: string;
   practice?: GrammarPractice;
   isReview?: boolean;
+  priority?: 1 | 2 | 3;
+}
+
+export interface GrammarComparisonRow {
+  pattern: string;
+  formula: string;
+  whenToUse: string;
+  difference: string;
+  exampleJp: string;
+  exampleVi: string;
+}
+
+export interface GrammarComparisonTable {
+  id: string;
+  title: string;
+  rows: GrammarComparisonRow[];
 }
 
 // 4 cụm ngữ pháp: mỗi cụm 1 mẫu chính, ví dụ chỉ dùng từ của bài.
@@ -884,6 +904,7 @@ export interface LessonContent {
   verbs: VerbItem[];
   kanji: KanjiItem[];
   grammar: GrammarItem[];
+  comparisonTables?: GrammarComparisonTable[];
   mistakes: { wrong: string; right: string; why: string }[];
   dialogues: Dialogue[];
   listening: ListeningItem[];

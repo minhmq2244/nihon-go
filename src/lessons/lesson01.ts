@@ -1,6 +1,7 @@
 import { DIALOGUES as BASE_DIALOGUES, LISTENING, LESSON1, type Dialogue, type LessonContent } from "../data";
 import { DIALOGUES as JPD_DIALOGUES } from "../jpd-data/dialogue-data";
 import { LESSON1_READINGS } from "../lesson1-readings";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const L1_JPD_DIALOGUES: Dialogue[] = JPD_DIALOGUES
@@ -877,6 +878,270 @@ export const LESSON_01: LessonContent = makeLesson({
         "exVi": "Trong lớp có nhiều du học sinh.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l1-exp-koutei",
+        "jp": "校庭",
+        "reading": "こうてい",
+        "vi": "sân trường",
+        "ex": "昼休《ひるやす》みに 校庭《こうてい》で 友達《ともだち》と 話《はな》します。",
+        "exVi": "Giờ nghỉ trưa tôi nói chuyện với bạn ở sân trường.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-koumon",
+        "jp": "校門",
+        "reading": "こうもん",
+        "vi": "cổng trường",
+        "ex": "朝《あさ》、校門《こうもん》の 前《まえ》で 先生《せんせい》に 挨拶《あいさつ》します。",
+        "exVi": "Buổi sáng tôi chào thầy cô trước cổng trường.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-shokuinshitsu",
+        "jp": "職員室",
+        "reading": "しょくいんしつ",
+        "vi": "phòng giáo viên",
+        "ex": "宿題《しゅくだい》を 職員室《しょくいんしつ》へ 持《も》って 行《い》きます。",
+        "exVi": "Tôi mang bài tập đến phòng giáo viên.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-rouka",
+        "jp": "廊下",
+        "reading": "ろうか",
+        "vi": "hành lang",
+        "ex": "廊下《ろうか》を 走《はし》っては いけません。",
+        "exVi": "Không được chạy ở hành lang.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-kaidan",
+        "jp": "階段",
+        "reading": "かいだん",
+        "vi": "cầu thang",
+        "ex": "階段《かいだん》を 上《あ》がると、教室《きょうしつ》が あります。",
+        "exVi": "Lên cầu thang là thấy phòng học.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-getabako",
+        "jp": "下駄箱",
+        "reading": "げたばこ",
+        "vi": "tủ giày ở trường",
+        "ex": "下駄箱《げたばこ》に 靴《くつ》を 入《い》れます。",
+        "exVi": "Tôi cất giày vào tủ giày.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-undoujou",
+        "jp": "運動場",
+        "reading": "うんどうじょう",
+        "vi": "sân vận động / sân tập",
+        "ex": "放課後《ほうかご》、運動場《うんどうじょう》で 走《はし》ります。",
+        "exVi": "Sau giờ học tôi chạy bộ ở sân vận động.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-hokenshitsu",
+        "jp": "保健室",
+        "reading": "ほけんしつ",
+        "vi": "phòng y tế trường học",
+        "ex": "気分《きぶん》が 悪《わる》いので、保健室《ほけんしつ》へ 行《い》きます。",
+        "exVi": "Vì thấy trong người không khỏe nên em xuống phòng y tế.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-keijiban",
+        "jp": "掲示板",
+        "reading": "けいじばん",
+        "vi": "bảng thông báo",
+        "ex": "廊下《ろうか》の 掲示板《けいじばん》で 試験《しけん》の 日《ひ》を 確認《かくにん》します。",
+        "exVi": "Tôi xem ngày thi trên bảng thông báo ở hành lang.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-chuurinjou",
+        "jp": "駐輪場",
+        "reading": "ちゅうりんじょう",
+        "vi": "bãi đỗ xe đạp",
+        "ex": "自転車《じてんしゃ》を 駐輪場《ちゅうりんじょう》に 止《と》めます。",
+        "exVi": "Tôi dựng xe đạp ở bãi đỗ xe đạp.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-shoukouguchi",
+        "jp": "昇降口",
+        "reading": "しょうこうぐち",
+        "vi": "lối vào khu tủ giày",
+        "ex": "昇降口《しょうこうぐち》で 上履《うわば》きに 履《は》き替《か》えます。",
+        "exVi": "Tôi đổi sang dép đi trong trường ở lối vào tủ giày.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-koudou",
+        "jp": "講堂",
+        "reading": "こうどう",
+        "vi": "hội trường",
+        "ex": "今日《きょう》は 講堂《こうどう》に 全員《ぜんいん》 集《あつ》まります。",
+        "exVi": "Hôm nay cả trường tập trung ở hội trường.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-uwabaki",
+        "jp": "上履き",
+        "reading": "うわばき",
+        "vi": "dép đi trong trường",
+        "ex": "学校《がっこう》では 上履《うわば》きを 履《は》きます。",
+        "exVi": "Ở trường phải đi dép trong trường.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-jikanwari",
+        "jp": "時間割",
+        "reading": "じかんわり",
+        "vi": "thời khóa biểu",
+        "ex": "明日《あした》の 時間割《じかんわり》を 見《み》ておきます。",
+        "exVi": "Tôi xem trước thời khóa biểu ngày mai.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-chaimu",
+        "jp": "チャイム",
+        "reading": "チャイム",
+        "vi": "chuông báo tiết học",
+        "ex": "チャイムが 鳴《な》る 前《まえ》に 席《せき》に 座《すわ》ります。",
+        "exVi": "Trước khi chuông reo tôi ngồi vào chỗ.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-yasumijikan",
+        "jp": "休み時間",
+        "reading": "やすみじかん",
+        "vi": "giờ ra chơi / giờ giải lao",
+        "ex": "休《やす》み時間《じかん》に 廊下《ろうか》で 話《はな》しました。",
+        "exVi": "Giờ ra chơi tôi đã nói chuyện ngoài hành lang.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-houkago",
+        "jp": "放課後",
+        "reading": "ほうかご",
+        "vi": "sau giờ tan học",
+        "ex": "放課後《ほうかご》、図書館《としょかん》で 宿題《しゅくだい》を します。",
+        "exVi": "Sau giờ học tôi làm bài tập ở thư viện.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-bukatsu",
+        "jp": "部活",
+        "reading": "ぶかつ",
+        "vi": "hoạt động câu lạc bộ",
+        "ex": "私《わたし》は 放課後《ほうかご》、部活《ぶかつ》が あります。",
+        "exVi": "Sau giờ học tôi có sinh hoạt câu lạc bộ.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-seifuku",
+        "jp": "制服",
+        "reading": "せいふく",
+        "vi": "đồng phục học sinh",
+        "ex": "毎日《まいにち》、制服《せいふく》を 着《き》て 学校《がっこう》へ 行《い》きます。",
+        "exVi": "Mỗi ngày tôi mặc đồng phục đi học.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-kokubankeshi",
+        "jp": "黒板消し",
+        "reading": "こくばんけし",
+        "vi": "bông lau bảng",
+        "ex": "授業《じゅぎょう》の 後《あと》で 黒板消《こくばんけ》しで 消《け》します。",
+        "exVi": "Sau tiết học tôi dùng bông lau bảng để xóa bảng.",
+        "category": "Danh từ",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-shusseki",
+        "jp": "出席",
+        "reading": "しゅっせき",
+        "vi": "điểm danh / sự có mặt",
+        "ex": "授業《じゅぎょう》の 前《まえ》に 先生《せんせい》が 出席《しゅっせき》を 取《と》ります。",
+        "exVi": "Trước giờ học cô giáo điểm danh.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-soutai",
+        "jp": "早退",
+        "reading": "そうたい",
+        "vi": "về sớm (khi đang học)",
+        "ex": "熱《ねつ》が あるので、早退《そうたい》してもいいですか。",
+        "exVi": "Vì em bị sốt nên em xin về sớm được không ạ?",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-seiseki",
+        "jp": "成績",
+        "reading": "せいせき",
+        "vi": "điểm số / thành tích học tập",
+        "ex": "毎日《まいにち》 復習《ふくしゅう》したから、成績《せいせき》が 上《あ》がりました。",
+        "exVi": "Vì ôn bài mỗi ngày nên điểm số đã tăng lên.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-annai",
+        "jp": "案内",
+        "reading": "あんない",
+        "vi": "hướng dẫn / chỉ dẫn",
+        "ex": "先生《せんせい》が 図書館《としょかん》まで 案内《あんない》してくれました。",
+        "exVi": "Cô giáo đã dẫn tôi đến thư viện.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -1693,28 +1958,6 @@ export const LESSON_01: LessonContent = makeLesson({
         "layer": "core"
       },
       {
-        "id": "l1-hear-irasshaimase",
-        "jp": "いらっしゃいませ",
-        "reading": "いらっしゃいませ",
-        "vi": "xin kính chào quý khách",
-        "ex": "いらっしゃいませ。",
-        "exVi": "Câu người khác nói với mình khi đón khách.",
-        "category": "Câu nói ngắn hay dùng",
-        "label": "Nghe hiểu",
-        "layer": "core"
-      },
-      {
-        "id": "l1-hear-shoushou",
-        "jp": "少々お待ちください",
-        "reading": "しょうしょうおまちください",
-        "vi": "xin vui lòng đợi một chút",
-        "ex": "少々お待ちください。",
-        "exVi": "Câu người khác nói với mình khi nhờ chờ.",
-        "category": "Câu nói ngắn hay dùng",
-        "label": "Nghe hiểu",
-        "layer": "core"
-      },
-      {
         "id": "v-ohayou",
         "jp": "おはようございます",
         "reading": "おはようございます",
@@ -1975,26 +2218,6 @@ export const LESSON_01: LessonContent = makeLesson({
         "layer": "core"
       },
       {
-        "id": "jpd-vocab-w15",
-        "jp": "注文をお願いします",
-        "reading": "ちゅうもんをおねがいします",
-        "vi": "Cho tôi gọi món",
-        "ex": "食堂《しょくどう》で 注文《ちゅうもん》を お願《ねが》いします。",
-        "exVi": "Cho em gọi món ở nhà ăn.",
-        "category": "Câu nói ngắn hay dùng",
-        "layer": "core"
-      },
-      {
-        "id": "jpd-vocab-w17",
-        "jp": "こちらへどうぞ",
-        "reading": "こちらへどうぞ",
-        "vi": "Xin mời đi lối này",
-        "ex": "新《あたら》しい 学生《がくせい》は こちらへ どうぞ。",
-        "exVi": "Mời học sinh mới đi lối này.",
-        "category": "Câu nói ngắn hay dùng",
-        "layer": "core"
-      },
-      {
         "id": "jpd-vocab-w19",
         "jp": "いいですね",
         "reading": "いいですね",
@@ -2023,6 +2246,116 @@ export const LESSON_01: LessonContent = makeLesson({
         "exVi": "Ồ, thế à!",
         "category": "Câu nói ngắn hay dùng",
         "layer": "core"
+      },
+      {
+        "id": "l1-exp-phr-1",
+        "jp": "職員室はどこですか",
+        "reading": "しょくいんしつはどこですか",
+        "vi": "Phòng giáo viên ở đâu ạ?",
+        "ex": "すみません、職員室《しょくいんしつ》は どこですか。",
+        "exVi": "Xin lỗi, phòng giáo viên ở đâu ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-2",
+        "jp": "廊下を走らないでください",
+        "reading": "ろうかをはしらないでください",
+        "vi": "Xin đừng chạy ở hành lang.",
+        "ex": "危《あぶ》ないから、廊下《ろうか》を 走《はし》らないでください。",
+        "exVi": "Vì nguy hiểm nên xin đừng chạy ở hành lang.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-3",
+        "jp": "下駄箱で靴を履き替えます",
+        "reading": "げたばこでくつをはきかえます",
+        "vi": "Đổi giày sang dép đi trong trường ở tủ giày.",
+        "ex": "校門《こうもん》を 入《はい》ったら、下駄箱《げたばこ》で 靴《くつ》を 履《は》き替《か》えます。",
+        "exVi": "Vào cổng trường rồi thì đổi giày ở tủ giày.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-4",
+        "jp": "保健室に行ってもいいですか",
+        "reading": "ほけんしつにいってもいいですか",
+        "vi": "Em xuống phòng y tế được không ạ?",
+        "ex": "頭《あたま》が 痛《いた》いので、保健室《ほけんしつ》へ 行《い》ってもいいですか。",
+        "exVi": "Vì em đau đầu nên em xuống phòng y tế được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-5",
+        "jp": "図書館で本を借りてもいいですか",
+        "reading": "としょかんでほんをかりてもいいですか",
+        "vi": "Mượn sách ở thư viện được không ạ?",
+        "ex": "すみません、図書館《としょかん》で この 本《ほん》を 借《か》りてもいいですか。",
+        "exVi": "Xin lỗi, em mượn quyển sách này ở thư viện được không ạ?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-6",
+        "jp": "校庭に集まってください",
+        "reading": "こうていにあつまってください",
+        "vi": "Mọi người hãy tập trung ở sân trường.",
+        "ex": "十時《じゅうじ》までに 校庭《こうてい》に 集《あつ》まってください。",
+        "exVi": "Hãy tập trung ở sân trường trước 10 giờ.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-7",
+        "jp": "階段で気をつけてください",
+        "reading": "かいだんできをつけてください",
+        "vi": "Hãy cẩn thận khi đi cầu thang nhé.",
+        "ex": "雨《あめ》の 日《ひ》は 階段《かいだん》で 気《き》をつけてください。",
+        "exVi": "Ngày mưa hãy cẩn thận ở cầu thang nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-8",
+        "jp": "食堂で昼ご飯を食べませんか",
+        "reading": "しょくどうでひるごはんをたべませんか",
+        "vi": "Cùng ăn cơm trưa ở nhà ăn không?",
+        "ex": "授業《じゅぎょう》の 後《あと》で、食堂《しょくどう》で 昼《ひる》ご飯《はん》を 食《た》べませんか。",
+        "exVi": "Sau tiết học cùng ăn cơm trưa ở nhà ăn không?",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-9",
+        "jp": "運動場で走りましょう",
+        "reading": "うんどうじょうではしりましょう",
+        "vi": "Cùng chạy ở sân vận động nhé.",
+        "ex": "部活《ぶかつ》では 運動場《うんどうじょう》で 走《はし》りましょう。",
+        "exVi": "Trong giờ câu lạc bộ mình cùng chạy ở sân vận động nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l1-exp-phr-10",
+        "jp": "掲示板を見ておいてください",
+        "reading": "けいじばんをみておいてください",
+        "vi": "Hãy xem trước bảng thông báo nhé.",
+        "ex": "帰《かえ》る 前《まえ》に 掲示板《けいじばん》を 見《み》ておいてください。",
+        "exVi": "Trước khi về hãy xem trước bảng thông báo nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2632,6 +2965,48 @@ export const LESSON_01: LessonContent = makeLesson({
         "ex": "コンビニ。",
         "exVi": "Cửa hàng tiện lợi (24/7)",
         "category": "Danh từ",
+        "layer": "reference"
+      },
+      {
+        "id": "l1-hear-irasshaimase",
+        "jp": "いらっしゃいませ",
+        "reading": "いらっしゃいませ",
+        "vi": "xin kính chào quý khách",
+        "ex": "いらっしゃいませ。",
+        "exVi": "Câu người khác nói với mình khi đón khách.",
+        "category": "Câu nói ngắn hay dùng",
+        "label": "Nghe hiểu",
+        "layer": "reference"
+      },
+      {
+        "id": "l1-hear-shoushou",
+        "jp": "少々お待ちください",
+        "reading": "しょうしょうおまちください",
+        "vi": "xin vui lòng đợi một chút",
+        "ex": "少々お待ちください。",
+        "exVi": "Câu người khác nói với mình khi nhờ chờ.",
+        "category": "Câu nói ngắn hay dùng",
+        "label": "Nghe hiểu",
+        "layer": "reference"
+      },
+      {
+        "id": "jpd-vocab-w15",
+        "jp": "注文をお願いします",
+        "reading": "ちゅうもんをおねがいします",
+        "vi": "Cho tôi gọi món",
+        "ex": "食堂《しょくどう》で 注文《ちゅうもん》を お願《ねが》いします。",
+        "exVi": "Cho em gọi món ở nhà ăn.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "reference"
+      },
+      {
+        "id": "jpd-vocab-w17",
+        "jp": "こちらへどうぞ",
+        "reading": "こちらへどうぞ",
+        "vi": "Xin mời đi lối này",
+        "ex": "新《あたら》しい 学生《がくせい》は こちらへ どうぞ。",
+        "exVi": "Mời học sinh mới đi lối này.",
+        "category": "Câu nói ngắn hay dùng",
         "layer": "reference"
       }
     ]
@@ -4820,6 +5195,690 @@ export const LESSON_01: LessonContent = makeLesson({
         "exVi": "Tôi cũng kịp hạn nộp bài tập về nhà."
       }
     ]
+  },
+  {
+    "id": "l1-exp-vb-hairu",
+    "jp": "入る",
+    "reading": "はいる",
+    "group": "I",
+    "particle": "[Nơi] に 入る",
+    "structure": "[Nơi] に 入ります",
+    "masu": "入ります",
+    "te": "入って",
+    "usage": "Đi vào trong một không gian (cổng trường, lớp học, phòng giáo viên). Nơi đi vào dùng に.",
+    "vi": "đi vào / bước vào",
+    "ex": "校門《こうもん》を 入《はい》って、教室《きょうしつ》に 入《はい》ります。",
+    "exVi": "Qua cổng trường rồi tôi bước vào phòng học.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Vào phòng học",
+        "phrase": "教室に入る",
+        "meaning": "Bước vào lớp trước giờ học.",
+        "ex": "チャイムが 鳴《な》る 前《まえ》に 教室《きょうしつ》に 入《はい》ります。",
+        "exVi": "Tôi vào lớp trước khi chuông reo."
+      },
+      {
+        "label": "Vào phòng giáo viên",
+        "phrase": "職員室に入る",
+        "meaning": "Xin phép rồi bước vào gặp thầy cô.",
+        "ex": "「失礼《しつれい》します」と 言《い》って 職員室《しょくいんしつ》に 入《はい》ります。",
+        "exVi": "Tôi nói 'Xin phép ạ' rồi bước vào phòng giáo viên."
+      },
+      {
+        "label": "Vào câu lạc bộ",
+        "phrase": "部活に入る",
+        "meaning": "Tham gia một câu lạc bộ ở trường.",
+        "ex": "来月《らいげつ》から サッカーの 部活《ぶかつ》に 入《はい》りたいです。",
+        "exVi": "Từ tháng sau tôi muốn tham gia câu lạc bộ bóng đá."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-deru",
+    "jp": "出る",
+    "reading": "でる",
+    "group": "II",
+    "particle": "[Nơi] を 出る",
+    "structure": "[Nơi] を 出ます",
+    "masu": "出ます",
+    "te": "出て",
+    "usage": "Đi ra khỏi một nơi (lớp học, cổng trường, thư viện). Nơi rời khỏi đi với を.",
+    "vi": "ra khỏi / đi ra",
+    "ex": "授業《じゅぎょう》の 後《あと》で 教室《きょうしつ》を 出《で》ます。",
+    "exVi": "Sau tiết học tôi ra khỏi phòng học.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Ra khỏi phòng học",
+        "phrase": "教室を出る",
+        "meaning": "Rời lớp khi hết tiết.",
+        "ex": "チャイムが 鳴《な》ってから 教室《きょうしつ》を 出《で》ました。",
+        "exVi": "Sau khi chuông reo tôi đã ra khỏi lớp."
+      },
+      {
+        "label": "Ra cổng trường",
+        "phrase": "校門を出る",
+        "meaning": "Ra khỏi cổng trường lúc tan học.",
+        "ex": "五時《ごじ》に 校門《こうもん》を 出《で》て 家《いえ》へ 帰《かえ》ります。",
+        "exVi": "5 giờ tôi ra khỏi cổng trường để về nhà."
+      },
+      {
+        "label": "Tham gia buổi tập",
+        "phrase": "練習に出る",
+        "meaning": "Có mặt tham gia buổi tập/tiết học.",
+        "ex": "今日《きょう》は 運動場《うんどうじょう》の 練習《れんしゅう》に 出《で》ます。",
+        "exVi": "Hôm nay tôi ra sân vận động tập luyện."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-aruku",
+    "jp": "歩く",
+    "reading": "あるく",
+    "group": "I",
+    "particle": "[Nơi] を 歩く",
+    "structure": "[Nơi] を 歩きます",
+    "masu": "歩きます",
+    "te": "歩いて",
+    "usage": "Đi bộ dọc theo một không gian (hành lang, sân trường, con đường). Đi với trợ từ を.",
+    "vi": "đi bộ",
+    "ex": "廊下《ろうか》は 静《しず》かに 歩《ある》きます。",
+    "exVi": "Ở hành lang phải đi bộ nhẹ nhàng.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Đi trên hành lang",
+        "phrase": "廊下を歩く",
+        "meaning": "Đi bộ đúng quy định trong trường.",
+        "ex": "廊下《ろうか》は 走《はし》らずに ゆっくり 歩《ある》きます。",
+        "exVi": "Ở hành lang không chạy mà đi bộ từ từ."
+      },
+      {
+        "label": "Đi bộ đến trường",
+        "phrase": "学校まで歩く",
+        "meaning": "Đi bộ từ nhà tới cổng trường.",
+        "ex": "家《いえ》から 校門《こうもん》まで 十分《じゅっぷん》 歩《ある》きます。",
+        "exVi": "Từ nhà đến cổng trường tôi đi bộ 10 phút."
+      },
+      {
+        "label": "Đi dạo sân trường",
+        "phrase": "校庭を歩く",
+        "meaning": "Đi bộ cùng bạn ở sân trường giờ ra chơi.",
+        "ex": "休《やす》み時間《じかん》に 友達《ともだち》と 校庭《こうてい》を 歩《ある》きました。",
+        "exVi": "Giờ ra chơi tôi đã đi bộ ở sân trường cùng bạn."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-hashiru",
+    "jp": "走る",
+    "reading": "はしる",
+    "group": "I",
+    "particle": "[Nơi] を 走る",
+    "structure": "[Nơi] を 走ります",
+    "masu": "走ります",
+    "te": "走って",
+    "usage": "Chạy ở sân vận động/sân trường, hoặc chạy vội để kịp giờ. Nơi chạy đi với を.",
+    "vi": "chạy",
+    "ex": "運動場《うんどうじょう》を 三周《さんしゅう》 走《はし》ります。",
+    "exVi": "Tôi chạy 3 vòng sân vận động.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Chạy trên sân vận động",
+        "phrase": "運動場を走る",
+        "meaning": "Tập chạy trong giờ thể dục hoặc câu lạc bộ.",
+        "ex": "放課後《ほうかご》、運動場《うんどうじょう》を 走《はし》りました。",
+        "exVi": "Sau giờ học tôi đã chạy ở sân vận động."
+      },
+      {
+        "label": "Cấm chạy hành lang",
+        "phrase": "廊下を走らない",
+        "meaning": "Nhắc nhở nội quy trong trường.",
+        "ex": "階段《かいだん》や 廊下《ろうか》を 走《はし》っては いけません。",
+        "exVi": "Không được chạy trên cầu thang hay hành lang."
+      },
+      {
+        "label": "Chạy cho kịp giờ",
+        "phrase": "急いで走る",
+        "meaning": "Chạy nhanh khi sắp trễ giờ vào lớp.",
+        "ex": "遅刻《ちこく》しそうなので、校門《こうもん》から 走《はし》りました。",
+        "exVi": "Vì sắp trễ giờ nên tôi đã chạy từ cổng trường."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-agaru",
+    "jp": "上がる",
+    "reading": "あがる",
+    "group": "I",
+    "particle": "[Cầu thang / tầng] を・に 上がる",
+    "structure": "階段《かいだん》を 上がります",
+    "masu": "上がります",
+    "te": "上がって",
+    "usage": "Đi lên cầu thang, lên tầng trên, hoặc điểm số tăng lên.",
+    "vi": "lên / tăng lên",
+    "ex": "階段《かいだん》を 上《あ》がって、三階《さんがい》の 教室《きょうしつ》へ 行《い》きます。",
+    "exVi": "Lên cầu thang rồi đi tới phòng học tầng 3.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Lên cầu thang",
+        "phrase": "階段を上がる",
+        "meaning": "Đi từ tầng dưới lên tầng trên.",
+        "ex": "図書館《としょかん》へ 行《い》くには、この 階段《かいだん》を 上《あ》がります。",
+        "exVi": "Để lên thư viện thì đi lên cầu thang này."
+      },
+      {
+        "label": "Lên bục phát biểu",
+        "phrase": "前に上がる",
+        "meaning": "Bước lên bục giảng.",
+        "ex": "名前《なまえ》を 呼《よ》ばれたら、黒板《こくばん》の 前《まえ》に 上《あ》がります。",
+        "exVi": "Khi được gọi tên thì bước lên trước bảng."
+      },
+      {
+        "label": "Điểm số tăng",
+        "phrase": "成績が上がる",
+        "meaning": "Kết quả học tập tiến bộ.",
+        "ex": "毎日《まいにち》 復習《ふくしゅう》すれば、成績《せいせき》が 上《あ》がります。",
+        "exVi": "Nếu ôn bài mỗi ngày thì thành tích sẽ tăng."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-oriru",
+    "jp": "降りる",
+    "reading": "おりる",
+    "group": "II",
+    "particle": "[Cầu thang / xe] を 降りる",
+    "structure": "階段《かいだん》を 降ります",
+    "masu": "降ります",
+    "te": "降りて",
+    "usage": "Đi xuống cầu thang hoặc xuống xe buýt/tàu. Nơi bước xuống đi với を.",
+    "vi": "đi xuống / xuống xe",
+    "ex": "階段《かいだん》を 降《お》りて、食堂《しょくどう》へ 行《い》きます。",
+    "exVi": "Xuống cầu thang rồi đi tới nhà ăn.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Xuống cầu thang",
+        "phrase": "階段を降りる",
+        "meaning": "Đi từ tầng trên xuống tầng trệt.",
+        "ex": "昼休《ひるやす》みに 一階《いっかい》まで 階段《かいだん》を 降《お》りました。",
+        "exVi": "Giờ nghỉ trưa tôi xuống cầu thang tới tầng 1."
+      },
+      {
+        "label": "Xuống xe buýt",
+        "phrase": "バスを降りる",
+        "meaning": "Xuống xe ở trạm trước cổng trường.",
+        "ex": "校門《こうもん》の 前《まえ》で バスを 降《お》ります。",
+        "exVi": "Tôi xuống xe buýt ở trước cổng trường."
+      },
+      {
+        "label": "Ra sân trường",
+        "phrase": "校庭に降りる",
+        "meaning": "Từ lớp học đi xuống sân trường.",
+        "ex": "体育館《たいいくかん》の 後《あと》で 校庭《こうてい》に 降《お》りました。",
+        "exVi": "Sau giờ ở nhà thể chất tôi xuống sân trường."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-suwaru",
+    "jp": "座る",
+    "reading": "すわる",
+    "group": "I",
+    "particle": "[Ghế / chỗ] に 座る",
+    "structure": "[Chỗ ngồi] に 座ります",
+    "masu": "座ります",
+    "te": "座って",
+    "usage": "Ngồi xuống ghế hoặc vào đúng chỗ ngồi của mình. Đích ngồi đi với に.",
+    "vi": "ngồi xuống",
+    "ex": "自分《じぶん》の 席《せき》に 座《すわ》ってください。",
+    "exVi": "Hãy ngồi vào chỗ của mình.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Ngồi vào chỗ trong lớp",
+        "phrase": "席に座る",
+        "meaning": "Ngồi vào bàn trước khi tiết học bắt đầu.",
+        "ex": "教室《きょうしつ》に 入《はい》ったら、すぐ 席《せき》に 座《すわ》ります。",
+        "exVi": "Vào lớp xong là ngồi ngay vào chỗ."
+      },
+      {
+        "label": "Ngồi ở thư viện",
+        "phrase": "図書館の椅子に座る",
+        "meaning": "Chọn bàn trống ngồi đọc sách.",
+        "ex": "図書館《としょかん》の 静《しず》かな 席《せき》に 座《すわ》って 読《よ》みました。",
+        "exVi": "Tôi ngồi ở chỗ yên tĩnh trong thư viện để đọc."
+      },
+      {
+        "label": "Ngồi ăn ở nhà ăn",
+        "phrase": "食堂のテーブルに座る",
+        "meaning": "Ngồi cùng bạn trong giờ nghỉ trưa.",
+        "ex": "食堂《しょくどう》で 友達《ともだち》の 隣《となり》に 座《すわ》りました。",
+        "exVi": "Tôi ngồi cạnh bạn ở nhà ăn."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-tatsu",
+    "jp": "立つ",
+    "reading": "たつ",
+    "group": "I",
+    "particle": "[Nơi] に 立つ",
+    "structure": "[Vị trí] に 立ちます",
+    "masu": "立ちます",
+    "te": "立って",
+    "usage": "Đứng dậy từ ghế hoặc đứng chờ tại một vị trí (cổng trường, bục giảng).",
+    "vi": "đứng lên / đứng",
+    "ex": "先生《せんせい》が 入《はい》ったら、みんな 席《せき》から 立《た》ちます。",
+    "exVi": "Khi thầy cô bước vào thì mọi người đứng dậy.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Đứng dậy chào cô",
+        "phrase": "起立して挨拶する",
+        "meaning": "Đứng lên đầu tiết học.",
+        "ex": "授業《じゅぎょう》の 前《まえ》に 立《た》って 挨拶《あいさつ》します。",
+        "exVi": "Trước giờ học cả lớp đứng dậy chào."
+      },
+      {
+        "label": "Đứng đợi ở cổng trường",
+        "phrase": "校門の前に立つ",
+        "meaning": "Đứng chờ bạn đến cùng vào lớp.",
+        "ex": "朝《あさ》、校門《こうもん》の 前《まえ》に 立《た》って 友達《ともだち》を 待《ま》っています。",
+        "exVi": "Sáng tôi đứng ở trước cổng trường đợi bạn."
+      },
+      {
+        "label": "Đứng trước bảng",
+        "phrase": "黒板の前に立つ",
+        "meaning": "Đứng trình bày bài trước lớp.",
+        "ex": "発表《はっぴょう》するとき、黒板《こくばん》の 前《まえ》に 立《た》ちます。",
+        "exVi": "Khi thuyết trình thì đứng trước bảng đen."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-akeru",
+    "jp": "開ける",
+    "reading": "あける",
+    "group": "II",
+    "particle": "[Cửa / sách] を 開ける",
+    "structure": "[Đồ vật] を 開けます",
+    "masu": "開けます",
+    "te": "開けて",
+    "usage": "Mở cửa lớp, mở cửa sổ, mở sách giáo khoa hoặc mở tủ giày. Tân ngữ đi với を.",
+    "vi": "mở",
+    "ex": "教室《きょうしつ》の 窓《まど》を 開《あ》けてください。",
+    "exVi": "Hãy mở cửa sổ phòng học.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Mở cửa sổ thoáng khí",
+        "phrase": "窓を開ける",
+        "meaning": "Mở cửa sổ phòng học vào buổi sáng.",
+        "ex": "暑《あつ》いので、教室《きょうしつ》の 窓《まど》を 開《あ》けてもいいですか。",
+        "exVi": "Vì nóng nên em mở cửa sổ lớp học được không ạ?"
+      },
+      {
+        "label": "Mở sách giáo khoa",
+        "phrase": "教科書を開ける",
+        "meaning": "Mở đúng trang bài học.",
+        "ex": "教科書《きょうかしょ》の 十《じゅう》ページを 開《あ》けてください。",
+        "exVi": "Hãy mở sách giáo khoa trang 10."
+      },
+      {
+        "label": "Mở cửa phòng giáo viên",
+        "phrase": "職員室のドアを開ける",
+        "meaning": "Gõ cửa trước khi mở cửa phòng giáo viên.",
+        "ex": "ノックしてから 職員室《しょくいんしつ》の ドアを 開《あ》けます。",
+        "exVi": "Gõ cửa xong rồi mới mở cửa phòng giáo viên."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-shimeru",
+    "jp": "閉める",
+    "reading": "しめる",
+    "group": "II",
+    "particle": "[Cửa] を 閉める",
+    "structure": "[Cửa / cửa sổ] を 閉めます",
+    "masu": "閉めます",
+    "te": "閉めて",
+    "usage": "Đóng cửa phòng học, đóng cửa sổ khi bật điều hòa hoặc khi tan học.",
+    "vi": "đóng",
+    "ex": "エアコンを つけるから、ドアを 閉《し》めてください。",
+    "exVi": "Vì bật điều hòa nên hãy đóng cửa lại nhé.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Đóng cửa lớp",
+        "phrase": "ドアを閉める",
+        "meaning": "Đóng cửa phòng học cho đỡ ồn.",
+        "ex": "廊下《ろうか》が うるさいので、ドアを 閉《し》めました。",
+        "exVi": "Vì hành lang ồn nên tôi đã đóng cửa lại."
+      },
+      {
+        "label": "Đóng cửa sổ trước khi về",
+        "phrase": "窓を閉める",
+        "meaning": "Kiểm tra đóng kín cửa sổ cuối ngày.",
+        "ex": "帰《かえ》る 前《まえ》に 教室《きょうしつ》の 窓《まど》を 閉《し》めましょう。",
+        "exVi": "Trước khi về hãy đóng cửa sổ phòng học nhé."
+      },
+      {
+        "label": "Đóng tủ giày",
+        "phrase": "下駄箱を閉める",
+        "meaning": "Đóng ngăn tủ giày gọn gàng.",
+        "ex": "靴《くつ》を 入《い》れてから 下駄箱《げたばこ》を 閉《し》めます。",
+        "exVi": "Cất giày xong rồi đóng tủ giày lại."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-nugu",
+    "jp": "脱ぐ",
+    "reading": "ぬぐ",
+    "group": "I",
+    "particle": "[Giày / áo] を 脱ぐ",
+    "structure": "[Giày / áo khoác] を 脱ぎます",
+    "masu": "脱ぎます",
+    "te": "脱いで",
+    "usage": "Cởi giày trước khi vào tòa nhà hoặc cởi áo khoác khi vào lớp.",
+    "vi": "cởi (giày, quần áo)",
+    "ex": "昇降口《しょうこうぐち》で 靴《くつ》を 脱《ぬ》ぎます。",
+    "exVi": "Tôi cởi giày ở lối vào khu tủ giày.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Cởi giày ở tủ giày",
+        "phrase": "靴を脱ぐ",
+        "meaning": "Tháo giày ngoài trời trước khi vào hành lang.",
+        "ex": "玄関《げんかん》で 靴《くつ》を 脱《ぬ》いでから 上履き《うわばき》を 履《は》きます。",
+        "exVi": "Cởi giày ở cửa vào rồi mới đi dép trong trường."
+      },
+      {
+        "label": "Cởi áo khoác",
+        "phrase": "コートを脱ぐ",
+        "meaning": "Cởi áo khoác khi ngồi vào bàn học.",
+        "ex": "教室《きょうしつ》が 暖《あたた》かいので、コートを 脱《ぬ》ぎました。",
+        "exVi": "Vì phòng học ấm nên tôi đã cởi áo khoác."
+      },
+      {
+        "label": "Không đi giày vào phòng",
+        "phrase": "靴を脱がないで入るな",
+        "meaning": "Nội quy ở phòng y tế / phòng thể chất.",
+        "ex": "保健室《ほけんしつ》では 靴《くつ》を 脱《ぬ》がなければなりません。",
+        "exVi": "Ở phòng y tế phải cởi giày ra."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-haku",
+    "jp": "履く",
+    "reading": "はく",
+    "group": "I",
+    "particle": "[Giày / dép / quần] を 履く",
+    "structure": "[Giày / dép] を 履きます",
+    "masu": "履きます",
+    "te": "履いて",
+    "usage": "Xỏ giày, dép trong trường (上履き) hoặc mặc quần/váy từ eo trở xuống.",
+    "vi": "đi (giày, dép), mặc (quần)",
+    "ex": "下駄箱《げたばこ》で 上履《うわば》きを 履《は》きます。",
+    "exVi": "Tôi đi dép trong trường ở tủ giày.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Đi dép trong trường",
+        "phrase": "上履きを履く",
+        "meaning": "Đổi sang dép đi bên trong tòa nhà học.",
+        "ex": "学校《がっこう》の 中《なか》では いつも 上履《うわば》きを 履《は》いています。",
+        "exVi": "Bên trong trường lúc nào cũng đi dép trong trường."
+      },
+      {
+        "label": "Đi giày thể thao",
+        "phrase": "運動靴を履く",
+        "meaning": "Mang giày thể thao ra sân vận động.",
+        "ex": "体育《たいいく》の 前《まえ》に 運動靴《うんどうぐつ》を 履《は》きました。",
+        "exVi": "Trước giờ thể dục tôi đã mang giày thể thao."
+      },
+      {
+        "label": "Đổi lại giày về nhà",
+        "phrase": "靴に履き替える",
+        "meaning": "Tan học ra tủ giày đổi lại giày đi đường.",
+        "ex": "放課後《ほうかご》、下駄箱《げたばこ》で 外《そと》の 靴《くつ》を 履《は》きます。",
+        "exVi": "Tan học tôi mang lại giày đi ngoài ở tủ giày."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-narabu",
+    "jp": "並ぶ",
+    "reading": "ならぶ",
+    "group": "I",
+    "particle": "[Nơi] に 並ぶ",
+    "structure": "[Nơi / hàng] に 並びます",
+    "masu": "並びます",
+    "te": "並んで",
+    "usage": "Đứng xếp hàng theo thứ tự ở nhà ăn, sân trường hoặc trước cổng.",
+    "vi": "xếp hàng",
+    "ex": "昼休《ひるやす》みは 食堂《しょくどう》の 前《まえ》に 並《なら》びます。",
+    "exVi": "Giờ nghỉ trưa mọi người xếp hàng trước nhà ăn.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Xếp hàng ở nhà ăn",
+        "phrase": "食堂に並ぶ",
+        "meaning": "Xếp hàng chờ lấy cơm trưa.",
+        "ex": "食堂《しょくどう》が 混《こ》んでいるので、静《しず》かに 並《なら》びましょう。",
+        "exVi": "Vì nhà ăn đông nên mình xếp hàng trật tự nhé."
+      },
+      {
+        "label": "Xếp hàng ở sân trường",
+        "phrase": "校庭に並ぶ",
+        "meaning": "Xếp hàng theo lớp khi chào cờ hoặc tập trung.",
+        "ex": "校庭《こうてい》に クラスごとに 並《なら》んでください。",
+        "exVi": "Hãy xếp hàng theo từng lớp ở sân trường."
+      },
+      {
+        "label": "Xếp hàng nộp bài",
+        "phrase": "机の前に並ぶ",
+        "meaning": "Xếp hàng nộp bài kiểm tra cho cô.",
+        "ex": "順番《じゅんばん》に 先生《せんせい》の 机《つくえ》の 前《まえ》に 並《なら》びます。",
+        "exVi": "Lần lượt xếp hàng trước bàn giáo viên."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-sagasu",
+    "jp": "探す",
+    "reading": "さがす",
+    "group": "I",
+    "particle": "[Vật / người] を 探す",
+    "structure": "[Cái gì] を 探します",
+    "masu": "探します",
+    "te": "探して",
+    "usage": "Tìm sách trong thư viện, tìm đồ đánh rơi hoặc tìm phòng học.",
+    "vi": "tìm kiếm",
+    "ex": "図書館《としょかん》で 日本語《にほんご》の 本《ほん》を 探《さが》します。",
+    "exVi": "Tôi tìm sách tiếng Nhật ở thư viện.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Tìm sách ở thư viện",
+        "phrase": "図書館で本を探す",
+        "meaning": "Tìm tài liệu học hoặc sách tham khảo.",
+        "ex": "レポートの 本《ほん》を 図書館《としょかん》で 探《さが》しています。",
+        "exVi": "Tôi đang tìm sách làm báo cáo ở thư viện."
+      },
+      {
+        "label": "Tìm đồ để quên",
+        "phrase": "忘れ物を探す",
+        "meaning": "Tìm bút hoặc vở bị rơi ở lớp.",
+        "ex": "教室《きょうしつ》で なくした ペンを 探《さが》しました。",
+        "exVi": "Tôi đã tìm cây bút bị mất trong lớp."
+      },
+      {
+        "label": "Tìm thầy cô",
+        "phrase": "先生を探す",
+        "meaning": "Qua phòng giáo viên hỏi tìm cô.",
+        "ex": "職員室《しょくいんしつ》へ 田中《たなか》先生《せんせい》を 探《さが》しに 行《い》きました。",
+        "exVi": "Tôi đã tới phòng giáo viên để tìm cô Tanaka."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-shiraberu",
+    "jp": "調べる",
+    "reading": "しらべる",
+    "group": "II",
+    "particle": "[Nội dung] を [Bằng gì] で 調べる",
+    "structure": "[Từ / thông tin] を 調べます",
+    "masu": "調べます",
+    "te": "調べて",
+    "usage": "Tra nghĩa từ trong từ điển, tra cứu tài liệu ở thư viện hoặc kiểm tra lịch học.",
+    "vi": "tra cứu / tìm hiểu",
+    "ex": "図書館《としょかん》の 辞書《じしょ》で 意味《いみ》を 調《しら》べます。",
+    "exVi": "Tôi tra nghĩa bằng từ điển ở thư viện.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Tra từ điển",
+        "phrase": "辞書で調べる",
+        "meaning": "Tra nghĩa hoặc cách đọc chữ Kanji mới.",
+        "ex": "分《わ》からない 漢字《かんじ》を 辞書《じしょ》で 調《しら》べます。",
+        "exVi": "Tôi tra chữ Kanji chưa biết bằng từ điển."
+      },
+      {
+        "label": "Kiểm tra thời khóa biểu",
+        "phrase": "時間割を調べる",
+        "meaning": "Xem ngày mai học tiết gì ở đâu.",
+        "ex": "掲示板《けいじばん》で 明日《あした》の 教室《きょうしつ》を 調《しら》べました。",
+        "exVi": "Tôi đã xem phòng học ngày mai trên bảng thông báo."
+      },
+      {
+        "label": "Nghiên cứu tài liệu",
+        "phrase": "図書館で調べる",
+        "meaning": "Tìm thông tin cho bài thuyết trình.",
+        "ex": "発表《はっぴょう》の ため、図書館《としょかん》で 日本《にほん》の 文化《ぶんか》を 調《しら》べます。",
+        "exVi": "Tôi tra cứu về văn hóa Nhật ở thư viện để thuyết trình."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-katazukeru",
+    "jp": "片付ける",
+    "reading": "かたづける",
+    "group": "II",
+    "particle": "[Đồ đạc] を 片付ける",
+    "structure": "[Đồ / khay / bàn] を 片付けます",
+    "masu": "片付けます",
+    "te": "片付けて",
+    "usage": "Thu dọn khay sau bữa ăn ở nhà ăn, dọn bàn học, hoặc cất gọn giày dép.",
+    "vi": "dọn dẹp / cất gọn",
+    "ex": "食堂《しょくどう》で 食《た》べたら、お皿《さら》を 片《かた》づけます。",
+    "exVi": "Ăn ở nhà ăn xong thì dọn khay đĩa gọn gàng.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Dọn khay ở nhà ăn",
+        "phrase": "食堂で片付ける",
+        "meaning": "Trả khay ăn vào đúng chỗ quy định.",
+        "ex": "昼《ひる》ご飯《はん》の 後《あと》で、お盆《ぼん》を 片《かた》づけました。",
+        "exVi": "Sau bữa trưa tôi đã dọn khay cơm."
+      },
+      {
+        "label": "Dọn bàn học",
+        "phrase": "机の上を片付ける",
+        "meaning": "Cất sách vở vào cặp trước khi ra về.",
+        "ex": "帰《かえ》る 前《まえ》に 机《つくえ》の 上《うえ》を 片《かた》づけます。",
+        "exVi": "Trước khi về tôi dọn gọn mặt bàn."
+      },
+      {
+        "label": "Cất giày vào tủ",
+        "phrase": "靴を片付ける",
+        "meaning": "Đặt giày ngay ngắn vào tủ giày.",
+        "ex": "下駄箱《げたばこ》に 靴《くつ》を きちんと 片《かた》づけましょう。",
+        "exVi": "Hãy cất giày ngay ngắn vào tủ giày nhé."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-atsumaru",
+    "jp": "集まる",
+    "reading": "あつまる",
+    "group": "I",
+    "particle": "[Nơi] に 集まる",
+    "structure": "[Địa điểm] に 集まります",
+    "masu": "集まります",
+    "te": "集まって",
+    "usage": "Tập hợp đông người tại một địa điểm (sân trường, hội trường, sân vận động).",
+    "vi": "tập trung / tụ họp",
+    "ex": "朝《あさ》 九時《くじ》に 校庭《こうてい》に 集《あつ》まります。",
+    "exVi": "Sáng 9 giờ tập trung ở sân trường.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Tập trung ở sân trường",
+        "phrase": "校庭に集まる",
+        "meaning": "Cả lớp tập hợp ngoài sân.",
+        "ex": "チャイムが 鳴《な》ったら、校庭《こうてい》に 集《あつ》まってください。",
+        "exVi": "Khi chuông reo hãy tập trung ở sân trường."
+      },
+      {
+        "label": "Tập trung ở hội trường",
+        "phrase": "講堂に集まる",
+        "meaning": "Dự lễ khai giảng hoặc thông báo chung.",
+        "ex": "全校《ぜんこう》の 学生《がくせい》が 講堂《こうどう》に 集《あつ》まりました。",
+        "exVi": "Học sinh toàn trường đã tập trung ở hội trường."
+      },
+      {
+        "label": "Họp nhóm ở thư viện",
+        "phrase": "図書館に集まる",
+        "meaning": "Hẹn bạn cùng nhóm làm bài tập.",
+        "ex": "放課後《ほうかご》、図書館《としょかん》に 集《あつ》まって 相談《そうだん》しよう。",
+        "exVi": "Tan học tụi mình tập trung ở thư viện bàn bạc nhé."
+      }
+    ]
+  },
+  {
+    "id": "l1-exp-vb-aisatsu",
+    "jp": "挨拶する",
+    "reading": "あいさつする",
+    "group": "III",
+    "particle": "[Ai] に 挨拶する",
+    "structure": "[Người] に 挨拶します",
+    "masu": "挨拶します",
+    "te": "挨拶して",
+    "usage": "Chào hỏi thầy cô hoặc bạn bè ở cổng trường, hành lang, phòng giáo viên.",
+    "vi": "chào hỏi",
+    "ex": "校門《こうもん》で 先生《せんせい》に 元気《げんき》よく 挨拶《あいさつ》します。",
+    "exVi": "Tôi chào thầy cô thật tươi tỉnh ở cổng trường.",
+    "isExpanded": true,
+    "useCases": [
+      {
+        "label": "Chào ở cổng trường",
+        "phrase": "校門で挨拶する",
+        "meaning": "Chào buổi sáng thầy cô trực cổng.",
+        "ex": "朝《あさ》、校門《こうもん》で 「おはようございます」と 挨拶《あいさつ》します。",
+        "exVi": "Buổi sáng tôi chào 'Ohayou gozaimasu' ở cổng trường."
+      },
+      {
+        "label": "Chào ở hành lang",
+        "phrase": "廊下で挨拶する",
+        "meaning": "Gặp giáo viên trên hành lang thì gật đầu chào.",
+        "ex": "廊下《ろうか》で 先生《せんせい》に 会《あ》ったら 挨拶《あいさつ》しましょう。",
+        "exVi": "Gặp thầy cô ở hành lang thì hãy chào nhé."
+      },
+      {
+        "label": "Chào khi vào phòng giáo viên",
+        "phrase": "職員室で挨拶する",
+        "meaning": "Nói câu xin phép lịch sự trước khi hỏi bài.",
+        "ex": "職員室《しょくいんしつ》に 入《はい》るとき、まず 挨拶《あいさつ》します。",
+        "exVi": "Khi vào phòng giáo viên, trước hết phải chào hỏi."
+      }
+    ]
   }
 ],
   kanji: [
@@ -6222,6 +7281,443 @@ export const LESSON_01: LessonContent = makeLesson({
 ],
   grammar: [
   {
+    "id": "l1-p1-node",
+    "title": "〜ので",
+    "formula": "Thể thường (なA・N + な) + ので",
+    "useVi": "Dùng để nêu nguyên nhân khách quan hoặc lý do lịch sự, nhẹ nhàng khi xin phép hay giải thích.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "バスが 遅《おそ》れたので、遅刻《ちこく》しました。",
+        "vi": "Vì xe buýt bị trễ nên em đã đến muộn."
+      },
+      {
+        "jp": "頭《あたま》が 痛《いた》いので、保健室《ほけんしつ》へ 行《い》ってもいいですか。",
+        "vi": "Vì em đau đầu nên em xuống phòng y tế được không ạ?"
+      }
+    ],
+    "dialogueJp": "バスが 遅《おそ》れたので、遅刻《ちこく》してすみません。",
+    "dialogueVi": "Vì xe buýt bị trễ nên xin lỗi em đến muộn."
+  },
+  {
+    "id": "l1-p1-kara",
+    "title": "〜から",
+    "formula": "Thể thường / ます + から",
+    "useVi": "Dùng để nêu lý do chủ quan của người nói, thường đứng trước lời mời, nhờ vả hoặc quyết định.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "明日《あした》 試験《しけん》が ありますから、今日《きょう》は 図書館《としょかん》で 勉強《べんきょう》します。",
+        "vi": "Vì ngày mai có bài kiểm tra nên hôm nay tôi học ở thư viện."
+      },
+      {
+        "jp": "危《あぶ》ないから、廊下《ろうか》を 走《はし》らないでね。",
+        "vi": "Vì nguy hiểm đấy, đừng chạy ở hành lang nhé."
+      }
+    ],
+    "dialogueJp": "テストが 近いから、図書館《としょかん》で 復習《ふくしゅう》しよう。",
+    "dialogueVi": "Vì sắp thi rồi nên tụi mình ôn bài ở thư viện nhé."
+  },
+  {
+    "id": "l1-p1-kedo",
+    "title": "〜けど",
+    "formula": "Thể thường / ます + けど",
+    "useVi": "Dùng để nối hai vế tương phản nhẹ hoặc mở đầu câu nói tự nhiên trong giao tiếp hằng ngày.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "昨日《きのう》 宿題《しゅくだい》を したけど、少《すこ》し 難《むずか》しかったです。",
+        "vi": "Hôm qua mình làm bài tập rồi nhưng hơi khó một chút."
+      },
+      {
+        "jp": "すみません、職員室《しょくいんしつ》へ 行《い》きたいんですけど、どこですか。",
+        "vi": "Xin lỗi, mình muốn đến phòng giáo viên nhưng nó ở đâu vậy?"
+      }
+    ],
+    "dialogueJp": "宿題《しゅくだい》は 難《むずか》しかったけど、なんとか 終《お》わったよ。",
+    "dialogueVi": "Bài tập khó nhưng mình cũng làm xong rồi."
+  },
+  {
+    "id": "l1-p1-noni",
+    "title": "〜のに",
+    "formula": "Thể thường (なA・N + な) + のに",
+    "useVi": "Dùng để diễn tả kết quả trái hẳn với dự đoán, mang cảm giác ngạc nhiên hoặc tiếc nuối.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "早《はや》く 家《いえ》を 出《で》たのに、バスに 遅《おく》れました。",
+        "vi": "Ra khỏi nhà sớm rồi vậy mà vẫn bị trễ xe buýt."
+      },
+      {
+        "jp": "たくさん 練習《れんしゅう》したのに、テストは 難《むずか》しかったです。",
+        "vi": "Luyện tập nhiều thế mà bài kiểm tra vẫn khó."
+      }
+    ],
+    "dialogueJp": "昨日《きのう》 遅《おそ》くまで 勉強《べんきょう》したのに、まだ 覚《おぼ》えられないの。",
+    "dialogueVi": "Hôm qua học đến khuya vậy mà mình vẫn chưa nhớ hết."
+  },
+  {
+    "id": "l1-p1-tara",
+    "title": "〜たら",
+    "formula": "V-た / いA-かった / なA・N-だった + ら",
+    "useVi": "Dùng để nói điều kiện 'nếu ... thì ...' hoặc mốc 'sau khi việc A xong thì làm B'.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "学校《がっこう》に 着《つ》いたら、まず 下駄箱《げたばこ》で 靴《くつ》を 履《は》き替《か》えます。",
+        "vi": "Khi đến trường rồi thì trước tiên đổi giày ở tủ giày."
+      },
+      {
+        "jp": "時間《じかん》が あったら、放課後《ほうかご》 図書館《としょかん》へ 行《い》きませんか。",
+        "vi": "Nếu có thời gian thì tan học cùng ra thư viện nhé?"
+      }
+    ],
+    "dialogueJp": "授業《じゅぎょう》が 終《お》わったら、食堂《しょくどう》へ 行《い》こう。",
+    "dialogueVi": "Hết tiết học rồi thì tụi mình xuống nhà ăn nhé."
+  },
+  {
+    "id": "l1-p1-temoii",
+    "title": "〜てもいい",
+    "formula": "V-て + もいい（ですか）",
+    "useVi": "Dùng để xin phép làm gì đó hoặc báo cho người khác biết là được phép làm.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "すみません、教室《きょうしつ》の 窓《まど》を 開《あ》けてもいいですか。",
+        "vi": "Xin lỗi, em mở cửa sổ lớp học được không ạ?"
+      },
+      {
+        "jp": "この 辞書《じしょ》を 借《か》りてもいいですよ。",
+        "vi": "Cậu mượn quyển từ điển này cũng được đấy."
+      }
+    ],
+    "dialogueJp": "この ペン、借《か》りてもいい？",
+    "dialogueVi": "Tớ mượn cây bút này được không?"
+  },
+  {
+    "id": "l1-p1-tewaikenai",
+    "title": "〜てはいけない",
+    "formula": "V-て + はいけない / はいけません",
+    "useVi": "Dùng để nêu điều bị cấm theo nội quy, tuyệt đối không được phép làm.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "廊下《ろうか》や 階段《かいだん》を 走《はし》っては いけません。",
+        "vi": "Không được chạy trên hành lang hay cầu thang."
+      },
+      {
+        "jp": "図書館《としょかん》の 中《なか》で 大《おお》きい 声《こえ》で 話《はな》しては いけません。",
+        "vi": "Không được nói chuyện to tiếng trong thư viện."
+      }
+    ],
+    "dialogueJp": "図書館《としょかん》では 話《はな》してはいけないんだよ。",
+    "dialogueVi": "Trong thư viện là không được nói chuyện đâu đấy."
+  },
+  {
+    "id": "g-tekudasai",
+    "title": "〜てください",
+    "formula": "V-て + ください",
+    "useVi": "Dùng để nhờ vả, đề nghị hoặc hướng dẫn ai đó làm việc gì một cách lịch sự.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "ゆっくり 話《はな》してください。",
+        "vi": "Cô nói chậm giúp em ạ."
+      },
+      {
+        "jp": "十時《じゅうじ》までに 校庭《こうてい》に 集《あつ》まってください。",
+        "vi": "Hãy tập trung ở sân trường trước 10 giờ."
+      }
+    ],
+    "dialogueJp": "すみません、もう一度《いちど》 言《い》ってください。",
+    "dialogueVi": "Xin lỗi, nói lại một lần nữa giúp mình."
+  },
+  {
+    "id": "l1-p1-nakerebanaranai",
+    "title": "〜なければなりません",
+    "formula": "V-ない (bỏ い) + ければなりません",
+    "useVi": "Dùng để diễn tả việc bắt buộc phải làm theo quy định hoặc trách nhiệm.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "明日《あした》までに 宿題《しゅくだい》を 職員室《しょくいんしつ》へ 出《だ》さなければなりません。",
+        "vi": "Phải nộp bài tập tới phòng giáo viên trước ngày mai."
+      },
+      {
+        "jp": "昇降口《しょうこうぐち》で 上履《うわば》きに 履《は》き替《か》えなければなりません。",
+        "vi": "Phải đổi sang dép đi trong trường ở lối vào tủ giày."
+      }
+    ],
+    "dialogueJp": "今日《きょう》 帰《かえ》る 前《まえ》に 宿題《しゅくだい》を 出《だ》さなければなりません。",
+    "dialogueVi": "Hôm nay trước khi về phải nộp bài tập."
+  },
+  {
+    "id": "l1-p1-tahougaii",
+    "title": "〜たほうがいい",
+    "formula": "V-た / V-ない + ほうがいい（です）",
+    "useVi": "Dùng để khuyên người khác nên làm hay không nên làm một việc nào đó.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "分《わ》からないときは 職員室《しょくいんしつ》で 先生《せんせい》に 相談《そうだん》したほうがいいです。",
+        "vi": "Khi không hiểu thì nên tới phòng giáo viên hỏi ý kiến thầy cô."
+      },
+      {
+        "jp": "階段《かいだん》は 危《あぶ》ないから、走《はし》らないほうがいいよ。",
+        "vi": "Cầu thang nguy hiểm đấy, đừng chạy thì hơn."
+      }
+    ],
+    "dialogueJp": "授業《じゅぎょう》の 後《あと》で、先生《せんせい》に 相談《そうだん》したほうがいいよ。",
+    "dialogueVi": "Sau tiết học cậu nên trao đổi với cô giáo đấy."
+  },
+  {
+    "id": "l1-p1-toomou",
+    "title": "〜と思う",
+    "formula": "Thể thường + と 思う / 思います",
+    "useVi": "Dùng để bày tỏ suy nghĩ, nhận xét hoặc phán đoán của bản thân ('tôi nghĩ là ...').",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "今日《きょう》の 試験《しけん》は 少《すこ》し 難《むずか》しいと 思《おも》います。",
+        "vi": "Tôi nghĩ bài kiểm tra hôm nay hơi khó."
+      },
+      {
+        "jp": "図書館《としょかん》の ほうが 静《しず》かだと 思《おも》うよ。",
+        "vi": "Mình nghĩ ở thư viện yên tĩnh hơn đấy."
+      }
+    ],
+    "dialogueJp": "今度《こんど》の 試験《しけん》は 難《むずか》しいと 思《おも》うよ。",
+    "dialogueVi": "Mình nghĩ bài kiểm tra lần này khó đấy."
+  },
+  {
+    "id": "l1-p1-toiimashita",
+    "title": "〜と言いました",
+    "formula": "「Lời nói」 / Thể thường + と 言いました",
+    "useVi": "Dùng để tường thuật hoặc nhắc lại lời thầy cô, bạn bè đã nói.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "先生《せんせい》は「明日《あした》、テストを します」と 言《い》いました。",
+        "vi": "Cô giáo đã nói rằng 'Ngày mai sẽ làm bài kiểm tra'."
+      },
+      {
+        "jp": "レンさんは 午後《ごご》 体育館《たいいくかん》に 集《あつ》まると 言《い》いました。",
+        "vi": "Ren đã nói là buổi chiều tập trung ở nhà thể chất."
+      }
+    ],
+    "dialogueJp": "先生《せんせい》は「明日《あした》、提出《ていしゅつ》してください」と 言《い》ったの。",
+    "dialogueVi": "Cô giáo đã bảo là 'Ngày mai hãy nộp bài nhé'."
+  },
+  {
+    "id": "l1-p1-tai",
+    "title": "〜たい",
+    "formula": "V-ます (bỏ ます) + たい（です）",
+    "useVi": "Dùng để nói mong muốn của bản thân muốn làm một hành động nào đó.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "昼休《ひるやす》みに 食堂《しょくどう》で カレーを 食《た》べたいです。",
+        "vi": "Giờ nghỉ trưa tôi muốn ăn cà-ri ở nhà ăn."
+      },
+      {
+        "jp": "放課後《ほうかご》、運動場《うんどうじょう》で サッカーを したいです。",
+        "vi": "Sau giờ học tôi muốn chơi đá bóng ở sân vận động."
+      }
+    ],
+    "dialogueJp": "昼休《ひるやす》みに 食堂《しょくどう》へ 行《い》きたいな。",
+    "dialogueVi": "Giờ nghỉ trưa mình muốn xuống nhà ăn quá."
+  },
+  {
+    "id": "l1-p1-takunai",
+    "title": "〜たくない",
+    "formula": "V-ます (bỏ ます) + たくない（です）",
+    "useVi": "Dùng để nói bản thân không muốn làm hành động gì đó (phủ định của 〜たい).",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "学校《がっこう》に 遅刻《ちこく》したくないです。",
+        "vi": "Tôi không muốn đi học muộn."
+      },
+      {
+        "jp": "テストで 悪《わる》い 点《てん》を 取《と》りたくないから、よく 復習《ふくしゅう》します。",
+        "vi": "Vì không muốn bị điểm kém nên tôi ôn bài thật kỹ."
+      }
+    ],
+    "dialogueJp": "明日《あした》は 絶対《ぜったい》 遅刻《ちこく》したくないよ。",
+    "dialogueVi": "Ngày mai nhất định mình không muốn đi muộn đâu."
+  },
+  {
+    "id": "l1-p1-kotogadekiru",
+    "title": "〜ことができる",
+    "formula": "V-る + ことが できる / できます",
+    "useVi": "Dùng để diễn tả khả năng làm được việc gì đó hoặc điều kiện cho phép làm.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "図書館《としょかん》で 辞書《じしょ》を 借《か》りることが できます。",
+        "vi": "Ở thư viện có thể mượn từ điển."
+      },
+      {
+        "jp": "私《わたし》は 日本語《にほんご》で 簡単《かんたん》な 質問《しつもん》を することが できます。",
+        "vi": "Tôi có thể đặt câu hỏi đơn giản bằng tiếng Nhật."
+      }
+    ],
+    "dialogueJp": "図書館《としょかん》では パソコンで 調《しら》べることが できるよ。",
+    "dialogueVi": "Ở thư viện có thể tra cứu bằng máy tính đấy."
+  },
+  {
+    "id": "l1-p1-nagara",
+    "title": "〜ながら",
+    "formula": "V₁-ます (bỏ ます) + ながら、V₂",
+    "useVi": "Dùng để diễn tả một người làm đồng thời hai hành động ('vừa V₁ vừa V₂').",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "先生《せんせい》の 話《はなし》を 聞《き》きながら、ノートに 書《か》きます。",
+        "vi": "Tôi vừa nghe cô giảng vừa ghi vào vở."
+      },
+      {
+        "jp": "校庭《こうてい》を 歩《ある》きながら、友達《ともだち》と 話《はな》しました。",
+        "vi": "Tôi vừa đi bộ ở sân trường vừa nói chuyện với bạn."
+      }
+    ],
+    "dialogueJp": "コーヒーを 飲《の》みながら、明日《あした》の 予習《よしゅう》を しよう。",
+    "dialogueVi": "Vừa uống cà phê vừa chuẩn bị bài ngày mai nhé."
+  },
+  {
+    "id": "l1-p1-atode",
+    "title": "〜あとで",
+    "formula": "V-た / N の + あとで",
+    "useVi": "Dùng để nói hành động xảy ra sau khi việc trước hoặc sự kiện đó kết thúc.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "授業《じゅぎょう》の 後《あと》で、職員室《しょくいんしつ》へ 行《い》きます。",
+        "vi": "Sau giờ học tôi sẽ đến phòng giáo viên."
+      },
+      {
+        "jp": "昼《ひる》ご飯《はん》を 食《た》べた 後《あと》で、校庭《こうてい》へ 出《で》ましょう。",
+        "vi": "Sau khi ăn trưa xong mình ra sân trường nhé."
+      }
+    ],
+    "dialogueJp": "授業《じゅぎょう》の 後《あと》で、図書館《としょかん》で 勉強《べんきょう》しようか。",
+    "dialogueVi": "Sau tiết học mình học ở thư viện nhé?"
+  },
+  {
+    "id": "l1-p1-maeni",
+    "title": "〜まえに",
+    "formula": "V-る / N の + まえに",
+    "useVi": "Dùng để nói hành động cần làm trước khi một việc khác diễn ra.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "教室《きょうしつ》に 入《はい》る 前《まえ》に、下駄箱《げたばこ》で 靴《くつ》を 履《は》き替《か》えます。",
+        "vi": "Trước khi vào lớp, tôi đổi giày ở tủ giày."
+      },
+      {
+        "jp": "試験《しけん》の 前《まえ》に 掲示板《けいじばん》を 確認《かくにん》してください。",
+        "vi": "Trước kỳ thi hãy kiểm tra bảng thông báo nhé."
+      }
+    ],
+    "dialogueJp": "帰《かえ》る 前《まえ》に 掲示板《けいじばん》を 見《み》ておこう。",
+    "dialogueVi": "Trước khi về tụi mình xem qua bảng thông báo nhé."
+  },
+  {
+    "id": "l1-p1-tekara",
+    "title": "〜てから",
+    "formula": "V₁-て + から、V₂",
+    "useVi": "Dùng để nhấn mạnh làm xong hẳn V₁ rồi tiếp theo mới làm V₂.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "宿題《しゅくだい》を 出《だ》してから、食堂《しょくどう》へ 行《い》きます。",
+        "vi": "Nộp bài tập xong rồi tôi mới xuống nhà ăn."
+      },
+      {
+        "jp": "よく 復習《ふくしゅう》してから、帰《かえ》りましょう。",
+        "vi": "Ôn bài kỹ xong rồi mình hãy về."
+      }
+    ],
+    "dialogueJp": "職員室《しょくいんしつ》に レポートを 出《だ》してから、図書館《としょかん》へ 行《い》くよ。",
+    "dialogueVi": "Nộp báo cáo ở phòng giáo viên xong rồi mình sang thư viện."
+  },
+  {
+    "id": "l1-p1-taritari",
+    "title": "〜たり〜たり",
+    "formula": "V₁-たり、V₂-たり する / します",
+    "useVi": "Dùng để liệt kê hai hay nhiều hành động tiêu biểu diễn ra xen kẽ nhau.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "放課後《ほうかご》は 図書館《としょかん》で 本《ほん》を 読《よ》んだり、宿題《しゅくだい》を したりします。",
+        "vi": "Sau giờ học tôi lúc thì đọc sách ở thư viện, lúc thì làm bài tập."
+      },
+      {
+        "jp": "昼休《ひるやす》みに 食堂《しょくどう》で ご飯《はん》を 食《た》べたり、校庭《こうてい》を 歩《ある》いたりします。",
+        "vi": "Giờ nghỉ trưa tôi lúc ăn cơm ở nhà ăn, lúc đi dạo ở sân trường."
+      }
+    ],
+    "dialogueJp": "休《やす》み時間《じかん》は 校庭《こうてい》で 話《はな》したり、本《ほん》を 読《よ》んだりしてるよ。",
+    "dialogueVi": "Giờ ra chơi mình hay nói chuyện ở sân trường hoặc đọc sách."
+  },
+  {
+    "id": "l1-p1-conjugation-4",
+    "title": "Thể ます・て・た・ない (4 dạng động từ)",
+    "formula": "V-ます (lịch sự) · V-て (nối/nhờ) · V-た (quá khứ) · V-ない (phủ định)",
+    "useVi": "Dùng làm nền tảng để ghép toàn bộ 20 mẫu ngữ pháp ưu tiên trong giao tiếp.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "書《か》きます → 書《か》いて (hãy viết) → 書《か》いた (đã viết) → 書《か》かない (không viết).",
+        "vi": "Nhóm I đuôi く đổi sang い→いて / いた / かない."
+      },
+      {
+        "jp": "見《み》ます → 見《み》て (hãy xem) → 見《み》た (đã xem) → 見《み》ない (không xem).",
+        "vi": "Nhóm II bỏ る thêm thẳng ます / て / た / ない."
+      }
+    ],
+    "dialogueJp": "ノートに 書《か》いて、見《み》てから 覚《おぼ》えよう。",
+    "dialogueVi": "Viết ra vở, xem lại rồi hãy ghi nhớ nhé."
+  },
+  {
+    "id": "l1-p1-futsuu",
+    "title": "Thể thường & thân mật (ふつう形)",
+    "formula": "V-る/た/ない · いA(bỏ です) · なA/N + だ/だった/じゃない",
+    "useVi": "Dùng khi nói chuyện thân mật với bạn bè và khi ghép trước ので・から・と思う・と言いました.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "宿題《しゅくだい》を した？ — うん、もう 終《お》わったよ。",
+        "vi": "Làm bài tập chưa? — Ừ, làm xong rồi."
+      },
+      {
+        "jp": "この テスト、簡単《かんたん》だと 思《おも》う？ — ううん、難《むずか》しいよ。",
+        "vi": "Cậu thấy bài kiểm tra này dễ không? — Không, khó đấy."
+      }
+    ],
+    "dialogueJp": "うん、もう 分《わ》かった。大丈夫《だいじょうぶ》だよ。",
+    "dialogueVi": "Ừ, mình hiểu rồi. Không sao đâu."
+  },
+  {
+    "id": "l1-p1-contractions",
+    "title": "Rút gọn hội thoại: 〜てる・〜ちゃう・〜なきゃ",
+    "formula": "〜ている → 〜てる · 〜てしまう → 〜ちゃう · 〜なければならない → 〜なきゃ",
+    "useVi": "Dùng tự nhiên trong hội thoại thân mật hằng ngày thay cho dạng đầy đủ dài hơn.",
+    "priority": 1,
+    "examples": [
+      {
+        "jp": "図書館《としょかん》の 前《まえ》で 待《ま》ってるね。(＝待っている)",
+        "vi": "Tớ đang đợi trước thư viện nhé."
+      },
+      {
+        "jp": "遅《おく》れちゃった！ 早《はや》く 行《い》かなきゃ。(＝遅れてしまった / 行かなければ)",
+        "vi": "Trễ mất rồi! Phải đi nhanh thôi."
+      }
+    ],
+    "dialogueJp": "あ、遅《おく》れちゃった！ 急《いそ》いで 行《い》かなきゃ。",
+    "dialogueVi": "Ôi, trễ mất rồi! Phải đi nhanh thôi."
+  },
+  {
     "id": "g-wadesu",
     "title": "〜は 〜です",
     "formula": "N₁ は N₂ です",
@@ -6237,7 +7733,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 学生《がくせい》です。",
-    "dialogueVi": "Em là học sinh."
+    "dialogueVi": "Em là học sinh.",
+    "priority": 2
   },
   {
     "id": "g-tsugi",
@@ -6255,25 +7752,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "次《つぎ》の 授業《じゅぎょう》は 明日《あした》です。",
-    "dialogueVi": "Tiết học tiếp theo là vào ngày mai."
-  },
-  {
-    "id": "g-tekudasai",
-    "title": "〜てください",
-    "formula": "V-て + ください",
-    "useVi": "Dùng để nhờ hoặc yêu cầu người khác làm một việc lịch sự.",
-    "examples": [
-      {
-        "jp": "本《ほん》を 読《よ》んでください。",
-        "vi": "Hãy đọc sách."
-      },
-      {
-        "jp": "ゆっくり 話《はな》してください。",
-        "vi": "Cô nói chậm giúp em."
-      }
-    ],
-    "dialogueJp": "本《ほん》を 読《よ》んでください。",
-    "dialogueVi": "Hãy đọc sách."
+    "dialogueVi": "Tiết học tiếp theo là vào ngày mai.",
+    "priority": 2
   },
   {
     "id": "g-mashou",
@@ -6291,7 +7771,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "本《ほん》を 読《よ》みましょう。",
-    "dialogueVi": "Chúng ta cùng đọc sách nhé."
+    "dialogueVi": "Chúng ta cùng đọc sách nhé.",
+    "priority": 2
   },
   {
     "id": "l1-g-05",
@@ -6309,25 +7790,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は ベトナム人《じん》です。",
-    "dialogueVi": "Tôi là người Việt Nam."
-  },
-  {
-    "id": "l1-g-06",
-    "title": "Động từ thể ます (4 dạng)",
-    "formula": "V-ます / V-ません / V-ました / V-ませんでした",
-    "useVi": "Dùng để chia động từ theo thì hiện tại–tương lai và quá khứ lịch sự.",
-    "examples": [
-      {
-        "jp": "毎朝《まいあさ》 七時《しちじ》に 起《お》きます。",
-        "vi": "Sáng nào tôi cũng dậy lúc 7 giờ."
-      },
-      {
-        "jp": "昨日《きのう》、図書館《としょかん》へ 行《い》きませんでした。",
-        "vi": "Hôm qua tôi đã không đi thư viện."
-      }
-    ],
-    "dialogueJp": "毎朝《まいあさ》 七時《しちじ》に 起《お》きます。",
-    "dialogueVi": "Sáng nào tôi cũng dậy lúc 7 giờ."
+    "dialogueVi": "Tôi là người Việt Nam.",
+    "priority": 2
   },
   {
     "id": "l1-g-07",
@@ -6345,7 +7809,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "教室《きょうしつ》は 静《しず》かでした。",
-    "dialogueVi": "Phòng học lúc nãy đã yên tĩnh."
+    "dialogueVi": "Phòng học lúc nãy đã yên tĩnh.",
+    "priority": 2
   },
   {
     "id": "l1-g-08",
@@ -6363,7 +7828,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "田中《たなか》さんは 図書館《としょかん》に います。",
-    "dialogueVi": "Anh Tanaka đang ở thư viện."
+    "dialogueVi": "Anh Tanaka đang ở thư viện.",
+    "priority": 2
   },
   {
     "id": "l1-g-09",
@@ -6381,7 +7847,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "毎朝《まいあさ》 ノートに 漢字《かんじ》を 書《か》きます。",
-    "dialogueVi": "Sáng nào tôi cũng viết Kanji vào vở."
+    "dialogueVi": "Sáng nào tôi cũng viết Kanji vào vở.",
+    "priority": 2
   },
   {
     "id": "l1-g-10",
@@ -6399,7 +7866,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "八時《はちじ》に 教室《きょうしつ》へ 入《はい》ります。",
-    "dialogueVi": "8 giờ tôi vào lớp học."
+    "dialogueVi": "8 giờ tôi vào lớp học.",
+    "priority": 2
   },
   {
     "id": "l1-g-11",
@@ -6417,7 +7885,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "図書館《としょかん》で 宿題《しゅくだい》を します。",
-    "dialogueVi": "Tôi làm bài tập ở thư viện."
+    "dialogueVi": "Tôi làm bài tập ở thư viện.",
+    "priority": 2
   },
   {
     "id": "l1-g-12",
@@ -6435,7 +7904,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "授業《じゅぎょう》は 九時《くじ》から 三時《さんじ》までです。",
-    "dialogueVi": "Giờ học từ 9 giờ đến 3 giờ."
+    "dialogueVi": "Giờ học từ 9 giờ đến 3 giờ.",
+    "priority": 2
   },
   {
     "id": "l1-g-13",
@@ -6453,7 +7923,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "かばんに 本《ほん》や ノートが あります。",
-    "dialogueVi": "Trong cặp có sách, vở và nhiều đồ khác."
+    "dialogueVi": "Trong cặp có sách, vở và nhiều đồ khác.",
+    "priority": 2
   },
   {
     "id": "l1-g-14",
@@ -6471,7 +7942,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "リンさんは 学生《がくせい》ですか。",
-    "dialogueVi": "Linh là học sinh phải không?"
+    "dialogueVi": "Linh là học sinh phải không?",
+    "priority": 2
   },
   {
     "id": "l1-g-15",
@@ -6489,7 +7961,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "これは 何《なん》の本《ほん》ですか。— 日本語《にほんご》の 辞書《じしょ》です。",
-    "dialogueVi": "Đây là sách gì? — Là từ điển tiếng Nhật."
+    "dialogueVi": "Đây là sách gì? — Là từ điển tiếng Nhật.",
+    "priority": 2
   },
   {
     "id": "l1-g-16",
@@ -6507,439 +7980,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "誰《だれ》と 食堂《しょくどう》へ 行《い》きますか。",
-    "dialogueVi": "Bạn đi nhà ăn cùng ai?"
-  },
-  {
-    "id": "l1-g-17",
-    "title": "Số đếm giờ, phút và đơn vị đếm",
-    "formula": "〜時《じ》 〜分《ふん》 / 〜つ / 〜人《にん》",
-    "useVi": "Dùng để nói giờ giấc, số lượng đồ vật và số người.",
-    "examples": [
-      {
-        "jp": "一週間《いっしゅうかん》に 二回《にかい》 テストが あります。",
-        "vi": "Một tuần có 2 lần kiểm tra."
-      },
-      {
-        "jp": "教室《きょうしつ》に 学生《がくせい》が 十人《じゅうにん》 います。",
-        "vi": "Trong lớp có 10 học sinh."
-      }
-    ],
-    "dialogueJp": "一週間《いっしゅうかん》に 二回《にかい》 テストが あります。",
-    "dialogueVi": "Một tuần có 2 lần kiểm tra."
-  },
-  {
-    "id": "l1-g-18",
-    "title": "Hỏi giá & gọi món: いくら・を ください・に します",
-    "formula": "〜は いくらですか / 〜を ください / 〜に します",
-    "useVi": "Dùng khi hỏi giá, yêu cầu đưa vật gì hoặc chọn món.",
-    "examples": [
-      {
-        "jp": "この ペンは いくらですか。— 百円《ひゃくえん》です。",
-        "vi": "Cây bút này bao nhiêu tiền? — 100 yên."
-      },
-      {
-        "jp": "私《わたし》は お茶《ちゃ》に します。",
-        "vi": "Tôi chọn trà."
-      }
-    ],
-    "dialogueJp": "この ペンは いくらですか。— 百円《ひゃくえん》です。",
-    "dialogueVi": "Cây bút này bao nhiêu tiền? — 100 yên."
-  },
-  {
-    "id": "l1-g-19",
-    "title": "Chỉ tần suất: いつも → 全然・〜に 〜回",
-    "formula": "[Khoảng thời gian] に [Số lần] 回《かい》",
-    "useVi": "Dùng để diễn tả mức độ thường xuyên của hành động.",
-    "examples": [
-      {
-        "jp": "一週間《いっしゅうかん》に 三回《さんかい》 図書館《としょかん》へ 行《い》きます。",
-        "vi": "Một tuần tôi đến thư viện 3 lần."
-      },
-      {
-        "jp": "一日《いちにち》に 二時間《にじかん》 日本語《にほんご》を 勉強《べんきょう》します。",
-        "vi": "Mỗi ngày tôi học tiếng Nhật 2 tiếng."
-      }
-    ],
-    "dialogueJp": "一週間《いっしゅうかん》に 三回《さんかい》 図書館《としょかん》へ 行《い》きます。",
-    "dialogueVi": "Một tuần tôi đến thư viện 3 lần."
-  },
-  {
-    "id": "l1-g-20",
-    "title": "Bảng chia 5 thể động từ cơ bản",
-    "formula": "V-ます / V-て / V-る / V-ない / V-た",
-    "useVi": "Dùng để tổng hợp 5 dạng nền tảng khi ghép mẫu câu N5–N4.",
-    "examples": [
-      {
-        "jp": "毎日《まいにち》 漢字《かんじ》を 書《か》いて 覚《おぼ》えます。",
-        "vi": "Mỗi ngày tôi viết để nhớ Kanji."
-      },
-      {
-        "jp": "忘《わす》れないうちに ノートに 書《か》いたほうがいいです。",
-        "vi": "Nên viết vào vở trước khi quên."
-      }
-    ],
-    "dialogueJp": "毎日《まいにち》 漢字《かんじ》を 書《か》いて 覚《おぼ》えます。",
-    "dialogueVi": "Mỗi ngày tôi viết để nhớ Kanji."
-  },
-  {
-    "id": "l1-g-21",
-    "title": "Vai trò trợ từ gắn với mỗi danh từ",
-    "formula": "[Chủ thể は] [Thời điểm に] [Nơi で] [Vật を] V",
-    "useVi": "Dùng để sắp xếp nhiều danh từ trong một câu bằng trợ từ phù hợp.",
-    "examples": [
-      {
-        "jp": "私《わたし》は 朝《あさ》 食堂《しょくどう》で 友達《ともだち》と パンを 食《た》べます。",
-        "vi": "Buổi sáng tôi ăn bánh mì với bạn ở nhà ăn."
-      },
-      {
-        "jp": "午後《ごご》、教室《きょうしつ》で 先生《せんせい》に 質問《しつもん》しました。",
-        "vi": "Buổi chiều tôi đã hỏi cô giáo ở lớp."
-      }
-    ],
-    "dialogueJp": "私《わたし》は 朝《あさ》 食堂《しょくどう》で 友達《ともだち》と パンを 食《た》べます。",
-    "dialogueVi": "Buổi sáng tôi ăn bánh mì với bạn ở nhà ăn."
-  },
-  {
-    "id": "l1-g-22",
-    "title": "Tổng quan vai trò 20 trợ từ cơ bản",
-    "formula": "Danh từ + Trợ từ (は・が・を・に・で・へ・と・から・まで)",
-    "useVi": "Dùng để nhận diện nhanh chức năng của từng trợ từ trong câu.",
-    "examples": [
-      {
-        "jp": "電車《でんしゃ》で 学校《がっこう》へ 来《き》ました。",
-        "vi": "Tôi đến trường bằng tàu điện."
-      },
-      {
-        "jp": "友達《ともだち》から 辞書《じしょ》を 借《か》りました。",
-        "vi": "Tôi đã mượn từ điển từ bạn."
-      }
-    ],
-    "dialogueJp": "電車《でんしゃ》で 学校《がっこう》へ 来《き》ました。",
-    "dialogueVi": "Tôi đến trường bằng tàu điện."
-  },
-  {
-    "id": "l1-g-23",
-    "title": "Cách chọn đúng trợ từ qua câu hỏi",
-    "formula": "Làm gì (を)? Ở đâu (で)? Tới đâu (へ/に)?",
-    "useVi": "Dùng để xác định trợ từ đúng dựa vào ý nghĩa của danh từ trước động từ.",
-    "examples": [
-      {
-        "jp": "図書館《としょかん》で 静《しず》かに 本《ほん》を 読《よ》みます。",
-        "vi": "Tôi đọc sách yên tĩnh ở thư viện."
-      },
-      {
-        "jp": "駅《えき》の 前《まえ》で 友達《ともだち》に 会《あ》いました。",
-        "vi": "Tôi đã gặp bạn ở trước nhà ga."
-      }
-    ],
-    "dialogueJp": "図書館《としょかん》で 静《しず》かに 本《ほん》を 読《よ》みます。",
-    "dialogueVi": "Tôi đọc sách yên tĩnh ở thư viện."
-  },
-  {
-    "id": "l1-g-24",
-    "title": "Trợ từ đi theo vai trò nghĩa của danh từ",
-    "formula": "Nơi tồn tại (に) vs Nơi hành động (で)",
-    "useVi": "Dùng để phân biệt rõ danh từ chỉ nơi tồn tại với nơi diễn ra hành động.",
-    "examples": [
-      {
-        "jp": "教室《きょうしつ》に 机《つくえ》と 椅子《いす》が あります。",
-        "vi": "Trong lớp học có bàn và ghế."
-      },
-      {
-        "jp": "教室《きょうしつ》で 日本語《にほんご》を 練習《れんしゅう》します。",
-        "vi": "Tôi luyện tập tiếng Nhật trong lớp học."
-      }
-    ],
-    "dialogueJp": "教室《きょうしつ》に 机《つくえ》と 椅子《いす》が あります。",
-    "dialogueVi": "Trong lớp học có bàn và ghế."
-  },
-  {
-    "id": "l1-g-25",
-    "title": "は — nêu chủ đề câu chuyện",
-    "formula": "N は + Vị ngữ",
-    "useVi": "Dùng để đưa đối tượng ra làm chủ đề chính của câu nói.",
-    "examples": [
-      {
-        "jp": "私《わたし》は 日本語学校《にほんごがっこう》の 学生《がくせい》です。",
-        "vi": "Tôi là học sinh của trường tiếng Nhật."
-      },
-      {
-        "jp": "この 教室《きょうしつ》は 広《ひろ》くて 静《しず》かです。",
-        "vi": "Phòng học này rộng và yên tĩnh."
-      }
-    ],
-    "dialogueJp": "私《わたし》は 日本語学校《にほんごがっこう》の 学生《がくせい》です。",
-    "dialogueVi": "Tôi là học sinh của trường tiếng Nhật."
-  },
-  {
-    "id": "l1-g-26",
-    "title": "が — chủ ngữ của あります / います & tính chất",
-    "formula": "N が あります・います / N が 分かります",
-    "useVi": "Dùng với động từ tồn tại, năng lực, sở thích và câu có từ để hỏi làm chủ ngữ.",
-    "examples": [
-      {
-        "jp": "机《つくえ》の 上《うえ》に 辞書《じしょ》が あります。",
-        "vi": "Trên bàn có quyển từ điển."
-      },
-      {
-        "jp": "私《わたし》は 日本語《にほんご》の 意味《いみ》が 分《わ》かりました。",
-        "vi": "Tôi đã hiểu nghĩa tiếng Nhật rồi."
-      }
-    ],
-    "dialogueJp": "机《つくえ》の 上《うえ》に 辞書《じしょ》が あります。",
-    "dialogueVi": "Trên bàn có quyển từ điển."
-  },
-  {
-    "id": "l1-g-27",
-    "title": "も — cũng & phủ định hoàn toàn",
-    "formula": "N も 〜 / Từ để hỏi + も + Phủ định",
-    "useVi": "Dùng để diễn tả sự tương đồng ('cũng') hoặc phủ định hoàn toàn ('không gì cả').",
-    "examples": [
-      {
-        "jp": "ミンさんも ベトナム人《じん》です。",
-        "vi": "Minh cũng là người Việt Nam."
-      },
-      {
-        "jp": "日曜日に どこへも 行《い》きませんでした。",
-        "vi": "Chủ nhật tôi đã không đi đâu cả."
-      }
-    ],
-    "dialogueJp": "ミンさんも ベトナム人《じん》です。",
-    "dialogueVi": "Minh cũng là người Việt Nam."
-  },
-  {
-    "id": "l1-g-28",
-    "title": "Phân biệt は và が trong ngữ cảnh",
-    "formula": "N₁ は 〜 (đã biết) / N₂ が 〜 (mới, nhấn mạnh)",
-    "useVi": "Dùng để phân biệt thông tin cũ làm chủ đề (は) với thông tin mới (が).",
-    "examples": [
-      {
-        "jp": "田中《たなか》先生《せんせい》は 優《やさ》しいです。",
-        "vi": "Cô Tanaka rất hiền."
-      },
-      {
-        "jp": "あ、田中《たなか》先生《せんせい》が 来《き》ましたよ。",
-        "vi": "A, cô Tanaka đến rồi kìa."
-      }
-    ],
-    "dialogueJp": "田中《たなか》先生《せんせい》は 優《やさ》しいです。",
-    "dialogueVi": "Cô Tanaka rất hiền."
-  },
-  {
-    "id": "l1-g-29",
-    "title": "を — đối tượng, nơi đi qua, nơi rời khỏi",
-    "formula": "N を + V (tác động / đi qua / rời khỏi)",
-    "useVi": "Dùng để chỉ vật bị tác động hoặc điểm xuất phát khi rời khỏi một nơi.",
-    "examples": [
-      {
-        "jp": "毎晩《まいばん》、ノートに 漢字《かんじ》を 書《か》きます。",
-        "vi": "Mỗi tối tôi viết Kanji vào vở."
-      },
-      {
-        "jp": "七時《しちじ》に 寮《りょう》を 出《で》ます。",
-        "vi": "7 giờ tôi rời khỏi ký túc xá."
-      }
-    ],
-    "dialogueJp": "毎晩《まいばん》、ノートに 漢字《かんじ》を 書《か》きます。",
-    "dialogueVi": "Mỗi tối tôi viết Kanji vào vở."
-  },
-  {
-    "id": "l1-g-30",
-    "title": "に — nơi tồn tại, đích đến, người nhận",
-    "formula": "N に います・あります / N に 入ります",
-    "useVi": "Dùng để đánh dấu điểm đích hoặc vị trí tồn tại của người và vật.",
-    "examples": [
-      {
-        "jp": "庭《にわ》に 桜《さくら》の 木《き》が あります。",
-        "vi": "Trong sân có cây hoa anh đào."
-      },
-      {
-        "jp": "かばんに 教科書《きょうかしょ》を 入《い》れました。",
-        "vi": "Tôi đã bỏ sách giáo khoa vào cặp."
-      }
-    ],
-    "dialogueJp": "庭《にわ》に 桜《さくら》の 木《き》が あります。",
-    "dialogueVi": "Trong sân có cây hoa anh đào."
-  },
-  {
-    "id": "l1-g-31",
-    "title": "で — nơi hành động, dụng cụ, ngôn ngữ",
-    "formula": "Nơi で / Dụng cụ で / Ngôn ngữ で + V",
-    "useVi": "Dùng để chỉ phạm vi diễn ra hành động hoặc phương tiện thực hiện.",
-    "examples": [
-      {
-        "jp": "鉛筆《えんぴつ》で テストを 書《か》きます。",
-        "vi": "Tôi làm bài kiểm tra bằng bút chì."
-      },
-      {
-        "jp": "クラスでは 日本語《にほんご》で 質問《しつもん》します。",
-        "vi": "Trong lớp tôi hỏi bằng tiếng Nhật."
-      }
-    ],
-    "dialogueJp": "鉛筆《えんぴつ》で テストを 書《か》きます。",
-    "dialogueVi": "Tôi làm bài kiểm tra bằng bút chì."
-  },
-  {
-    "id": "l1-g-32",
-    "title": "へ — hướng di chuyển",
-    "formula": "N へ 行きます・来ます・帰ります",
-    "useVi": "Dùng để chỉ phương hướng của chuyển động (đọc là 'e').",
-    "examples": [
-      {
-        "jp": "放課後《ほうかご》、友達《ともだち》と 図書館《としょかん》へ 行《い》きます。",
-        "vi": "Sau giờ học tôi đi thư viện cùng bạn."
-      },
-      {
-        "jp": "夏休《なつやす》みに ベトナムへ 帰《かえ》ります。",
-        "vi": "Kỳ nghỉ hè tôi về Việt Nam."
-      }
-    ],
-    "dialogueJp": "放課後《ほうかご》、友達《ともだち》と 図書館《としょかん》へ 行《い》きます。",
-    "dialogueVi": "Sau giờ học tôi đi thư viện cùng bạn."
-  },
-  {
-    "id": "l1-g-33",
-    "title": "Đối chiếu に・で・へ chỉ nơi chốn",
-    "formula": "Ở đâu (に tồn tại) · Làm gì ở đâu (で) · Đi đâu (へ)",
-    "useVi": "Dùng để tránh nhầm lẫn giữa địa điểm đứng yên và địa điểm xảy ra hành động.",
-    "examples": [
-      {
-        "jp": "駅《えき》の 前《まえ》に 銀行《ぎんこう》が あります。",
-        "vi": "Trước nhà ga có ngân hàng."
-      },
-      {
-        "jp": "食堂《しょくどう》で 昼《ひる》ご飯《はん》を 食《た》べます。",
-        "vi": "Tôi ăn trưa ở nhà ăn."
-      }
-    ],
-    "dialogueJp": "駅《えき》の 前《まえ》に 銀行《ぎんこう》が あります。",
-    "dialogueVi": "Trước nhà ga có ngân hàng."
-  },
-  {
-    "id": "l1-g-34",
-    "title": "に — thời điểm cụ thể (giờ, ngày, thứ)",
-    "formula": "Số giờ・Thứ・Ngày・Tháng に + V",
-    "useVi": "Dùng gắn sau mốc thời gian có con số hoặc thứ cố định.",
-    "examples": [
-      {
-        "jp": "九時《くじ》に 授業《じゅぎょう》が 始《はじ》まります。",
-        "vi": "Tiết học bắt đầu lúc 9 giờ."
-      },
-      {
-        "jp": "金曜日《きんようび》に 漢字《かんじ》の テストが あります。",
-        "vi": "Thứ Sáu có bài kiểm tra Kanji."
-      }
-    ],
-    "dialogueJp": "九時《くじ》に 授業《じゅぎょう》が 始《はじ》まります。",
-    "dialogueVi": "Tiết học bắt đầu lúc 9 giờ."
-  },
-  {
-    "id": "l1-g-35",
-    "title": "から・まで — điểm đầu và điểm cuối",
-    "formula": "A から B まで",
-    "useVi": "Dùng để diễn tả phạm vi thời gian hoặc khoảng cách từ A đến B.",
-    "examples": [
-      {
-        "jp": "学校《がっこう》は 月曜日《げつようび》から 金曜日《きんようび》までです。",
-        "vi": "Trường học từ thứ Hai đến thứ Sáu."
-      },
-      {
-        "jp": "家《いえ》から 学校《がっこう》まで 十五分《じゅうごふん》 かかります。",
-        "vi": "Từ nhà đến trường mất 15 phút."
-      }
-    ],
-    "dialogueJp": "学校《がっこう》は 月曜日《げつようび》から 金曜日《きんようび》までです。",
-    "dialogueVi": "Trường học từ thứ Hai đến thứ Sáu."
-  },
-  {
-    "id": "l1-g-36",
-    "title": "〜に 〜回 — tần suất trong một đơn vị thời gian",
-    "formula": "[Đơn vị thời gian] に [Số] 回《かい》",
-    "useVi": "Dùng để nói số lần lặp lại trong một ngày, một tuần hoặc một tháng.",
-    "examples": [
-      {
-        "jp": "一か月《いっかげつ》に 二回《にかい》 試験《しけん》が あります。",
-        "vi": "Một tháng có 2 lần kiểm tra."
-      },
-      {
-        "jp": "毎日《まいにち》 一時間《いちじかん》 復習《ふくしゅう》します。",
-        "vi": "Mỗi ngày tôi ôn bài 1 tiếng."
-      }
-    ],
-    "dialogueJp": "一か月《いっかげつ》に 二回《にかい》 試験《しけん》が あります。",
-    "dialogueVi": "Một tháng có 2 lần kiểm tra."
-  },
-  {
-    "id": "l1-g-37",
-    "title": "ぐらい / くらい — khoảng chừng",
-    "formula": "Số lượng + ぐらい / くらい",
-    "useVi": "Dùng để ước lượng khoảng thời gian, số lượng hoặc khoảng cách.",
-    "examples": [
-      {
-        "jp": "駅《えき》まで 歩《ある》いて 十分《じゅっぷん》ぐらい かかります。",
-        "vi": "Đi bộ đến ga mất khoảng 10 phút."
-      },
-      {
-        "jp": "日本語《にほんご》を 三か月《さんかげつ》ぐらい 勉強《べんきょう》しました。",
-        "vi": "Tôi đã học tiếng Nhật khoảng 3 tháng."
-      }
-    ],
-    "dialogueJp": "駅《えき》まで 歩《ある》いて 十分《じゅっぷん》ぐらい かかります。",
-    "dialogueVi": "Đi bộ đến ga mất khoảng 10 phút."
-  },
-  {
-    "id": "l1-g-38",
-    "title": "と — cùng với, liệt kê đủ và trích dẫn",
-    "formula": "N と V / N₁ と N₂ / 「Câu」と 言います",
-    "useVi": "Dùng để chỉ người làm cùng, nối danh từ đủ hết hoặc trích dẫn lời nói.",
-    "examples": [
-      {
-        "jp": "友達《ともだち》と 昼《ひる》ご飯《はん》を 食《た》べます。",
-        "vi": "Tôi ăn trưa cùng bạn."
-      },
-      {
-        "jp": "先生《せんせい》は「よく できました」と 言《い》いました。",
-        "vi": "Cô giáo nói 'Làm tốt lắm'."
-      }
-    ],
-    "dialogueJp": "友達《ともだち》と 昼《ひる》ご飯《はん》を 食《た》べます。",
-    "dialogueVi": "Tôi ăn trưa cùng bạn."
-  },
-  {
-    "id": "l1-g-39",
-    "title": "Phân biệt に và と khi gặp gỡ, trao đổi",
-    "formula": "N に 会う・話す (một phía) vs N と 会う・話す (hai phía)",
-    "useVi": "Dùng để chọn に khi hành động hướng về một phía và と khi hai bên cùng tương tác.",
-    "examples": [
-      {
-        "jp": "駅《えき》で 田中《たなか》先生《せんせい》に 会《あ》いました。",
-        "vi": "Tôi tình cờ gặp cô Tanaka ở ga."
-      },
-      {
-        "jp": "放課後《ほうかご》、友達《ともだち》と 相談《そうだん》します。",
-        "vi": "Sau giờ học tôi trao đổi cùng bạn."
-      }
-    ],
-    "dialogueJp": "駅《えき》で 田中《たなか》先生《せんせい》に 会《あ》いました。",
-    "dialogueVi": "Tôi tình cờ gặp cô Tanaka ở ga."
-  },
-  {
-    "id": "l1-g-40",
-    "title": "から — nhận từ ai (nguồn gốc)",
-    "formula": "Người から・に N を もらいます",
-    "useVi": "Dùng để chỉ người hoặc tổ chức trao tặng vật gì cho mình.",
-    "examples": [
-      {
-        "jp": "友達《ともだち》から 日本語《にほんご》の 本《ほん》を もらいました。",
-        "vi": "Tôi đã nhận sách tiếng Nhật từ bạn."
-      },
-      {
-        "jp": "先生《せんせい》から プリントを もらいました。",
-        "vi": "Tôi đã nhận tài liệu in từ cô giáo."
-      }
-    ],
-    "dialogueJp": "友達《ともだち》から 日本語《にほんご》の 本《ほん》を もらいました。",
-    "dialogueVi": "Tôi đã nhận sách tiếng Nhật từ bạn."
+    "dialogueVi": "Bạn đi nhà ăn cùng ai?",
+    "priority": 2
   },
   {
     "id": "l1-g-41",
@@ -6957,79 +7999,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "私《わたし》は 友達《ともだち》に ペンを あげました。",
-    "dialogueVi": "Tôi đã tặng bút cho bạn."
-  },
-  {
-    "id": "l1-g-42",
-    "title": "で (phương tiện) và に (lên xe)",
-    "formula": "Phương tiện で 行く vs Phương tiện に 乗る",
-    "useVi": "Dùng で cho phương tiện thực hiện hành động đi và に cho hành động bước lên xe.",
-    "examples": [
-      {
-        "jp": "バスで 学校《がっこう》へ 行《い》きます。",
-        "vi": "Tôi đi đến trường bằng xe buýt."
-      },
-      {
-        "jp": "八時《はちじ》の バスに 乗《の》ります。",
-        "vi": "Tôi lên chuyến xe buýt lúc 8 giờ."
-      }
-    ],
-    "dialogueJp": "バスで 学校《がっこう》へ 行《い》きます。",
-    "dialogueVi": "Tôi đi đến trường bằng xe buýt."
-  },
-  {
-    "id": "l1-g-43",
-    "title": "から và で — hai cách nêu lý do",
-    "formula": "[Câu] から、〜 / [Danh từ] で、〜",
-    "useVi": "Dùng から sau một mệnh đề đầy đủ và で sau một danh từ chỉ nguyên nhân.",
-    "examples": [
-      {
-        "jp": "熱《ねつ》が ありますから、今日《きょう》は 休《やす》みます。",
-        "vi": "Vì bị sốt nên hôm nay em xin nghỉ."
-      },
-      {
-        "jp": "風邪《かぜ》で 学校《がっこう》を 休《やす》みました。",
-        "vi": "Tôi đã nghỉ học vì cảm cúm."
-      }
-    ],
-    "dialogueJp": "熱《ねつ》が ありますから、今日《きょう》は 休《やす》みます。",
-    "dialogueVi": "Vì bị sốt nên hôm nay em xin nghỉ."
-  },
-  {
-    "id": "l1-g-44",
-    "title": "Trợ từ の (sở hữu, loại, vị trí)",
-    "formula": "N₁ の N₂",
-    "useVi": "Dùng để bổ nghĩa cho danh từ phía sau về sở hữu, lĩnh vực hoặc vị trí.",
-    "examples": [
-      {
-        "jp": "これは 私《わたし》の ノートです。",
-        "vi": "Đây là quyển vở của tôi."
-      },
-      {
-        "jp": "机《つくえ》の 上《うえ》に 鉛筆《えんぴつ》が あります。",
-        "vi": "Trên mặt bàn có cây bút chì."
-      }
-    ],
-    "dialogueJp": "これは 私《わたし》の ノートです。",
-    "dialogueVi": "Đây là quyển vở của tôi."
-  },
-  {
-    "id": "l1-g-45",
-    "title": "Phân biệt liệt kê と và や",
-    "formula": "N₁ と N₂ (đủ hết) vs N₁ や N₂ (tiêu biểu)",
-    "useVi": "Dùng と khi kể toàn bộ và dùng や khi nêu vài ví dụ tiêu biểu.",
-    "examples": [
-      {
-        "jp": "筆箱《ふでばこ》に ペンと 消《け》しゴムが あります。",
-        "vi": "Trong hộp bút có bút và tẩy (chỉ hai thứ đó)."
-      },
-      {
-        "jp": "机《つくえ》に 本《ほん》や 辞書《じしょ》などが あります。",
-        "vi": "Trên bàn có sách, từ điển và nhiều thứ khác."
-      }
-    ],
-    "dialogueJp": "筆箱《ふでばこ》に ペンと 消《け》しゴムが あります。",
-    "dialogueVi": "Trong hộp bút có bút và tẩy (chỉ hai thứ đó)."
+    "dialogueVi": "Tôi đã tặng bút cho bạn.",
+    "priority": 2
   },
   {
     "id": "l1-g-46",
@@ -7047,115 +8018,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "漢字《かんじ》は ひらがなより 難《むずか》しいです。",
-    "dialogueVi": "Kanji khó hơn Hiragana."
-  },
-  {
-    "id": "l1-g-47",
-    "title": "だけ — chỉ / giới hạn",
-    "formula": "N / Số lượng + だけ",
-    "useVi": "Dùng để giới hạn phạm vi ở đúng mức đó (đi được với câu khẳng định).",
-    "examples": [
-      {
-        "jp": "漢字《かんじ》だけ 少《すこ》し 難《むずか》しいです。",
-        "vi": "Chỉ có phần Kanji là hơi khó một chút."
-      },
-      {
-        "jp": "ペンだけ 貸《か》してください。",
-        "vi": "Chỉ cho tôi mượn cây bút thôi."
-      }
-    ],
-    "dialogueJp": "漢字《かんじ》だけ 少《すこ》し 難《むずか》しいです。",
-    "dialogueVi": "Chỉ có phần Kanji là hơi khó một chút."
-  },
-  {
-    "id": "l1-g-48",
-    "title": "か — câu hỏi, lựa chọn và bất định",
-    "formula": "〜ですか / A か B か / どこか・何か",
-    "useVi": "Dùng để đặt câu hỏi, hỏi lựa chọn A hay B hoặc tạo đại từ bất định.",
-    "examples": [
-      {
-        "jp": "コーヒーにしますか、お茶《ちゃ》にしますか。",
-        "vi": "Bạn chọn cà phê hay trà?"
-      },
-      {
-        "jp": "週末《しゅうまつ》、どこかへ 行《い》きましたか。",
-        "vi": "Cuối tuần bạn có đi đâu không?"
-      }
-    ],
-    "dialogueJp": "コーヒーにしますか、お茶《ちゃ》にしますか。",
-    "dialogueVi": "Bạn chọn cà phê hay trà?"
-  },
-  {
-    "id": "l1-g-49",
-    "title": "Trợ từ ね・よ・よね",
-    "formula": "Câu + ね / よ / よね",
-    "useVi": "Dùng ね để xác nhận đồng cảm, よ để nhấn thông tin mới và よね để kiểm tra lại.",
-    "examples": [
-      {
-        "jp": "今日《きょう》の 授業《じゅぎょう》は 楽《たの》しいですね。",
-        "vi": "Tiết học hôm nay vui nhỉ."
-      },
-      {
-        "jp": "明日《あした》は テストですよね。",
-        "vi": "Ngày mai có bài kiểm tra đúng không nhỉ?"
-      }
-    ],
-    "dialogueJp": "今日《きょう》の 授業《じゅぎょう》は 楽《たの》しいですね。",
-    "dialogueVi": "Tiết học hôm nay vui nhỉ."
-  },
-  {
-    "id": "l1-g-50",
-    "title": "Nối vế câu bằng が và から",
-    "formula": "[Vế 1] が、[Vế 2] / [Vế 1] から、[Vế 2]",
-    "useVi": "Dùng が để nối hai vế tương phản ('nhưng') và から để nối nguyên nhân ('vì').",
-    "examples": [
-      {
-        "jp": "宿題《しゅくだい》は 多《おお》いですが、簡単《かんたん》です。",
-        "vi": "Bài tập nhiều nhưng mà dễ."
-      },
-      {
-        "jp": "時間《じかん》が ありませんから、急《いそ》ぎましょう。",
-        "vi": "Vì không có thời gian nên chúng ta nhanh lên nhé."
-      }
-    ],
-    "dialogueJp": "宿題《しゅくだい》は 多《おお》いですが、簡単《かんたん》です。",
-    "dialogueVi": "Bài tập nhiều nhưng mà dễ."
-  },
-  {
-    "id": "l1-g-51",
-    "title": "Sửa lỗi hay nhầm với を・に・へ",
-    "formula": "会う (に) · 乗る (に) · 行く (へ/に)",
-    "useVi": "Dùng để ghi nhớ đúng trợ từ cho các động từ dễ đặt nhầm thành を.",
-    "examples": [
-      {
-        "jp": "図書館《としょかん》で 友達《ともだち》に 会《あ》いました。",
-        "vi": "Tôi đã gặp bạn ở thư viện."
-      },
-      {
-        "jp": "毎朝《まいあさ》 八時《はちじ》の バスに 乗《の》ります。",
-        "vi": "Mỗi sáng tôi lên chuyến xe buýt 8 giờ."
-      }
-    ],
-    "dialogueJp": "図書館《としょかん》で 友達《ともだち》に 会《あ》いました。",
-    "dialogueVi": "Tôi đã gặp bạn ở thư viện."
-  },
-  {
-    "id": "l1-g-52",
-    "title": "Học động từ theo khung trợ từ",
-    "formula": "[Ai と] [Nơi で] [Ai に] [Vật を] V",
-    "useVi": "Dùng để ghép câu đúng tự nhiên dựa theo khung vai trò của từng động từ.",
-    "examples": [
-      {
-        "jp": "友達《ともだち》と 食堂《しょくどう》で 先生《せんせい》に 会《あ》いました。",
-        "vi": "Tôi cùng bạn gặp cô giáo ở nhà ăn."
-      },
-      {
-        "jp": "先生《せんせい》に 日本語《にほんご》で メールを 書《か》きました。",
-        "vi": "Tôi đã viết email cho cô giáo bằng tiếng Nhật."
-      }
-    ],
-    "dialogueJp": "友達《ともだち》と 食堂《しょくどう》で 先生《せんせい》に 会《あ》いました。",
-    "dialogueVi": "Tôi cùng bạn gặp cô giáo ở nhà ăn."
+    "dialogueVi": "Kanji khó hơn Hiragana.",
+    "priority": 2
   },
   {
     "id": "l1-g-53",
@@ -7173,475 +8037,8 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "暇《ひま》な とき、図書館《としょかん》へ 行《い》きます。",
-    "dialogueVi": "Khi rảnh rỗi tôi đi thư viện."
-  },
-  {
-    "id": "l1-g-54",
-    "title": "Thì của câu có とき",
-    "formula": "[Vế phụ] とき、[Vế chính (quyết định thì)]",
-    "useVi": "Dùng để xác định thì hiện tại hay quá khứ của toàn câu nằm ở động từ cuối câu.",
-    "examples": [
-      {
-        "jp": "暇《ひま》な とき、映画《えいが》を 見《み》ます。",
-        "vi": "Lúc rảnh tôi thường xem phim."
-      },
-      {
-        "jp": "暇《ひま》な とき、映画《えいが》を 見《み》ました。",
-        "vi": "Lúc rảnh vừa rồi tôi đã xem phim."
-      }
-    ],
-    "dialogueJp": "暇《ひま》な とき、映画《えいが》を 見《み》ます。",
-    "dialogueVi": "Lúc rảnh tôi thường xem phim."
-  },
-  {
-    "id": "l1-g-55",
-    "title": "Phân biệt V-る とき và V-た とき",
-    "formula": "V-る とき (chưa/đang) vs V-た とき (đã xong rồi)",
-    "useVi": "Dùng V-る とき trước lúc hành động xảy ra và V-た とき sau khi hành động đã hoàn tất.",
-    "examples": [
-      {
-        "jp": "日本《にほん》へ 行《い》く とき、辞書《じしょ》を 買《か》いました。",
-        "vi": "Lúc chuẩn bị đi Nhật tôi đã mua từ điển."
-      },
-      {
-        "jp": "日本《にほん》へ 来《き》た とき、学校《がっこう》に 入《はい》りました。",
-        "vi": "Khi đến Nhật xong tôi đã vào trường học."
-      }
-    ],
-    "dialogueJp": "日本《にほん》へ 行《い》く とき、辞書《じしょ》を 買《か》いました。",
-    "dialogueVi": "Lúc chuẩn bị đi Nhật tôi đã mua từ điển."
-  },
-  {
-    "id": "l1-g-56",
-    "title": "Động từ trạng thái & V-ている với とき",
-    "formula": "V-た とき (trạng thái) / V-ている とき (đang làm)",
-    "useVi": "Dùng V-ている とき cho lúc đang làm việc gì và V-た とき cho trạng thái đã phát sinh.",
-    "examples": [
-      {
-        "jp": "勉強《べんきょう》して いる とき、友達《ともだち》が 来《き》ました。",
-        "vi": "Lúc tôi đang học thì bạn đến."
-      },
-      {
-        "jp": "眠《ねむ》くなった とき、冷《つめ》たい 水《みず》を 飲《の》みます。",
-        "vi": "Khi buồn ngủ tôi uống nước lạnh."
-      }
-    ],
-    "dialogueJp": "勉強《べんきょう》して いる とき、友達《ともだち》が 来《き》ました。",
-    "dialogueVi": "Lúc tôi đang học thì bạn đến."
-  },
-  {
-    "id": "l1-g-57",
-    "title": "Tính từ và Danh từ kết hợp với とき",
-    "formula": "いA + とき / なA な + とき / N の + とき",
-    "useVi": "Dùng để miêu tả hoàn cảnh, độ tuổi hoặc thời tiết gắn với とき.",
-    "examples": [
-      {
-        "jp": "二十歳《はたち》の とき、日本《にほん》へ 来《き》ました。",
-        "vi": "Hồi 20 tuổi tôi đã sang Nhật."
-      },
-      {
-        "jp": "雨《あめ》の とき、バスで 学校《がっこう》へ 行《い》きます。",
-        "vi": "Lúc trời mưa tôi đi học bằng xe buýt."
-      }
-    ],
-    "dialogueJp": "二十歳《はたち》の とき、日本《にほん》へ 来《き》ました。",
-    "dialogueVi": "Hồi 20 tuổi tôi đã sang Nhật."
-  },
-  {
-    "id": "l1-g-58",
-    "title": "Các trợ từ đi sau とき (とき・ときに・ときは)",
-    "formula": "〜とき、/ 〜ときに / 〜ときは",
-    "useVi": "Dùng ときに nhấn đúng thời điểm và ときは làm chủ đề hoặc nêu điều kiện chung.",
-    "examples": [
-      {
-        "jp": "駅《えき》に 着《つ》いた ときに、電話《でんわ》が 鳴《な》りました。",
-        "vi": "Đúng lúc tới ga thì điện thoại reo."
-      },
-      {
-        "jp": "分《わ》からない ときは ゆっくり 聞《き》いてください。",
-        "vi": "Những lúc không hiểu thì cứ hỏi từ từ."
-      }
-    ],
-    "dialogueJp": "駅《えき》に 着《つ》いた ときに、電話《でんわ》が 鳴《な》りました。",
-    "dialogueVi": "Đúng lúc tới ga thì điện thoại reo."
-  },
-  {
-    "id": "l1-g-59",
-    "title": "Mẫu hỏi cách xử lý: 〜とき、どうしますか",
-    "formula": "〜とき、どう しますか",
-    "useVi": "Dùng để hỏi người khác xử lý thế nào trong một tình huống cụ thể.",
-    "examples": [
-      {
-        "jp": "漢字《かんじ》が 読《よ》めない とき、どう しますか。",
-        "vi": "Khi không đọc được Kanji bạn làm thế nào?"
-      },
-      {
-        "jp": "道《みち》が 分《わ》からない とき、地図《ちず》を 見《み》ます。",
-        "vi": "Khi không biết đường tôi xem bản đồ."
-      }
-    ],
-    "dialogueJp": "漢字《かんじ》が 読《よ》めない とき、どう しますか。",
-    "dialogueVi": "Khi không đọc được Kanji bạn làm thế nào?"
-  },
-  {
-    "id": "l1-g-60",
-    "title": "Lưu ý chia đúng trước とき",
-    "formula": "✗ です・ます とき → ✓ 普通形・な・の とき",
-    "useVi": "Dùng để tránh đưa thể lịch sự です/ます vào ngay trước danh từ とき.",
-    "examples": [
-      {
-        "jp": "高校《こうこう》の とき、日本語《にほんご》を 習《なら》いました。",
-        "vi": "Hồi cấp 3 tôi đã học tiếng Nhật."
-      },
-      {
-        "jp": "静《しず》かな とき、よく 集中《しゅうちゅう》できます。",
-        "vi": "Khi yên tĩnh thì tôi tập trung rất tốt."
-      }
-    ],
-    "dialogueJp": "高校《こうこう》の とき、日本語《にほんご》を 習《なら》いました。",
-    "dialogueVi": "Hồi cấp 3 tôi đã học tiếng Nhật."
-  },
-  {
-    "id": "l1-g-61",
-    "title": "Mẫu đối chiếu 〜は KĐ が、〜は PĐ",
-    "formula": "A は [Khẳng định] が、B は [Phủ định]",
-    "useVi": "Dùng để đối chiếu hai đối tượng có tính chất hoặc hành động trái ngược nhau.",
-    "examples": [
-      {
-        "jp": "ひらがなは 読《よ》めますが、漢字《かんじ》は まだ 難《むずか》しいです。",
-        "vi": "Hiragana thì đọc được nhưng Kanji vẫn còn khó."
-      },
-      {
-        "jp": "平日《へいじつ》は 忙《いそが》しいですが、土曜日《どようび》は 暇《ひま》です。",
-        "vi": "Ngày thường thì bận nhưng thứ Bảy thì rảnh."
-      }
-    ],
-    "dialogueJp": "ひらがなは 読《よ》めますが、漢字《かんじ》は まだ 難《むずか》しいです。",
-    "dialogueVi": "Hiragana thì đọc được nhưng Kanji vẫn còn khó."
-  },
-  {
-    "id": "l1-g-62",
-    "title": "Cách chuyển trợ từ sang は khi đối chiếu",
-    "formula": "を・が → は / へ・に・で・と → へは・には・では・とは",
-    "useVi": "Dùng để giữ trợ từ cần thiết (へ/に/で/と) trước は khi đối chiếu.",
-    "examples": [
-      {
-        "jp": "学校《がっこう》へは 行《い》きますが、図書館《としょかん》へは 行《い》きません。",
-        "vi": "Đến trường thì có đi nhưng đến thư viện thì không."
-      },
-      {
-        "jp": "友達《ともだち》とは 話《はな》しますが、先生《せんせい》とは まだ 話《はな》しません。",
-        "vi": "Với bạn thì nói chuyện nhưng với thầy thì chưa."
-      }
-    ],
-    "dialogueJp": "学校《がっこう》へは 行《い》きますが、図書館《としょかん》へは 行《い》きません。",
-    "dialogueVi": "Đến trường thì có đi nhưng đến thư viện thì không."
-  },
-  {
-    "id": "l1-g-63",
-    "title": "Đối chiếu với động từ thích / năng lực (が → は)",
-    "formula": "N₁ は 好きですが、N₂ は 好きじゃありません",
-    "useVi": "Dùng để thay が bằng は khi đối chiếu hai sở thích hoặc khả năng.",
-    "examples": [
-      {
-        "jp": "英語《えいご》は 話《はな》せますが、日本語《にほんご》は まだ 上手《じょうず》じゃありません。",
-        "vi": "Tiếng Anh thì nói được nhưng tiếng Nhật chưa giỏi."
-      },
-      {
-        "jp": "お茶《ちゃ》は 飲《の》みますが、コーヒーは 飲《の》みません。",
-        "vi": "Trà thì tôi uống nhưng cà phê thì không."
-      }
-    ],
-    "dialogueJp": "英語《えいご》は 話《はな》せますが、日本語《にほんご》は まだ 上手《じょうず》じゃありません。",
-    "dialogueVi": "Tiếng Anh thì nói được nhưng tiếng Nhật chưa giỏi."
-  },
-  {
-    "id": "l1-g-64",
-    "title": "Đối chiếu dùng Tính từ い và Tính từ な",
-    "formula": "A は いA-いですが、B は いA-くないです",
-    "useVi": "Dùng để so sánh đối lập tính chất giữa hai môn học, nơi chốn hay ngày.",
-    "examples": [
-      {
-        "jp": "昨日《きのう》は 寒《さむ》かったですが、今日《きょう》は 寒《さむ》くないです。",
-        "vi": "Hôm qua thì lạnh nhưng hôm nay không lạnh."
-      },
-      {
-        "jp": "この 部屋《へや》は 静《しず》かですが、隣《となり》の 部屋《へや》は にぎやかです。",
-        "vi": "Phòng này yên tĩnh nhưng phòng bên cạnh ồn ào."
-      }
-    ],
-    "dialogueJp": "昨日《きのう》は 寒《さむ》かったですが、今日《きょう》は 寒《さむ》くないです。",
-    "dialogueVi": "Hôm qua thì lạnh nhưng hôm nay không lạnh."
-  },
-  {
-    "id": "l1-g-65",
-    "title": "Dùng đối chiếu để trả lời câu hỏi có nhiều vế",
-    "formula": "A は 〜ますが、B は 〜ません",
-    "useVi": "Dùng để trả lời lịch sự khi phần nào làm được và phần nào chưa.",
-    "examples": [
-      {
-        "jp": "宿題《しゅくだい》は 全部《ぜんぶ》 しましたか。— 漢字《かんじ》は しましたが、作文《さくぶん》は まだです。",
-        "vi": "Làm hết bài tập chưa? — Kanji thì làm rồi, bài viết thì chưa."
-      },
-      {
-        "jp": "肉《にく》と 魚《さかな》を 食《た》べますか。— 肉《にく》は 食《た》べますが、魚《さかな》は 食《た》べません。",
-        "vi": "Bạn ăn thịt và cá không? — Thịt thì ăn nhưng cá thì không."
-      }
-    ],
-    "dialogueJp": "宿題《しゅくだい》は 全部《ぜんぶ》 しましたか。— 漢字《かんじ》は しましたが、作文《さくぶん》は まだです。",
-    "dialogueVi": "Làm hết bài tập chưa? — Kanji thì làm rồi, bài viết thì chưa."
-  },
-  {
-    "id": "l1-g-66",
-    "title": "Đối chiếu thân mật với けど",
-    "formula": "A は [Thể thường] けど、B は [Thể thường PĐ]",
-    "useVi": "Dùng けど thay cho が khi nói chuyện thân mật với bạn cùng lớp.",
-    "examples": [
-      {
-        "jp": "この 本《ほん》は 読《よ》むけど、あの 本《ほん》は 読《よ》まない。",
-        "vi": "Cuốn sách này thì đọc nhưng cuốn kia thì không đọc."
-      },
-      {
-        "jp": "日本語《にほんご》は 難《むずか》しいけど、とても 面白《おもしろ》い。",
-        "vi": "Tiếng Nhật khó nhưng mà rất thú vị."
-      }
-    ],
-    "dialogueJp": "この 本《ほん》は 読《よ》むけど、あの 本《ほん》は 読《よ》まない。",
-    "dialogueVi": "Cuốn sách này thì đọc nhưng cuốn kia thì không đọc."
-  },
-  {
-    "id": "l1-g-67",
-    "title": "Kết hợp とき và mẫu đối chiếu",
-    "formula": "〜ときは 〜が、〜ときは 〜ない",
-    "useVi": "Dùng để đối chiếu hai thói quen tại hai thời điểm khác nhau.",
-    "examples": [
-      {
-        "jp": "暇《ひま》な ときは 本《ほん》を 読《よ》みますが、忙《いそが》しい ときは 読《よ》みません。",
-        "vi": "Lúc rảnh thì đọc sách còn lúc bận thì không."
-      },
-      {
-        "jp": "一人の ときは 料理《りょうり》しませんが、友達《ともだち》が 来《く》る ときは 作《つく》ります。",
-        "vi": "Lúc một mình không nấu nhưng khi bạn đến thì có nấu."
-      }
-    ],
-    "dialogueJp": "暇《ひま》な ときは 本《ほん》を 読《よ》みますが、忙《いそが》しい ときは 読《よ》みません。",
-    "dialogueVi": "Lúc rảnh thì đọc sách còn lúc bận thì không."
-  },
-  {
-    "id": "l1-g-68",
-    "title": "Tránh lỗi giữ nguyên を・が trước は đối chiếu",
-    "formula": "✗ をは / ✗ がは → ✓ は",
-    "useVi": "Dùng để sửa lỗi gắn thêm は trực tiếp sau を hoặc が.",
-    "examples": [
-      {
-        "jp": "魚《さかな》は 食《た》べますが、肉《にく》は 食《た》べません。",
-        "vi": "Cá thì ăn nhưng thịt thì không ăn."
-      },
-      {
-        "jp": "先生《せんせい》には 聞《き》きましたが、友達《ともだち》には 聞《き》きませんでした。",
-        "vi": "Đã hỏi cô giáo rồi nhưng chưa hỏi bạn."
-      }
-    ],
-    "dialogueJp": "魚《さかな》は 食《た》べますが、肉《にく》は 食《た》べません。",
-    "dialogueVi": "Cá thì ăn nhưng thịt thì không ăn."
-  },
-  {
-    "id": "l1-g-69",
-    "title": "Thể lịch sự (ていねい形) và Thể thông thường (ふつう形)",
-    "formula": "ます/です ⇄ ふつう形 (る・ない・た・かった・だ)",
-    "useVi": "Dùng để chuyển đổi giữa cách nói trang trọng với giáo viên và thân mật với bạn.",
-    "examples": [
-      {
-        "jp": "先生《せんせい》、明日《あした》 学校《がっこう》へ 行《い》きますか。",
-        "vi": "Thầy ơi, ngày mai thầy có đến trường không ạ?"
-      },
-      {
-        "jp": "ねえ、明日《あした》 学校《がっこう》へ 行《い》く？",
-        "vi": "Này, ngày mai cậu có đi học không?"
-      }
-    ],
-    "dialogueJp": "先生《せんせい》、明日《あした》 学校《がっこう》へ 行《い》きますか。",
-    "dialogueVi": "Thầy ơi, ngày mai thầy có đến trường không ạ?"
-  },
-  {
-    "id": "l1-g-70",
-    "title": "Động từ ở thể thông thường",
-    "formula": "V-る / V-ない / V-た / V-なかった",
-    "useVi": "Dùng để chia động từ sang 4 dạng ngắn khi nói chuyện với bạn bè hoặc ghép ngữ pháp.",
-    "examples": [
-      {
-        "jp": "昨日《きのう》、図書館《としょかん》で 勉強《べんきょう》した。",
-        "vi": "Hôm qua tớ đã học ở thư viện."
-      },
-      {
-        "jp": "今日《きょう》は ノートを 持《も》って 来《こ》なかった。",
-        "vi": "Hôm nay tớ không mang vở đến rồi."
-      }
-    ],
-    "dialogueJp": "昨日《きのう》、図書館《としょかん》で 勉強《べんきょう》した。",
-    "dialogueVi": "Hôm qua tớ đã học ở thư viện."
-  },
-  {
-    "id": "l1-g-71",
-    "title": "Tính từ い ở thể thông thường",
-    "formula": "いA / いA-くない / いA-かった / いA-くなかった",
-    "useVi": "Dùng để nói tính chất bằng tính từ đuôi い không kèm です.",
-    "examples": [
-      {
-        "jp": "この 試験《しけん》、ぜんぜん 難《むずか》しくない。",
-        "vi": "Bài kiểm tra này chẳng khó chút nào."
-      },
-      {
-        "jp": "昨日《きのう》の 授業《じゅぎょう》は とても 楽《たの》しかった。",
-        "vi": "Tiết học hôm qua vui lắm."
-      }
-    ],
-    "dialogueJp": "この 試験《しけん》、ぜんぜん 難《むずか》しくない。",
-    "dialogueVi": "Bài kiểm tra này chẳng khó chút nào."
-  },
-  {
-    "id": "l1-g-72",
-    "title": "Tính từ な và Danh từ ở thể thông thường",
-    "formula": "なA・N (だ) / じゃない / だった / じゃなかった",
-    "useVi": "Dùng chung quy tắc chia cho danh từ và tính từ đuôi な (bỏ です).",
-    "examples": [
-      {
-        "jp": "今日《きょう》は テスト じゃないよ。",
-        "vi": "Hôm nay không phải ngày thi đâu."
-      },
-      {
-        "jp": "先週《せんしゅう》は とても 忙《いそが》しかったけど、今日《きょう》は 暇《ひま》だ。",
-        "vi": "Tuần trước bận lắm nhưng hôm nay rảnh rồi."
-      }
-    ],
-    "dialogueJp": "今日《きょう》は テスト じゃないよ。",
-    "dialogueVi": "Hôm nay không phải ngày thi đâu."
-  },
-  {
-    "id": "l1-g-73",
-    "title": "Câu hỏi & trả lời thân mật",
-    "formula": "Câu thể thường？ → うん / ううん",
-    "useVi": "Dùng để hỏi bạn bè bằng cách lên giọng cuối câu (bỏ か) và đáp bằng うん/ううん.",
-    "examples": [
-      {
-        "jp": "宿題《しゅくだい》、もう 終《お》わった？ — うん、終《お》わった。",
-        "vi": "Làm xong bài tập chưa? — Ừ, xong rồi."
-      },
-      {
-        "jp": "明日《あした》 暇《ひま》？ — ううん、ちょっと 忙《いそが》しい。",
-        "vi": "Mai rảnh không? — Không, tớ hơi bận chút."
-      }
-    ],
-    "dialogueJp": "宿題《しゅくだい》、もう 終《お》わった？ — うん、終《お》わった。",
-    "dialogueVi": "Làm xong bài tập chưa? — Ừ, xong rồi."
-  },
-  {
-    "id": "l1-g-74",
-    "title": "Các dạng rút gọn trong hội thoại thông thường",
-    "formula": "V-て (nhờ) · V-てる (đang) · V-てない (chưa)",
-    "useVi": "Dùng trong giao tiếp thân thiết giữa bạn cùng lớp hằng ngày.",
-    "examples": [
-      {
-        "jp": "ちょっと 待《ま》って。今《いま》 ノートを 探《さが》してる。",
-        "vi": "Đợi chút nhé. Tớ đang tìm quyển vở."
-      },
-      {
-        "jp": "まだ 昼《ひる》ご飯《はん》を 食《た》べてない。",
-        "vi": "Tớ vẫn chưa ăn cơm trưa."
-      }
-    ],
-    "dialogueJp": "ちょっと 待《ま》って。今《いま》 ノートを 探《さが》してる。",
-    "dialogueVi": "Đợi chút nhé. Tớ đang tìm quyển vở."
-  },
-  {
-    "id": "l1-g-75",
-    "title": "Các câu đáp thân mật hay dùng ở lớp",
-    "formula": "うん / ううん / わかった / ごめん / いいね",
-    "useVi": "Dùng để phản hồi tự nhiên với bạn bè thay cho dạng lịch sự.",
-    "examples": [
-      {
-        "jp": "一緒《いっしょ》に 図書館《としょかん》へ 行《い》かない？ — うん、いいね。",
-        "vi": "Đi thư viện cùng không? — Ừ, hay đấy."
-      },
-      {
-        "jp": "ペンを 忘《わす》れちゃった。ごめん！",
-        "vi": "Tớ quên bút mất rồi. Xin lỗi nhé!"
-      }
-    ],
-    "dialogueJp": "一緒《いっしょ》に 図書館《としょかん》へ 行《い》かない？ — うん、いいね。",
-    "dialogueVi": "Đi thư viện cùng không? — Ừ, hay đấy."
-  },
-  {
-    "id": "l1-g-76",
-    "title": "Tránh lỗi thêm だ sau Tính từ い",
-    "formula": "✗ おいしいだ → ✓ おいしい",
-    "useVi": "Dùng để nhớ tính từ đuôi い không bao giờ thêm だ ở cuối câu.",
-    "examples": [
-      {
-        "jp": "食堂《しょくどう》の カレー、とても おいしい。",
-        "vi": "Cà ri ở nhà ăn ngon lắm."
-      },
-      {
-        "jp": "テストは 難《むずか》しい？ — ううん、簡単《かんたん》だよ。",
-        "vi": "Bài thi khó không? — Không, dễ lắm."
-      }
-    ],
-    "dialogueJp": "食堂《しょくどう》の カレー、とても おいしい。",
-    "dialogueVi": "Cà ri ở nhà ăn ngon lắm."
-  },
-  {
-    "id": "l1-g-77",
-    "title": "Xin phép làm gì: 〜てもいいですか",
-    "formula": "V-て + もいいですか",
-    "useVi": "Dùng để xin phép giáo viên hoặc bạn bè thực hiện một việc.",
-    "examples": [
-      {
-        "jp": "ここで 質問《しつもん》してもいいですか。",
-        "vi": "Em hỏi ở đây được không ạ?"
-      },
-      {
-        "jp": "トイレに 行《い》ってもいいですか。",
-        "vi": "Em đi vệ sinh được không ạ?"
-      }
-    ],
-    "dialogueJp": "ここで 質問《しつもん》してもいいですか。",
-    "dialogueVi": "Em hỏi ở đây được không ạ?"
-  },
-  {
-    "id": "l1-g-78",
-    "title": "Bắt buộc phải làm: 〜なければなりません",
-    "formula": "V-ない (bỏ い) + ければなりません",
-    "useVi": "Dùng để nói quy định hoặc việc bắt buộc phải làm ở trường.",
-    "examples": [
-      {
-        "jp": "毎日《まいにち》、宿題《しゅくだい》を しなければなりません。",
-        "vi": "Mỗi ngày đều phải làm bài tập về nhà."
-      },
-      {
-        "jp": "明日《あした》は 八時《はちじ》に 学校《がっこう》へ 行《い》かなければなりません。",
-        "vi": "Ngày mai phải đến trường lúc 8 giờ."
-      }
-    ],
-    "dialogueJp": "毎日《まいにち》、宿題《しゅくだい》を しなければなりません。",
-    "dialogueVi": "Mỗi ngày đều phải làm bài tập về nhà."
-  },
-  {
-    "id": "l1-g-79",
-    "title": "Lời khuyên nên làm: 〜たほうがいいです",
-    "formula": "V-た + ほうがいいです",
-    "useVi": "Dùng để khuyên bạn bè hoặc nhắc mình nên làm việc gì tốt hơn.",
-    "examples": [
-      {
-        "jp": "毎日《まいにち》 少《すこ》しずつ 復習《ふくしゅう》したほうがいいです。",
-        "vi": "Mỗi ngày nên ôn bài một chút."
-      },
-      {
-        "jp": "分《わ》からない ときは 先生《せんせい》に 相談《そうだん》したほうがいいです。",
-        "vi": "Khi không hiểu thì nên hỏi ý kiến cô giáo."
-      }
-    ],
-    "dialogueJp": "毎日《まいにち》 少《すこ》しずつ 復習《ふくしゅう》したほうがいいです。",
-    "dialogueVi": "Mỗi ngày nên ôn bài một chút."
+    "dialogueVi": "Khi rảnh rỗi tôi đi thư viện.",
+    "priority": 2
   },
   {
     "id": "l1-g-80",
@@ -7659,27 +8056,475 @@ export const LESSON_01: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "授業中《じゅぎょうちゅう》に 話《はな》さないでください。",
-    "dialogueVi": "Xin đừng nói chuyện trong giờ học."
+    "dialogueVi": "Xin đừng nói chuyện trong giờ học.",
+    "priority": 2
   },
   {
-    "id": "l1-g-81",
-    "title": "Sau khi làm gì: 〜てから",
-    "formula": "V₁-て + から、V₂",
-    "useVi": "Dùng để diễn tả hành động V₂ diễn ra sau khi V₁ hoàn thành.",
+    "id": "l1-g-17",
+    "title": "Số đếm giờ, phút và đơn vị đếm",
+    "formula": "〜時《じ》 〜分《ふん》 / 〜つ / 〜人《にん》",
+    "useVi": "Dùng để nói giờ giấc, số lượng đồ vật và số người.",
     "examples": [
       {
-        "jp": "宿題《しゅくだい》を してから、休《やす》みます。",
-        "vi": "Làm xong bài tập rồi tôi mới nghỉ."
+        "jp": "一週間《いっしゅうかん》に 二回《にかい》 テストが あります。",
+        "vi": "Một tuần có 2 lần kiểm tra."
       },
       {
-        "jp": "よく 復習《ふくしゅう》してから、寝《ね》ます。",
-        "vi": "Ôn bài kỹ rồi tôi mới đi ngủ."
+        "jp": "教室《きょうしつ》に 学生《がくせい》が 十人《じゅうにん》 います。",
+        "vi": "Trong lớp có 10 học sinh."
       }
     ],
-    "dialogueJp": "宿題《しゅくだい》を してから、休《やす》みます。",
-    "dialogueVi": "Làm xong bài tập rồi tôi mới nghỉ."
+    "dialogueJp": "一週間《いっしゅうかん》に 二回《にかい》 テストが あります。",
+    "dialogueVi": "Một tuần có 2 lần kiểm tra.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-18",
+    "title": "Hỏi giá & gọi món: いくら・を ください・に します",
+    "formula": "〜は いくらですか / 〜を ください / 〜に します",
+    "useVi": "Dùng khi hỏi giá, yêu cầu đưa vật gì hoặc chọn món.",
+    "examples": [
+      {
+        "jp": "この ペンは いくらですか。— 百円《ひゃくえん》です。",
+        "vi": "Cây bút này bao nhiêu tiền? — 100 yên."
+      },
+      {
+        "jp": "私《わたし》は お茶《ちゃ》に します。",
+        "vi": "Tôi chọn trà."
+      }
+    ],
+    "dialogueJp": "この ペンは いくらですか。— 百円《ひゃくえん》です。",
+    "dialogueVi": "Cây bút này bao nhiêu tiền? — 100 yên.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-19",
+    "title": "Chỉ tần suất: いつも → 全然・〜に 〜回",
+    "formula": "[Khoảng thời gian] に [Số lần] 回《かい》",
+    "useVi": "Dùng để diễn tả mức độ thường xuyên của hành động.",
+    "examples": [
+      {
+        "jp": "一週間《いっしゅうかん》に 三回《さんかい》 図書館《としょかん》へ 行《い》きます。",
+        "vi": "Một tuần tôi đến thư viện 3 lần."
+      },
+      {
+        "jp": "一日《いちにち》に 二時間《にじかん》 日本語《にほんご》を 勉強《べんきょう》します。",
+        "vi": "Mỗi ngày tôi học tiếng Nhật 2 tiếng."
+      }
+    ],
+    "dialogueJp": "一週間《いっしゅうかん》に 三回《さんかい》 図書館《としょかん》へ 行《い》きます。",
+    "dialogueVi": "Một tuần tôi đến thư viện 3 lần.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-25",
+    "title": "は — nêu chủ đề câu chuyện",
+    "formula": "N は + Vị ngữ",
+    "useVi": "Dùng để đưa đối tượng ra làm chủ đề chính của câu nói.",
+    "examples": [
+      {
+        "jp": "私《わたし》は 日本語学校《にほんごがっこう》の 学生《がくせい》です。",
+        "vi": "Tôi là học sinh của trường tiếng Nhật."
+      },
+      {
+        "jp": "この 教室《きょうしつ》は 広《ひろ》くて 静《しず》かです。",
+        "vi": "Phòng học này rộng và yên tĩnh."
+      }
+    ],
+    "dialogueJp": "私《わたし》は 日本語学校《にほんごがっこう》の 学生《がくせい》です。",
+    "dialogueVi": "Tôi là học sinh của trường tiếng Nhật.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-26",
+    "title": "が — chủ ngữ của あります / います & tính chất",
+    "formula": "N が あります・います / N が 分かります",
+    "useVi": "Dùng với động từ tồn tại, năng lực, sở thích và câu có từ để hỏi làm chủ ngữ.",
+    "examples": [
+      {
+        "jp": "机《つくえ》の 上《うえ》に 辞書《じしょ》が あります。",
+        "vi": "Trên bàn có quyển từ điển."
+      },
+      {
+        "jp": "私《わたし》は 日本語《にほんご》の 意味《いみ》が 分《わ》かりました。",
+        "vi": "Tôi đã hiểu nghĩa tiếng Nhật rồi."
+      }
+    ],
+    "dialogueJp": "机《つくえ》の 上《うえ》に 辞書《じしょ》が あります。",
+    "dialogueVi": "Trên bàn có quyển từ điển.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-27",
+    "title": "も — cũng & phủ định hoàn toàn",
+    "formula": "N も 〜 / Từ để hỏi + も + Phủ định",
+    "useVi": "Dùng để diễn tả sự tương đồng ('cũng') hoặc phủ định hoàn toàn ('không gì cả').",
+    "examples": [
+      {
+        "jp": "ミンさんも ベトナム人《じん》です。",
+        "vi": "Minh cũng là người Việt Nam."
+      },
+      {
+        "jp": "日曜日に どこへも 行《い》きませんでした。",
+        "vi": "Chủ nhật tôi đã không đi đâu cả."
+      }
+    ],
+    "dialogueJp": "ミンさんも ベトナム人《じん》です。",
+    "dialogueVi": "Minh cũng là người Việt Nam.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-29",
+    "title": "を — đối tượng, nơi đi qua, nơi rời khỏi",
+    "formula": "N を + V (tác động / đi qua / rời khỏi)",
+    "useVi": "Dùng để chỉ vật bị tác động hoặc điểm xuất phát khi rời khỏi một nơi.",
+    "examples": [
+      {
+        "jp": "毎晩《まいばん》、ノートに 漢字《かんじ》を 書《か》きます。",
+        "vi": "Mỗi tối tôi viết Kanji vào vở."
+      },
+      {
+        "jp": "七時《しちじ》に 寮《りょう》を 出《で》ます。",
+        "vi": "7 giờ tôi rời khỏi ký túc xá."
+      }
+    ],
+    "dialogueJp": "毎晩《まいばん》、ノートに 漢字《かんじ》を 書《か》きます。",
+    "dialogueVi": "Mỗi tối tôi viết Kanji vào vở.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-30",
+    "title": "に — nơi tồn tại, đích đến, người nhận",
+    "formula": "N に います・あります / N に 入ります",
+    "useVi": "Dùng để đánh dấu điểm đích hoặc vị trí tồn tại của người và vật.",
+    "examples": [
+      {
+        "jp": "庭《にわ》に 桜《さくら》の 木《き》が あります。",
+        "vi": "Trong sân có cây hoa anh đào."
+      },
+      {
+        "jp": "かばんに 教科書《きょうかしょ》を 入《い》れました。",
+        "vi": "Tôi đã bỏ sách giáo khoa vào cặp."
+      }
+    ],
+    "dialogueJp": "庭《にわ》に 桜《さくら》の 木《き》が あります。",
+    "dialogueVi": "Trong sân có cây hoa anh đào.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-31",
+    "title": "で — nơi hành động, dụng cụ, ngôn ngữ",
+    "formula": "Nơi で / Dụng cụ で / Ngôn ngữ で + V",
+    "useVi": "Dùng để chỉ phạm vi diễn ra hành động hoặc phương tiện thực hiện.",
+    "examples": [
+      {
+        "jp": "鉛筆《えんぴつ》で テストを 書《か》きます。",
+        "vi": "Tôi làm bài kiểm tra bằng bút chì."
+      },
+      {
+        "jp": "クラスでは 日本語《にほんご》で 質問《しつもん》します。",
+        "vi": "Trong lớp tôi hỏi bằng tiếng Nhật."
+      }
+    ],
+    "dialogueJp": "鉛筆《えんぴつ》で テストを 書《か》きます。",
+    "dialogueVi": "Tôi làm bài kiểm tra bằng bút chì.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-32",
+    "title": "へ — hướng di chuyển",
+    "formula": "N へ 行きます・来ます・帰ります",
+    "useVi": "Dùng để chỉ phương hướng của chuyển động (đọc là 'e').",
+    "examples": [
+      {
+        "jp": "放課後《ほうかご》、友達《ともだち》と 図書館《としょかん》へ 行《い》きます。",
+        "vi": "Sau giờ học tôi đi thư viện cùng bạn."
+      },
+      {
+        "jp": "夏休《なつやす》みに ベトナムへ 帰《かえ》ります。",
+        "vi": "Kỳ nghỉ hè tôi về Việt Nam."
+      }
+    ],
+    "dialogueJp": "放課後《ほうかご》、友達《ともだち》と 図書館《としょかん》へ 行《い》きます。",
+    "dialogueVi": "Sau giờ học tôi đi thư viện cùng bạn.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-34",
+    "title": "に — thời điểm cụ thể (giờ, ngày, thứ)",
+    "formula": "Số giờ・Thứ・Ngày・Tháng に + V",
+    "useVi": "Dùng gắn sau mốc thời gian có con số hoặc thứ cố định.",
+    "examples": [
+      {
+        "jp": "九時《くじ》に 授業《じゅぎょう》が 始《はじ》まります。",
+        "vi": "Tiết học bắt đầu lúc 9 giờ."
+      },
+      {
+        "jp": "金曜日《きんようび》に 漢字《かんじ》の テストが あります。",
+        "vi": "Thứ Sáu có bài kiểm tra Kanji."
+      }
+    ],
+    "dialogueJp": "九時《くじ》に 授業《じゅぎょう》が 始《はじ》まります。",
+    "dialogueVi": "Tiết học bắt đầu lúc 9 giờ.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-35",
+    "title": "から・まで — điểm đầu và điểm cuối",
+    "formula": "A から B まで",
+    "useVi": "Dùng để diễn tả phạm vi thời gian hoặc khoảng cách từ A đến B.",
+    "examples": [
+      {
+        "jp": "学校《がっこう》は 月曜日《げつようび》から 金曜日《きんようび》までです。",
+        "vi": "Trường học từ thứ Hai đến thứ Sáu."
+      },
+      {
+        "jp": "家《いえ》から 学校《がっこう》まで 十五分《じゅうごふん》 かかります。",
+        "vi": "Từ nhà đến trường mất 15 phút."
+      }
+    ],
+    "dialogueJp": "学校《がっこう》は 月曜日《げつようび》から 金曜日《きんようび》までです。",
+    "dialogueVi": "Trường học từ thứ Hai đến thứ Sáu.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-36",
+    "title": "〜に 〜回 — tần suất trong một đơn vị thời gian",
+    "formula": "[Đơn vị thời gian] に [Số] 回《かい》",
+    "useVi": "Dùng để nói số lần lặp lại trong một ngày, một tuần hoặc một tháng.",
+    "examples": [
+      {
+        "jp": "一か月《いっかげつ》に 二回《にかい》 試験《しけん》が あります。",
+        "vi": "Một tháng có 2 lần kiểm tra."
+      },
+      {
+        "jp": "毎日《まいにち》 一時間《いちじかん》 復習《ふくしゅう》します。",
+        "vi": "Mỗi ngày tôi ôn bài 1 tiếng."
+      }
+    ],
+    "dialogueJp": "一か月《いっかげつ》に 二回《にかい》 試験《しけん》が あります。",
+    "dialogueVi": "Một tháng có 2 lần kiểm tra.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-37",
+    "title": "ぐらい / くらい — khoảng chừng",
+    "formula": "Số lượng + ぐらい / くらい",
+    "useVi": "Dùng để ước lượng khoảng thời gian, số lượng hoặc khoảng cách.",
+    "examples": [
+      {
+        "jp": "駅《えき》まで 歩《ある》いて 十分《じゅっぷん》ぐらい かかります。",
+        "vi": "Đi bộ đến ga mất khoảng 10 phút."
+      },
+      {
+        "jp": "日本語《にほんご》を 三か月《さんかげつ》ぐらい 勉強《べんきょう》しました。",
+        "vi": "Tôi đã học tiếng Nhật khoảng 3 tháng."
+      }
+    ],
+    "dialogueJp": "駅《えき》まで 歩《ある》いて 十分《じゅっぷん》ぐらい かかります。",
+    "dialogueVi": "Đi bộ đến ga mất khoảng 10 phút.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-38",
+    "title": "と — cùng với, liệt kê đủ và trích dẫn",
+    "formula": "N と V / N₁ と N₂ / 「Câu」と 言います",
+    "useVi": "Dùng để chỉ người làm cùng, nối danh từ đủ hết hoặc trích dẫn lời nói.",
+    "examples": [
+      {
+        "jp": "友達《ともだち》と 昼《ひる》ご飯《はん》を 食《た》べます。",
+        "vi": "Tôi ăn trưa cùng bạn."
+      },
+      {
+        "jp": "先生《せんせい》は「よく できました」と 言《い》いました。",
+        "vi": "Cô giáo nói 'Làm tốt lắm'."
+      }
+    ],
+    "dialogueJp": "友達《ともだち》と 昼《ひる》ご飯《はん》を 食《た》べます。",
+    "dialogueVi": "Tôi ăn trưa cùng bạn.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-39",
+    "title": "Phân biệt に và と khi gặp gỡ, trao đổi",
+    "formula": "N に 会う・話す (một phía) vs N と 会う・話す (hai phía)",
+    "useVi": "Dùng để chọn に khi hành động hướng về một phía và と khi hai bên cùng tương tác.",
+    "examples": [
+      {
+        "jp": "駅《えき》で 田中《たなか》先生《せんせい》に 会《あ》いました。",
+        "vi": "Tôi tình cờ gặp cô Tanaka ở ga."
+      },
+      {
+        "jp": "放課後《ほうかご》、友達《ともだち》と 相談《そうだん》します。",
+        "vi": "Sau giờ học tôi trao đổi cùng bạn."
+      }
+    ],
+    "dialogueJp": "駅《えき》で 田中《たなか》先生《せんせい》に 会《あ》いました。",
+    "dialogueVi": "Tôi tình cờ gặp cô Tanaka ở ga.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-40",
+    "title": "から — nhận từ ai (nguồn gốc)",
+    "formula": "Người から・に N を もらいます",
+    "useVi": "Dùng để chỉ người hoặc tổ chức trao tặng vật gì cho mình.",
+    "examples": [
+      {
+        "jp": "友達《ともだち》から 日本語《にほんご》の 本《ほん》を もらいました。",
+        "vi": "Tôi đã nhận sách tiếng Nhật từ bạn."
+      },
+      {
+        "jp": "先生《せんせい》から プリントを もらいました。",
+        "vi": "Tôi đã nhận tài liệu in từ cô giáo."
+      }
+    ],
+    "dialogueJp": "友達《ともだち》から 日本語《にほんご》の 本《ほん》を もらいました。",
+    "dialogueVi": "Tôi đã nhận sách tiếng Nhật từ bạn.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-42",
+    "title": "で (phương tiện) và に (lên xe)",
+    "formula": "Phương tiện で 行く vs Phương tiện に 乗る",
+    "useVi": "Dùng で cho phương tiện thực hiện hành động đi và に cho hành động bước lên xe.",
+    "examples": [
+      {
+        "jp": "バスで 学校《がっこう》へ 行《い》きます。",
+        "vi": "Tôi đi đến trường bằng xe buýt."
+      },
+      {
+        "jp": "八時《はちじ》の バスに 乗《の》ります。",
+        "vi": "Tôi lên chuyến xe buýt lúc 8 giờ."
+      }
+    ],
+    "dialogueJp": "バスで 学校《がっこう》へ 行《い》きます。",
+    "dialogueVi": "Tôi đi đến trường bằng xe buýt.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-44",
+    "title": "Trợ từ の (sở hữu, loại, vị trí)",
+    "formula": "N₁ の N₂",
+    "useVi": "Dùng để bổ nghĩa cho danh từ phía sau về sở hữu, lĩnh vực hoặc vị trí.",
+    "examples": [
+      {
+        "jp": "これは 私《わたし》の ノートです。",
+        "vi": "Đây là quyển vở của tôi."
+      },
+      {
+        "jp": "机《つくえ》の 上《うえ》に 鉛筆《えんぴつ》が あります。",
+        "vi": "Trên mặt bàn có cây bút chì."
+      }
+    ],
+    "dialogueJp": "これは 私《わたし》の ノートです。",
+    "dialogueVi": "Đây là quyển vở của tôi.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-45",
+    "title": "Phân biệt liệt kê と và や",
+    "formula": "N₁ と N₂ (đủ hết) vs N₁ や N₂ (tiêu biểu)",
+    "useVi": "Dùng と khi kể toàn bộ và dùng や khi nêu vài ví dụ tiêu biểu.",
+    "examples": [
+      {
+        "jp": "筆箱《ふでばこ》に ペンと 消《け》しゴムが あります。",
+        "vi": "Trong hộp bút có bút và tẩy (chỉ hai thứ đó)."
+      },
+      {
+        "jp": "机《つくえ》に 本《ほん》や 辞書《じしょ》などが あります。",
+        "vi": "Trên bàn có sách, từ điển và nhiều thứ khác."
+      }
+    ],
+    "dialogueJp": "筆箱《ふでばこ》に ペンと 消《け》しゴムが あります。",
+    "dialogueVi": "Trong hộp bút có bút và tẩy (chỉ hai thứ đó).",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-47",
+    "title": "だけ — chỉ / giới hạn",
+    "formula": "N / Số lượng + だけ",
+    "useVi": "Dùng để giới hạn phạm vi ở đúng mức đó (đi được với câu khẳng định).",
+    "examples": [
+      {
+        "jp": "漢字《かんじ》だけ 少《すこ》し 難《むずか》しいです。",
+        "vi": "Chỉ có phần Kanji là hơi khó một chút."
+      },
+      {
+        "jp": "ペンだけ 貸《か》してください。",
+        "vi": "Chỉ cho tôi mượn cây bút thôi."
+      }
+    ],
+    "dialogueJp": "漢字《かんじ》だけ 少《すこ》し 難《むずか》しいです。",
+    "dialogueVi": "Chỉ có phần Kanji là hơi khó một chút.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-48",
+    "title": "か — câu hỏi, lựa chọn và bất định",
+    "formula": "〜ですか / A か B か / どこか・何か",
+    "useVi": "Dùng để đặt câu hỏi, hỏi lựa chọn A hay B hoặc tạo đại từ bất định.",
+    "examples": [
+      {
+        "jp": "コーヒーにしますか、お茶《ちゃ》にしますか。",
+        "vi": "Bạn chọn cà phê hay trà?"
+      },
+      {
+        "jp": "週末《しゅうまつ》、どこかへ 行《い》きましたか。",
+        "vi": "Cuối tuần bạn có đi đâu không?"
+      }
+    ],
+    "dialogueJp": "コーヒーにしますか、お茶《ちゃ》にしますか。",
+    "dialogueVi": "Bạn chọn cà phê hay trà?",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-49",
+    "title": "Trợ từ ね・よ・よね",
+    "formula": "Câu + ね / よ / よね",
+    "useVi": "Dùng ね để xác nhận đồng cảm, よ để nhấn thông tin mới và よね để kiểm tra lại.",
+    "examples": [
+      {
+        "jp": "今日《きょう》の 授業《じゅぎょう》は 楽《たの》しいですね。",
+        "vi": "Tiết học hôm nay vui nhỉ."
+      },
+      {
+        "jp": "明日《あした》は テストですよね。",
+        "vi": "Ngày mai có bài kiểm tra đúng không nhỉ?"
+      }
+    ],
+    "dialogueJp": "今日《きょう》の 授業《じゅぎょう》は 楽《たの》しいですね。",
+    "dialogueVi": "Tiết học hôm nay vui nhỉ.",
+    "priority": 3
+  },
+  {
+    "id": "l1-g-61",
+    "title": "Mẫu đối chiếu 〜は KĐ が、〜は PĐ",
+    "formula": "A は [Khẳng định] が、B は [Phủ định]",
+    "useVi": "Dùng để đối chiếu hai đối tượng có tính chất hoặc hành động trái ngược nhau.",
+    "examples": [
+      {
+        "jp": "ひらがなは 読《よ》めますが、漢字《かんじ》は まだ 難《むずか》しいです。",
+        "vi": "Hiragana thì đọc được nhưng Kanji vẫn còn khó."
+      },
+      {
+        "jp": "平日《へいじつ》は 忙《いそが》しいですが、土曜日《どようび》は 暇《ひま》です。",
+        "vi": "Ngày thường thì bận nhưng thứ Bảy thì rảnh."
+      }
+    ],
+    "dialogueJp": "ひらがなは 読《よ》めますが、漢字《かんじ》は まだ 難《むずか》しいです。",
+    "dialogueVi": "Hiragana thì đọc được nhưng Kanji vẫn còn khó.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["node-kara"]!,
+    COMPARISON_TABLES["kedo-noni-temo"]!,
+    COMPARISON_TABLES["tara-ba-to-nara"]!,
+    COMPARISON_TABLES["wa-ga"]!,
+    COMPARISON_TABLES["ni-de-e"]!,
+    COMPARISON_TABLES["tekara-atode-maeni"]!,
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+  ],
   mistakes: LESSON1.mistakes,
   dialogues: [...BASE_DIALOGUES, ...L1_JPD_DIALOGUES],
   listening: LISTENING,

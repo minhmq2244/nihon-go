@@ -1,4 +1,5 @@
 import { LESSONS as BASE_LESSONS, type LessonContent } from "../data";
+import { COMPARISON_TABLES } from "./comparisons";
 import { makeLesson } from "./types";
 
 const BASE = BASE_LESSONS[12]!;
@@ -550,6 +551,39 @@ export const LESSON_13: LessonContent = makeLesson({
         "exVi": "Hãy kiểm tra xem địa chỉ đúng chưa.",
         "category": "Danh từ",
         "layer": "core"
+      },
+      {
+        "id": "l13-exp-dosoku",
+        "jp": "土足厳禁",
+        "reading": "どそくげんきん",
+        "vi": "tuyệt đối không đi giày ngoài vào",
+        "ex": "この 部屋《へや》は 土足厳禁《どそくげんきん》なので 靴《くつ》を 脱《ぬ》ぎます。",
+        "exVi": "Phòng này cấm đi giày ngoài nên phải cởi giày.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l13-exp-hinanjo",
+        "jp": "避難所",
+        "reading": "ひなんじょ",
+        "vi": "nơi lánh nạn (khi động đất/thiên tai)",
+        "ex": "大きい 地震《じしん》の ときは 近《ちか》くの 学校の 避難所《ひなんじょ》へ 逃《に》げます。",
+        "exVi": "Khi động đất lớn thì sơ tán tới trường học gần nhất.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l13-exp-bousai",
+        "jp": "防災リュック",
+        "reading": "ぼうさいリュック",
+        "vi": "ba lô đồ cứu hộ khẩn cấp",
+        "ex": "水《みず》や 懐中電灯《かいちゅうでんとう》を 防災《ぼうさい》リュックに 入《い》れておきます。",
+        "exVi": "Chuẩn bị sẵn nước và đèn pin trong ba lô phòng thiên tai.",
+        "category": "Danh từ",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -932,6 +966,39 @@ export const LESSON_13: LessonContent = makeLesson({
         "category": "Câu nói ngắn hay dùng",
         "layer": "core",
         "label": "Nghe hiểu"
+      },
+      {
+        "id": "l13-exp-phr-1",
+        "jp": "ここは撮影禁止ですよ",
+        "reading": "ここはさつえいきんしですよ",
+        "vi": "Ở đây cấm quay phim chụp ảnh đấy.",
+        "ex": "美術館《びじゅつかん》の 中《なか》は 撮影禁止《さつえいきんし》なので カメラを しまいます。",
+        "exVi": "Bên trong bảo tàng cấm chụp ảnh nên cất máy ảnh đi nhé.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
+      },
+      {
+        "id": "l13-exp-phr-2",
+        "jp": "マナーモードにしてください",
+        "reading": "マナーモードにしてください",
+        "vi": "Vui lòng chuyển điện thoại sang chế độ im lặng.",
+        "ex": "電車内《でんしゃない》での 通話《つうわ》は 控《ひか》え、マナーモードに してください。",
+        "exVi": "Xin hạn chế gọi điện trên tàu và để chế độ im lặng.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "core",
+        "isExpanded": true
+      },
+      {
+        "id": "l13-exp-phr-3",
+        "jp": "非常口はどちらですか",
+        "reading": "ひじょうぐちはどちらですか",
+        "vi": "Cửa thoát hiểm ở phía nào ạ?",
+        "ex": "万が一《まんがいち》の ために 非常口《ひじょうぐち》を 確認《かくにん》しておきます。",
+        "exVi": "Tôi xem sẵn cửa thoát hiểm phòng trường hợp khẩn cấp.",
+        "category": "Câu nói ngắn hay dùng",
+        "layer": "n4",
+        "isExpanded": true
       }
     ]
   },
@@ -2003,6 +2070,44 @@ export const LESSON_13: LessonContent = makeLesson({
         "exVi": "Cuối tuần tôi mời bạn tới căn hộ mới chơi."
       }
     ]
+  },
+  {
+    "id": "l13-exp-vb-hikaeru",
+    "jp": "控える",
+    "reading": "ひかえる",
+    "group": "II",
+    "particle": "[Hành động] を 控える",
+    "structure": "[Việc không nên] を 控えます",
+    "masu": "控えます",
+    "te": "控えて",
+    "usage": "Hạn chế, kiềm chế không làm việc gì nơi công cộng (gọi điện trên tàu, ăn đồ nặng mùi).",
+    "vi": "hạn chế / tránh làm",
+    "ex": "電車《でんしゃ》の 中《なか》での 電話《でんわ》は 控《ひか》えてください。",
+    "exVi": "Xin hạn chế gọi điện thoại trên tàu.",
+    "useCases": [
+      {
+        "label": "Hạn chế nói chuyện to",
+        "phrase": "大きな声を控える",
+        "meaning": "Giữ trật tự ban đêm ở ký túc xá.",
+        "ex": "夜《よる》 十時《じゅうじ》 過《す》ぎたら 大声《おおごえ》を 控《ひか》えます。",
+        "exVi": "Sau 10 giờ đêm thì hạn chế nói lớn tiếng."
+      },
+      {
+        "label": "Kiêng đồ cay / rượu",
+        "phrase": "お酒を控える",
+        "meaning": "Giữ sức khỏe khi uống thuốc.",
+        "ex": "薬《くすり》を 飲《の》んでいるので お酒《さけ》は 控《ひか》えます。",
+        "exVi": "Vì đang uống thuốc nên tôi kiêng rượu."
+      },
+      {
+        "label": "Ghi chú lại",
+        "phrase": "メモを控える",
+        "meaning": "Ghi nhanh thông tin quan trọng.",
+        "ex": "連絡先《れんらくさき》を 手帳《てちょう》に 控《ひか》えておきました。",
+        "exVi": "Tôi đã ghi sẵn số liên lạc vào sổ tay."
+      }
+    ],
+    "isExpanded": true
   }
 ],
   kanji: [
@@ -2418,7 +2523,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "地震《じしん》の ときは すぐ 安全《あんぜん》な 場所《ばしょ》へ 逃《に》げろ。",
-    "dialogueVi": "Khi có động đất hãy chạy ngay đến nơi an toàn."
+    "dialogueVi": "Khi có động đất hãy chạy ngay đến nơi an toàn.",
+    "priority": 1
   },
   {
     "id": "l13-g-2",
@@ -2436,25 +2542,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "危険《きけん》だから 非常口《ひじょうぐち》の 前《まえ》に 荷物《にもつ》を 置《お》くな。",
-    "dialogueVi": "Nguy hiểm lắm nên cấm để đồ đạc trước cửa thoát hiểm."
-  },
-  {
-    "id": "l13-g-3",
-    "title": "Bị động sai khiến: 〜させられる",
-    "formula": "Nhóm I: a+される/させられる · Nhóm II: させられる · する→させられる",
-    "useVi": "Dùng để diễn tả việc bản thân bị ép buộc hoặc miễn cưỡng phải làm theo quy định hay yêu cầu.",
-    "examples": [
-      {
-        "jp": "ルールを 破《やぶ》って 長《なが》い 反省文《はんせいぶん》を 書《か》かされました。",
-        "vi": "Vì vi phạm nội quy nên tôi bị bắt viết bản kiểm điểm dài."
-      },
-      {
-        "jp": "規則《きそく》で 毎日《まいにち》 ヘルメットを かぶらされます。",
-        "vi": "Theo quy định, hằng ngày tôi bắt buộc phải đội mũ bảo hiểm."
-      }
-    ],
-    "dialogueJp": "ルールを 破《やぶ》って 長《なが》い 反省文《はんせいぶん》を 書《か》かされました。",
-    "dialogueVi": "Vì vi phạm nội quy nên tôi bị bắt viết bản kiểm điểm dài."
+    "dialogueVi": "Nguy hiểm lắm nên cấm để đồ đạc trước cửa thoát hiểm.",
+    "priority": 1
   },
   {
     "id": "l13-g-4",
@@ -2472,7 +2561,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "来月《らいげつ》から 寮《りょう》の 門限《もんげん》が 十一時《じゅういちじ》に なることに なりました。",
-    "dialogueVi": "Từ tháng sau giờ giới nghiêm ký túc xá được quy định thành 11 giờ."
+    "dialogueVi": "Từ tháng sau giờ giới nghiêm ký túc xá được quy định thành 11 giờ.",
+    "priority": 1
   },
   {
     "id": "l13-g-5",
@@ -2490,7 +2580,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "非常口《ひじょうぐち》を 確認《かくにん》せずに 仕事《しごと》を 始《はじ》めてはいけません。",
-    "dialogueVi": "Không được bắt đầu làm việc mà chưa kiểm tra lối thoát hiểm."
+    "dialogueVi": "Không được bắt đầu làm việc mà chưa kiểm tra lối thoát hiểm.",
+    "priority": 1
   },
   {
     "id": "l13-g-6",
@@ -2508,7 +2599,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "この 部屋《へや》で タバコを 吸《す》ってはいけません。",
-    "dialogueVi": "Không được hút thuốc trong căn phòng này."
+    "dialogueVi": "Không được hút thuốc trong căn phòng này.",
+    "priority": 1
   },
   {
     "id": "l13-g-7",
@@ -2526,7 +2618,8 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "ゴミは 決《き》まった 日《ひ》に 出《だ》さなければなりません。",
-    "dialogueVi": "Phải đổ rác vào đúng ngày quy định."
+    "dialogueVi": "Phải đổ rác vào đúng ngày quy định.",
+    "priority": 1
   },
   {
     "id": "l13-g-8",
@@ -2544,9 +2637,32 @@ export const LESSON_13: LessonContent = makeLesson({
       }
     ],
     "dialogueJp": "明日《あした》は 病院《びょういん》へ 来《こ》なくてもいいです。",
-    "dialogueVi": "Ngày mai bạn không cần đến bệnh viện nữa đâu."
+    "dialogueVi": "Ngày mai bạn không cần đến bệnh viện nữa đâu.",
+    "priority": 2
+  },
+  {
+    "id": "l13-g-3",
+    "title": "Bị động sai khiến: 〜させられる",
+    "formula": "Nhóm I: a+される/させられる · Nhóm II: させられる · する→させられる",
+    "useVi": "Dùng để diễn tả việc bản thân bị ép buộc hoặc miễn cưỡng phải làm theo quy định hay yêu cầu.",
+    "examples": [
+      {
+        "jp": "ルールを 破《やぶ》って 長《なが》い 反省文《はんせいぶん》を 書《か》かされました。",
+        "vi": "Vì vi phạm nội quy nên tôi bị bắt viết bản kiểm điểm dài."
+      },
+      {
+        "jp": "規則《きそく》で 毎日《まいにち》 ヘルメットを かぶらされます。",
+        "vi": "Theo quy định, hằng ngày tôi bắt buộc phải đội mũ bảo hiểm."
+      }
+    ],
+    "dialogueJp": "ルールを 破《やぶ》って 長《なが》い 反省文《はんせいぶん》を 書《か》かされました。",
+    "dialogueVi": "Vì vi phạm nội quy nên tôi bị bắt viết bản kiểm điểm dài.",
+    "priority": 3
   }
 ],
+  comparisonTables: [
+    COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
+  ],
   mistakes: BASE.mistakes,
   dialogues: BASE.dialogues,
   listening: BASE.listening,
