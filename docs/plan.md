@@ -1,153 +1,58 @@
-# KẾ HOẠCH TRIỂN KHAI THEO ĐỢT (PHASED IMPLEMENTATION PLAN)
-## Dự án: Nihon-App — Lộ trình Giao tiếp Trường học → Konbini → N4
+# KẾ HOẠCH TRIỂN KHAI & TỰ CHẤT VẤN (`/grill`)
+## Dự án: Nihon-App — Hoàn thiện Full Web 16 Bài
 
-- **Mã dự án:** NIHON-APP-2026-ROADMAP-V2
-- **Giai đoạn:** Ca 1 (BA / PM)
-- **Ngày lập:** 07/12/2026
-- **Trạng thái:** Chờ User duyệt (Chốt chặn 1)
-
----
-
-## Tổng quan Quy trình & Chốt chặn
-
-1. **Chốt 1 (Hiện tại):** Duyệt `docs/brief.md` và `docs/plan.md`.
-2. **Ca 2 (`docs/design-system.md`) + Chốt 2:** Thiết kế kiến trúc dữ liệu, luồng 10 phần bài học, state 4 mức, điều khiển Audio/Shadowing, công tắc Romaji và tái sử dụng layout hiện có (không đổi phong cách UI/UX chung).
-3. **Ca 3 (Dev) theo 4 Đợt cuốn chiếu:** Triển khai hạ tầng + nội dung hoàn chỉnh Bài 1 + đồng bộ Lộ trình/Lịch học/Tham chiếu cũ.
-4. **Ca 4 (QA / QC):** Viết unit test kiểm chứng dữ liệu, store, logic; chạy `tsc -b`, `lint`, `test`, `build` và kiểm tra giao diện thực tế.
+- **Mã dự án:** NIHON-APP-16-LESSONS-2026
+- **Giai đoạn:** Đã chốt N4 Upgrade (`/in-your-own-words` + `/grill`) — Chuyển Ca 3 (Dev)
+- **Ngày lập:** 15/12/2026
+- **Trạng thái:** Đang triển khai nâng chuẩn N4 toàn bộ 16 bài (Chốt 1/2/3 đã duyệt)
 
 ---
 
-## Kế hoạch Triển khai Chi tiết (Ca 3 Dev)
+## 1. Tự chất vấn kế hoạch (`/grill`) — Rủi ro & Phương án xử lý
 
-### Đợt 1 — Schema Dữ liệu Lộ trình mới, Tích hợp Pipeline & Nội dung Bài 1
-1. **Định nghĩa Schema Lộ trình & Bài học (`src/types.ts` hoặc `src/lib/roadmapTypes.ts`):**
-   - Khai báo `RoadmapLesson`, `RoadmapStage` (`A` Trường học, `B` Konbini, `C` Củng cố N4), `LessonVocabItem`, `LessonKanjiItem`, `LessonGrammarGroup` (đóng gói trọn cụm + mục động từ kết hợp trợ từ), `LessonDialogue` (2 nhân vật `A`/`B`, ~15 lượt nói, `pauseMs`, `durationSecHint`, hỗ trợ chọn vai), `ShadowingDrill` (chế độ Học + Thử thách thay thế thông tin), `OldReferenceItem` (liên kết trực tiếp `b01..b11`).
-2. **Biên soạn dữ liệu tĩnh tách khỏi React code (`content/roadmap/`):**
-   - `content/roadmap/curriculum.json` (hoặc `.ts`/`.md` qua `build-content.ts`): Khung đầy đủ 11 bài học thuộc 3 giai đoạn A–B–C với ước lượng số phiên, độ phủ N4 và bản đồ gom 11 bài Dekiru cũ vào Bài 1–3.
-   - `content/roadmap/l01.md` (hoặc JSON/Markdown biên dịch ra `public/data/roadmap/l01.json`): Toàn bộ nội dung **Bài 1 — Ngày đầu ở trường tiếng Nhật** (tình huống, từ vựng trường học, kanji thực tiễn, ngữ pháp & động từ trọn cụm, bài nghe, 6 hội thoại ~15 lượt/đoạn, shadowing học & thử thách, tham chiếu `b01, b02, b03, b07, b10`).
-3. **Cập nhật script build (`scripts/build-content.ts` / `scripts/content/roadmap.ts`):**
-   - Giữ nguyên build `b01..b11` cũ thành dữ liệu tham chiếu (`public/data/unit/b01..b11.json`), đồng thời biên dịch dữ liệu lộ trình mới ra `public/data/roadmap/`.
+### Câu hỏi 1: Dữ liệu lấy từ đâu cho từng bài và từng mục?
+- **Bài 1 (Trường học):**
+  - **50 Kanji, 37 Động từ, 81 Ngữ pháp:** Lấy từ dữ liệu đã chốt hiện có của Bài 1 (`src/data.ts` + JPD1–3 trong `src/jpd-data/review-data.ts`), chuẩn hóa tĩnh 100%, khử trùng, bỏ ghi chú PDF/`Chú ý`, bổ sung đủ 3 trường hợp dùng thật khác nhau cho cả 37 động từ.
+  - **Từ vựng lõi (`189`) & Tham khảo (`128`):** Rà soát toàn bộ tập từ vựng Bài 1 + JPD1–3 (`~305` mục hiện có), loại bỏ 13 động từ `〜します` ra khỏi Từ vựng (đã ở trang Động từ), phân loại chính xác Danh từ / Tính từ (`い`/`な`) / Trạng từ / Câu nói ngắn hay dùng (18 câu cứu nguy ở trường + câu giao tiếp/nghe hiểu), bổ sung các Tính từ (`い`/`な`), Trạng từ và Câu nói ngắn đúng chủ đề Trường học để đạt đúng: `Danh từ 83 · Tính từ 48 · Trạng từ 7 · Câu nói ngắn 51 = 189 Lõi`, và `128 Tham khảo`.
+  - **Đọc hiểu (`3` bài × `4` câu) & Câu hỏi nhanh (`15` câu):** Lấy từ `src/data.ts` + `src/lesson1-readings.ts` (đủ 4 câu thật mỗi bài đọc) và `15` câu quiz thật đúng chủ đề Trường học.
+- **Bài 2–16:**
+  - Lấy 100% danh sách mục từ trong `PHẦN LÝ THUYẾT TOÀN BỘ 16 BÀI` (Danh từ, Tính từ gắn `い`/`な`, Trạng từ, Câu cứu nguy, Nghe hiểu, Động từ, Ngữ pháp, Kanji).
+  - Với mục nào lý thuyết ghi dưới dạng danh sách từ Nhật thô, bổ sung đầy đủ: `reading` (hiragana/katakana), `vi` (nghĩa tiếng Việt chính xác), `adjectiveType` (`い`/`な` với tính từ), `ex`/`exVi` có furigana `《》`, `masu`/`te`/`group`/`particle`/`structure`/`useCases` (3 trường hợp dùng thật khác nhau) cho Động từ, `formula`/`useVi` (1 câu)/`examples` (2 câu thật đúng mẫu) cho Ngữ pháp, và `on`/`kun`/`vi`/`compounds` (kèm `reading`, `vi`) cho Kanji.
+  - Mục `Tham khảo` ở Bài 2–15: giữ lại các từ tra cứu/mở rộng có sẵn đúng chủ đề trong `src/data.ts` nếu không trùng tập Lõi; bài nào không có từ ngoài Lõi thì để 0 từ.
+  - Đọc hiểu Bài 2–16: giữ bài đọc hay/đúng chủ đề sẵn có trong `src/data.ts` & `src/readings-extra.ts`, viết bổ sung câu hỏi thứ 4 thật cho bài đọc chỉ có 3 câu (xóa `ensureFourQuestions`), và với Bài 16 viết 3 bài đọc dài tổng hợp toàn khóa N4 + Cầu nối N4+.
+  - Câu hỏi nhanh Bài 2–16: kiểm tra và viết đủ 15 câu trắc nghiệm thật bám sát đúng lý thuyết từng bài (không trộn câu tự động từ listening với đáp án giả "Thông tin khác"); Bài 16 ghi rõ mỗi câu thuộc bài nào.
+- **Hội thoại & Shadowing:** Giữ nguyên dữ liệu `dialogues` hiện có trên web cho cả 16 bài.
 
-### Đợt 2 — Store Trạng thái 4 Mức, Công tắc Romaji & Bộ nhớ Phiên học
-1. **Nâng cấp `src/store/settings.ts`:**
-   - Thêm `showRomaji: boolean` (mặc định `false` — Kana/Kanji là mặc định, Romaji là lớp hỗ trợ), tách biệt với `romaji` (romaji-to-kana typing nếu drill cũ dùng) để tránh xung đột.
-   - Cập nhật `src/components/Layout.tsx`: Thêm công tắc `Romaji ON/OFF` cạnh `ふりがな ON/OFF`, `Che nghĩa`, `Che từ` trên Topbar (tự ẩn/gọn hợp lý trên mobile).
-2. **Nâng cấp `src/store/progress.ts`:**
-   - Bổ sung kiểu `MasteryStatus = 'unlearned' | 'learning' | 'remembered' | 'usable'` tương ứng `chưa nhớ / đang học / đã nhớ / có thể sử dụng`.
-   - Lưu `mastery: Record<string, MasteryStatus>`, `lessonLastSection: Record<string, string>` (tab/phần đã xem của từng bài), và helper truy xuất **Danh sách nội dung cần học lại** (mục có trạng thái `unlearned` hoặc `learning`).
+### Câu hỏi 2: Chỗ nào dễ mắc lỗi nhân bản / template?
+1. `verbUseCases(v)` trong `src/App.tsx`: trước đây lặp lại 1 ví dụ `v.ex` cho cả 3 ô -> **Sửa:** Bắt buộc mỗi `VerbItem` lưu mảng `useCases` gồm 3 tình huống thật khác nhau (nhãn tình huống, cụm mẫu, giải thích, ví dụ có furigana `《》`, nghĩa Việt).
+2. `ensureFourQuestions` trong `src/reading-utils.ts`: trước đây tự đẻ câu hỏi thứ 4 giống hệt nhau -> **Sửa:** Xóa bỏ hàm fallback này; kiểm tra cứng mọi bài đọc đều có đúng 4 câu hỏi thật.
+3. `mergeJpdLessons` (`src/jpd-merge.ts`) & `normalizeLessons` (`src/normalize.ts`): trước đây chèn 80 mẫu ngữ pháp JPD133 vào Bài 2–5, chứa các mảng `fillerNouns`/`fillerAdjectives` -> **Sửa:** Ngắt hẳn khỏi `App.tsx` và `generate-full-report.ts`; đọc trực tiếp từ mảng dữ liệu tĩnh chuẩn hóa.
+4. `reviewEntryToGrammar` fallback `"学校へ行きます"` hoặc câu trắc nghiệm `"Thông tin khác"` / `"Không có trong đoạn"` -> **Sửa:** Quét sạch không cho phép xuất hiện trong dữ liệu tĩnh mới.
 
-### Đợt 3 — Hạ tầng UI 10 Phần Bài học mới (Không thay đổi phong cách UI chung)
-1. **Khung bài học chuẩn 10 phần (`src/pages/LearningLesson.tsx` & `src/features/roadmap/`):**
-   - Hợp nhất điều hướng bên trong bài học mới thành đúng 10 phần:
-     `1. Tình huống` · `2. Từ vựng` · `3. Kanji` · `4. Ngữ pháp & Động từ` · `5. Nghe` · `6. Hội thoại` · `7. Shadowing` · `8. Flashcard` · `9. Tham chiếu học lại` · `10. Kết thúc phiên`.
-   - Tự động lưu phần đang xem và trạng thái 4 mức vào `localStorage`; phần 10 hiển thị tổng kết phiên học hiện tại (không chấm điểm) và danh sách mục cần học lại.
-2. **Các thành phần học dùng chung nâng cấp:**
-   - **Trình phát Nghe & Hội thoại (`AudioPlayer` / `DialoguePlayer`):** Hỗ trợ Web Speech API `voiceA`/`voiceB`, tốc độ (`0.7x–1.2x`), lặp 1 câu / toàn đoạn, thanh điều chỉnh **khoảng ngắt (`pauseMs`: 0ms–2000ms)**, công tắc ẩn/hiện riêng lẻ **Transcript · Furigana · Romaji · Bản dịch**, và chế độ **Chọn vai (Vai A / Vai B)** tự phát lời nhân vật còn lại.
-   - **Shadowing không ghi âm:** Chế độ **Học** (4 bước giảm dần hỗ trợ) + Chế độ **Thử thách** (ẩn chữ theo mức + thẻ gợi ý tự thay thế thông tin bằng mẫu đã học).
-   - **Flashcard kiểu Quizlet:** Tách bộ Từ vựng và Kanji, lật thẻ, bấm chọn nhanh 4 trạng thái, lọc theo trạng thái (`Cần ôn` / `Tất cả`).
-   - **Tham chiếu học lại & Nút mở nhanh kiến thức cũ:** Hiển thị các câu nghe/hội thoại/ngữ cảnh mới nhúng kiến thức `b01..b11`, kèm nút/drawer mở nhanh xem nội dung gốc của Dekiru Bài 1–11 ngay tại chỗ hoặc chuyển tới kho tham chiếu.
+### Câu hỏi 3: Số đếm kiểm chứng bằng cách nào?
+- Viết/cập nhật script `scripts/generate-full-report.ts` (và script kiểm định `scripts/verify-lessons.mjs` / `.ts`) chạy trực tiếp trên đúng mảng `LESSONS` mà `App.tsx` render:
+  1. Kiểm tra Bài 1 đạt đúng từng số: `189` lõi (`83/48/7/51`), `128` tham khảo, `50` kanji, `37` động từ, `81` ngữ pháp, `3` bài đọc (`4` câu/bài), `15` câu hỏi nhanh, Flashcard lõi `226`, Flashcard tất cả `354`.
+  2. Kiểm tra Bài 2–16: không bài nào có động từ lẫn trong danh từ; mọi tính từ có `い`/`な`; mọi động từ có đủ `masu`, `te`, `particle`, `structure`, 3 `useCases` với 3 ví dụ khác nhau; mọi ngữ pháp đúng 4 trường (tên, công thức, 1 câu dùng để, đúng 2 ví dụ, không `note`); mỗi bài đúng 3 bài đọc × 4 câu, 15 quiz thật; không bị lặp/ép số giống nhau.
+  3. Sinh tự động `full-web-noi-dung.md` từ dữ liệu render thật.
 
-### Đợt 4 — Thay thế Luồng Học chính (`/units`, `/learning-path`, `/study-plan`, `/review`)
-1. **Cập nhật `src/pages/Units.tsx` & `src/pages/LearningPath.tsx`:**
-   - Hiển thị lộ trình mới gồm **3 giai đoạn A · B · C** (`Bài 1..11`), đánh dấu rõ Bài 1 đã sẵn sàng học chi tiết và lộ trình ước lượng phiên cho từng bài; đẩy Dekiru `b01..b11` cũ khỏi danh sách bài học chính xuống khu Tham chiếu.
-2. **Cập nhật `src/lib/studyPlan.ts` & `src/pages/StudyPlan.tsx`:**
-   - Cập nhật `DAILY_BLOCKS` thành đúng **5 phiên/ngày = 6 giờ** (`90' Kiến thức mới` · `90' Nghe` · `90' Shadowing & Hội thoại` · `60' Flashcard & Tham chiếu học lại` · `30' Ôn nhẹ`).
-   - Xây dựng timeline nước rút 4–5 tuần trước mốc **01/2027** (7 ngày/tuần, Chủ nhật củng cố nhẹ hơn), gắn ước lượng số phiên cho từng bài.
-3. **Cập nhật `src/pages/Review.tsx` & `src/pages/Home.tsx`:**
-   - Thêm khu **Danh sách nội dung cần học lại** (từ trạng thái 4 mức) và **Kho Tham chiếu Dekiru Bài 1–11** trên `/review`.
-   - Điều chỉnh `Home.tsx` trỏ CTA tiếp tục học về bài học thuộc lộ trình mới.
-
-### Ca 4 — Kiểm thử & Nghiệm thu Toàn diện
-- Viết unit test cho:
-  - Dữ liệu Bài 1 (đủ 10 phần, 6 hội thoại ~15 lượt, 2 vai, khoảng ngắt, shadowing học & thử thách, động từ có trợ từ & ví dụ, tham chiếu cụ thể tới `b01, b02, b03, b07, b10`).
-  - Store trạng thái 4 mức, danh sách cần học lại, `showRomaji`, lịch học 5 phiên = 360 phút.
-- Chạy đầy đủ: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và kiểm tra trực tiếp giao diện Desktop + Tablet trên trình duyệt.
-
+### Câu hỏi 4: Chỗ nào dễ làm sai đặc tả UI/UX & localStorage?
+- **Sidebar & Tabs:** Phải thống nhất 1 cấu trúc cho cả 16 bài (không tách riêng `lesson.no === 1` thành layout/logic khác ở `VocabSection` hay `VerbsSection`), bỏ các khung thừa (`QuickReview3Min`, `EncounterBox`, `Lesson1QuickQuiz`, `PassiveAndShadowingFrame`), bỏ các dòng phụ đề/hướng dẫn thừa.
+- **Màu sắc & Header:** Giữ đúng hex `#123a5c`, `#0e7c7b`, `#e8930c`, `#eef3f7`, gradient đầu trang; nút tròn Dark mode ở góc phải đầu trang; đầu trang bài học chỉ ghi tên bài & chủ đề; nút nghe là icon loa.
+- **Ẩn chữ chính ở Kanji:** Phải ẩn chính chữ Kanji to (kèm bấm để mở lại từng chữ) khi bật nút `Ẩn từ`, bên cạnh `＋ Flashcard`.
+- **Flashcard & Starred:** Bảo toàn mọi key `localStorage` cũ (`nihongo16-marks`, `nihongo16-furigana`, `nihongo16-best-quiz`, `nihongo16-personal-words`, `nihongo16-selected-vocab`, `nihongo16-selected-kanji`, `nihongo16-starred-verbs-*`, `nihongo16-starred-grammar-*`, `bai1-theme`), bổ sung `nihongo16-starred-vocab-*` cho sao Từ vựng lõi để Bài 16 lọc được `Đã gắn sao toàn web`.
 
 ---
 
-# PHẦN BỔ SUNG — KẾ HOẠCH TINH GỌN GIAO DIỆN KANJI, NGỮ PHÁP & BỎ TRẠNG THÁI
+## 2. Lộ trình thực hiện theo 4 Ca
 
-1. **Đợt 1 — Gỡ bỏ UI trạng thái rườm rà (`RoadmapLessonParts.tsx`, `RoadmapPracticeParts.tsx`, `LearningLesson.tsx`, `Review.tsx`, `Home.tsx`):**
-   - Gỡ bỏ `MasteryPicker` và `MasteryBadge` khỏi `PartVocab`, `PartKanji`, `PartGrammar`, `PartReference`, cũng như bộ đếm trạng thái ở Header bài học, `PartSummary`, `Home` và tab `Cần học lại` ở `Review`.
-   - Đưa `PartFlashcard` về trải nghiệm lật thẻ Quizlet gọn sạch (trước/sau, lật, nghe audio, trộn thẻ, chỉ giữ 1 nút đánh dấu ôn lại nhẹ nếu cần hoặc lật liên tiếp không áp lực).
-2. **Đợt 2 — Thiết kế lại `PartKanji` (Bảng 4 cột), `PartVocab` (Bảng 4 cột) & `PartGrammar` (Tab từng cụm + Bảng động từ + Modal):**
-   - `PartKanji`: Bảng 4 cột (`Chữ & Hán Việt | On / Kun | Nghĩa | Từ ghép 🔊`).
-   - `PartVocab`: Bảng 4 cột (`Từ vựng 🔊 | Nghĩa | Ví dụ 🔊 | Hội thoại`), ẩn `usageNote` sau nút nhỏ `Ghi chú`, giữ tương thích `Che từ` / `Che nghĩa` / `Romaji` / `Furigana`.
-   - `PartGrammar`: Thanh chọn 1 cụm ngữ pháp tại một thời điểm; hiển thị Công thức + 2 ví dụ cốt lõi + bảng gọn Động từ đi kèm + nút mở rộng `Xem giải thích chi tiết` và Modal chi tiết Động từ.
-3. **Đợt 3 — Rút gọn chữ mô tả tổng thể (`LearningLesson.tsx`, `RoadmapPracticeParts.tsx`, `Units.tsx`, `LearningPath.tsx`):**
-   - Cắt ngắn mọi đoạn dẫn dài nhiều câu xuống 1 dòng súc tích, giữ nguyên toàn bộ dữ liệu Bài 1 (`l01.json`) và chức năng.
-4. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Cập nhật test liên quan và chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` + kiểm tra trực tiếp trên Playwright (Desktop & Tablet 768px).
-
-
----
-
-# PHẦN BỔ SUNG #2 — KẾ HOẠCH NÂNG CẤP HỘI THOẠI DẠNG CHAT TRÁI–PHẢI
-
-1. **Đợt 1 — Thiết kế lại `PartDialogue` (`src/features/roadmap/RoadmapPracticeParts.tsx`):**
-   - Tách component `ChatBubble` trái/phải tự đảo phía theo `roleMode` (`mine = line.speaker === (roleMode === 'B' ? 'B' : 'A')`).
-   - Thêm avatar tròn 2 màu, hiệu ứng nổi bật lượt đang phát (`ring-2 ring-accent`), trạng thái *"Lượt của bạn — hãy nói to!"* (`ring-ok`), công tắc `Ẩn chữ Nhật lượt của tôi` + bấm bóng chat để hé/nghe.
-   - Đặt thanh phát sticky phía trên luồng chat nền dịu (`bg-muted/30 rounded-3xl`) và `useEffect` cuộn mượt tới dòng `player.cur` hoặc `?line=...`.
-2. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Chạy `npx tsc -b`, `npm run lint`, `npm test`, `npm run build` và kiểm tra trực tiếp trên Playwright (`1280×800` & `768×1024`) xác minh bóng trái/phải, đảo vai, ẩn chữ Nhật lượt của tôi, không lỗi console & không tràn ngang.
-
-
----
-
-# PHẦN BỔ SUNG #3 — KẾ HOẠCH TRIỂN KHAI TÊN WEB "NIHONGO" & ANIMATION NÚT
-
-1. **Đợt 1 — Cập nhật nhận diện `Nihongo` (`index.html`, `src/App.tsx`):**
-   - Đổi `<title>` trong `index.html` thành `Nihongo`.
-   - Tạo component `BrandMark` (monogram `日` + chữ `Nihongo` + tag `N5 → N4+`) hiển thị ở góc trái `<header>` trên cả `view === "home"` (cùng hàng với nút Dark mode & Furigana) và `view === "lesson"` (bấm để về Trang chủ).
-2. **Đợt 2 — Hệ thống animation nút bấm toàn web (`src/theme.css`, `src/App.tsx`):**
-   - Bổ sung CSS motion tokens & rule `@layer base` cho `button:not(:disabled)` (easing `cubic-bezier(0.22, 1, 0.36, 1)`, hover `-1px` + shadow, active `scale(0.96)`, focus-visible outline).
-   - Bổ sung lớp ánh sáng lướt (`sheen`) cho các nút chính nền `bg-[var(--accent)]` và micro-animation cho `SpeakBtn` (gợn sóng vòng ngoài khi bấm/hover) & `MarkBtns` (nảy nhẹ `btn-pop` khi đánh dấu).
-   - Bảo đảm `@media (prefers-reduced-motion: reduce)` vô hiệu hóa transition/keyframes và không đụng `[role="button"].flip-inner`.
-3. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Kiểm tra TypeScript/build (`npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build`).
-   - Xác minh trực quan qua Playwright (Desktop `1280×800` & Mobile `390×844`, Light & Dark mode): hiển thị `<title>Nihongo</title>`, logo góc trái Header cả Trang chủ & Bài học, phản hồi hover/active animation nút không lỗi console & không tràn ngang.
-
-
----
-
-# PHẦN BỔ SUNG #4 — KẾ HOẠCH CỐ ĐỊNH THANH ẨN TỪ / ẨN NGHĨA & ẨN VÍ DỤ
-
-1. **Đợt 1 — Đo chiều cao `<nav>` & tạo thanh bám dính `StickyMaskBar` (`src/App.tsx`):**
-   - Dùng `ref` + `ResizeObserver` trên `<nav aria-label="Các phần của bài học">` để đồng bộ biến CSS `--lesson-nav-h` (tự thích ứng Desktop 1 dòng và Mobile nhiều dòng).
-   - Đặt thanh điều khiển của `VocabSection`, `VerbsSection`, `KanjiSection` vào vỏ sticky `sticky top-[var(--lesson-nav-h,56px)] z-10 -mx-1 px-1 py-2 bg-[var(--bg)]/95 backdrop-blur border-b border-[var(--border)]` (hoặc thẻ nổi gọn tương thích cả Light/Dark mode).
-2. **Đợt 2 — Mở rộng cơ chế che tiếng Nhật & nghĩa cho Ví dụ + Động từ (`src/App.tsx`):**
-   - `VocabSection`: bổ sung mask độc lập `:exJp` cho `<Furi text={item.ex} />` khi `hideJp` bật, và `:exVi` cho `item.exVi` khi `hideVi` bật; khi bật/tắt `hideJp` hoặc `hideVi` thì reset các key tương ứng trong `revealed`.
-   - `VerbsSection`: bổ sung mask `:forms` cho khối `v.structure`, `v.masu`, `v.te`, `:exJp` cho `v.ex` khi `hideJp` bật, và `:exVi` cho `v.exVi` khi `hideVi` bật; reset tương ứng khi toggle.
-3. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-   - Kiểm tra qua Playwright ở Desktop (`1280×800`) và Mobile (`390×844`): kéo cuộn sâu xuống giữa danh sách Từ vựng / Động từ / Kanji vẫn thấy và bấm được thanh `Ẩn từ` / `Ẩn nghĩa` (không bị thanh nav đè, `top >= navBottom`); bật `Ẩn từ` kiểm tra câu ví dụ tiếng Nhật (`ex`) và cấu trúc động từ (`structure`, `masu`, `te`) đều biến thành `・・・・`, bấm vào hé lại từng phần bình thường.
-
-
----
-
-# PHẦN BỔ SUNG #5 — KẾ HOẠCH BỔ SUNG CHE TỪ GHÉP KANJI
-
-1. **Đợt 1 — Cập nhật `KanjiSection` (`src/App.tsx`):**
-   - Dùng đủ cặp `{ hideJp, hideVi, revealed, toggleReveal, toggleHideJp, toggleHideVi }` từ `useMaskState()`.
-   - Thêm `<MaskButton active={hideJp} onClick={toggleHideJp} label="Ẩn từ ghép" />` vào `StickyMaskBar` trước nút `Ẩn nghĩa từ ghép`.
-   - Trong danh sách `k.compounds`: che `<WordJp jp={c.jp} reading={c.reading} />` bằng nút `・・・・` (`aria-label="Hiện từ ghép: ..."`, key `${k.char}:${c.jp}:jp`) khi `hideJp && !revealed.has(jpKey)`, và giữ nút `SpeakBtn`, nhãn bài, nghĩa Việt (`c.vi`) độc lập hoàn toàn.
-2. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-   - Xác minh trên Playwright: bật `Ẩn từ ghép` che toàn bộ từ ghép Kanji + cách đọc, bấm từng ô hé riêng được, bật cùng `Ẩn nghĩa từ ghép` không xung đột, tắt -> bật lại đặt lại đúng, `0` lỗi console.
-
-
----
-
-# PHẦN BỔ SUNG #6 — KẾ HOẠCH CHUYỂN FLASHCARD KANJI SANG TỪ GHÉP KANJI
-
-1. **Đợt 1 — Tổng hợp danh sách Từ ghép Kanji duy nhất & bỏ thẻ chữ đơn (`src/App.tsx`):**
-   - Tạo helper `buildKanjiCompoundCards(lesson)` gom toàn bộ `lesson.kanji[].compounds`, gộp trùng theo `c.jp` và thu thập danh sách `parts: KanjiItem[]` (các chữ Kanji cấu thành có mặt trong bài) kèm `inLesson`.
-   - Đổi `allCards` nhánh `kind: "kanji"` dùng danh sách từ ghép duy nhất với `id: `${lesson.id}:kc:${c.jp}`` thay cho thẻ chữ đơn `k.char`.
-   - Đổi khối chọn `selectedKanji` sang ID từ ghép (`c.jp`), kèm nút lọc nhanh `Chọn tất cả`, `Bỏ hết`, `Chỉ từ trong bài`, `Chỉ từ mở rộng` và danh sách chip từng từ ghép.
-2. **Đợt 2 — Giao diện mặt trước/sau thẻ Từ ghép Kanji (`src/App.tsx`):**
-   - Mặt trước (`Nhật → Việt`) hiển thị `<WordJp />` cỡ lớn + `<SpeakBtn />`; mặt sau hiển thị nghĩa `c.vi` + phiên âm + hộp `Chữ Kanji cấu thành` (`parts`) hiện chữ, âm On/Kun và nghĩa từng chữ cấu tạo nên từ ghép đó.
-   - Tương thích đầy đủ `Việt → Nhật`, `←`/`→`/`Space`, trộn thẻ và `Chỉ ôn chưa nhớ`.
-3. **Ca 4 — Kiểm thử & Nghiệm thu:**
-   - Chạy `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-   - Xác minh trên Playwright (`1280×800`): chọn `Chỉ từ ghép Kanji` đúng `35` thẻ duy nhất (không còn `20` chữ đơn), thử chọn nhanh `Chỉ từ mở rộng` (`15` thẻ) / `Chỉ từ trong bài` (`20` thẻ), lật thẻ & kiểm tra hộp `Chữ Kanji cấu thành`, `0` lỗi console.
+1. **Ca 1 (BA / PM) — Hiện tại:** Hoàn thiện `docs/brief.md` và `docs/plan.md` → **Chờ User DUYỆT (Chốt 1)**.
+2. **Ca 2 (UI / UX):** Lập `docs/design-system.md` chi tiết cho 8 trang thành phần, token màu sáng/tối, cấu trúc dữ liệu tĩnh tách module theo bài (`src/lessons/`), hợp đồng `localStorage` và luồng Flashcard/Đọc hiểu/Động từ/Từ vựng → **Chờ User DUYỆT (Chốt 2)**.
+3. **Ca 3 (Dev):**
+   - **Đợt 1 — Kiến trúc dữ liệu tĩnh (`src/lessons/`):** Tách và chuẩn hóa sạch dữ liệu 16 bài (`lesson01.ts`..`lesson16.ts` + `index.ts`), giữ nguyên kiểu & dữ liệu `dialogues` đã có, bỏ `jpd-merge.ts` / `normalize.ts` / `ensureFourQuestions` khỏi luồng render. *(Xin xác nhận Chốt 3 trước khi refactor cấu trúc file dữ liệu lớn nếu cần).*
+   - **Đợt 2 — Giao diện thống nhất 16 bài (`src/App.tsx`, `src/theme.css`):** Cập nhật Header, Dark mode nút tròn góc phải, Sidebar 8 mục thống nhất, `Từ vựng lõi` (thanh ngang 4 loại, nhãn `い`/`な`, sao + lọc sao, ẩn từ/nghĩa, ＋ Flashcard), `Tham khảo` (thu gọn theo nhóm), `Kanji` (ẩn chữ chính, ＋ Flashcard), `Động từ` (trải ngang 3 trường hợp có ví dụ + loa, sao + lọc sao), `Ngữ pháp` (4 dòng, không Chú ý, sao + lọc sao), `Đọc hiểu` (3 bài × 4 câu, Nghe/Dừng gộp + loa từng câu), `Câu hỏi nhanh` (15 câu hiện đáp án + giải thích ngay), `Flashcard` (6 bộ + 3 bộ toàn web ở Bài 16, đổi mặt, trộn, Space/Arrow/Đã nhớ/Chưa nhớ có animation).
+   - **Đợt 3 — Sinh báo cáo & Script kiểm chứng (`scripts/generate-full-report.ts`):** Chạy xuất `full-web-noi-dung.md` trực tiếp từ dữ liệu render.
+4. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `npm run lint`.
+   - Kiểm tra tự động toàn bộ ràng buộc dữ liệu & số đếm 16 bài.
+   - Kiểm thử trình duyệt thật (Playwright / browser) qua cả 16 bài với đầy đủ tương tác: sao/lọc/ẩn, Flashcard `Space`/mũi tên/`Chưa nhớ`/đổi mặt, nút loa, Dark mode, bảo toàn `Sổ từ` & `localStorage`.
+   - Báo cáo hoàn tất một lần cuối cùng kết quả kiểm chứng.

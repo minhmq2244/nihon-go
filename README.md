@@ -2,9 +2,9 @@
 
 <img src="public/favicon.svg" width="72" alt="Nihongo logo" />
 
-# Nihongo · N5 → N4
+# Nihongo · N5 → N4 + cầu nối N4+
 
-**Ứng dụng web tự học tiếng Nhật theo giáo trình _できる日本語_ (Bài 1–11 · Chủ đề 0–9)**
+**Ứng dụng web tự học tiếng Nhật theo lộ trình 16 bài: N5 đến N4 theo chủ đề đời sống, kèm phần cầu nối N4+**
 ① Học → ② Luyện nghe → ③ Luyện nói → ④ Hội thoại → ⑤ Đọc hiểu · Bài tập thêm · Kaiwa · Kiểm tra
 
 [![CI](https://github.com/minhmq2244/nihon-go/actions/workflows/ci.yml/badge.svg)](https://github.com/minhmq2244/nihon-go/actions/workflows/ci.yml)
