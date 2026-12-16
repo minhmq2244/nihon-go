@@ -161,16 +161,18 @@ ruby rt {
   transform: rotateY(180deg);
 }
 .flip-scene:active .flip-inner {
-  filter: brightness(0.97);
+  filter: none;
 }
-/* Thẻ lật không dùng hiệu ứng thu nhỏ khi nhấn của nút thường (khai báo
+/* Thẻ lật không dùng hiệu ứng thu nhỏ / filter khi nhấn của nút thường (khai báo
    ngoài layer nên thắng quy tắc [role="button"]:active trong @layer base):
-   nhấn vào thẻ chỉ lật, không giật scale. */
+   filter sẽ làm phẳng preserve-3d ngay lúc mousedown và khiến mặt úp cướp click của nút loa. */
 .flip-inner:not(.flipped):active {
   transform: none;
+  filter: none;
 }
 .flip-inner.flipped:active {
   transform: rotateY(180deg);
+  filter: none;
 }
 .flip-face {
   position: absolute;
@@ -185,6 +187,34 @@ ruby rt {
 }
 .flip-back {
   transform: rotateY(180deg);
+}
+/* Tách mặt trước/sau theo trục Z và vô hiệu hóa pointer-events của mặt úp để nút loa
+   bên trong không bị .flip-inner / mặt úp chắn click trong 3D preserve-3d. */
+.flip-inner:not(.flipped) .flip-face:not(.flip-back) {
+  pointer-events: auto;
+  z-index: 2;
+  transform: rotateY(0deg) translateZ(2px);
+}
+.flip-inner:not(.flipped) .flip-back {
+  pointer-events: none;
+  z-index: 1;
+  transform: rotateY(180deg) translateZ(-2px);
+}
+.flip-inner.flipped .flip-face:not(.flip-back) {
+  pointer-events: none;
+  z-index: 1;
+  transform: rotateY(0deg) translateZ(-2px);
+}
+.flip-inner.flipped .flip-back {
+  pointer-events: auto;
+  z-index: 2;
+  transform: rotateY(180deg) translateZ(2px);
+}
+/* Nút bên trong thẻ lật giữ nguyên mặt phẳng 3D, không nhảy translateY/scale khi hover/active */
+.flip-face button,
+.flip-face button:not(:disabled):hover,
+.flip-face button:not(:disabled):active {
+  transform: translateZ(1px) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

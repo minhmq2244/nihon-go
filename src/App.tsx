@@ -223,7 +223,7 @@ function SpeakBtn({
         e.stopPropagation();
         void speak(text, rate, { role });
       }}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface2)] text-[var(--peach)] transition hover:bg-[var(--border)]"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--peach)] transition hover:bg-[var(--border)]"
     >
       <Volume2 size={size} />
     </button>
@@ -1185,7 +1185,10 @@ function Flashcards() {
               role="button"
               aria-label={flipped ? "Lật về mặt trước" : "Lật thẻ xem nghĩa và cách dùng"}
               tabIndex={0}
-              onClick={() => setFlipped((f) => !f)}
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+                setFlipped((f) => !f);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") setFlipped((f) => !f);
               }}
@@ -4170,7 +4173,10 @@ function NotebookSection({
               role="button"
               aria-label={fcFlipped ? "Lật về mặt trước" : "Lật thẻ xem nghĩa và câu gốc"}
               tabIndex={0}
-              onClick={() => setFcFlipped((f) => !f)}
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+                setFcFlipped((f) => !f);
+              }}
               onKeyDown={(e) => { if (e.key === "Enter") setFcFlipped((f) => !f); }}
             >
               {/* Mặt trước chỉ còn nội dung chính: từ đang ôn */}

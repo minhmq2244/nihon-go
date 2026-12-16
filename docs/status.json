@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất import Hội thoại + Shadowing 16 bài và kiểm thử trình duyệt thật"
+  "task": "Sửa lỗi bấm nút loa trên Flashcard bị lật thẻ và không phát âm"
 }
