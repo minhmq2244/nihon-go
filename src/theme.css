@@ -112,7 +112,7 @@ body {
 
 .word-type-bar {
   position: sticky;
-  top: 3.25rem;
+  top: var(--top-nav-h, 6.25rem);
   z-index: 10;
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(8px);

@@ -4839,9 +4839,26 @@ export function App() {
     { id: "huongdan", label: "Hướng dẫn lên repo", icon: <GitBranch size={17} /> },
   ];
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const topNavRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const navEl = topNavRef.current;
+    const rootEl = rootRef.current;
+    if (!navEl || !rootEl) return;
+    const syncNavHeight = () => {
+      rootEl.style.setProperty("--top-nav-h", `${Math.ceil(navEl.getBoundingClientRect().height)}px`);
+    };
+    syncNavHeight();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(syncNavHeight);
+    ro.observe(navEl);
+    return () => ro.disconnect();
+  }, [view]);
+
   return (
     <LessonCtx.Provider value={ctxValue}>
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <div ref={rootRef} className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <header className="mx-auto max-w-5xl px-4 pt-5">
           {view === "home" || view === "notebook" ? (
             <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -5013,7 +5030,7 @@ export function App() {
         </header>
 
         {view === "lesson" ? (
-        <nav aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
+        <nav ref={topNavRef} aria-label="Các phần của bài học" className="sticky top-0 z-20 mt-4 border-y border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur">
           <div className="mx-auto flex max-w-5xl flex-wrap gap-1 px-3 py-2">
             {mainTabs.map((t) => (
               <button
@@ -5080,7 +5097,7 @@ export function App() {
           {view === "lesson" && tab === "hoc" ? (
             <div className="md:flex md:gap-6">
               <nav aria-label="Mục lục bài học" className="mb-4 shrink-0 md:mb-0 md:w-52">
-                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-16 md:flex-col md:flex-nowrap md:max-h-[calc(100vh-6rem)] md:overflow-y-auto">
+                <div className="flex flex-wrap gap-1.5 pb-1 md:sticky md:top-[calc(var(--top-nav-h,6.5rem)+0.75rem)] md:flex-col md:flex-nowrap md:max-h-[calc(100vh-var(--top-nav-h,6.5rem)-1.5rem)] md:overflow-y-auto">
                   {HOC_SECTIONS.map((s) => (
                     <button
                       key={s.id}

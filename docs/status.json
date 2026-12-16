@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Chuyển nút + Flashcard của Kanji xuống từng dòng từ ghép và kiểm thử"
+  "task": "Giữ nguyên mục lục 1-9 luôn hiển thị dưới thanh điều hướng khi cuộn xuống"
 }
