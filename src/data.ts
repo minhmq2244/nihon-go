@@ -5,6 +5,8 @@
 // Cách viết furigana trong câu: chữ kanji theo sau là 《cách đọc》, ví dụ:
 // "学校《がっこう》へ 行《い》きます" — hàm parseFuri ở furi.ts sẽ tách ra.
 
+export type Lesson1Layer = "core" | "n4" | "reference";
+
 export interface VocabItem {
   id: string;
   jp: string;
@@ -12,6 +14,21 @@ export interface VocabItem {
   vi: string;
   ex: string;
   exVi: string;
+  layer?: Lesson1Layer;
+  pos?: "noun" | "adjective" | "adverb" | "phrase" | "verb";
+  category?: "Danh từ" | "Tính từ" | "Trạng từ" | "Câu nói ngắn hay dùng";
+  adjectiveType?: "い" | "な";
+  isReview?: boolean;
+  label?: string;
+  futureLesson?: string;
+  /** "verb" khi từ dùng như động từ 〜します; "noun" khi chỉ là danh từ. */
+  kind?: "verb" | "noun";
+  /** Dạng gốc khi mục là động từ (vd. 遅刻 → 遅刻します). */
+  base?: string;
+  masu?: string;
+  te?: string;
+  /** Ghi chú ngắn: dạng danh từ của cùng từ, hoặc cách dùng. */
+  note?: string;
 }
 
 export interface VocabGroup {
@@ -107,6 +124,14 @@ export const VOCAB_GROUPS: VocabGroup[] = [
   },
 ];
 
+export interface VerbUseCase {
+  label: string;
+  phrase: string;
+  meaning: string;
+  ex: string;
+  exVi: string;
+}
+
 export interface VerbItem {
   id: string;
   jp: string;
@@ -124,6 +149,9 @@ export interface VerbItem {
   vi: string;
   ex: string;
   exVi: string;
+  /** 3 trường hợp sử dụng thông dụng kèm ví dụ thật. */
+  useCases?: VerbUseCase[];
+  isReview?: boolean;
 }
 
 export const VERBS: VerbItem[] = [
@@ -157,6 +185,7 @@ export interface KanjiItem {
   kun: string;
   vi: string;
   compounds: KanjiCompound[];
+  isReview?: boolean;
 }
 
 // Kanji chỉ lấy từ chữ xuất hiện trong từ vựng của bài này.
@@ -315,6 +344,18 @@ export const CANDO: { jp: string; vi: string }[] = [
 ];
 
 export interface GrammarExample { jp: string; vi: string }
+export interface GrammarAnswer {
+  label: string;
+  jp: string;
+  vi: string;
+}
+
+export interface GrammarPractice {
+  question: string;
+  questionVi: string;
+  answers: GrammarAnswer[];
+}
+
 export interface GrammarItem {
   id: string;
   title: string;
@@ -324,34 +365,35 @@ export interface GrammarItem {
   dialogueJp: string;
   dialogueVi: string;
   note?: string;
+  label?: string;
+  practice?: GrammarPractice;
+  isReview?: boolean;
 }
 
-// 4 cụm ngữ pháp: mỗi cụm 1 mẫu chính, ví dụ chỉ dùng từ của bài,
-// và mỗi mẫu đều xuất hiện thật trong 1 câu hội thoại của bài.
+// 4 cụm ngữ pháp: mỗi cụm 1 mẫu chính, ví dụ chỉ dùng từ của bài.
+// Mỗi mẫu hiển thị đúng 4 dòng: tên · công thức · dùng để · 2 ví dụ.
+// Không có phần Chú ý / Lưu ý / so sánh / lỗi thường gặp.
 export const GRAMMAR: GrammarItem[] = [
   {
     id: "g-wadesu",
     title: "〜は 〜です",
-    formula: "A は B です",
-    useVi: "Giới thiệu, khẳng định: \"A là B\". Phủ định: 〜じゃありません. Hỏi: 〜ですか。",
+    formula: "N は N です",
+    useVi: "Dùng để giới thiệu hoặc khẳng định một người, vật là gì.",
     examples: [
       { jp: "私《わたし》は 学生《がくせい》です。", vi: "Em là học sinh." },
       { jp: "これは 本《ほん》です。", vi: "Đây là quyển sách." },
-      { jp: "私《わたし》は 先生《せんせい》じゃありません。学生《がくせい》です。", vi: "Em không phải giáo viên. Em là học sinh." },
     ],
     dialogueJp: "私《わたし》は リンです。学生《がくせい》です。",
     dialogueVi: "Em là Linh. Em là học sinh. (Hội thoại 1)",
-    note: "Trợ từ は viết là \"ha\" nhưng đọc là \"wa\".",
   },
   {
     id: "g-tsugi",
     title: "次の〜",
     formula: "次の + danh từ",
-    useVi: "\"Cái / buổi / tiết tiếp theo\". Dùng khi nói về tiết học, câu hỏi, bài tập tiếp theo trong buổi học.",
+    useVi: "Dùng để chỉ tiết học, câu hỏi hoặc bài tập tiếp theo trong buổi học.",
     examples: [
       { jp: "次《つぎ》の 授業《じゅぎょう》は 明日《あした》です。", vi: "Tiết học tiếp theo là vào ngày mai." },
       { jp: "次《つぎ》の 質問《しつもん》、どうぞ。", vi: "Mời em, câu hỏi tiếp theo." },
-      { jp: "次《つぎ》の 試験《しけん》は 今週《こんしゅう》です。", vi: "Bài kiểm tra tiếp theo là tuần này." },
     ],
     dialogueJp: "次《つぎ》の 授業《じゅぎょう》は 明日《あした》です。",
     dialogueVi: "Tiết học tiếp theo là vào ngày mai. (Hội thoại 4)",
@@ -360,11 +402,10 @@ export const GRAMMAR: GrammarItem[] = [
     id: "g-tekudasai",
     title: "〜てください",
     formula: "Động từ thể て + ください",
-    useVi: "Nhờ / yêu cầu lịch sự: \"hãy làm ~ giúp\". Thể て của 10 động từ trong bài: 読んで, 書いて, 聞いて, 話して, 見て, 行って, 来て, 教えて, 習って, 勉強して.",
+    useVi: "Dùng để nhờ người khác làm một việc, nói lịch sự.",
     examples: [
       { jp: "本《ほん》を 読《よ》んでください。", vi: "Hãy đọc sách." },
       { jp: "ゆっくり 話《はな》してください。", vi: "Cô nói chậm giúp em." },
-      { jp: "静《しず》かに してください。", vi: "Hãy giữ yên lặng." },
     ],
     dialogueJp: "みなさん、静《しず》かに してください。",
     dialogueVi: "Cả lớp, hãy giữ yên lặng. (Hội thoại 2)",
@@ -373,11 +414,10 @@ export const GRAMMAR: GrammarItem[] = [
     id: "g-mashou",
     title: "〜ましょう",
     formula: "Động từ thể ます bỏ ます + ましょう",
-    useVi: "Rủ rê / đề nghị cùng làm: \"chúng ta cùng ~ nhé\". Cô giáo dùng mẫu này để bắt đầu hoạt động trong lớp.",
+    useVi: "Dùng để rủ người khác cùng làm một việc.",
     examples: [
       { jp: "本《ほん》を 読《よ》みましょう。", vi: "Chúng ta cùng đọc sách nhé." },
       { jp: "一緒《いっしょ》に 勉強《べんきょう》しましょう。", vi: "Chúng ta cùng học nhé." },
-      { jp: "聞《き》きましょう。", vi: "Chúng ta cùng nghe nhé." },
     ],
     dialogueJp: "じゃあ、聞《き》きましょう。",
     dialogueVi: "Nào, chúng ta cùng nghe nhé. (Hội thoại 2)",
@@ -635,10 +675,17 @@ export const LISTENING: ListeningItem[] = [
   },
 ];
 
+export interface ReadingQuestion {
+  q: string;
+  options: string[];
+  answer: number;
+  explain: string;
+}
+
 export interface ReadingData {
   title: string;
   paragraphs: string[];
-  questions: { q: string; options: string[]; answer: number; explain: string }[];
+  questions: ReadingQuestion[];
 }
 
 export const READING: ReadingData = {
@@ -676,6 +723,7 @@ export interface QuizQuestion {
   answer: number;
   explain: string;
   type: string;
+  lessonRef?: string;
 }
 
 export const QUIZ: QuizQuestion[] = [
@@ -840,6 +888,7 @@ export interface LessonContent {
   dialogues: Dialogue[];
   listening: ListeningItem[];
   reading: ReadingData;
+  readings?: ReadingData[];
   quiz: QuizQuestion[];
   allWords: { id: string; jp: string; reading: string; vi: string }[];
 }

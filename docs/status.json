@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất chuyển Flashcard Kanji sang bộ thẻ Từ ghép Kanji (bỏ chữ đơn/bộ thủ); đã xác minh tsc, lint, build và Playwright"
+  "task": "Hoàn tất nâng chuẩn N4 16 bài: Mới/Ôn, Kanji mới ≤20, đủ 27 điểm N4, kiểm thử trình duyệt & build PASS"
 }
