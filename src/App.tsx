@@ -82,7 +82,7 @@ unlockSpeechOnFirstTap,
 } from "./speech";
 import teacherImg from "./assets/teacher.webp";
 import studentImg from "./assets/student.webp";
-import { Bai1SceneMockup } from "./Bai1SceneMockup";
+import { DialogueFilmPlayer } from "./dialogue-film/DialogueFilmPlayer";
 
 /* Ban standalone chay local: khong con server cua ban demo Muse.
    PersonalWord la kieu du lieu cua So tu, luu bang localStorage
@@ -4507,7 +4507,7 @@ function HomeSection({
 /* ------------------------------ App chính ------------------------------ */
 
 type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan";
-type HocSection = "muctieu" | "tuvung" | "thamkhao" | "kanji" | "dongtu" | "nguphap" | "doc" | "quiz" | "flashcard" | "sodem" | "loi";
+type HocSection = "muctieu" | "tuvung" | "thamkhao" | "kanji" | "dongtu" | "nguphap" | "doc" | "quiz" | "flashcard" | "hoithoai" | "sodem" | "loi";
 
 const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
   { id: "tuvung", no: "1", label: "Từ vựng lõi" },
@@ -4518,6 +4518,7 @@ const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
   { id: "doc", no: "6", label: "Đọc hiểu" },
   { id: "quiz", no: "7", label: "Câu hỏi nhanh" },
   { id: "flashcard", no: "8", label: "Flashcard" },
+  { id: "hoithoai", no: "9", label: "Hội thoại" },
 ];
 
 function studySectionLabel(section: HocSection) {
@@ -5093,6 +5094,13 @@ export function App() {
                   />
                 ) : null}
                 {hocSection === "flashcard" ? <Flashcards key={lesson.id} /> : null}
+                {hocSection === "hoithoai" ? (
+                  <DialogueFilmPlayer
+                    key={lesson.id}
+                    lessonNo={lesson.no}
+                    onSelectLesson={(n) => setLessonId(`l${n}`)}
+                  />
+                ) : null}
                 {hocSection === "sodem" ? <NumbersSection key={lesson.id} /> : null}
                 {hocSection === "loi" ? <MistakesSection key={lesson.id} /> : null}
               </div>
@@ -5100,7 +5108,13 @@ export function App() {
           ) : null}
           {view === "lesson" && tab === "nghe" ? <ListeningSection key={lesson.id} /> : null}
           {view === "lesson" && tab === "noi" ? <SpeakingSection key={lesson.id} /> : null}
-          {view === "lesson" && tab === "hoithoai" ? (lesson.id === "l1" ? <Bai1SceneMockup /> : <DialogueSection key={lesson.id} />) : null}
+          {view === "lesson" && tab === "hoithoai" ? (
+            <DialogueFilmPlayer
+              key={lesson.id}
+              lessonNo={lesson.no}
+              onSelectLesson={(n) => setLessonId(`l${n}`)}
+            />
+          ) : null}
           {view === "lesson" && tab === "doc" ? <ReadingSection key={lesson.id} /> : null}
           {view === "lesson" && tab === "baitap" ? (
             <QuizSection key={lesson.id} bestScore={progress.data?.bestScore ?? null} bestTotal={progress.data?.bestTotal ?? null} onSaveScore={saveBestScore} />

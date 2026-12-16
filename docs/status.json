@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất nâng chuẩn N4 16 bài: Mới/Ôn, Kanji mới ≤20, đủ 27 điểm N4, kiểm thử trình duyệt & build PASS"
+  "task": "Hoàn tất import Hội thoại + Shadowing 16 bài và kiểm thử trình duyệt thật"
 }

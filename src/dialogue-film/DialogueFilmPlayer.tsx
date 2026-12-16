@@ -1,0 +1,1133 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, X } from "lucide-react";
+import { getLineChunks, type ClickableChunk } from "./chunk-engine";
+import { FILM_LESSONS, type FilmLessonData } from "./lessons-data";
+import { SceneSvgStage } from "./SceneSvgStage";
+import "./dialogue-film.css";
+
+interface DialogueFilmPlayerProps {
+  lessonNo: number;
+  onSelectLesson?: (lessonNo: number) => void;
+}
+
+const SCENE_BADGE_CLASSES = ["s1", "s2", "s3", "s4"] as const;
+
+export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
+  lessonNo,
+  onSelectLesson,
+}) => {
+  const lesson: FilmLessonData = useMemo(
+    () => FILM_LESSONS.find((l) => l.no === lessonNo) ?? FILM_LESSONS[0],
+    [lessonNo],
+  );
+
+  // Only Lesson 1 ships with embedded .webp film stills; Lessons 2–16 render
+  // the HTML's exact built-in scene + static characters stage.
+  const hasFilmImages = lesson.no === 1;
+  const baseUrl = import.meta.env.BASE_URL;
+
+  const [idx, setIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [between, setBetween] = useState(false);
+  const [fresh, setFresh] = useState(true);
+  const [started, setStarted] = useState(false);
+
+  const [mode, setMode] = useState<"all" | "shadow" | "role">("all");
+  const [role, setRole] = useState<"both" | "yui" | "ren">("both");
+  const [speed, setSpeed] = useState(1);
+  const [gap, setGap] = useState(2);
+
+  const [furiOn, setFuriOn] = useState(true);
+  const [hideText, setHideText] = useState(false);
+  const [showVi, setShowVi] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("hoiThoaiDichViet") !== "off";
+    } catch {
+      return true;
+    }
+  });
+
+  const [shadowPromptOn, setShadowPromptOn] = useState(false);
+  const [finishOn, setFinishOn] = useState(false);
+  const [audioNote, setAudioNote] = useState<string | null>(null);
+  const [sceneBanner, setSceneBanner] = useState<{
+    key: string;
+    num: string;
+    title: string;
+    jp: string;
+  } | null>(null);
+  const [selectedChunk, setSelectedChunk] = useState<{
+    lineIdx: number;
+    chunk: ClickableChunk;
+  } | null>(null);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const explainRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Playback mutable refs so async audio / timers always read fresh state
+  const stateRef = useRef({
+    idx: 0,
+    playing: false,
+    paused: false,
+    between: false,
+    mode: "all" as "all" | "shadow" | "role",
+    role: "both" as "both" | "yui" | "ren",
+    speed: 1,
+    gap: 2,
+    token: 0,
+  });
+
+  stateRef.current.idx = idx;
+  stateRef.current.playing = playing;
+  stateRef.current.paused = paused;
+  stateRef.current.between = between;
+  stateRef.current.mode = mode;
+  stateRef.current.role = role;
+  stateRef.current.speed = speed;
+  stateRef.current.gap = gap;
+
+  const actxRef = useRef<AudioContext | null>(null);
+  const bufSrcRef = useRef<AudioBufferSourceNode | null>(null);
+  const bufCacheRef = useRef<Record<string, AudioBuffer>>({});
+  const gapTimerRef = useRef<{
+    id: number | null;
+    rem: number;
+    startedAt: number;
+    fn: (() => void) | null;
+  }>({ id: null, rem: 0, startedAt: 0, fn: null });
+  const safetyTimerRef = useRef<{
+    id: number | null;
+    rem: number;
+    startedAt: number;
+    fn: (() => void) | null;
+  }>({ id: null, rem: 0, startedAt: 0, fn: null });
+  const bannerTimerRef = useRef<number | null>(null);
+  const lastSceneRef = useRef<number>(lesson.lines[0]?.s ?? 0);
+
+  const clearTimer = useCallback(
+    (ref: React.MutableRefObject<{ id: number | null; rem: number; startedAt: number; fn: (() => void) | null }>) => {
+      if (ref.current.id !== null) {
+        window.clearTimeout(ref.current.id);
+        ref.current.id = null;
+      }
+      ref.current.rem = 0;
+      ref.current.fn = null;
+    },
+    [],
+  );
+
+  const setTimer = useCallback(
+    (
+      ref: React.MutableRefObject<{ id: number | null; rem: number; startedAt: number; fn: (() => void) | null }>,
+      fn: () => void,
+      ms: number,
+    ) => {
+      clearTimer(ref);
+      ref.current.fn = fn;
+      ref.current.rem = Math.max(0, ms);
+      ref.current.startedAt = performance.now();
+      ref.current.id = window.setTimeout(() => {
+        ref.current.id = null;
+        ref.current.rem = 0;
+        const cb = ref.current.fn;
+        ref.current.fn = null;
+        cb?.();
+      }, ms);
+    },
+    [clearTimer],
+  );
+
+  const suspendTimer = useCallback(
+    (ref: React.MutableRefObject<{ id: number | null; rem: number; startedAt: number; fn: (() => void) | null }>) => {
+      if (ref.current.id !== null) {
+        window.clearTimeout(ref.current.id);
+        ref.current.id = null;
+        ref.current.rem = Math.max(0, ref.current.rem - (performance.now() - ref.current.startedAt));
+      }
+    },
+    [],
+  );
+
+  const resumeTimer = useCallback(
+    (ref: React.MutableRefObject<{ id: number | null; rem: number; startedAt: number; fn: (() => void) | null }>) => {
+      if (ref.current.id === null && ref.current.fn && ref.current.rem > 0) {
+        const fn = ref.current.fn;
+        const rem = ref.current.rem;
+        ref.current.startedAt = performance.now();
+        ref.current.id = window.setTimeout(() => {
+          ref.current.id = null;
+          ref.current.rem = 0;
+          const cb = ref.current.fn;
+          ref.current.fn = null;
+          cb?.();
+        }, rem);
+      }
+    },
+    [],
+  );
+
+  const stopBuf = useCallback(() => {
+    if (bufSrcRef.current) {
+      try {
+        bufSrcRef.current.onended = null;
+        bufSrcRef.current.stop();
+        bufSrcRef.current.disconnect();
+      } catch {
+        // Ignore already-stopped source
+      }
+      bufSrcRef.current = null;
+    }
+  }, []);
+
+  const killAudioElement = useCallback(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    el.onended = null;
+    el.onerror = null;
+    try {
+      el.pause();
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  const stopAllPlayback = useCallback(() => {
+    stateRef.current.token += 1;
+    stateRef.current.playing = false;
+    stateRef.current.paused = false;
+    stateRef.current.between = false;
+    clearTimer(gapTimerRef);
+    clearTimer(safetyTimerRef);
+    stopBuf();
+    killAudioElement();
+    if (actxRef.current && actxRef.current.state === "suspended") {
+      actxRef.current.resume().catch(() => undefined);
+    }
+    setPlaying(false);
+    setPaused(false);
+    setBetween(false);
+  }, [clearTimer, killAudioElement, stopBuf]);
+
+  // Reset when lessonNo changes + clean up on unmount
+  useEffect(() => {
+    stopAllPlayback();
+    bufCacheRef.current = {};
+    lastSceneRef.current = lesson.lines[0]?.s ?? 0;
+    setIdx(0);
+    setFresh(true);
+    setStarted(false);
+    setShadowPromptOn(false);
+    setFinishOn(false);
+    setAudioNote(null);
+    setSceneBanner(null);
+    setSelectedChunk(null);
+
+    return () => {
+      stopAllPlayback();
+      if (bannerTimerRef.current !== null) {
+        window.clearTimeout(bannerTimerRef.current);
+      }
+    };
+  }, [lesson, stopAllPlayback]);
+
+  const checkMuted = useCallback(
+    (lineIdx: number, curMode = stateRef.current.mode, curRole = stateRef.current.role) => {
+      if (curMode !== "role" || curRole === "both") return false;
+      const line = lesson.lines[lineIdx];
+      if (!line) return false;
+      return (curRole === "yui") !== (line.w === "y");
+    },
+    [lesson.lines],
+  );
+
+  const getAudioCtx = useCallback((): AudioContext | null => {
+    if (typeof window === "undefined") return null;
+    const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return null;
+    if (!actxRef.current) actxRef.current = new Ctor();
+    if (actxRef.current.state === "suspended") {
+      actxRef.current.resume().catch(() => undefined);
+    }
+    return actxRef.current;
+  }, []);
+
+  const playMp3Line = useCallback(
+    (lineIdx: number, myToken: number, onFinish: () => void) => {
+      const line = lesson.lines[lineIdx];
+      if (!line) {
+        onFinish();
+        return;
+      }
+
+      const audioSrc = `${baseUrl}${line.audio}`;
+      let done = false;
+      const fin = () => {
+        if (done || myToken !== stateRef.current.token) return;
+        done = true;
+        clearTimer(safetyTimerRef);
+        onFinish();
+      };
+
+      const maxMs = Math.max(4000, ((line.dur || 4) / stateRef.current.speed) * 1000 + 2500);
+      setTimer(safetyTimerRef, fin, maxMs);
+
+      const fallbackWebAudio = () => {
+        if (done || myToken !== stateRef.current.token) return;
+        const ctx = getAudioCtx();
+        if (!ctx) {
+          setAudioNote("Trình duyệt không phát được file âm thanh MP3 của câu này.");
+          fin();
+          return;
+        }
+        const playDecoded = (buf: AudioBuffer) => {
+          if (done || myToken !== stateRef.current.token) return;
+          stopBuf();
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.playbackRate.value = stateRef.current.speed;
+          src.connect(ctx.destination);
+          bufSrcRef.current = src;
+          setTimer(safetyTimerRef, fin, (buf.duration / stateRef.current.speed) * 1000 + 1400);
+          src.onended = () => {
+            if (bufSrcRef.current === src) bufSrcRef.current = null;
+            fin();
+          };
+          src.start(0);
+        };
+
+        const cached = bufCacheRef.current[audioSrc];
+        if (cached) {
+          playDecoded(cached);
+          return;
+        }
+        fetch(audioSrc)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.arrayBuffer();
+          })
+          .then((arr) => ctx.decodeAudioData(arr))
+          .then((buf) => {
+            bufCacheRef.current[audioSrc] = buf;
+            playDecoded(buf);
+          })
+          .catch(() => {
+            setAudioNote("Không thể tự phát âm thanh (trình duyệt đang chặn hoặc thiếu file MP3). Hãy bấm Phát ▶.");
+            fin();
+          });
+      };
+
+      const el = audioRef.current;
+      if (!el) {
+        fallbackWebAudio();
+        return;
+      }
+
+      killAudioElement();
+      stopBuf();
+      setAudioNote(null);
+
+      el.src = audioSrc;
+      el.currentTime = 0;
+      el.playbackRate = stateRef.current.speed;
+      el.onended = () => fin();
+      el.onerror = () => fallbackWebAudio();
+
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((err: unknown) => {
+          const name = (err as { name?: string })?.name;
+          if (myToken === stateRef.current.token && name !== "AbortError") {
+            fallbackWebAudio();
+          }
+        });
+      }
+    },
+    [baseUrl, clearTimer, getAudioCtx, killAudioElement, lesson.lines, setTimer, stopBuf],
+  );
+
+  const maybeShowSceneCard = useCallback(
+    (lineIdx: number) => {
+      const scIdx = lesson.lines[lineIdx]?.s ?? 0;
+      if (scIdx === lastSceneRef.current) return;
+      lastSceneRef.current = scIdx;
+      const sc = lesson.scenes[scIdx];
+      if (!sc) return;
+      if (bannerTimerRef.current !== null) {
+        window.clearTimeout(bannerTimerRef.current);
+      }
+      setSceneBanner({
+        key: `${lesson.no}-${scIdx}-${Date.now()}`,
+        num: `CẢNH ${scIdx + 1}`,
+        title: sc.t,
+        jp: sc.jp,
+      });
+      bannerTimerRef.current = window.setTimeout(() => {
+        setSceneBanner(null);
+      }, 1700);
+    },
+    [lesson.lines, lesson.no, lesson.scenes],
+  );
+
+  const playFrom = useCallback(
+    (startIdx: number) => {
+      if (startIdx >= lesson.lines.length) {
+        stopAllPlayback();
+        setIdx(lesson.lines.length - 1);
+        setFinishOn(true);
+        return;
+      }
+
+      clearTimer(gapTimerRef);
+      clearTimer(safetyTimerRef);
+      stopBuf();
+      killAudioElement();
+
+      const myToken = ++stateRef.current.token;
+      stateRef.current.idx = startIdx;
+      stateRef.current.playing = true;
+      stateRef.current.paused = false;
+      stateRef.current.between = false;
+
+      setIdx(startIdx);
+      setFinishOn(false);
+      setPlaying(true);
+      setPaused(false);
+      setBetween(false);
+      setFresh(false);
+      setStarted(true);
+      setShadowPromptOn(false);
+      maybeShowSceneCard(startIdx);
+
+      if (selectedChunk && selectedChunk.lineIdx !== startIdx) {
+        setSelectedChunk(null);
+      }
+
+      if (checkMuted(startIdx)) {
+        stateRef.current.between = true;
+        setBetween(true);
+        const lineDur = lesson.lines[startIdx]?.dur ?? 4;
+        const waitMs =
+          Math.max(1800, (lineDur * 1000) / stateRef.current.speed) +
+          stateRef.current.gap * 1000;
+        setTimer(
+          gapTimerRef,
+          () => {
+            if (myToken === stateRef.current.token && stateRef.current.playing) {
+              playFrom(startIdx + 1);
+            }
+          },
+          waitMs,
+        );
+        return;
+      }
+
+      playMp3Line(startIdx, myToken, () => {
+        if (myToken !== stateRef.current.token || !stateRef.current.playing) return;
+        stateRef.current.between = true;
+        setBetween(true);
+
+        if (stateRef.current.mode === "shadow") {
+          stateRef.current.playing = false;
+          stateRef.current.paused = false;
+          setPlaying(false);
+          setPaused(false);
+          setShadowPromptOn(true);
+          return;
+        }
+
+        setTimer(
+          gapTimerRef,
+          () => {
+            if (myToken === stateRef.current.token && stateRef.current.playing) {
+              playFrom(startIdx + 1);
+            }
+          },
+          stateRef.current.gap * 1000,
+        );
+      });
+    },
+    [
+      checkMuted,
+      clearTimer,
+      killAudioElement,
+      lesson.lines,
+      maybeShowSceneCard,
+      playMp3Line,
+      selectedChunk,
+      setTimer,
+      stopAllPlayback,
+      stopBuf,
+    ],
+  );
+
+  const playSingle = useCallback(
+    (lineIdx: number) => {
+      stopAllPlayback();
+      const clamped = Math.max(0, Math.min(lesson.lines.length - 1, lineIdx));
+      const myToken = ++stateRef.current.token;
+      stateRef.current.idx = clamped;
+      stateRef.current.playing = true;
+      stateRef.current.paused = false;
+      stateRef.current.between = false;
+
+      setIdx(clamped);
+      setFinishOn(false);
+      setShadowPromptOn(false);
+      setPlaying(true);
+      setPaused(false);
+      setBetween(false);
+      setFresh(false);
+      setStarted(true);
+      maybeShowSceneCard(clamped);
+
+      playMp3Line(clamped, myToken, () => {
+        if (myToken !== stateRef.current.token) return;
+        stateRef.current.playing = false;
+        stateRef.current.paused = false;
+        stateRef.current.between = false;
+        setPlaying(false);
+        setPaused(false);
+        setBetween(false);
+        if (stateRef.current.mode === "shadow") {
+          setShadowPromptOn(true);
+        }
+      });
+    },
+    [lesson.lines.length, maybeShowSceneCard, playMp3Line, stopAllPlayback],
+  );
+
+  const pausePlayback = useCallback(() => {
+    if (!stateRef.current.playing || stateRef.current.paused) return;
+    stateRef.current.paused = true;
+    setPaused(true);
+    suspendTimer(gapTimerRef);
+    suspendTimer(safetyTimerRef);
+    audioRef.current?.pause();
+    if (actxRef.current && actxRef.current.state === "running") {
+      actxRef.current.suspend().catch(() => undefined);
+    }
+  }, [suspendTimer]);
+
+  const resumePlayback = useCallback(() => {
+    if (!stateRef.current.paused) return;
+    stateRef.current.paused = false;
+    setPaused(false);
+    resumeTimer(gapTimerRef);
+    resumeTimer(safetyTimerRef);
+    if (actxRef.current && actxRef.current.state === "suspended") {
+      actxRef.current.resume().catch(() => undefined);
+    }
+    const el = audioRef.current;
+    if (
+      !stateRef.current.between &&
+      !checkMuted(stateRef.current.idx) &&
+      el &&
+      el.src &&
+      !el.ended &&
+      !bufSrcRef.current
+    ) {
+      el.playbackRate = stateRef.current.speed;
+      el.play().catch(() => undefined);
+    }
+  }, [checkMuted, resumeTimer]);
+
+  const jumpTo = useCallback(
+    (targetIdx: number, autoplay: boolean) => {
+      const clamped = Math.max(0, Math.min(lesson.lines.length - 1, targetIdx));
+      setFinishOn(false);
+      setShadowPromptOn(false);
+      if (selectedChunk && selectedChunk.lineIdx !== clamped) {
+        setSelectedChunk(null);
+      }
+      if (autoplay) {
+        playFrom(clamped);
+      } else {
+        stopAllPlayback();
+        setIdx(clamped);
+        maybeShowSceneCard(clamped);
+      }
+    },
+    [lesson.lines.length, maybeShowSceneCard, playFrom, selectedChunk, stopAllPlayback],
+  );
+
+  const handleTogglePlay = useCallback(() => {
+    if (stateRef.current.paused) {
+      resumePlayback();
+    } else if (stateRef.current.playing) {
+      pausePlayback();
+    } else {
+      playFrom(stateRef.current.idx);
+    }
+  }, [pausePlayback, playFrom, resumePlayback]);
+
+  const handleTranslateToggle = useCallback((nextShowVi: boolean) => {
+    setShowVi(nextShowVi);
+    try {
+      localStorage.setItem("hoiThoaiDichViet", nextShowVi ? "on" : "off");
+    } catch {
+      // Ignore storage failure
+    }
+  }, []);
+
+  // Keyboard shortcuts: Space (play/pause), ArrowRight (next), ArrowLeft (prev)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      if (t.tagName === "SELECT" || t.tagName === "TEXTAREA") return;
+      if (t.tagName === "INPUT" && (t as HTMLInputElement).type !== "range") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) handleTogglePlay();
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        jumpTo(stateRef.current.idx + 1, stateRef.current.playing || stateRef.current.mode === "shadow");
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        jumpTo(stateRef.current.idx - 1, stateRef.current.playing);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [handleTogglePlay, jumpTo]);
+
+  const curLine = lesson.lines[idx] ?? lesson.lines[0];
+  const curScene = lesson.scenes[curLine.s] ?? lesson.scenes[0];
+  const isLineMuted = checkMuted(idx);
+  const chunks = useMemo(() => getLineChunks(lesson.no, idx, curLine), [lesson.no, idx, curLine]);
+
+  const handleSelectChunk = (chunk: ClickableChunk) => {
+    if (playing && !paused) pausePlayback();
+    setSelectedChunk({ lineIdx: idx, chunk });
+    window.setTimeout(() => {
+      explainRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, 30);
+  };
+
+  const handleSpeedChange = (val: number) => {
+    setSpeed(val);
+    stateRef.current.speed = val;
+    if (audioRef.current) audioRef.current.playbackRate = val;
+    if (bufSrcRef.current) bufSrcRef.current.playbackRate.value = val;
+  };
+
+  const rootClass = [
+    "dlg-player",
+    hasFilmImages ? "film-mode" : "svg-mode",
+    playing && !paused ? "playing" : "",
+    between ? "between" : "",
+    fresh ? "fresh" : "",
+    !furiOn ? "no-furi" : "",
+    !showVi ? "hide-vi" : "",
+    hideText ? "hide-text" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const filmBgUrl = useMemo(() => {
+    if (!hasFilmImages) return undefined;
+    const rel = `${baseUrl}assets/film/bai-01-canh-${curLine.s + 1}.webp`;
+    if (typeof window === "undefined") return `url("${rel}")`;
+    return `url("${new URL(rel, window.location.href).href}")`;
+  }, [baseUrl, curLine.s, hasFilmImages]);
+
+  return (
+    <div className={rootClass}>
+      <audio ref={audioRef} preload="auto" playsInline />
+
+      <p className="dlg-vocab-note">
+        <span className="chk" aria-hidden="true">
+          ✓
+        </span>
+        Hội thoại chứa từ vựng đã học của bài, kèm một số cách nói thực tế tự nhiên
+      </p>
+
+      {/* ============ STAGE (16:9 / 16:10 film frame) ============ */}
+      <div
+        ref={stageRef}
+        className="dlg-stage"
+        data-who={curLine.w}
+        data-scene={curLine.s}
+        style={filmBgUrl ? ({ "--film-bg": filmBgUrl } as React.CSSProperties) : undefined}
+      >
+        {hasFilmImages ? (
+          <div className="dlg-film" aria-hidden="true">
+            {[1, 2, 3, 4].map((sceneNum) => (
+              <img
+                key={sceneNum}
+                src={`${baseUrl}assets/film/bai-01-canh-${sceneNum}.webp`}
+                alt=""
+                className={curLine.s === sceneNum - 1 ? "on" : undefined}
+              />
+            ))}
+          </div>
+        ) : (
+          <SceneSvgStage
+            scene={curScene}
+            speaker={curLine.w}
+            emo={curLine.emo}
+            propInfo={lesson.props[idx] ?? null}
+            onReplayCurrent={() => playSingle(idx)}
+          />
+        )}
+
+        <span className="dlg-scene-chip">
+          Cảnh {curLine.s + 1} · {curScene.t}
+        </span>
+        <span className="dlg-count-chip">
+          Câu {idx + 1} / {lesson.lines.length}
+        </span>
+
+        {/* Dịch / Không dịch switch inside frame */}
+        <div className="dlg-vi-switch" role="group" aria-label="Chế độ dịch hội thoại">
+          <button
+            type="button"
+            data-vi="on"
+            className={showVi ? "on" : undefined}
+            aria-pressed={showVi}
+            onClick={() => handleTranslateToggle(true)}
+          >
+            Dịch
+          </button>
+          <button
+            type="button"
+            data-vi="off"
+            className={!showVi ? "on" : undefined}
+            aria-pressed={!showVi}
+            onClick={() => handleTranslateToggle(false)}
+          >
+            Không dịch
+          </button>
+        </div>
+
+        {/* Compact top speaker bubble (~52%) */}
+        <div
+          key={`bubble-${lesson.no}-${idx}`}
+          className={`dlg-bubble pop ${curLine.w === "y" ? "from-yui" : "from-ren"}${isLineMuted ? " muted" : ""}`}
+        >
+          <div className="who">
+            <span>{curLine.w === "y" ? "ユイ YUI" : "レン REN"}</span>
+            <span className="dlg-eq" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div className="line jp">
+            {chunks.map((c) => {
+              const isSel = selectedChunk?.lineIdx === idx && selectedChunk.chunk.key === c.key;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  className={`chunk jp${c.hot ? " hot" : ""}${isSel ? " sel" : ""}`}
+                  aria-label={`Giải thích cụm ${c.plain}`}
+                  onClick={() => handleSelectChunk(c)}
+                  dangerouslySetInnerHTML={{ __html: c.html }}
+                />
+              );
+            })}
+          </div>
+          <div className="vi">{curLine.vi}</div>
+          <div className="muted-note">Tới lượt bạn nói câu này</div>
+        </div>
+
+        <div className={`dlg-shadow-note${shadowPromptOn ? " on" : ""}`}>
+          Lặp lại đi!
+        </div>
+
+        {!started ? (
+          <button
+            type="button"
+            className="dlg-start-hint"
+            onClick={handleTogglePlay}
+          >
+            <Play size={16} fill="currentColor" aria-hidden="true" />
+            Bấm phát để bắt đầu
+          </button>
+        ) : null}
+
+        {sceneBanner ? (
+          <div key={sceneBanner.key} className="dlg-scene-card" aria-hidden="true">
+            <span className="sc-num">{sceneBanner.num}</span>
+            <span className="sc-title">{sceneBanner.title}</span>
+            <span className="sc-jp jp">{sceneBanner.jp}</span>
+          </div>
+        ) : null}
+
+        {finishOn ? (
+          <div className="dlg-finish" role="dialog" aria-label="Hoàn thành hội thoại">
+            <div className="dlg-fin-card">
+              <div className="dlg-fin-flower" aria-hidden="true">
+                ✿
+              </div>
+              <h2>Học xong 40 câu!</h2>
+              <p>
+                Bài {lesson.no} · {lesson.title} — {lesson.sub}
+              </p>
+              <div className="dlg-fin-btns">
+                <button
+                  type="button"
+                  className="dlg-btn-replay-all"
+                  onClick={() => playFrom(0)}
+                >
+                  ↺ Nghe lại từ đầu
+                </button>
+                {lesson.no < 16 && onSelectLesson ? (
+                  <button
+                    type="button"
+                    className="dlg-btn-replay-all"
+                    style={{ background: "linear-gradient(120deg, #f2a93b, #e8930c)" }}
+                    onClick={() => onSelectLesson(lesson.no + 1)}
+                  >
+                    Bài {lesson.no + 1} →
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="dlg-btn-fin-close"
+                  onClick={() => setFinishOn(false)}
+                >
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* ============ CHUNK EXPLANATION PANEL ============ */}
+      {selectedChunk ? (
+        <div
+          ref={explainRef}
+          className="dlg-explain"
+          role="region"
+          aria-label="Giải thích từ và cụm"
+        >
+          <div className="dlg-exp-head">
+            <span
+              className="dlg-exp-jp jp"
+              dangerouslySetInnerHTML={{ __html: selectedChunk.chunk.explain.d }}
+            />
+            <span className="dlg-exp-read">{selectedChunk.chunk.explain.r}</span>
+            <button
+              type="button"
+              className="dlg-exp-close"
+              aria-label="Đóng giải thích"
+              onClick={() => setSelectedChunk(null)}
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="dlg-exp-mean">{selectedChunk.chunk.explain.v}</div>
+          <div className="dlg-exp-grid">
+            <div className="dlg-exp-item">
+              <b>Ngữ pháp</b>
+              <span>{selectedChunk.chunk.explain.g}</span>
+            </div>
+            <div className="dlg-exp-item">
+              <b>Mẹo nhớ</b>
+              <span>{selectedChunk.chunk.explain.t}</span>
+            </div>
+            <div className="dlg-exp-item">
+              <b>Người Nhật dùng khi</b>
+              <span>{selectedChunk.chunk.explain.u}</span>
+            </div>
+            <div className="dlg-exp-item">
+              <b>Ví dụ khác</b>
+              <span className="jp">{selectedChunk.chunk.explain.e}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="dlg-exp-replay"
+            aria-label="Nghe lại câu này"
+            onClick={() => playSingle(idx)}
+          >
+            <Volume2 size={16} aria-hidden="true" />
+            Nghe lại câu này
+          </button>
+        </div>
+      ) : null}
+
+      {/* ============ TRANSPORT BAR ============ */}
+      <div className="dlg-dock">
+        <div className="dlg-transport">
+          <button
+            type="button"
+            className="dlg-tbtn"
+            aria-label="Câu trước"
+            onClick={() => jumpTo(idx - 1, playing)}
+          >
+            <SkipBack size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="dlg-play-btn"
+            aria-label={paused ? "Tiếp tục nói tiếp" : playing ? "Tạm dừng" : "Phát"}
+            onClick={handleTogglePlay}
+          >
+            {playing && !paused ? (
+              <Pause size={26} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Play size={26} fill="currentColor" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            className="dlg-tbtn"
+            aria-label="Câu tiếp"
+            onClick={() => jumpTo(idx + 1, playing || mode === "shadow")}
+          >
+            <SkipForward size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="dlg-tbtn"
+            aria-label="Nghe lại câu này"
+            title="Nghe lại câu này"
+            onClick={() => playSingle(idx)}
+          >
+            <Volume2 size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {/* ============ SCRIPT SUBTITLE LIST (BELOW FRAME, NO AUTO-SCROLL) ============ */}
+      <div className="dlg-script" aria-label="Danh sách phụ đề">
+        {lesson.lines.map((line, i) => {
+          const isNewScene = i === 0 || lesson.lines[i - 1]?.s !== line.s;
+          const sc = lesson.scenes[line.s];
+          return (
+            <React.Fragment key={`${lesson.no}-sl-${i}`}>
+              {isNewScene && sc ? (
+                <div className="dlg-sl-scene">
+                  Cảnh {line.s + 1} · {sc.t}
+                </div>
+              ) : null}
+              <button
+                type="button"
+                className={`dlg-sl-item${i === idx ? " now" : i < idx ? " done" : ""}`}
+                aria-label={`Câu ${i + 1}`}
+                onClick={() => {
+                  setSelectedChunk(null);
+                  jumpTo(i, true);
+                  stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                <span className={`dlg-sl-who ${line.w}`}>
+                  {line.w === "y" ? "YUI" : "REN"}
+                </span>
+                <span>
+                  <span
+                    className="dlg-sl-jp jp"
+                    dangerouslySetInnerHTML={{ __html: line.h }}
+                  />
+                  <span className="dlg-sl-vi">{line.vi}</span>
+                </span>
+              </button>
+            </React.Fragment>
+          );
+        })}
+      </div>
+
+      {/* ============ CONTROLS & MODES ============ */}
+      <div className="dlg-controls">
+        <div className="dlg-scene-nav" aria-label="Chọn cảnh">
+          {lesson.scenes.map((sc, sIdx) => {
+            const firstLine = lesson.lines.findIndex((l) => l.s === sIdx);
+            const active = curLine.s === sIdx;
+            return (
+              <button
+                key={sIdx}
+                type="button"
+                className={active ? "on" : undefined}
+                aria-pressed={active}
+                onClick={() => {
+                  if (firstLine >= 0) jumpTo(firstLine, false);
+                }}
+              >
+                <span className="sn-num">{sIdx + 1}</span>
+                {sc.short ?? sc.t}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="dlg-timeline" aria-label="Tiến trình từng câu">
+          {lesson.lines.map((line, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`${SCENE_BADGE_CLASSES[line.s] ?? "s1"}${i === idx ? " now" : i < idx ? " done" : ""}`}
+              title={`Câu ${i + 1}: ${line.jp}`}
+              aria-label={`Câu ${i + 1}`}
+              onClick={() => jumpTo(i, playing)}
+            />
+          ))}
+        </div>
+
+        {audioNote ? (
+          <div className="dlg-audio-note" role="status">
+            {audioNote}
+          </div>
+        ) : null}
+
+        <div className="dlg-mode-row">
+          <div className="dlg-seg" role="group" aria-label="Chế độ phát">
+            <button
+              type="button"
+              className={mode === "all" ? "on" : undefined}
+              onClick={() => {
+                setMode("all");
+                stateRef.current.mode = "all";
+                setShadowPromptOn(false);
+                if (playing && !paused) playFrom(idx);
+              }}
+            >
+              Nghe hết
+            </button>
+            <button
+              type="button"
+              className={mode === "shadow" ? "on" : undefined}
+              onClick={() => {
+                setMode("shadow");
+                stateRef.current.mode = "shadow";
+                setShadowPromptOn(false);
+                if (playing && !paused) playFrom(idx);
+              }}
+            >
+              Shadowing
+            </button>
+            <button
+              type="button"
+              className={mode === "role" ? "on" : undefined}
+              onClick={() => {
+                setMode("role");
+                stateRef.current.mode = "role";
+                setShadowPromptOn(false);
+                if (playing && !paused) playFrom(idx);
+              }}
+            >
+              Đóng vai
+            </button>
+          </div>
+
+          {mode === "role" ? (
+            <div className="dlg-seg role" role="group" aria-label="Chọn vai">
+              <button
+                type="button"
+                className={role === "both" ? "on" : undefined}
+                onClick={() => {
+                  setRole("both");
+                  stateRef.current.role = "both";
+                  if (playing && !paused) playFrom(idx);
+                }}
+              >
+                Nghe cả hai
+              </button>
+              <button
+                type="button"
+                className={role === "yui" ? "on" : undefined}
+                onClick={() => {
+                  setRole("yui");
+                  stateRef.current.role = "yui";
+                  if (playing && !paused) playFrom(idx);
+                }}
+              >
+                Chỉ Yui
+              </button>
+              <button
+                type="button"
+                className={role === "ren" ? "on" : undefined}
+                onClick={() => {
+                  setRole("ren");
+                  stateRef.current.role = "ren";
+                  if (playing && !paused) playFrom(idx);
+                }}
+              >
+                Chỉ Ren
+              </button>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="dlg-sliders">
+          <div>
+            <label htmlFor={`dlg-speed-${lesson.no}`}>
+              Tốc độ{" "}
+              <b>{`${speed.toFixed(2).replace(/0$/, "")}x`}</b>
+            </label>
+            <input
+              id={`dlg-speed-${lesson.no}`}
+              type="range"
+              min={0.5}
+              max={1.5}
+              step={0.25}
+              value={speed}
+              onChange={(e) => handleSpeedChange(Number(e.target.value))}
+            />
+          </div>
+          <div>
+            <label htmlFor={`dlg-gap-${lesson.no}`}>
+              Nghỉ giữa câu <b>{gap} giây</b>
+            </label>
+            <input
+              id={`dlg-gap-${lesson.no}`}
+              type="range"
+              min={0}
+              max={5}
+              step={0.5}
+              value={gap}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setGap(v);
+                stateRef.current.gap = v;
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="dlg-toggles">
+          <button
+            type="button"
+            className={`dlg-tgl${furiOn ? " on" : ""}`}
+            aria-pressed={furiOn}
+            onClick={() => setFuriOn((v) => !v)}
+          >
+            Furigana
+          </button>
+          <button
+            type="button"
+            className={`dlg-tgl${showVi ? " on" : ""}`}
+            aria-pressed={showVi}
+            onClick={() => handleTranslateToggle(!showVi)}
+          >
+            Dịch Việt
+          </button>
+          <button
+            type="button"
+            className={`dlg-tgl${hideText ? " on" : ""}`}
+            aria-pressed={hideText}
+            onClick={() => setHideText((v) => !v)}
+          >
+            Ẩn chữ
+          </button>
+          <button
+            type="button"
+            className="dlg-tgl"
+            onClick={() => jumpTo(0, false)}
+            title="Về câu đầu"
+          >
+            <RotateCcw size={13} className="inline mr-1" aria-hidden="true" />
+            Về đầu
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
