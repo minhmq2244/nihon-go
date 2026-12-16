@@ -811,6 +811,10 @@ type FlashSource =
   | "webUnknown"
   | "webStarred";
 
+function kanjiCompoundKey(kanjiChar: string, jp: string): string {
+  return `${kanjiChar}:${jp.replace(/[\s　]/g, "")}`;
+}
+
 function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): FlashCardItem[] {
   const norm = (s: string) => s.replace(/[\s　]/g, "");
   const vocabCards: FlashCardItem[] = lesson.vocabGroups.flatMap((g) =>
@@ -847,7 +851,7 @@ function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): Fl
       ? k.compounds
       : [{ jp: k.char, reading: k.kun || k.on, vi: k.vi, inLesson: true }];
     for (const c of compounds) {
-      const key = `${k.char}:${norm(c.jp)}`;
+      const key = kanjiCompoundKey(k.char, c.jp);
       if (!norm(c.jp) || seenKanjiKey.has(key)) continue;
       seenKanjiKey.add(key);
       kanjiCards.push({
@@ -946,7 +950,9 @@ function Flashcards() {
       case "selectedVocab":
         return allCards.filter((c) => (c.kind === "vocab" || c.kind === "verb") && selectedVocabIds.has(c.id));
       case "selectedKanji":
-        return allCards.filter((c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(c.kanjiChar));
+        return allCards.filter(
+          (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
+        );
       case "unknown":
         return allCards.filter((c) => marks[c.id] === "unknown");
       case "webAll":
@@ -1037,7 +1043,9 @@ function Flashcards() {
   const coreCount = allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference")).length;
   const refCount = allCards.filter((c) => c.kind === "vocab" && c.layer === "reference").length;
   const selectedVocabCount = allCards.filter((c) => (c.kind === "vocab" || c.kind === "verb") && selectedVocabIds.has(c.id)).length;
-  const selectedKanjiCardsCount = allCards.filter((c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(c.kanjiChar)).length;
+  const selectedKanjiCardsCount = allCards.filter(
+    (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
+  ).length;
   const unknownCount = allCards.filter((c) => marks[c.id] === "unknown").length;
 
   const frontIsJp = direction === "jp-vi";
@@ -1316,8 +1324,8 @@ function KanjiSection() {
             hideVi={hideVi}
             revealed={revealed}
             onToggleReveal={toggleReveal}
-            selected={selectedKanjiChars.has(k.char)}
-            onToggleSelected={() => toggleSelectedKanjiChar(k.char)}
+            selectedKeys={selectedKanjiChars}
+            onToggleCompound={toggleSelectedKanjiChar}
           />
         ))}
       </div>
@@ -1332,8 +1340,8 @@ function KanjiCard({
   hideVi,
   revealed,
   onToggleReveal,
-  selected,
-  onToggleSelected,
+  selectedKeys,
+  onToggleCompound,
 }: {
   k: KanjiItem;
   index: number;
@@ -1341,8 +1349,8 @@ function KanjiCard({
   hideVi: boolean;
   revealed: Set<string>;
   onToggleReveal: (key: string) => void;
-  selected: boolean;
-  onToggleSelected: () => void;
+  selectedKeys: Set<string>;
+  onToggleCompound: (compoundKey: string) => void;
 }) {
   const [writeRun, setWriteRun] = useState(0);
   const mainHidden = hideJp && !revealed.has(`${k.char}:main`);
@@ -1388,19 +1396,13 @@ function KanjiCard({
               <span className="text-sm text-[var(--dim)]">{k.vi}</span>
             )}
           </button>
-          <button
-            type="button"
-            aria-pressed={selected}
-            onClick={onToggleSelected}
-            className={`mt-2 inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold ${selected ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--border)]"}`}
-          >
-            {selected ? "Đã thêm" : "＋ Flashcard"}
-          </button>
         </div>
       </div>
       <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
         {k.compounds.map((c, j) => {
           const baseKey = `${k.char}:${c.jp}`;
+          const compoundKey = kanjiCompoundKey(k.char, c.jp);
+          const compoundSelected = selectedKeys.has(compoundKey);
           const jpHidden = hideJp && !revealed.has(`${baseKey}:jp`);
           const viHidden = hideVi && !revealed.has(`${baseKey}:vi`);
           return (
@@ -1435,6 +1437,15 @@ function KanjiCard({
                   )}
                 </button>
               </span>
+              <button
+                type="button"
+                aria-label={`${compoundSelected ? "Bỏ" : "Thêm"} ${c.jp} vào Flashcard`}
+                aria-pressed={compoundSelected}
+                onClick={() => onToggleCompound(compoundKey)}
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${compoundSelected ? "bg-[var(--teal)] text-white" : "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--border)]"}`}
+              >
+                {compoundSelected ? "Đã thêm" : "＋ Flashcard"}
+              </button>
               <SpeakBtn text={c.jp} label={`Nghe từ ${c.jp}`} size={15} />
             </li>
           );

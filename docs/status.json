@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Sửa lỗi bấm nút loa trên Flashcard bị lật thẻ và không phát âm"
+  "task": "Chuyển nút + Flashcard của Kanji xuống từng dòng từ ghép và kiểm thử"
 }
