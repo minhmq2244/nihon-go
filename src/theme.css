@@ -155,7 +155,6 @@ ruby rt {
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.5, 1);
-  will-change: transform;
 }
 .flip-inner.flipped {
   transform: rotateY(180deg);
@@ -188,33 +187,32 @@ ruby rt {
 .flip-back {
   transform: rotateY(180deg);
 }
-/* Tách mặt trước/sau theo trục Z và vô hiệu hóa pointer-events của mặt úp để nút loa
-   bên trong không bị .flip-inner / mặt úp chắn click trong 3D preserve-3d. */
+/* Tắt pointer-events ở mặt đang úp mà không dùng translateZ để chữ giữ nguyên tỷ lệ 1:1 sắc nét. */
 .flip-inner:not(.flipped) .flip-face:not(.flip-back) {
   pointer-events: auto;
   z-index: 2;
-  transform: rotateY(0deg) translateZ(2px);
+  transform: none;
 }
 .flip-inner:not(.flipped) .flip-back {
   pointer-events: none;
   z-index: 1;
-  transform: rotateY(180deg) translateZ(-2px);
+  transform: rotateY(180deg);
 }
 .flip-inner.flipped .flip-face:not(.flip-back) {
   pointer-events: none;
   z-index: 1;
-  transform: rotateY(0deg) translateZ(-2px);
+  transform: none;
 }
 .flip-inner.flipped .flip-back {
   pointer-events: auto;
   z-index: 2;
-  transform: rotateY(180deg) translateZ(2px);
+  transform: rotateY(180deg);
 }
-/* Nút bên trong thẻ lật giữ nguyên mặt phẳng 3D, không nhảy translateY/scale khi hover/active */
+/* Nút bên trong thẻ lật không dịch chuyển khi hover/active để luôn trúng click */
 .flip-face button,
 .flip-face button:not(:disabled):hover,
 .flip-face button:not(:disabled):active {
-  transform: translateZ(1px) !important;
+  transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
