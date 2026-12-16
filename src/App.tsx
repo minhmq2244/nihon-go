@@ -31,6 +31,7 @@ Flag,
 GitBranch,
 Headphones,
 Home,
+LayoutGrid,
 Lightbulb,
 MessagesSquare,
 ListChecks,
@@ -47,6 +48,7 @@ Square,
 SquarePen,
 Sun,
 Shuffle,
+Table2,
 Target,
 Trash2,
 Upload,
@@ -366,6 +368,23 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
   const [selectedCategory, setSelectedCategory] = useState<VocabPosFilter>("all");
   const [starredOnly, setStarredOnly] = useState(false);
   const [newOnly, setNewOnly] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"table" | "card">(() => {
+    try {
+      return localStorage.getItem("nihongo16-vocab-view") === "card" ? "card" : "table";
+    } catch {
+      return "table";
+    }
+  });
+
+  const changeViewMode = (mode: "table" | "card") => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem("nihongo16-vocab-view", mode);
+    } catch {
+      /* ignore */
+    }
+  };
 
   const toggleReveal = (id: string) =>
     setRevealed((prev) => {
@@ -375,96 +394,200 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
       return next;
     });
 
-  const renderVocabCard = (item: VocabItem, groupTitle: string) => {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchesQuery = (item: VocabItem) =>
+    !normalizedQuery ||
+    item.jp.toLowerCase().includes(normalizedQuery) ||
+    item.reading.toLowerCase().includes(normalizedQuery) ||
+    item.vi.toLowerCase().includes(normalizedQuery);
+
+  const renderWordCell = (item: VocabItem, groupTitle: string) => {
     const jpHidden = hideJp && !revealed.has(`${item.id}:jp`);
-    const viHidden = hideVi && !revealed.has(`${item.id}:vi`);
-    const isStarred = starredVocab.has(item.id);
-    const isSelected = selectedVocabIds.has(item.id);
     const pos = classifyVocabPos(item, groupTitle);
     return (
-      <li key={item.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
-        <div className="flex flex-wrap items-start gap-2">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                aria-label={jpHidden ? `Hiện từ: ${item.jp}` : undefined}
-                onClick={() => jpHidden && toggleReveal(`${item.id}:jp`)}
-                className="text-left"
-              >
-                {jpHidden ? (
-                  <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
-                ) : (
-                  <WordJp jp={item.jp} reading={item.reading} className="text-lg font-medium" />
-                )}
-              </button>
-              {!reference ? <ReviewBadge isReview={item.isReview} /> : null}
-              {!reference && (item.layer === "n4" || item.label === "N4") ? (
-                <span className="rounded-full bg-[var(--teal-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--teal)]">
-                  N4
-                </span>
-              ) : null}
-              {pos === "adjective" && item.adjectiveType ? (
-                <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
-                  {item.adjectiveType}
-                </span>
-              ) : null}
-              {!reference && pos === "phrase" && (groupTitle === "Câu cứu nguy" || groupTitle === "Nghe hiểu") ? (
-                <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-semibold text-[var(--dim)]">
-                  {groupTitle}
-                </span>
-              ) : null}
-            </div>
-            <button
-              type="button"
-              aria-label={viHidden ? `Hiện nghĩa: ${item.jp}` : undefined}
-              onClick={() => viHidden && toggleReveal(`${item.id}:vi`)}
-              className="mt-0.5 block text-left"
-            >
-              {viHidden ? (
-                <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-              ) : (
-                <span className="text-sm text-[var(--peach)]">{item.vi}</span>
-              )}
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              aria-label={isStarred ? `Bỏ sao ${item.jp}` : `Gắn sao ${item.jp}`}
-              aria-pressed={isStarred}
-              onClick={() => toggleStarredVocab(item.id)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface2)] text-lg text-[var(--peach)]"
-            >
-              {isStarred ? "★" : "☆"}
-            </button>
-            <SpeakBtn text={item.jp} label={`Nghe từ ${item.jp}`} />
-            <MarkBtns wordId={item.id} />
-            <button
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => toggleSelectedVocab(item.id)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${isSelected ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--border)]"}`}
-            >
-              {isSelected ? "Đã thêm" : "＋ Flashcard"}
-            </button>
-          </div>
+      <div>
+        <button
+          type="button"
+          aria-label={jpHidden ? `Hiện từ: ${item.jp}` : undefined}
+          onClick={() => jpHidden && toggleReveal(`${item.id}:jp`)}
+          className="text-left"
+        >
+          {jpHidden ? (
+            <span className="jp text-lg tracking-widest text-[var(--dim)]">・・・・</span>
+          ) : (
+            <WordJp jp={item.jp} reading={item.reading} className="text-base font-medium md:text-lg" />
+          )}
+        </button>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          {!reference ? <ReviewBadge isReview={item.isReview} /> : null}
+          {!reference && (item.layer === "n4" || item.label === "N4") ? (
+            <span className="rounded-full bg-[var(--teal-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--teal)]">
+              N4
+            </span>
+          ) : null}
+          {pos === "adjective" && item.adjectiveType ? (
+            <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent)]">
+              {item.adjectiveType}
+            </span>
+          ) : null}
+          {!reference && pos === "phrase" && (groupTitle === "Câu cứu nguy" || groupTitle === "Nghe hiểu") ? (
+            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-xs font-semibold text-[var(--dim)]">
+              {groupTitle}
+            </span>
+          ) : null}
         </div>
-        {item.ex ? (
-          <div className="mt-2 flex items-start gap-2 border-t border-[var(--border)] pt-2">
-            <p className="min-w-0 flex-1 text-sm leading-relaxed">
-              <Furi text={item.ex} />
-              {item.exVi ? <span className="mt-0.5 block text-[var(--dim)]">{item.exVi}</span> : null}
-            </p>
-            <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={16} />
-          </div>
-        ) : null}
-      </li>
+      </div>
+    );
+  };
+
+  const renderMeaningCell = (item: VocabItem) => {
+    const viHidden = hideVi && !revealed.has(`${item.id}:vi`);
+    return (
+      <button
+        type="button"
+        aria-label={viHidden ? `Hiện nghĩa: ${item.jp}` : undefined}
+        onClick={() => viHidden && toggleReveal(`${item.id}:vi`)}
+        className="block text-left"
+      >
+        {viHidden ? (
+          <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
+        ) : (
+          <span className="text-sm font-medium text-[var(--peach)]">{item.vi}</span>
+        )}
+      </button>
+    );
+  };
+
+  const renderActionCell = (item: VocabItem) => {
+    const isStarred = starredVocab.has(item.id);
+    const isSelected = selectedVocabIds.has(item.id);
+    return (
+      <div className="flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          aria-label={isStarred ? `Bỏ sao ${item.jp}` : `Gắn sao ${item.jp}`}
+          aria-pressed={isStarred}
+          onClick={() => toggleStarredVocab(item.id)}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface2)] text-lg text-[var(--peach)]"
+        >
+          {isStarred ? "★" : "☆"}
+        </button>
+        <SpeakBtn text={item.jp} label={`Nghe từ ${item.jp}`} />
+        <MarkBtns wordId={item.id} />
+        <button
+          type="button"
+          aria-pressed={isSelected}
+          onClick={() => toggleSelectedVocab(item.id)}
+          className={`rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${isSelected ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--border)]"}`}
+        >
+          {isSelected ? "Đã thêm" : "＋ Flashcard"}
+        </button>
+      </div>
+    );
+  };
+
+  const renderExampleCell = (item: VocabItem) =>
+    item.ex ? (
+      <div className="flex items-start gap-2">
+        <p className="min-w-0 flex-1 text-sm leading-relaxed">
+          <Furi text={item.ex} />
+          {item.exVi ? <span className="mt-0.5 block text-xs text-[var(--dim)]">{item.exVi}</span> : null}
+        </p>
+        <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={15} />
+      </div>
+    ) : (
+      <span className="text-xs text-[var(--dim)]">—</span>
+    );
+
+  const renderVocabCard = (item: VocabItem, groupTitle: string) => (
+    <li key={item.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
+      <div className="flex flex-wrap items-start gap-2">
+        <div className="min-w-0 flex-1">
+          {renderWordCell(item, groupTitle)}
+          <div className="mt-1">{renderMeaningCell(item)}</div>
+        </div>
+        {renderActionCell(item)}
+      </div>
+      {item.ex ? (
+        <div className="mt-2 border-t border-[var(--border)] pt-2">{renderExampleCell(item)}</div>
+      ) : null}
+    </li>
+  );
+
+  const renderVocabCollection = (entries: { item: VocabItem; groupTitle: string }[]) => {
+    if (viewMode === "card") {
+      return (
+        <ul className="space-y-2.5">
+          {entries.map((entry) => renderVocabCard(entry.item, entry.groupTitle))}
+        </ul>
+      );
+    }
+    return (
+      <>
+        <div className="hidden overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] md:block">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-[var(--border)] bg-[var(--surface2)] text-xs font-bold uppercase tracking-wide text-[var(--dim)]">
+                <th className="w-[26%] px-3.5 py-2.5">Từ vựng</th>
+                <th className="w-[20%] px-3.5 py-2.5">Nghĩa</th>
+                <th className="w-[34%] px-3.5 py-2.5">Ví dụ</th>
+                <th className="w-[20%] px-3.5 py-2.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border)]">
+              {entries.map(({ item, groupTitle }) => (
+                <tr key={item.id} className="align-top transition-colors hover:bg-[var(--surface2)]/45">
+                  <td className="px-3.5 py-3">{renderWordCell(item, groupTitle)}</td>
+                  <td className="px-3.5 py-3">{renderMeaningCell(item)}</td>
+                  <td className="px-3.5 py-3">{renderExampleCell(item)}</td>
+                  <td className="px-3.5 py-3">
+                    <div className="flex justify-end">{renderActionCell(item)}</div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] md:hidden">
+          {entries.map(({ item, groupTitle }) => (
+            <li key={item.id} className="p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">{renderWordCell(item, groupTitle)}</div>
+                {renderActionCell(item)}
+              </div>
+              <div className="mt-1.5">{renderMeaningCell(item)}</div>
+              {item.ex ? (
+                <div className="mt-2 border-t border-dashed border-[var(--border)] pt-2">
+                  {renderExampleCell(item)}
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </>
     );
   };
 
   const renderToggleBar = (starredCount: number, newCount?: number, totalCount?: number) => (
     <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5" role="group" aria-label="Chế độ hiển thị từ vựng">
+        <button
+          type="button"
+          aria-pressed={viewMode === "table"}
+          onClick={() => changeViewMode("table")}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${viewMode === "table" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--text)]"}`}
+        >
+          <Table2 size={15} /> Dạng bảng
+        </button>
+        <button
+          type="button"
+          aria-pressed={viewMode === "card"}
+          onClick={() => changeViewMode("card")}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${viewMode === "card" ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--text)]"}`}
+        >
+          <LayoutGrid size={15} /> Dạng thẻ
+        </button>
+      </div>
       <button
         type="button"
         aria-pressed={hideJp}
@@ -499,6 +622,17 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
           Chỉ mục Mới ({newCount})
         </button>
       ) : null}
+      <label className="relative flex min-w-[200px] flex-1 items-center sm:max-w-xs">
+        <Search size={15} className="pointer-events-none absolute left-3 text-[var(--dim)]" />
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Tìm từ, cách đọc, nghĩa..."
+          aria-label="Tìm từ vựng nhanh"
+          className="w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-1.5 pl-9 pr-3.5 text-sm text-[var(--text)] placeholder:text-[var(--dim)] focus:border-[var(--accent)] focus:outline-none"
+        />
+      </label>
     </div>
   );
 
@@ -517,7 +651,7 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
     const visibleGroups = allRefGroups
       .map((g) => ({
         ...g,
-        items: g.items.filter((item) => !starredOnly || starredVocab.has(item.id)),
+        items: g.items.filter((item) => (!starredOnly || starredVocab.has(item.id)) && matchesQuery(item)),
       }))
       .filter((g) => g.items.length > 0);
 
@@ -531,22 +665,22 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
           </p>
         ) : visibleGroups.length === 0 ? (
           <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">
-            Chưa gắn sao từ tham khảo nào. Bấm ☆ ở từ muốn học riêng.
+            {starredOnly ? "Chưa gắn sao từ tham khảo nào. Bấm ☆ ở từ muốn học riêng." : "Không tìm thấy từ tham khảo phù hợp."}
           </p>
         ) : (
           <div className="space-y-3">
             {visibleGroups.map((g) => (
               <details
                 key={g.id}
-                open={starredOnly || undefined}
+                open={starredOnly || Boolean(normalizedQuery) || undefined}
                 className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4"
               >
                 <summary className="cursor-pointer font-bold text-[var(--peach)]">
                   {g.title} <span className="text-sm font-normal text-[var(--dim)]">({g.items.length})</span>
                 </summary>
-                <ul className="mt-3 space-y-2.5">
-                  {g.items.map((item) => renderVocabCard(item, g.title))}
-                </ul>
+                <div className="mt-3">
+                  {renderVocabCollection(g.items.map((item) => ({ item, groupTitle: g.title })))}
+                </div>
               </details>
             ))}
           </div>
@@ -573,7 +707,8 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
     (e) =>
       (selectedCategory === "all" || e.pos === selectedCategory) &&
       (!starredOnly || starredVocab.has(e.item.id)) &&
-      (!newOnly || !e.item.isReview),
+      (!newOnly || !e.item.isReview) &&
+      matchesQuery(e.item),
   );
 
   return (
@@ -598,12 +733,10 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
       {renderToggleBar(coreStarredCount, coreNewCount, coreEntries.length)}
       {visibleEntries.length === 0 ? (
         <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">
-          {starredOnly ? "Chưa gắn sao từ nào trong nhóm này. Bấm ☆ để chọn từ." : "Chưa có từ trong nhóm này."}
+          {starredOnly ? "Chưa gắn sao từ nào trong nhóm này. Bấm ☆ để chọn từ." : "Chưa có từ phù hợp."}
         </p>
       ) : (
-        <ul className="space-y-2.5">
-          {visibleEntries.map((entry) => renderVocabCard(entry.item, entry.groupTitle))}
-        </ul>
+        renderVocabCollection(visibleEntries)
       )}
     </section>
   );

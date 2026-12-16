@@ -1,30 +1,40 @@
 # TÀI LIỆU ĐẶC TẢ NGHIỆP VỤ (PROJECT BRIEF)
-## Dự án: Nihon-App — Mở rộng Từ vựng Cảnh thật, Ngữ pháp Ưu tiên & Đồng bộ Hội thoại (16 Bài)
+## Dự án: Nihon-App — Chuyển phần Từ vựng sang Dạng Bảng (giữ nguyên 100% chức năng)
 
-- **Mã dự án:** NIHON-APP-EXPANSION-PRIORITY-2026
-- **Giai đoạn:** Đã được User duyệt — Thực hiện trọn vẹn trên Web (chưa làm sách bài tập)
-- **Ngày cập nhật:** 16/12/2026
+- **Mã dự án:** NIHON-APP-VOCAB-TABLE-2026
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1)
+- **Ngày lập:** 16/12/2026
 
 ---
 
 ## 1. Mục tiêu & Phạm vi
 
-1. **Từ vựng mở rộng theo cảnh thật (N5–N4, bao phủ ≥ 70% tình huống đời sống):**
-   - Mỗi bài (Bài 1–16) bổ sung từ vựng dùng ngay ở Nhật theo bối cảnh thực tế quanh chủ đề bài, kèm động từ/hành động tại từng nơi và câu cứu nguy tương ứng.
-   - Bài 1 (Trường học) bổ sung đầy đủ các nơi và hành động đi kèm: sân trường (`校庭`), cổng trường (`校門`), thư viện (`図書館`), phòng giáo viên (`職員室`), nhà ăn (`食堂`), hành lang (`廊下`), cầu thang (`階段`), tủ giày (`下駄箱`), phòng học (`教室`), sân vận động (`運動場` / `体育館`), phòng y tế (`保健室`), v.v.
-   - Giữ nguyên dữ liệu cũ (từ hiếm/ít dùng chuyển vào `Tham khảo`). Từ lặp lại từ bài trước gắn nhãn `Ôn`. Từ trình độ N4 hiển thị thêm nhãn `N4`.
-2. **Ngữ pháp xếp theo mức độ ưu tiên (`Ưu tiên 1 / 2 / 3`) & Bảng so sánh:**
-   - Không làm bảng học nhanh đầu bài.
-   - Mọi mẫu ngữ pháp gắn nhãn `Ưu tiên 1`, `Ưu tiên 2`, hoặc `Ưu tiên 3`, sắp xếp theo thứ tự ưu tiên từ cao xuống thấp.
-   - Mỗi mẫu giữ đúng 4 dòng: tên mẫu, công thức, `Dùng để` (1 câu ngắn), đúng 2 ví dụ ngắn. Không `Chú ý`, không giải thích dài.
-   - Thể `ます`, `て`, `た`, `ない`, thể thường (`ふつう形`), thân mật và rút gọn `てる / ちゃう / なきゃ` trình bày ngắn gọn ngay trong Ngữ pháp ưu tiên.
-   - Bài 1 gộp và đưa lên đầu nhóm `Ưu tiên 1` đủ 20 mẫu cốt lõi: `ので`, `から`, `けど`, `のに`, `たら`, `てもいい`, `てはいけない`, `てください`, `なければなりません`, `たほうがいい`, `と思う`, `と言いました`, `たい`, `たくない`, `ことができる`, `ながら`, `あとで`, `まえに`, `てから`, `たり〜たり`.
-   - Lập bảng so sánh cho các nhóm mẫu giống nhau dễ nhầm (`ので/から`, `たら/ば/と/なら`, `けど/のに/ても`, `は/が`, `に/で/へ`, `てから/あとで/まえに`, v.v.) ngay trong trang `Ngữ pháp`.
-3. **Hội thoại & Audio:**
-   - Giữ nguyên cấu trúc `DialogueFilmPlayer` (khung hình phim, bong bóng nhỏ không che mặt, bấm cụm xem nghĩa/ngữ pháp/mẹo/cách dùng/ví dụ, Dịch/Không dịch, script không tự cuộn, shadowing, đóng vai, audio `.mp3` thật, không cử động miệng).
-   - Mọi mẫu ngữ pháp ưu tiên của từng bài (đặc biệt 20 mẫu Bài 1) và từ vựng mở rộng hay gặp nhất phải xuất hiện tự nhiên trong hội thoại hoặc câu cứu nguy của bài.
-   - Thu âm lại `.mp3` bằng `edge-tts` (`ja-JP-KeitaNeural` & `ja-JP-NanamiNeural`) cho các câu thoại thay đổi/bổ sung.
-4. **Ràng buộc bất biến:**
-   - Không đổi màu sắc Light/Dark, sticky TOC 8+2 mục, furigana, ẩn từ, sao, Flashcard Space/mũi tên.
-   - Không đụng `Sổ từ của tôi`, tiến độ, hay các key `localStorage` cũ.
-   - Không `git commit`, không `git push`.
+Chuyển phần **Từ vựng** (`1. Từ vựng lõi` và `2. Tham khảo`) trong [src/App.tsx](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/src/App.tsx) sang giao diện **học theo dạng bảng**, giúp người học lướt nhanh nhiều từ trên một màn hình trong khi giữ nguyên toàn bộ chức năng và dữ liệu đang có.
+
+### Trong phạm vi (In-Scope)
+1. **Áp dụng thống nhất cho `1. Từ vựng lõi` và `2. Tham khảo`:**
+   - Mặc định hiển thị **Dạng bảng** (`table`).
+   - Có nút chuyển nhanh **`Dạng bảng` / `Dạng thẻ`** ngay trên thanh công cụ để người học đổi qua lại bất kỳ lúc nào.
+2. **Cấu trúc bảng 4 cột chuẩn trên Desktop (`>= 768px`):**
+   - **Cột 1 — Từ vựng:** Chữ Nhật + Furigana (`WordJp`), hỗ trợ `Ẩn từ` (bấm `・・・・` để mở từng từ), kèm nhãn `Mới`/`Ôn`, `N4`, `い`/`な`, `Câu cứu nguy`/`Nghe hiểu`.
+   - **Cột 2 — Nghĩa:** Nghĩa tiếng Việt, hỗ trợ `Ẩn nghĩa` (bấm `・・・・・・` để mở từng nghĩa).
+   - **Cột 3 — Ví dụ:** Câu ví dụ tiếng Nhật (`Furi`) + nghĩa tiếng Việt + nút loa nghe ví dụ (`SpeakBtn`).
+   - **Cột 4 — Thao tác:** Nút gắn sao (`★/☆`), nút nghe từ (`SpeakBtn`), nút đánh dấu `Đã nhớ ✓ / Chưa nhớ ✗` (`MarkBtns`), nút `＋ Flashcard` / `Đã thêm`.
+3. **Hiển thị trên Điện thoại (`< 768px`):**
+   - Bảng tự xếp gọn theo từng hàng responsive (không tràn ngang ở màn hình `390px`), vẫn giữ đầy đủ `Từ`, `Nghĩa`, `Ví dụ` và cụm nút `Thao tác`.
+4. **Giữ nguyên 100% chức năng hiện tại + Tìm kiếm nhanh:**
+   - Giữ nguyên bộ lọc loại từ (`Tất cả`, `Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`), nút `Ẩn từ`, `Ẩn nghĩa`, `Chỉ học đã gắn sao`, `Chỉ mục Mới`, Dark/Light mode và toàn bộ key `localStorage` cũ.
+   - Bổ sung ô **Tìm từ nhanh** (lọc trực tiếp theo chữ Nhật, furigana hoặc nghĩa Việt).
+
+### Ngoài phạm vi (Out-of-Scope)
+- Không thay đổi dữ liệu bài học (`src/lessons/*`), Ngữ pháp, Động từ, Kanji, Hội thoại, Flashcard hay `Sổ từ của tôi`.
+- Không sửa hoặc xóa các key `localStorage` cũ của người dùng.
+
+---
+
+## 2. Tiêu chí nghiệm thu (Acceptance Criteria)
+1. `npm run typecheck` và `npm run build` PASS.
+2. Mở Bài 1, Bài 2, Bài 16 trên trình duyệt thật (Desktop `1280×800` & Mobile `390×844`):
+   - `1. Từ vựng lõi` và `2. Tham khảo` hiển thị dạng bảng rõ nét, không vỡ/tràn ngang trên mobile.
+   - Đầy đủ chức năng `Ẩn từ`, `Ẩn nghĩa`, `Gắn sao / Lọc sao`, `Chỉ mục Mới`, `Lọc loại từ`, `Tìm kiếm nhanh`, `Loa nghe từ & ví dụ`, `✓/✗`, `＋ Flashcard`, và nút chuyển `Dạng bảng / Dạng thẻ`.
+   - Giữ nguyên màu Light/Dark (`src/theme.css`).
