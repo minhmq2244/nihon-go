@@ -3038,6 +3038,7 @@ export const LESSON_02: LessonContent = makeLesson({
 ],
   comparisonTables: [
     COMPARISON_TABLES["node-kara"]!,
+    COMPARISON_TABLES["tai-hoshii"]!,
     COMPARISON_TABLES["tekara-atode-maeni"]!,
     COMPARISON_TABLES["kyoka-kinshi-gimu-advice"]!,
   ],

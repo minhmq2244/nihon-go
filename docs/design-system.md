@@ -1,54 +1,39 @@
-# DESIGN SYSTEM — TỪ VỰNG DẠNG BẢNG (NIHON-APP)
+# DESIGN SYSTEM — BẢNG SO SÁNH NGỮ PHÁP DỄ LẪN ĐẶT NGAY TẠI CHỖ
 
-- **Mã dự án:** NIHON-APP-VOCAB-TABLE-2026
+- **Mã dự án:** NIHON-APP-GRAMMAR-INLINE-CMP-2026
 - **Giai đoạn:** Ca 2 (UI / UX) — Chờ User DUYỆT (Chốt chặn 2)
 - **Ngày lập:** 16/12/2026
 
 ---
 
-## 1. Bảng màu & Token giữ nguyên (`src/theme.css`)
+## 1. Bảng màu & Token (`src/theme.css`)
 
-Không thêm màu ngoài bảng màu chuẩn của dự án:
-- **Light mode:** `--bg: #eef3f7`, `--surface: #ffffff`, `--surface2: #e3edf4`, `--text: #16324a`, `--dim: #5b7488`, `--border: #cfdde8`, `--accent: #123a5c`, `--peach: #e8930c`, `--teal: #0e7c7b`.
-- **Dark mode:** `--bg: #0b1c2c`, `--surface: #12293f`, `--surface2: #1a3653`, `--text: #e8f1f8`, `--dim: #a9c0d2`, `--border: #2b5070`, `--accent: #f5a623`, `--peach: #f5a623`, `--teal: #3ec6c2`.
+Giữ nguyên 100% token màu Light/Dark hiện tại (`--bg`, `--surface`, `--surface2`, `--text`, `--dim`, `--border`, `--accent`, `--peach`, `--teal`).
 
 ---
 
-## 2. Thanh công cụ Từ vựng (`VocabSection`)
+## 2. Vị trí & Cơ chế gắn Bảng So sánh trong `5. Ngữ pháp` (`GrammarSection`)
 
-Giữ nguyên thanh lọc loại từ sticky (`.word-type-bar`: `Tất cả`, `Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`) và bổ sung gọn trên thanh điều khiển:
-1. **Nút chuyển chế độ xem (`role="group"`):**
-   - `Dạng bảng` (mặc định đang chọn: `bg-[var(--accent)] text-[var(--on-accent)]`)
-   - `Dạng thẻ` (`bg-[var(--surface)] text-[var(--text)]`)
-   - Lưu lựa chọn vào key mới `nihongo16-vocab-view` (mặc định `"table"`, không đụng key cũ).
-2. **Các nút chức năng hiện tại (giữ nguyên 100%):**
-   - `Ẩn từ`, `Ẩn nghĩa`, `☆ Chỉ học đã gắn sao (N)`, `Chỉ mục Mới (N)`.
-3. **Ô tìm từ nhanh:**
-   - `<input type="search">` bo tròn (`rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-sm`), placeholder `"Tìm từ, cách đọc, nghĩa..."`, kèm nút xóa nhanh khi có chữ. Lọc đồng thời theo `jp`, `reading`, `vi`.
+1. **Không gom chung một khối ở đầu hoặc cuối trang:** Xóa hoàn toàn `<details>Bảng so sánh mẫu dễ nhầm</details>` tách rời.
+2. **Gắn ngay tại chỗ mẫu đang học:**
+   - Khi duyệt danh sách mẫu ngữ pháp đang hiển thị (`items`, đã lọc theo `Ưu tiên 1/2/3`, `★`, `Chỉ mục Mới`), mỗi bảng so sánh (`GrammarComparisonTable`) được chèn **trực tiếp ngay sau mẫu cuối cùng đang hiển thị thuộc nhóm mẫu đó** (dựa theo `anchorPatterns`).
+   - Nhờ vậy, khi người học đọc xong `〜ので` và `〜から` là thấy ngay bảng phân biệt chi tiết `ので / から` ở bên dưới cặp đó; tương tự cho `けど / のに / ても`, `たら / ば / と / なら`, `てもいい / てはいけない / なければなりません / たほうがいい`, `たい / たくない / がほしい`, `と思う / と言いました`, `てから / あとで / まえに`, `は / が`, `に / で / へ`, `てみる / ておく / てしまう`, `そう / よう / みたい / らしい`, `あげる / くれる / もらう`.
+   - Nếu đang lọc sao (`★`) mà không có mẫu nào trong nhóm hiển thị, bảng tương ứng tự động ẩn theo để không gây nhiễu.
 
 ---
 
-## 3. Thiết kế Bảng Từ vựng (`VocabTable`)
+## 3. Giao diện Bảng So sánh Chi tiết (`InlineComparisonCard`)
 
-Áp dụng cho cả **1. Từ vựng lõi** và từng `<details>` nhóm trong **2. Tham khảo**:
-
-### A. Desktop (`md:` `>= 768px`) — Bảng HTML chuẩn (`<table className="w-full border-collapse text-left">`)
-- **Khung bọc:** `overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]`
-- **Hàng tiêu đề (`<thead>`):** nền `bg-[var(--surface2)]`, chữ `text-xs font-bold uppercase tracking-wide text-[var(--dim)]`:
-  1. `Từ vựng` (chiếm ~26%, không quá chật để hiển thị Furigana rõ ràng)
-  2. `Nghĩa` (chiếm ~20%)
-  3. `Ví dụ` (chiếm ~34%)
-  4. `Thao tác` (chiếm ~20%, căn phải gọn)
-- **Mỗi hàng từ (`<tr>`):**
-  - Đường kẻ mảnh giữa hàng `border-t border-[var(--border)]`, hover nhẹ `hover:bg-[var(--surface2)]/45`.
-  - **Ô 1 — Từ vựng:** Chữ Nhật + Furigana (`WordJp` / nút mở khi bật `Ẩn từ` hiện `・・・・`) + hàng badge nhỏ (`Mới`/`Ôn`, `N4`, `い`/`な`, `Câu cứu nguy`/`Nghe hiểu`).
-  - **Ô 2 — Nghĩa:** `text-sm font-medium text-[var(--peach)]` (hoặc nút mở `・・・・・・` khi bật `Ẩn nghĩa`).
-  - **Ô 3 — Ví dụ:** Khi có `item.ex`: câu JP (`<Furi text={item.ex} />`) + nghĩa Việt (`text-xs text-[var(--dim)]`) + nút loa `<SpeakBtn text={item.ex} size={15} />`. Nếu không có ví dụ thì hiển thị `—`.
-  - **Ô 4 — Thao tác:** Hàng nút đồng nhất kích thước chạm thoải mái (`★/☆`, loa nghe từ `<SpeakBtn />`, `Đã nhớ ✓ / Chưa nhớ ✗` `<MarkBtns />`, `＋ Flashcard` / `Đã thêm`).
-
-### B. Mobile (`< 768px`, ví dụ `390px`) — Hàng xếp dọc không tràn ngang (`<ul className="divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] md:hidden">`)
-- Trên `< 768px`, cùng danh sách từ đó hiển thị thành các hàng bảng xếp dọc mảnh:
-  - Dòng trên: **Từ vựng** + nhãn (`Mới`/`Ôn`, `N4`, `い`/`な`) ở trái, **Thao tác** (`★`, loa, `✓/✗`, `＋ Flashcard`) ở phải (tự xuống hàng gọn nếu dài).
-  - Dòng giữa: **Nghĩa tiếng Việt** (`text-[var(--peach)]`, hỗ trợ `Ẩn nghĩa`).
-  - Dòng dưới (có viền nét đứt nhẹ): **Ví dụ** + nghĩa Việt + nút loa ví dụ.
-- Đảm bảo **0 tràn ngang**, nút chạm tối thiểu `36px–44px`, đồng bộ trạng thái ẩn/hiện/sao/flashcard tức thì khi xoay hoặc đổi `Dạng bảng` / `Dạng thẻ`.
+- **Khung ngoài:** Khối bo góc đồng bộ thẻ ngữ pháp với viền nổi bật nhẹ (`rounded-[var(--radius)] border border-[var(--teal)]/40 bg-[var(--surface)] overflow-hidden`), đầu khối có nhãn nhỏ `SO SÁNH MẪU DỄ LẪN` (màu `--teal`) + tiêu đề bảng rõ ràng (`text-base font-bold text-[var(--accent)]`).
+- **Desktop (`>= 768px`) — Bảng 5 cột rõ ràng:**
+  1. `Mẫu` (`~13%`, chữ Nhật màu `--peach`, đậm)
+  2. `Cách chia chi tiết` (`~20%`, ghi rõ chia với `V / いA / なA / N`)
+  3. `Dùng khi nào & tình huống` (`~22%`, tình huống giao tiếp thực tế)
+  4. `Khác nhau & lỗi hay sai` (`~23%`, điểm khác cốt lõi + tránh nhầm)
+  5. `Ví dụ` (`~22%`, câu JP có Furigana + nghĩa Việt + nút loa `<SpeakBtn />`)
+- **Mobile (`< 768px`) — Thẻ dọc gọn không tràn ngang:**
+  - Mỗi mẫu trong nhóm là một khối viền mảnh (`divide-y`) bên trong khung `SO SÁNH MẪU DỄ LẪN`, xếp dọc 4 dòng dễ quét bằng mắt:
+    - Dòng 1: Tên mẫu (`--peach`) + Nút loa ví dụ
+    - Dòng 2: `Cách chia:` (`V / いA / なA / N`)
+    - Dòng 3: `Dùng khi nào:` & `Khác nhau / tránh nhầm:`
+    - Dòng 4: Câu ví dụ (`<Furi />`) + nghĩa Việt

@@ -58,6 +58,7 @@ X
 import {
   FORMAT_CHECKLIST,
   getLessonNewStats,
+  grammarCanonicalKey,
   LESSONS,
   N4_COVERAGE,
   REPO_GUIDE_STEPS,
@@ -65,6 +66,7 @@ import {
   ROADMAP_LESSONS,
   ROADMAP_TOTALS,
   type Dialogue,
+  type GrammarComparisonTable,
   type KanjiItem,
   type LessonContent,
   type VerbItem,
@@ -1659,6 +1661,68 @@ function PriorityBadge({ priority }: { priority?: 1 | 2 | 3 }) {
   );
 }
 
+function InlineComparisonCard({ tbl }: { tbl: GrammarComparisonTable }) {
+  return (
+    <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--teal)]/45 bg-[var(--surface)]">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] bg-[var(--surface2)] px-4 py-2.5">
+        <span className="rounded-full bg-[var(--teal-soft)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--teal)]">
+          So sánh mẫu dễ lẫn
+        </span>
+        <h3 className="text-sm font-bold text-[var(--accent)] md:text-base">{tbl.title}</h3>
+      </div>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-[var(--border)] bg-[var(--surface2)]/60 text-xs uppercase tracking-wide text-[var(--dim)]">
+              <th className="w-[13%] px-3 py-2 font-bold">Mẫu</th>
+              <th className="w-[21%] px-3 py-2 font-bold">Cách chia chi tiết</th>
+              <th className="w-[22%] px-3 py-2 font-bold">Dùng khi nào</th>
+              <th className="w-[22%] px-3 py-2 font-bold">Khác nhau &amp; lỗi hay sai</th>
+              <th className="w-[22%] px-3 py-2 font-bold">Ví dụ</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border)]">
+            {tbl.rows.map((row, ri) => (
+              <tr key={ri} className="align-top transition-colors hover:bg-[var(--surface2)]/40">
+                <td className="jp px-3 py-2.5 font-bold text-[var(--peach)] whitespace-nowrap">{row.pattern}</td>
+                <td className="jp px-3 py-2.5 text-xs font-medium leading-relaxed">{row.formula}</td>
+                <td className="px-3 py-2.5 text-xs leading-relaxed">{row.whenToUse}</td>
+                <td className="px-3 py-2.5 text-xs leading-relaxed text-[var(--dim)]">{row.difference}</td>
+                <td className="px-3 py-2.5">
+                  <div className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="jp text-sm font-medium"><Furi text={row.exampleJp} /></p>
+                      <p className="mt-0.5 text-xs text-[var(--dim)]">{row.exampleVi}</p>
+                    </div>
+                    <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="divide-y divide-[var(--border)] md:hidden">
+        {tbl.rows.map((row, ri) => (
+          <div key={ri} className="p-3 text-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="jp font-bold text-[var(--peach)]">{row.pattern}</span>
+              <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
+            </div>
+            <p className="jp mt-1 text-xs font-semibold text-[var(--accent)]">Cách chia: {row.formula}</p>
+            <p className="mt-1.5 text-xs leading-relaxed"><span className="font-bold">Dùng khi nào:</span> {row.whenToUse}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]"><span className="font-bold text-[var(--text)]">Khác nhau &amp; lưu ý:</span> {row.difference}</p>
+            <div className="mt-2 border-t border-dashed border-[var(--border)] pt-1.5">
+              <p className="jp text-sm font-medium"><Furi text={row.exampleJp} /></p>
+              <p className="text-xs text-[var(--dim)]">{row.exampleVi}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function GrammarSection() {
   const { lesson } = useLesson();
   const [starred, setStarred] = useState<Set<string>>(() => {
@@ -1683,7 +1747,27 @@ function GrammarSection() {
       (!newOnly || !g.isReview) &&
       (priorityFilter === 0 || (g.priority ?? 2) === priorityFilter),
   );
-  const tables = lesson.comparisonTables ?? [];
+  const tablesAfterIndex = new Map<number, GrammarComparisonTable[]>();
+  const matchesAnchor = (title: string, anchors?: string[]) => {
+    if (!anchors?.length) return false;
+    const cleanTitle = title.replace(/[\s　]/g, "").toLowerCase();
+    const canon = grammarCanonicalKey(title);
+    return anchors.some((a) => {
+      const cleanA = a.replace(/[\s　]/g, "").toLowerCase();
+      return canon === cleanA || cleanTitle.includes(cleanA) || grammarCanonicalKey(a) === canon;
+    });
+  };
+  for (const tbl of lesson.comparisonTables ?? []) {
+    let lastMatch = -1;
+    for (let i = 0; i < items.length; i++) {
+      if (matchesAnchor(items[i]!.title, tbl.anchorPatterns)) lastMatch = i;
+    }
+    if (lastMatch >= 0) {
+      const bucket = tablesAfterIndex.get(lastMatch) ?? [];
+      bucket.push(tbl);
+      tablesAfterIndex.set(lastMatch, bucket);
+    }
+  }
   return (
     <section aria-label="Ngữ pháp">
       <SectionTitle
@@ -1702,80 +1786,22 @@ function GrammarSection() {
           <button type="button" aria-pressed={newOnly} onClick={() => setNewOnly((value) => !value)} className={`rounded-full px-4 py-2 text-sm font-semibold ${newOnly ? "bg-[var(--teal)] text-white" : "bg-[var(--surface)]"}`}>Chỉ mục Mới ({newCount})</button>
         ) : null}
       </div>
-      {tables.length > 0 ? (
-        <details open className="mb-5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
-          <summary className="cursor-pointer font-bold text-[var(--accent)]">
-            Bảng so sánh mẫu dễ nhầm ({tables.length})
-          </summary>
-          <div className="mt-3 space-y-4">
-            {tables.map((tbl) => (
-              <div key={tbl.id} className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface2)]">
-                <h3 className="border-b border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-bold text-[var(--accent)]">
-                  {tbl.title}
-                </h3>
-                <div className="hidden overflow-x-auto md:block">
-                  <table className="w-full border-collapse text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[var(--border)] text-xs uppercase tracking-wide text-[var(--dim)]">
-                        <th className="px-3 py-2 font-bold">Mẫu</th>
-                        <th className="px-3 py-2 font-bold">Công thức</th>
-                        <th className="px-3 py-2 font-bold">Dùng khi nào</th>
-                        <th className="px-3 py-2 font-bold">Khác nhau chỗ nào</th>
-                        <th className="px-3 py-2 font-bold">Ví dụ</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {tbl.rows.map((row, ri) => (
-                        <tr key={ri} className="border-b border-[var(--border)] last:border-b-0 bg-[var(--surface)] align-top">
-                          <td className="jp px-3 py-2.5 font-bold text-[var(--peach)] whitespace-nowrap">{row.pattern}</td>
-                          <td className="jp px-3 py-2.5 font-medium">{row.formula}</td>
-                          <td className="px-3 py-2.5">{row.whenToUse}</td>
-                          <td className="px-3 py-2.5 text-[var(--dim)]">{row.difference}</td>
-                          <td className="px-3 py-2.5">
-                            <div className="flex items-start gap-2">
-                              <div className="min-w-0 flex-1">
-                                <p className="jp font-medium"><Furi text={row.exampleJp} /></p>
-                                <p className="mt-0.5 text-xs text-[var(--dim)]">{row.exampleVi}</p>
-                              </div>
-                              <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="space-y-2 p-2.5 md:hidden">
-                  {tbl.rows.map((row, ri) => (
-                    <div key={ri} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3 text-sm">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="jp font-bold text-[var(--peach)]">{row.pattern}</span>
-                        <SpeakBtn text={row.exampleJp} label={`Nghe ví dụ ${row.pattern}`} size={15} />
-                      </div>
-                      <p className="jp mt-1 text-xs font-semibold text-[var(--accent)]">{row.formula}</p>
-                      <p className="mt-1.5 text-xs"><span className="font-bold">Dùng khi nào:</span> {row.whenToUse}</p>
-                      <p className="mt-1 text-xs text-[var(--dim)]"><span className="font-bold text-[var(--text)]">Khác nhau:</span> {row.difference}</p>
-                      <div className="mt-2 border-t border-[var(--border)] pt-1.5">
-                        <p className="jp text-sm font-medium"><Furi text={row.exampleJp} /></p>
-                        <p className="text-xs text-[var(--dim)]">{row.exampleVi}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+      {items.length === 0 ? <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">{starredOnly ? "Chưa gắn sao mẫu nào. Bấm ☆ ở mẫu muốn học riêng." : "Không có mẫu ngữ pháp phù hợp bộ lọc."}</p> : <div className="space-y-4">
+        {items.map((g, i) => (
+          <div key={g.id} className="space-y-3">
+            <article className={`overflow-hidden rounded-[var(--radius)] border bg-[var(--surface)] ${starred.has(g.id) ? "border-[var(--accent)]" : "border-[var(--border)]"}`}>
+              <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><PriorityBadge priority={g.priority} /><ReviewBadge isReview={g.isReview} /></div><h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3></div><button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-xl text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button></header>
+              <div className="space-y-3 p-4">
+                <div className="rounded-[var(--radius)] bg-[var(--surface2)] p-3"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Công thức</p><p className="jp mt-1 text-lg font-semibold">{g.formula}</p></div>
+                <div><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Dùng để</p><p className="mt-1 leading-relaxed">{g.useVi}</p></div>
+                <div><p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ</p><div className="space-y-2">{g.examples.slice(0, 2).map((ex, j) => <div key={j} className="flex items-start gap-3 rounded-[var(--radius)] border border-[var(--border)] p-3"><div className="min-w-0 flex-1"><p className="jp text-base font-medium"><Furi text={ex.jp} /></p><p className="mt-1 text-sm text-[var(--dim)]">{ex.vi}</p></div><SpeakBtn text={ex.jp} label={`Nghe ví dụ ${j + 1} của mẫu ${g.title}`} size={16} /></div>)}</div></div>
               </div>
+            </article>
+            {tablesAfterIndex.get(i)?.map((tbl) => (
+              <InlineComparisonCard key={tbl.id} tbl={tbl} />
             ))}
           </div>
-        </details>
-      ) : null}
-      {items.length === 0 ? <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">{starredOnly ? "Chưa gắn sao mẫu nào. Bấm ☆ ở mẫu muốn học riêng." : "Không có mẫu ngữ pháp phù hợp bộ lọc."}</p> : <div className="space-y-4">
-        {items.map((g, i) => <article key={g.id} className={`overflow-hidden rounded-[var(--radius)] border bg-[var(--surface)] ${starred.has(g.id) ? "border-[var(--accent)]" : "border-[var(--border)]"}`}>
-          <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><PriorityBadge priority={g.priority} /><ReviewBadge isReview={g.isReview} /></div><h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3></div><button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-xl text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button></header>
-          <div className="space-y-3 p-4">
-            <div className="rounded-[var(--radius)] bg-[var(--surface2)] p-3"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Công thức</p><p className="jp mt-1 text-lg font-semibold">{g.formula}</p></div>
-            <div><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Dùng để</p><p className="mt-1 leading-relaxed">{g.useVi}</p></div>
-            <div><p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ</p><div className="space-y-2">{g.examples.slice(0, 2).map((ex, j) => <div key={j} className="flex items-start gap-3 rounded-[var(--radius)] border border-[var(--border)] p-3"><div className="min-w-0 flex-1"><p className="jp text-base font-medium"><Furi text={ex.jp} /></p><p className="mt-1 text-sm text-[var(--dim)]">{ex.vi}</p></div><SpeakBtn text={ex.jp} label={`Nghe ví dụ ${j + 1} của mẫu ${g.title}`} size={16} /></div>)}</div></div>
-          </div>
-        </article>)}
+        ))}
       </div>}
     </section>
   );

@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Ca 4 (QA/QC): Đã hoàn tất chuyển Từ vựng sang dạng bảng và kiểm thử trình duyệt thật PASS"
+  "task": "Ca 4 (QA/QC): Đã chuyển bảng so sánh ngữ pháp dễ lẫn lên gắn ngay tại chỗ mẫu và kiểm thử Chrome thật PASS"
 }

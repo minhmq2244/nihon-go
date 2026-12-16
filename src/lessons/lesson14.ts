@@ -2898,6 +2898,7 @@ export const LESSON_14: LessonContent = makeLesson({
   }
 ],
   comparisonTables: [
+    COMPARISON_TABLES["omou-iu"]!,
     COMPARISON_TABLES["conjecture-hearsay"]!,
   ],
   mistakes: BASE.mistakes,

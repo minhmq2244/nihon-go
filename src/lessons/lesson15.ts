@@ -2696,6 +2696,7 @@ export const LESSON_15: LessonContent = makeLesson({
   }
 ],
   comparisonTables: [
+    COMPARISON_TABLES["omou-iu"]!,
     COMPARISON_TABLES["tekara-atode-maeni"]!,
   ],
   mistakes: BASE.mistakes,

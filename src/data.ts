@@ -387,6 +387,7 @@ export interface GrammarComparisonRow {
 export interface GrammarComparisonTable {
   id: string;
   title: string;
+  anchorPatterns?: string[];
   rows: GrammarComparisonRow[];
 }
 
