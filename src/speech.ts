@@ -11,6 +11,48 @@
 //   có timeout chống treo khi trình duyệt không bắn sự kiện kết thúc.
 
 import { parseFuri, plainText } from "./furi";
+import ttsManifest from "./tts-manifest.json";
+
+const TTS_MANIFEST = ttsManifest as Record<string, string>;
+let activeAudio: HTMLAudioElement | null = null;
+
+function stopActiveAudio() {
+  if (activeAudio) {
+    try {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    } catch {
+      /* ignore */
+    }
+    activeAudio = null;
+  }
+}
+
+function playRecordedMp3(spoken: string, rate: number, my: number): Promise<boolean> {
+  const hash = TTS_MANIFEST[spoken];
+  if (!hash || typeof Audio === "undefined") return Promise.resolve(false);
+  const base =
+    typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : "./";
+  const src = `${base}assets/tts/${hash}.mp3`;
+  return new Promise((resolve) => {
+    if (my !== seq) return resolve(true);
+    const a = new Audio(src);
+    a.playbackRate = Math.min(2, Math.max(0.5, rate));
+    activeAudio = a;
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      if (activeAudio === a) activeAudio = null;
+      resolve(ok);
+    };
+    a.onended = () => finish(true);
+    a.onerror = () => finish(false);
+    a.play().catch(() => finish(false));
+  });
+}
 
 /* ------------------------------ Chọn giọng ------------------------------ */
 
@@ -248,6 +290,7 @@ function cut(): boolean {
 
 export function stopSpeak() {
   seq += 1;
+  stopActiveAudio();
   if ("speechSynthesis" in window) cut();
 }
 
@@ -304,6 +347,8 @@ async function speakWithToken(
 ): Promise<void> {
   const spoken = speechText(text);
   if (!spoken) return;
+  const playedRecorded = await playRecordedMp3(spoken, rate, my);
+  if (playedRecorded || my !== seq || !("speechSynthesis" in window)) return;
   const chunks = splitSpeechChunks(spoken);
   const pauseScale = Math.min(1.25, Math.max(0.75, rate));
 
@@ -320,8 +365,8 @@ async function speakWithToken(
 }
 
 /**
- * Đọc 1 đoạn (tự cắt câu + chèn nhịp nghỉ tự nhiên). Văn bản có thể còn
- * furigana dạng 《...》 — hàm này tự chuyển sang dạng đọc đúng.
+ * Đọc 1 đoạn (ưu tiên audio MP3 thu sẵn trong manifest; nếu chưa có thì rơi về
+ * Web Speech API tự cắt câu + nhịp nghỉ tự nhiên).
  * opts.role: "A" (vai chính) / "B" (vai đối thoại, giọng thứ hai nếu có).
  */
 export async function speak(
@@ -329,11 +374,11 @@ export async function speak(
   rate = 1,
   opts: { role?: "A" | "B" } = {},
 ): Promise<void> {
-  if (!("speechSynthesis" in window)) return;
   const my = ++seq;
-  const busy = cut();
-  // iOS Safari có thể bị kẹt trạng thái paused sau cancel rồi im lặng hẳn.
-  if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+  stopActiveAudio();
+  const hasSynth = "speechSynthesis" in window;
+  const busy = hasSynth ? cut() : false;
+  if (hasSynth && window.speechSynthesis.paused) window.speechSynthesis.resume();
   await speakWithToken(text, rate, opts.role ?? "A", my, busy);
 }
 
@@ -344,10 +389,11 @@ export async function speakQueue(
   onIndex: (index: number) => void,
   gapMs = 450,
 ): Promise<void> {
-  if (!("speechSynthesis" in window)) return;
   const my = ++seq;
-  const busy = cut();
-  if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+  stopActiveAudio();
+  const hasSynth = "speechSynthesis" in window;
+  const busy = hasSynth ? cut() : false;
+  if (hasSynth && window.speechSynthesis.paused) window.speechSynthesis.resume();
   for (let i = 0; i < texts.length; i += 1) {
     if (my !== seq) return;
     onIndex(i);

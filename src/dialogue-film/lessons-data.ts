@@ -1975,9 +1975,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 1,
-        "jp": "あっちだよ。地下鉄の線に乗り換えるんだ。",
-        "h": "あっちだよ。<ruby>地下鉄<rt>ちかてつ</rt></ruby>の<ruby>線<rt>せん</rt></ruby>に<ruby>乗り換<rt>のりか</rt></ruby>えるんだ。",
-        "vi": "Đằng kia kìa. Chuyển sang tuyến tàu điện ngầm đấy.",
+        "jp": "あっちだよ。駅で地下鉄の線に乗り換えるんだ。",
+        "h": "あっちだよ。<ruby>駅<rt>えき</rt></ruby>で<ruby>地下鉄<rt>ちかてつ</rt></ruby>の<ruby>線<rt>せん</rt></ruby>に<ruby>乗り換<rt>のりか</rt></ruby>えるんだ。",
+        "vi": "Đằng kia kìa. Ở ga đó mình chuyển sang tuyến tàu điện ngầm đấy.",
         "dur": 3.42,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-03/canh-2-cau-08.mp3"
@@ -2015,9 +2015,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 2,
-        "jp": "よかった！じゃあ、次の駅に行こう。でも、公園に遅れちゃうかな。",
-        "h": "よかった！じゃあ、<ruby>次<rt>つぎ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>に<ruby>行<rt>い</rt></ruby>こう。でも、<ruby>公園<rt>こうえん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れちゃうかな。",
-        "vi": "May quá! Vậy đi ga tiếp theo thôi. Nhưng có muộn đến công viên không nhỉ.",
+        "jp": "よかった！じゃあ、次の駅へ傘を取りに行こう。でも、公園に遅れちゃうかな。",
+        "h": "よかった！じゃあ、<ruby>次<rt>つぎ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>へ<ruby>傘<rt>かさ</rt></ruby>を<ruby>取<rt>と</rt></ruby>りに<ruby>行<rt>い</rt></ruby>こう。でも、<ruby>公園<rt>こうえん</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れちゃうかな。",
+        "vi": "May quá! Vậy sang ga tiếp theo lấy lại ô thôi. Nhưng có muộn đến công viên không nhỉ.",
         "dur": 5.43,
         "emo": "worry",
         "audio": "assets/dialogue-audio/bai-03/canh-3-cau-02.mp3"
@@ -6339,9 +6339,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 1,
-        "jp": "上手だね。休憩は六時から三十分だよ。",
-        "h": "<ruby>上手<rt>じょうず</rt></ruby>だね。<ruby>休憩<rt>きゅうけい</rt></ruby>は<ruby>六<rt>ろく</rt></ruby><ruby>時<rt>とき</rt></ruby>から<ruby>三十<rt>さんじゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>だよ。",
-        "vi": "Giỏi thật nhỉ. Giờ nghỉ từ 6 giờ, ba mươi phút đấy.",
+        "jp": "すぐ覚えられるよ。休憩は六時から三十分だよ。",
+        "h": "すぐ<ruby>覚<rt>おぼ</rt></ruby>えられるよ。<ruby>休憩<rt>きゅうけい</rt></ruby>は<ruby>六時<rt>ろくじ</rt></ruby>から<ruby>三十分<rt>さんじゅっぷん</rt></ruby>だよ。",
+        "vi": "Cậu sẽ nhớ được ngay thôi. Giờ nghỉ từ 6 giờ, ba mươi phút đấy.",
         "dur": 4.37,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-09/canh-2-cau-10.mp3"
@@ -6479,9 +6479,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 3,
-        "jp": "店長さんが「大丈夫ですよ。勉強してね」って。",
-        "h": "<ruby>店長<rt>てんちょう</rt></ruby>さんが「<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。<ruby>勉強<rt>べんきょう</rt></ruby>してね」って。",
-        "vi": "Quản lý bảo “Không sao đâu. Học tốt nhé” kìa.",
+        "jp": "店長さんが「大丈夫ですよ。勉強してね」っておっしゃったよ。",
+        "h": "<ruby>店長<rt>てんちょう</rt></ruby>さんが「<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。<ruby>勉強<rt>べんきょう</rt></ruby>してね」っておっしゃったよ。",
+        "vi": "Quản lý vừa nói là “Không sao đâu, cứ học tốt nhé” đấy.",
         "dur": 3.7,
         "emo": "happy",
         "audio": "assets/dialogue-audio/bai-09/canh-4-cau-04.mp3"
@@ -6913,9 +6913,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "y",
         "s": 0,
-        "jp": "すみません、新しい口座の作り方を教えていただけますか。",
-        "h": "すみません、<ruby>新<rt>あたら</rt></ruby>しい<ruby>口座<rt>こうざ</rt></ruby>の<ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
-        "vi": "Xin lỗi, anh/chị hướng dẫn giúp cháu cách mở tài khoản mới được không ạ?",
+        "jp": "すみません、窓口に伺います。新しい口座の作り方を教えていただけますか。",
+        "h": "すみません、<ruby>窓口<rt>まどぐち</rt></ruby>に<ruby>伺<rt>うかが</rt></ruby>います。<ruby>新<rt>あたら</rt></ruby>しい<ruby>口座<rt>こうざ</rt></ruby>の<ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
+        "vi": "Xin lỗi, cháu xin phép tới quầy hỏi ạ. Anh/chị hướng dẫn giúp cháu cách mở tài khoản mới được không ạ?",
         "dur": 5.94,
         "emo": "shy",
         "audio": "assets/dialogue-audio/bai-10/canh-1-cau-05.mp3"
@@ -7063,9 +7063,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 1,
-        "jp": "振込を聞こう。手数料はいくらかな。",
-        "h": "<ruby>振込<rt>ふりこみ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>こう。<ruby>手数料<rt>てすうりょう</rt></ruby>はいくらかな。",
-        "vi": "Hỏi chuyển khoản thôi. Phí bao nhiêu nhỉ.",
+        "jp": "振込を聞こう。手数料がいくらか確認するよ。",
+        "h": "<ruby>振込<rt>ふりこみ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>こう。<ruby>手数料<rt>てすうりょう</rt></ruby>がいくらか<ruby>確認<rt>かくにん</rt></ruby>するよ。",
+        "vi": "Hỏi chuyển khoản thôi. Để tớ kiểm tra xem phí mất bao nhiêu.",
         "dur": 3.43,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-10/canh-2-cau-10.mp3"
@@ -7687,9 +7687,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 0,
-        "jp": "明日は大丈夫だよ。楽しみだね。",
-        "h": "<ruby>明日<rt>あした</rt></ruby>は<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だよ。<ruby>楽<rt>たの</rt></ruby>しみだね。",
-        "vi": "Mai ổn đấy. Mong chờ nhỉ.",
+        "jp": "明日は晴れるようです。楽しみだね。",
+        "h": "<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるようです。<ruby>楽<rt>たの</rt></ruby>しみだね。",
+        "vi": "Trời ngày mai có vẻ sẽ nắng đấy. Mong chờ nhỉ.",
         "dur": 2.94,
         "emo": "happy",
         "audio": "assets/dialogue-audio/bai-11/canh-1-cau-10.mp3"
@@ -7927,9 +7927,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 3,
-        "jp": "明日は城に行こうか。博物館も近いよ。",
-        "h": "<ruby>明日<rt>あした</rt></ruby>は<ruby>城<rt>しろ</rt></ruby>に<ruby>行<rt>い</rt></ruby>こうか。<ruby>博物館<rt>はくぶつかん</rt></ruby>も<ruby>近<rt>ちか</rt></ruby>いよ。",
-        "vi": "Mai đi lâu đài không? Bảo tàng cũng gần đấy.",
+        "jp": "明日は城に行くか博物館に行くか、今夜決めようか。",
+        "h": "<ruby>明日<rt>あした</rt></ruby>は<ruby>城<rt>しろ</rt></ruby>に<ruby>行<rt>い</rt></ruby>くか<ruby>博物館<rt>はくぶつかん</rt></ruby>に<ruby>行<rt>い</rt></ruby>くか、<ruby>今夜<rt>こんや</rt></ruby><ruby>決<rt>き</rt></ruby>めようか。",
+        "vi": "Mai đi lâu đài hay đi bảo tàng, tối nay mình chốt nhé?",
         "dur": 4.14,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-11/canh-4-cau-04.mp3"
@@ -8342,7 +8342,7 @@ export const FILM_LESSONS: FilmLessonData[] = [
         "w": "y",
         "s": 0,
         "jp": "雨が降りそうだね。雲が多くて、風も強い。",
-        "h": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>お</rt></ruby>りそうだね。<ruby>雲<rt>くも</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>風<rt>かぜ</rt></ruby>も<ruby>強<rt>つよ</rt></ruby>い。",
+        "h": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうだね。<ruby>雲<rt>くも</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>風<rt>かぜ</rt></ruby>も<ruby>強<rt>つよ</rt></ruby>い。",
         "vi": "Trông sắp mưa nhỉ. Nhiều mây mà gió cũng mạnh.",
         "dur": 5.05,
         "emo": "calm",
@@ -8411,9 +8411,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 0,
-        "jp": "エアコンを使うといいよ。",
-        "h": "エアコンを<ruby>使<rt>つか</rt></ruby>うといいよ。",
-        "vi": "Dùng điều hòa thì tốt đấy.",
+        "jp": "エアコンを使って部屋を涼しくするといいよ。",
+        "h": "エアコンを<ruby>使<rt>つか</rt></ruby>って<ruby>部屋<rt>へや</rt></ruby>を<ruby>涼<rt>すず</rt></ruby>しくするといいよ。",
+        "vi": "Dùng điều hòa làm mát phòng thì ổn đấy.",
         "dur": 2.28,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-12/canh-1-cau-10.mp3"
@@ -8461,9 +8461,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "y",
         "s": 1,
-        "jp": "やった！花火もあるんだって。",
-        "h": "やった！<ruby>花火<rt>はなび</rt></ruby>もあるんだって。",
-        "vi": "Hay quá! Có cả pháo hoa nữa đấy.",
+        "jp": "やった！夜は大きな花火もあるそうですよ。",
+        "h": "やった！<ruby>夜<rt>よる</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>花火<rt>はなび</rt></ruby>もあるそうですよ。",
+        "vi": "Hay quá! Nghe nói buổi tối còn có pháo hoa lớn nữa đấy.",
         "dur": 2.85,
         "emo": "happy",
         "audio": "assets/dialogue-audio/bai-12/canh-2-cau-05.mp3"
@@ -10633,9 +10633,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "y",
         "s": 1,
-        "jp": "うん。将来は日本語の仕事がしたい。ベトナムと日本で働きたいの。",
-        "h": "うん。<ruby>将来<rt>しょうらい</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>がしたい。ベトナムと<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きたいの。",
-        "vi": "Ừ. Tương lai mình muốn làm công việc tiếng Nhật. Mình muốn làm việc ở Việt Nam và Nhật Bản.",
+        "jp": "うん。将来は日本語の仕事をするつもりです。ベトナムと日本で働きたいの。",
+        "h": "うん。<ruby>将来<rt>しょうらい</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>をするつもりです。ベトナムと<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きたいの。",
+        "vi": "Ừ. Tương lai mình dự định làm công việc tiếng Nhật. Mình muốn làm việc ở Việt Nam và Nhật Bản.",
         "dur": 6.41,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-15/canh-2-cau-05.mp3"
@@ -11307,9 +11307,9 @@ export const FILM_LESSONS: FilmLessonData[] = [
       {
         "w": "r",
         "s": 0,
-        "jp": "じゃあ、学校に急ごう。先生が待ってるよ。",
-        "h": "じゃあ、<ruby>学校<rt>がっこう</rt></ruby>に<ruby>急<rt>いそ</rt></ruby>ごう。<ruby>先生<rt>せんせい</rt></ruby>が<ruby>待<rt>ま</rt></ruby>ってるよ。",
-        "vi": "Vậy vội đến trường thôi. Thầy/cô đang đợi đấy.",
+        "jp": "じゃあ、学校に急ごう。先生ももうすぐ着くところだよ。",
+        "h": "じゃあ、<ruby>学校<rt>がっこう</rt></ruby>に<ruby>急<rt>いそ</rt></ruby>ごう。<ruby>先生<rt>せんせい</rt></ruby>ももうすぐ<ruby>着<rt>つ</rt></ruby>くところだよ。",
+        "vi": "Vậy vội đến trường thôi. Thầy/cô cũng sắp sửa tới nơi rồi đấy.",
         "dur": 3.19,
         "emo": "calm",
         "audio": "assets/dialogue-audio/bai-16/canh-1-cau-10.mp3"

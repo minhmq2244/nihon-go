@@ -12,6 +12,22 @@ interface DialogueFilmPlayerProps {
 
 const SCENE_BADGE_CLASSES = ["s1", "s2", "s3", "s4"] as const;
 
+const FILM_IMAGE_SCENES = new Set([
+  "1-1", "1-2", "1-3", "1-4",
+  "2-1", "2-2", "2-3", "2-4",
+  "3-1", "3-2", "3-3", "3-4",
+  "4-1", "4-2", "4-3", "4-4",
+  "5-1", "5-2", "5-3", "5-4",
+  "6-1", "6-2", "6-4",
+  "7-1", "7-2", "7-3", "7-4",
+  "8-1", "8-2", "8-3",
+]);
+
+function filmSceneAssetPath(baseUrl: string, lessonNo: number, sceneNum: number): string {
+  const padded = String(lessonNo).padStart(2, "0");
+  return `${baseUrl}assets/film/bai-${padded}-canh-${sceneNum}.webp`;
+}
+
 export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   lessonNo,
   onSelectLesson,
@@ -21,9 +37,6 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     [lessonNo],
   );
 
-  // Only Lesson 1 ships with embedded .webp film stills; Lessons 2–16 render
-  // the HTML's exact built-in scene + static characters stage.
-  const hasFilmImages = lesson.no === 1;
   const baseUrl = import.meta.env.BASE_URL;
 
   const [idx, setIdx] = useState(0);
@@ -596,6 +609,7 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
 
   const curLine = lesson.lines[idx] ?? lesson.lines[0];
   const curScene = lesson.scenes[curLine.s] ?? lesson.scenes[0];
+  const hasFilmImages = FILM_IMAGE_SCENES.has(`${lesson.no}-${curLine.s + 1}`);
   const isLineMuted = checkMuted(idx);
   const chunks = useMemo(() => getLineChunks(lesson.no, idx, curLine), [lesson.no, idx, curLine]);
 
@@ -629,10 +643,10 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
 
   const filmBgUrl = useMemo(() => {
     if (!hasFilmImages) return undefined;
-    const rel = `${baseUrl}assets/film/bai-01-canh-${curLine.s + 1}.webp`;
+    const rel = filmSceneAssetPath(baseUrl, lesson.no, curLine.s + 1);
     if (typeof window === "undefined") return `url("${rel}")`;
     return `url("${new URL(rel, window.location.href).href}")`;
-  }, [baseUrl, curLine.s, hasFilmImages]);
+  }, [baseUrl, curLine.s, hasFilmImages, lesson.no]);
 
   return (
     <div className={rootClass}>
@@ -655,14 +669,16 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       >
         {hasFilmImages ? (
           <div className="dlg-film" aria-hidden="true">
-            {[1, 2, 3, 4].map((sceneNum) => (
-              <img
-                key={sceneNum}
-                src={`${baseUrl}assets/film/bai-01-canh-${sceneNum}.webp`}
-                alt=""
-                className={curLine.s === sceneNum - 1 ? "on" : undefined}
-              />
-            ))}
+            {[1, 2, 3, 4]
+              .filter((sceneNum) => FILM_IMAGE_SCENES.has(`${lesson.no}-${sceneNum}`))
+              .map((sceneNum) => (
+                <img
+                  key={`${lesson.no}-${sceneNum}`}
+                  src={filmSceneAssetPath(baseUrl, lesson.no, sceneNum)}
+                  alt=""
+                  className={curLine.s === sceneNum - 1 ? "on" : undefined}
+                />
+              ))}
           </div>
         ) : (
           <SceneSvgStage

@@ -1,23 +1,25 @@
 # KẾ HOẠCH TRIỂN KHAI (PLAN)
-## Dự án: Nihon-App — Bảng so sánh ngữ pháp dễ lẫn đặt ngay tại chỗ
+## Dự án: Nihon-App — Hoàn thiện Bài 2–16 ngang chuẩn Bài 1
 
-- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1)
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) để triển khai Ca 3 (Dev) → Ca 4 (QA)
 - **Ngày lập:** 16/12/2026
 
 ---
 
 ## 1. Lộ trình 4 Ca
 
-1. **Ca 1 (BA / PM) — Hiện tại:**
-   - Hoàn thành `docs/brief.md` và `docs/plan.md`.
-   - **Chờ User gõ `DUYỆT` (Chốt chặn 1).**
-2. **Ca 2 (UI / UX):**
-   - Cập nhật `docs/design-system.md` quy định giao diện thẻ bảng so sánh gắn trực tiếp ngay sau mẫu/nhóm mẫu tương ứng trong `5. Ngữ pháp` (Desktop 5 cột + Mobile thẻ dọc gọn, màu sắc Light/Dark từ `src/theme.css`).
-   - **Chờ User gõ `DUYỆT` (Chốt chặn 2).**
-3. **Ca 3 (Dev):**
-   - Cập nhật `GrammarComparisonTable` trong [src/data.ts](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/src/data.ts) thêm danh sách từ khóa/ID mẫu gắn kết (`anchorPatterns: string[]`) để ánh xạ bảng vào đúng vị trí mẫu trong danh sách ngữ pháp.
-   - Nâng cấp nội dung chi tiết (cách chia từng loại từ V/Aい/Aな/N, tình huống thực tế, điểm khác nhau & lỗi hay sai) cho tất cả bảng trong [src/lessons/comparisons.ts](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/src/lessons/comparisons.ts) (gồm cả `〜たい / 〜たくない / 〜がほしい` và `〜と思う / 〜と言いました`).
-   - Cập nhật `GrammarSection` trong [src/App.tsx](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/src/App.tsx): bỏ khối `<details>` gom chung đầu trang; tự động chèn mỗi bảng so sánh đúng 1 lần ngay bên dưới mẫu cuối cùng đang hiển thị thuộc nhóm đó.
-4. **Ca 4 (QA / QC):**
+1. **Ca 1 (BA / PM) — Đã kiểm toán xong:**
+   - Phát hiện `73` ví dụ cứng dạng mẫu máy, `〜ようです` (Bài 11) + một số mẫu Ưu tiên 1 khác cần hiện nguyên dạng trong hội thoại, còn thiếu một số bảng so sánh cho nhóm dễ lẫn ở Bài 2–16, và sân khấu SVG đang thay thế cho ảnh phim ở Bài 2–16.
+2. **Ca 2 (UI / UX) — Hoàn thành trong `docs/design-system.md`:**
+   - Quy chuẩn hiển thị `film-mode` đồng nhất cho cả 16 bài, vùng an toàn 35% phía trên khung hình 16:9 cho bong bóng thoại trên Desktop & Mobile, và cơ chế phát `.mp3` thu sẵn ưu tiên cho `<SpeakBtn>`.
+   - **Chờ User gõ `DUYỆT` để bắt đầu Ca 3 (Dev) & Ca 4 (QA).**
+3. **Ca 3 (Dev — làm một mạch sau khi User duyệt):**
+   - **Bước 3.1 — Sinh 60 ảnh phim 16:9 (`.webp`) Bài 2–16:** Dùng `image-generator` theo tạo hình Yui & Ren mẫu Bài 1 để tạo đủ `public/assets/film/bai-02-canh-1.webp` .. `bai-16-canh-4.webp`; bật `film-mode` cho tất cả 16 bài trong [DialogueFilmPlayer.tsx](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/src/dialogue-film/DialogueFilmPlayer.tsx).
+   - **Bước 3.2 — Mở rộng từ vựng & sửa ví dụ/lỗi ký tự (Bài 1–16):** Mở rộng từ thực tế cảnh đời sống từng bài 2–16 (mỗi bài thêm nhóm từ cảnh thật N5–N4), viết lại toàn bộ ví dụ cứng/chưa tự nhiên, giữ cơ chế `Mới / Ôn / N4`.
+   - **Bước 3.3 — Chuẩn hóa Ngữ pháp & Bảng so sánh tại chỗ (`comparisons.ts` + `lesson02..16.ts`):** Bổ sung các bảng so sánh dễ lẫn còn thiếu cho Bài 2–16 và gắn `anchorPatterns` đúng chỗ.
+   - **Bước 3.4 — Đồng bộ Hội thoại Bài 2–16 & thu lại `.mp3`:** Sửa các câu thoại cần thiết (gồm `〜ようです` Bài 11 và mọi mẫu Ưu tiên 1 còn thiếu ở Bài 2–16), cập nhật `chunks-data.ts`, và chạy Edge TTS (`NanamiNeural` / `KeitaNeural`) ghi đè `.mp3` cho các câu thoại mới/sửa.
+   - **Bước 3.5 — Thu sẵn audio `.mp3` ngoài hội thoại:** Sinh bộ MP3 thu sẵn (`public/assets/tts/` + `src/tts-manifest.json`) cho đầu mục Từ vựng & Động từ của cả 16 bài và nối vào `src/speech.ts` (ưu tiên MP3 thu sẵn trước khi fallback `speechSynthesis`).
+4. **Ca 4 (QA / QC — tự kiểm tra & tự sửa đến khi đạt):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
-   - Kiểm thử trên Chrome thật (Desktop `1280×800` & Mobile `390×844`) cho Bài 1, Bài 2, Bài 6, Bài 16 và chụp ảnh minh chứng.
+   - Kiểm thử Chrome thật **Bài 2, Bài 11, Bài 16** (Desktop `1280×800` & Mobile `390×844`): xác nhận ảnh phim, bong bóng không che mặt, audio MP3 `200`, `Dịch/Không dịch`, script không tự cuộn, `0` lỗi console/page.
+   - Chụp ảnh màn hình hội thoại Bài 2 & Bài 16 (Desktop & Mobile) và xuất lại [full-web-noi-dung-danh-gia.md](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/full-web-noi-dung-danh-gia.md) + báo cáo một lần cuối (không commit, không push).

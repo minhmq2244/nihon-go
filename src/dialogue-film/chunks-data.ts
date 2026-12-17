@@ -3928,6 +3928,38 @@ export const AUTO_PATTERNS: PatternRule[] = [
     "ようにする là tự đặt thói quen.",
     "Cố không quên, cố học mỗi ngày.",
     "毎日練習するようにしている。— Mình cố luyện mỗi ngày."
+  ],
+  [
+    "ようです|ようだ|ような|ように",
+    "〜ようです",
+    "Thể thường + ようです = có vẻ như, dường như (dựa vào dấu hiệu trực tiếp).",
+    "ようです mang sắc thái suy đoán khách quan qua quan sát.",
+    "Nhìn bầu trời, thái độ, tình hình rồi phán đoán.",
+    "雨が降るようです。— Có vẻ sắp mưa rồi."
+  ],
+  [
+    "おっしゃった|おっしゃって|おっしゃる|おっしゃいます",
+    "おっしゃる（Kính ngữ nói）",
+    "Kính ngữ của 言います（いう）= (người trên) nói.",
+    "おっしゃる dùng tôn trọng lời nói của thầy cô, sếp, khách.",
+    "Nhắc lại lời dặn của giáo viên, bác sĩ, cấp trên.",
+    "先生がおっしゃいました。— Thầy giáo đã nói ạ."
+  ],
+  [
+    "伺います|伺って|伺う|伺った",
+    "伺う（Khiêm nhường ngữ đi/hỏi/thăm）",
+    "Khiêm nhường ngữ của 行く・聞く・訪ねる = đến, hỏi thăm.",
+    "伺う hạ mình khi xin phép đến thăm hoặc hỏi cấp trên/khách.",
+    "Hỏi giờ mở cửa, xin phép tới văn phòng.",
+    "明日、会社に伺います。— Ngày mai em sẽ đến công ty ạ."
+  ],
+  [
+    "涼しくする|くする|にする",
+    "〜くする / 〜にする",
+    "い-adj(く) + する / な-adj・N + にする = làm cho trở nên…",
+    "する chỉ sự tác động có chủ đích, khác với なる (tự biến đổi).",
+    "Chỉnh điều hòa mát hơn, dọn phòng gọn lại.",
+    "部屋を涼しくする。— Làm cho phòng mát hơn."
   ]
 ];
 
