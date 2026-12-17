@@ -28,3 +28,17 @@
 ## 3. Quy chuẩn Phát âm ưu tiên Audio thu sẵn (`src/speech.ts`)
 - Mọi lời thoại hội thoại dùng **chỉ file `.mp3` thật** (`public/assets/dialogue-audio/bai-XX/canh-Y-cau-ZZ.mp3`), không bao giờ gọi `speechSynthesis`.
 - Nút loa ngoài hội thoại (`<SpeakBtn />` ở Từ vựng, Động từ, Kanji, Ngữ pháp, Flashcard): kiểm tra bảng tra cứu audio thu sẵn (`src/tts-manifest.json` -> `/assets/tts/<id>.mp3`) trước; nếu có sẵn thì phát trực tiếp qua `HTMLAudioElement` (độ rõ cao và nhất quán mọi trình duyệt), chỉ fallback sang `window.speechSynthesis` cho các câu/mục chưa có MP3 thu sẵn.
+
+---
+
+## 4. Quy chuẩn UI bổ sung (17/12/2026) — Thanh thao tác `Flashcard` (`Bỏ đánh dấu` & `Xóa hết`)
+- **Thanh công cụ trên (`Trộn thẻ`, `Nhật → Việt`, đếm thẻ):**
+  - Khi đang chọn 1 trong các nguồn `Từ đã chọn` (`selectedVocab`), `Kanji đã chọn` (`selectedKanji`), `Chưa nhớ` (`unknown`), hoặc `Chưa nhớ toàn web` (`webUnknown`) và có thẻ (`deckBase.length > 0`), hiển thị thêm nút pill **`Xóa hết`** với icon `Trash2` (`size={15}`):
+    - Trạng thái mặc định: `rounded-full border border-[var(--bad)]/35 bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--bad)]` (nổi bật cảnh báo nhẹ, đồng nhất Light/Dark mode).
+    - Trạng thái xác nhận lần 2 (sau khi bấm lần 1, tự hoàn về mặc định sau 3,5 giây hoặc khi chuyển tab): chuyển thành `bg-[var(--bad)] text-white`, nhãn **`Xác nhận xóa hết (N)?`**.
+- **Dòng trạng thái & thao tác dưới thẻ (`Chưa đánh dấu · Bỏ đánh dấu`):**
+  - Khi ở tab `Từ đã chọn` hoặc `Kanji đã chọn`:
+    - Hiển thị nút **`Bỏ khỏi đã chọn`** (gọi `toggleSelectedVocab` / `toggleSelectedKanjiChar`, luôn hoạt động tức thì và chuyển/cập nhật thẻ ngay).
+    - Nếu thẻ đồng thời đang được đánh dấu `Đã nhớ` hoặc `Chưa nhớ` (`marks[current.id]` tồn tại), hiển thị thêm nút **`· Bỏ đánh dấu nhớ`**.
+  - Khi ở các tab còn lại (`Tất cả`, `Lõi`, `Tham khảo`, `Chưa nhớ`, `toàn web`):
+    - Hiển thị **`Bỏ đánh dấu`**: chỉ bật (`underline cursor-pointer`) khi thẻ thật sự có đánh dấu (`marks[current.id]` là `"known"` hoặc `"unknown"`); khi thẻ đang `"Chưa đánh dấu"`, disable (`disabled opacity-45 no-underline cursor-not-allowed`) để người dùng nhận biết rõ không có đánh dấu để xóa.

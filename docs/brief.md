@@ -41,3 +41,16 @@
    - Hội thoại Bài 2–16 dùng ảnh phim `.webp` thật (`img.complete && naturalWidth > 0`), bong bóng nằm trên đầu nhân vật không che mặt, `Dịch / Không dịch` hoạt động, script không tự cuộn, audio `.mp3` trả HTTP `200`.
 3. `100%` mẫu Ngữ pháp Ưu tiên 1 ở mọi bài 1–16 xuất hiện trong hội thoại bài đó (đặc biệt Bài 11 có `〜ようです`), có bảng đối chiếu câu số mấy.
 4. Xuất file `full-web-noi-dung-danh-gia.md` mới nhất phản ánh dữ liệu sau nâng cấp + ảnh chụp màn hình Hội thoại Bài 2 và Bài 16 Desktop & Mobile.
+
+---
+
+## 3. Đợt bổ sung (17/12/2026) — Sửa nút `Bỏ đánh dấu` & Thêm nút `Xóa hết` ở phần `Flashcard`
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. **Sửa hành vi nút `Bỏ đánh dấu` dưới thẻ Flashcard:**
+     - Khi đang mở tab **`Từ đã chọn`** hoặc **`Kanji đã chọn`**: bấm gỡ thẻ đang xem khỏi danh sách đã chọn (`selectedVocabIds` / `selectedKanjiChars` lưu trong `nihongo16-selected-vocab` / `nihongo16-selected-kanji`) — và nếu thẻ đang có trạng thái `Đã nhớ / Chưa nhớ` thì hỗ trợ bỏ đánh dấu nhớ riêng khi cần.
+     - Khi đang mở các tab khác (`Tất cả`, `Lõi`, `Tham khảo`, `Chưa nhớ`, `toàn web`): bấm `Bỏ đánh dấu` sẽ xóa trạng thái nhớ (`setMark(current.id, null)`). Khi thẻ đang `Chưa đánh dấu` (không có gì để bỏ), vô hiệu hóa/làm mờ nút `Bỏ đánh dấu` để tránh cảm giác bấm không phản hồi.
+  2. **Thêm nút chức năng `Xóa hết` cho 3 bộ thẻ (`Từ đã chọn`, `Kanji đã chọn`, `Chưa nhớ`):**
+     - Hiển thị nút `Xóa hết` trên thanh công cụ Flashcard khi đang mở 1 trong các bộ `Từ đã chọn`, `Kanji đã chọn`, `Chưa nhớ` (hoặc `Chưa nhớ toàn web` ở Bài 16) và bộ đó có tối thiểu 1 thẻ.
+     - Phạm vi xóa đúng bộ đang mở trong bài hiện tại (riêng `Chưa nhớ toàn web` ở Bài 16 xóa toàn bộ nhãn `unknown` trên toàn web), không ảnh hưởng dữ liệu của các bài khác hay `Sổ từ của tôi`.
+     - Có bước xác nhận nhẹ 2 lần bấm ngay trên nút (`Xóa hết` → `Xác nhận xóa (N)?` trong 3,5 giây) để tránh bấm nhầm.

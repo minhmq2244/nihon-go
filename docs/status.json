@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất nâng cấp Bài 2–16, kiểm chứng build & Chrome L2/L11/L16, xuất full-web-noi-dung-danh-gia.md"
+  "task": "Hoàn tất sửa nút Bỏ đánh dấu & thêm nút Xóa hết Flashcard — đã kiểm thử Chrome thật PASS"
 }

@@ -23,3 +23,15 @@
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật **Bài 2, Bài 11, Bài 16** (Desktop `1280×800` & Mobile `390×844`): xác nhận ảnh phim, bong bóng không che mặt, audio MP3 `200`, `Dịch/Không dịch`, script không tự cuộn, `0` lỗi console/page.
    - Chụp ảnh màn hình hội thoại Bài 2 & Bài 16 (Desktop & Mobile) và xuất lại [full-web-noi-dung-danh-gia.md](file:///d:/01_HocTap/Tieng_Nhat/WEB%20HOC/Nihon-App/full-web-noi-dung-danh-gia.md) + báo cáo một lần cuối (không commit, không push).
+
+---
+
+## 2. Kế hoạch Đợt bổ sung (17/12/2026) — Fix `Bỏ đánh dấu` & Nút `Xóa hết` trong `Flashcard`
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa `src/App.tsx`
+1. **Ca 1 (BA) & Ca 2 (UI/UX):** Hoàn thành đặc tả & thiết kế UI nút `Bỏ khỏi đã chọn` / `Bỏ đánh dấu` và nút `Xóa hết` (xác nhận 2 bước ngay trên nút).
+2. **Ca 3 (Dev):**
+   - Bổ sung hàm batch clear trong `App` (`clearSelectedVocabIds(ids)`, `clearSelectedKanjiKeys(keys)`, `clearUnknownMarks(ids)`) vào `LessonContext` giữ nguyên chuẩn khóa `localStorage` (`nihongo16-selected-vocab`, `nihongo16-selected-kanji`, `nihongo16-marks`).
+   - Cập nhật component `Flashcards` trong `src/App.tsx`: sửa nút bỏ đánh dấu/bỏ khỏi danh sách dưới chân thẻ và thêm nút `Xóa hết` trên hàng công cụ (`Trộn thẻ`, `Nhật → Việt`).
+3. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`.
+   - Kiểm thử trên Chrome thật (Playwright + `vite preview`): tạo dữ liệu test ở `Từ đã chọn`, `Kanji đã chọn`, `Chưa nhớ`, bấm thử `Bỏ khỏi đã chọn` / `Bỏ đánh dấu` và quy trình 2 bước nút `Xóa hết`, kiểm tra trạng thái disable khi `Chưa đánh dấu`, `0` lỗi console/page, và push lên GitHub nếu được yêu cầu.

@@ -126,10 +126,13 @@ type Mark = "known" | "unknown";
 interface LessonState {
   marks: Record<string, Mark>;
   setMark: (id: string, status: Mark | null) => void;
+  clearUnknownMarks: (ids?: string[]) => void;
   selectedVocabIds: Set<string>;
   toggleSelectedVocab: (id: string) => void;
+  clearSelectedVocabIds: (ids: string[]) => void;
   selectedKanjiChars: Set<string>;
   toggleSelectedKanjiChar: (char: string) => void;
+  clearSelectedKanjiKeys: (keys: string[]) => void;
   starredVocab: Set<string>;
   toggleStarredVocab: (id: string) => void;
   starredVerbs: Set<string>;
@@ -141,10 +144,13 @@ interface LessonState {
 const LessonCtx = createContext<LessonState>({
   marks: {},
   setMark: () => {},
+  clearUnknownMarks: () => {},
   selectedVocabIds: new Set(),
   toggleSelectedVocab: () => {},
+  clearSelectedVocabIds: () => {},
   selectedKanjiChars: new Set(),
   toggleSelectedKanjiChar: () => {},
+  clearSelectedKanjiKeys: () => {},
   starredVocab: new Set(),
   toggleStarredVocab: () => {},
   starredVerbs: new Set(),
@@ -1024,7 +1030,20 @@ function readLocalSet(key: string): Set<string> {
 }
 
 function Flashcards() {
-  const { marks, setMark, selectedVocabIds, selectedKanjiChars, starredVocab, starredVerbs, lesson } = useLesson();
+  const {
+    marks,
+    setMark,
+    clearUnknownMarks,
+    selectedVocabIds,
+    toggleSelectedVocab,
+    clearSelectedVocabIds,
+    selectedKanjiChars,
+    toggleSelectedKanjiChar,
+    clearSelectedKanjiKeys,
+    starredVocab,
+    starredVerbs,
+    lesson,
+  } = useLesson();
   const allCards = useMemo<FlashCardItem[]>(() => buildLessonFlashCards(lesson, true), [lesson]);
 
   const webAllCards = useMemo<FlashCardItem[]>(() => {
@@ -1073,11 +1092,18 @@ function Flashcards() {
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const resetPosition = useCallback(() => {
     setIndex(0);
     setFlipped(false);
   }, []);
+
+  useEffect(() => {
+    if (!confirmClear) return;
+    const t = window.setTimeout(() => setConfirmClear(false), 3500);
+    return () => window.clearTimeout(t);
+  }, [confirmClear]);
 
   const deckBase = useMemo<FlashCardItem[]>(() => {
     switch (source) {
@@ -1277,6 +1303,7 @@ function Flashcards() {
             onClick={() => {
               setSource(btn.id);
               setShuffledIds(null);
+              setConfirmClear(false);
               resetPosition();
             }}
             className={`rounded-full px-3.5 py-2 text-sm font-semibold ${
@@ -1311,6 +1338,41 @@ function Flashcards() {
         <span className="text-sm font-semibold text-[var(--dim)]">
           {deck.length} thẻ
         </span>
+        {(source === "selectedVocab" || source === "selectedKanji" || source === "unknown" || source === "webUnknown") && deckBase.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              if (!confirmClear) {
+                setConfirmClear(true);
+                return;
+              }
+              if (source === "selectedVocab") {
+                clearSelectedVocabIds(deckBase.map((c) => c.id));
+              } else if (source === "selectedKanji") {
+                clearSelectedKanjiKeys(
+                  deckBase
+                    .filter((c) => !!c.kanjiChar)
+                    .map((c) => kanjiCompoundKey(c.kanjiChar!, c.jp)),
+                );
+              } else if (source === "unknown") {
+                clearUnknownMarks(deckBase.map((c) => c.id));
+              } else if (source === "webUnknown") {
+                clearUnknownMarks();
+              }
+              setConfirmClear(false);
+              setShuffledIds(null);
+              resetPosition();
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+              confirmClear
+                ? "bg-[var(--bad)] text-white"
+                : "border border-[var(--bad)]/35 bg-[var(--surface)] text-[var(--bad)]"
+            }`}
+          >
+            <Trash2 size={15} />
+            {confirmClear ? `Xác nhận xóa hết (${deckBase.length})?` : "Xóa hết"}
+          </button>
+        ) : null}
       </div>
 
       {source === "selectedVocab" && selectedVocabCount === 0 ? (
@@ -1397,20 +1459,57 @@ function Flashcards() {
               <ChevronRight size={22} />
             </button>
           </div>
-          <p className="mt-3 text-center text-xs text-[var(--dim)]">
-            {marks[current.id] === "known"
-              ? "Đã nhớ"
-              : marks[current.id] === "unknown"
-                ? "Chưa nhớ"
-                : "Chưa đánh dấu"}
-            {" · "}
-            <button
-              type="button"
-              className="underline"
-              onClick={() => setMark(current.id, null)}
-            >
-              Bỏ đánh dấu
-            </button>
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-[var(--dim)]">
+            <span>
+              {marks[current.id] === "known"
+                ? "Đã nhớ"
+                : marks[current.id] === "unknown"
+                  ? "Chưa nhớ"
+                  : "Chưa đánh dấu"}
+            </span>
+            {source === "selectedVocab" || source === "selectedKanji" ? (
+              <>
+                <span>·</span>
+                <button
+                  type="button"
+                  className="underline"
+                  onClick={() => {
+                    if (source === "selectedVocab") {
+                      toggleSelectedVocab(current.id);
+                    } else if (current.kanjiChar) {
+                      toggleSelectedKanjiChar(kanjiCompoundKey(current.kanjiChar, current.jp));
+                    }
+                    setFlipped(false);
+                  }}
+                >
+                  Bỏ khỏi đã chọn
+                </button>
+                {marks[current.id] ? (
+                  <>
+                    <span>·</span>
+                    <button
+                      type="button"
+                      className="underline"
+                      onClick={() => setMark(current.id, null)}
+                    >
+                      Bỏ đánh dấu nhớ
+                    </button>
+                  </>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <span>·</span>
+                <button
+                  type="button"
+                  disabled={!marks[current.id]}
+                  className={marks[current.id] ? "underline" : "cursor-not-allowed opacity-45"}
+                  onClick={() => setMark(current.id, null)}
+                >
+                  Bỏ đánh dấu
+                </button>
+              </>
+            )}
           </p>
         </>
       )}
@@ -4870,6 +4969,16 @@ export function App() {
     });
   }, []);
 
+  const clearSelectedKanjiKeys = useCallback((keys: string[]) => {
+    if (keys.length === 0) return;
+    setSelectedKanjiChars((prev) => {
+      const next = new Set(prev);
+      for (const k of keys) next.delete(k);
+      try { localStorage.setItem("nihongo16-selected-kanji", JSON.stringify([...next])); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
   const toggleSelectedVocab = useCallback((id: string) => {
     setSelectedVocabIds((prev) => {
       const next = new Set(prev);
@@ -4879,10 +4988,37 @@ export function App() {
     });
   }, []);
 
+  const clearSelectedVocabIds = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    setSelectedVocabIds((prev) => {
+      const next = new Set(prev);
+      for (const id of ids) next.delete(id);
+      try { localStorage.setItem("nihongo16-selected-vocab", JSON.stringify([...next])); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
   const setMark = useCallback((id: string, status: Mark | null) => {
     setMarks((prev) => {
       const next = { ...prev };
       if (status === null) delete next[id]; else next[id] = status;
+      try { localStorage.setItem("nihongo16-marks", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const clearUnknownMarks = useCallback((ids?: string[]) => {
+    setMarks((prev) => {
+      const next = { ...prev };
+      if (ids) {
+        for (const id of ids) {
+          if (next[id] === "unknown") delete next[id];
+        }
+      } else {
+        for (const [id, st] of Object.entries(next)) {
+          if (st === "unknown") delete next[id];
+        }
+      }
       try { localStorage.setItem("nihongo16-marks", JSON.stringify(next)); } catch { /* ignore */ }
       return next;
     });
@@ -5007,10 +5143,13 @@ export function App() {
     () => ({
       marks,
       setMark,
+      clearUnknownMarks,
       selectedVocabIds,
       toggleSelectedVocab,
+      clearSelectedVocabIds,
       selectedKanjiChars,
       toggleSelectedKanjiChar,
+      clearSelectedKanjiKeys,
       starredVocab,
       toggleStarredVocab,
       starredVerbs,
@@ -5021,10 +5160,13 @@ export function App() {
     [
       marks,
       setMark,
+      clearUnknownMarks,
       selectedVocabIds,
       toggleSelectedVocab,
+      clearSelectedVocabIds,
       selectedKanjiChars,
       toggleSelectedKanjiChar,
+      clearSelectedKanjiKeys,
       starredVocab,
       toggleStarredVocab,
       starredVerbs,
