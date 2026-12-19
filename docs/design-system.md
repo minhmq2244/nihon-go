@@ -42,3 +42,20 @@
     - Nếu thẻ đồng thời đang được đánh dấu `Đã nhớ` hoặc `Chưa nhớ` (`marks[current.id]` tồn tại), hiển thị thêm nút **`· Bỏ đánh dấu nhớ`**.
   - Khi ở các tab còn lại (`Tất cả`, `Lõi`, `Tham khảo`, `Chưa nhớ`, `toàn web`):
     - Hiển thị **`Bỏ đánh dấu`**: chỉ bật (`underline cursor-pointer`) khi thẻ thật sự có đánh dấu (`marks[current.id]` là `"known"` hoặc `"unknown"`); khi thẻ đang `"Chưa đánh dấu"`, disable (`disabled opacity-45 no-underline cursor-not-allowed`) để người dùng nhận biết rõ không có đánh dấu để xóa.
+
+---
+
+## 5. Quy chuẩn UI bổ sung (19/12/2026) — Pill `Động từ đã chọn` trong `8. Flashcard`
+- **Thứ tự hàng nút chọn nguồn thẻ (`sourceButtons`):**
+  1. `Tất cả (N)`
+  2. `Lõi (N)`
+  3. `Tham khảo (N)`
+  4. `Từ đã chọn (N)` *(chỉ gồm từ vựng đã chọn)*
+  5. **`Động từ đã chọn (N)`** *(mục mới đứng ngay cạnh `Từ đã chọn` và trước `Kanji đã chọn`, giữ đúng style pill `bg-[var(--accent)] text-[var(--on-accent)]` khi đang chọn và `bg-[var(--surface)] text-[var(--text)]` khi không chọn)*
+  6. `Kanji đã chọn (N)`
+  7. `Chưa nhớ (N)`
+  8. *(Bài 16 giữ nguyên thêm các tab toàn web ở cuối)*
+- **Hành vi tương tác trên tab `Động từ đã chọn`:**
+  - Khi `selectedVerbCount === 0`: hiển thị hộp trống chuẩn `Chưa chọn động từ nào. Vào Động từ bấm ＋ Flashcard để thêm.`
+  - Thanh công cụ hiện đủ `Trộn thẻ`, `Nhật → Việt`, `{deck.length} thẻ`, và nút `Xóa hết` (xác nhận 2 bước).
+  - Chân thẻ hiện trạng thái nhớ + `Bỏ khỏi đã chọn` (+ `Bỏ đánh dấu nhớ` nếu có nhãn).

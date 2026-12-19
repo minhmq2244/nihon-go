@@ -950,6 +950,7 @@ type FlashSource =
   | "core"
   | "reference"
   | "selectedVocab"
+  | "selectedVerb"
   | "selectedKanji"
   | "unknown"
   | "webAll"
@@ -1114,7 +1115,9 @@ function Flashcards() {
       case "reference":
         return allCards.filter((c) => c.kind === "vocab" && c.layer === "reference");
       case "selectedVocab":
-        return allCards.filter((c) => (c.kind === "vocab" || c.kind === "verb") && selectedVocabIds.has(c.id));
+        return allCards.filter((c) => c.kind === "vocab" && selectedVocabIds.has(c.id));
+      case "selectedVerb":
+        return allCards.filter((c) => c.kind === "verb" && selectedVocabIds.has(c.id));
       case "selectedKanji":
         return allCards.filter(
           (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
@@ -1208,7 +1211,8 @@ function Flashcards() {
   const allCount = allCards.filter((c) => c.kind !== "kanji").length;
   const coreCount = allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference")).length;
   const refCount = allCards.filter((c) => c.kind === "vocab" && c.layer === "reference").length;
-  const selectedVocabCount = allCards.filter((c) => (c.kind === "vocab" || c.kind === "verb") && selectedVocabIds.has(c.id)).length;
+  const selectedVocabCount = allCards.filter((c) => c.kind === "vocab" && selectedVocabIds.has(c.id)).length;
+  const selectedVerbCount = allCards.filter((c) => c.kind === "verb" && selectedVocabIds.has(c.id)).length;
   const selectedKanjiCardsCount = allCards.filter(
     (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
   ).length;
@@ -1221,6 +1225,7 @@ function Flashcards() {
     { id: "core", label: `Lõi (${coreCount})` },
     { id: "reference", label: `Tham khảo (${refCount})` },
     { id: "selectedVocab", label: `Từ đã chọn (${selectedVocabCount})` },
+    { id: "selectedVerb", label: `Động từ đã chọn (${selectedVerbCount})` },
     { id: "selectedKanji", label: `Kanji đã chọn (${selectedKanjiCardsCount})` },
     { id: "unknown", label: `Chưa nhớ (${unknownCount})` },
     ...(lesson.no === 16
@@ -1338,7 +1343,7 @@ function Flashcards() {
         <span className="text-sm font-semibold text-[var(--dim)]">
           {deck.length} thẻ
         </span>
-        {(source === "selectedVocab" || source === "selectedKanji" || source === "unknown" || source === "webUnknown") && deckBase.length > 0 ? (
+        {(source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji" || source === "unknown" || source === "webUnknown") && deckBase.length > 0 ? (
           <button
             type="button"
             onClick={() => {
@@ -1346,7 +1351,7 @@ function Flashcards() {
                 setConfirmClear(true);
                 return;
               }
-              if (source === "selectedVocab") {
+              if (source === "selectedVocab" || source === "selectedVerb") {
                 clearSelectedVocabIds(deckBase.map((c) => c.id));
               } else if (source === "selectedKanji") {
                 clearSelectedKanjiKeys(
@@ -1377,7 +1382,11 @@ function Flashcards() {
 
       {source === "selectedVocab" && selectedVocabCount === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Chưa chọn từ nào. Vào Từ vựng hoặc Động từ bấm ＋ Flashcard để thêm.</p>
+          <p className="font-semibold">Chưa chọn từ nào. Vào Từ vựng bấm ＋ Flashcard để thêm.</p>
+        </div>
+      ) : source === "selectedVerb" && selectedVerbCount === 0 ? (
+        <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+          <p className="font-semibold">Chưa chọn động từ nào. Vào Động từ bấm ＋ Flashcard để thêm.</p>
         </div>
       ) : source === "selectedKanji" && selectedKanjiCardsCount === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
@@ -1467,14 +1476,14 @@ function Flashcards() {
                   ? "Chưa nhớ"
                   : "Chưa đánh dấu"}
             </span>
-            {source === "selectedVocab" || source === "selectedKanji" ? (
+            {source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji" ? (
               <>
                 <span>·</span>
                 <button
                   type="button"
                   className="underline"
                   onClick={() => {
-                    if (source === "selectedVocab") {
+                    if (source === "selectedVocab" || source === "selectedVerb") {
                       toggleSelectedVocab(current.id);
                     } else if (current.kanjiChar) {
                       toggleSelectedKanjiChar(kanjiCompoundKey(current.kanjiChar, current.jp));

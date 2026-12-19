@@ -54,3 +54,17 @@
      - Hiển thị nút `Xóa hết` trên thanh công cụ Flashcard khi đang mở 1 trong các bộ `Từ đã chọn`, `Kanji đã chọn`, `Chưa nhớ` (hoặc `Chưa nhớ toàn web` ở Bài 16) và bộ đó có tối thiểu 1 thẻ.
      - Phạm vi xóa đúng bộ đang mở trong bài hiện tại (riêng `Chưa nhớ toàn web` ở Bài 16 xóa toàn bộ nhãn `unknown` trên toàn web), không ảnh hưởng dữ liệu của các bài khác hay `Sổ từ của tôi`.
      - Có bước xác nhận nhẹ 2 lần bấm ngay trên nút (`Xóa hết` → `Xác nhận xóa (N)?` trong 3,5 giây) để tránh bấm nhầm.
+
+---
+
+## 4. Đợt bổ sung (19/12/2026) — Tách mục riêng `Động từ đã chọn` trong `Flashcard`
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. **Tách `Động từ đã chọn` thành mục riêng (`selectedVerb`) trong tab `8. Flashcard`:**
+     - `Từ đã chọn` (`selectedVocab`) chỉ hiển thị thẻ loại `vocab` (`c.kind === "vocab"`) đã chọn.
+     - `Động từ đã chọn` (`selectedVerb`) hiển thị thẻ loại `verb` (`c.kind === "verb"`) đã chọn từ mục `4. Động từ` (mỗi thẻ khi lật vẫn giữ nguyên phần `Cấu trúc · Nhóm · Thể ます/て/た/ない · Trợ từ · Ví dụ`).
+     - Giữ nguyên khóa lưu `localStorage("nihongo16-selected-vocab")` để tương thích 100% các động từ người dùng đã chọn trước đó (tự động tách sang `Động từ đã chọn` không mất dữ liệu).
+  2. **Đồng bộ đầy đủ chức năng `Bỏ khỏi đã chọn` & `Xóa hết` cho `Động từ đã chọn`:**
+     - `Bỏ khỏi đã chọn` dưới chân thẻ gỡ đúng động từ đang xem khỏi `selectedVocabIds`.
+     - `Xóa hết` (xác nhận 2 bước) khi đứng ở tab `Động từ đã chọn` chỉ xóa toàn bộ động từ đã chọn của bài hiện tại, không ảnh hưởng `Từ đã chọn` hay các bài khác.
+     - Cập nhật câu hướng dẫn trống riêng cho `Từ đã chọn` và `Động từ đã chọn`.

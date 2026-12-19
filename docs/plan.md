@@ -35,3 +35,16 @@
 3. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`.
    - Kiểm thử trên Chrome thật (Playwright + `vite preview`): tạo dữ liệu test ở `Từ đã chọn`, `Kanji đã chọn`, `Chưa nhớ`, bấm thử `Bỏ khỏi đã chọn` / `Bỏ đánh dấu` và quy trình 2 bước nút `Xóa hết`, kiểm tra trạng thái disable khi `Chưa đánh dấu`, `0` lỗi console/page, và push lên GitHub nếu được yêu cầu.
+
+---
+
+## 3. Kế hoạch Đợt bổ sung (19/12/2026) — Tách `Động từ đã chọn` trong `Flashcard`
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa `src/App.tsx`
+1. **Ca 1 (BA) & Ca 2 (UI/UX):** Hoàn thành đặc tả & bố cục pill `Động từ đã chọn` trong `docs/brief.md` và `docs/design-system.md`.
+2. **Ca 3 (Dev):**
+   - Thêm `"selectedVerb"` vào `FlashSource` trong `src/App.tsx`.
+   - Tách bộ lọc `selectedVocab` (`c.kind === "vocab"`) và `selectedVerb` (`c.kind === "verb"`) trong `deckBase` và bộ đếm `selectedVocabCount` / `selectedVerbCount`.
+   - Thêm pill `Động từ đã chọn (N)` vào `sourceButtons`, bổ sung trạng thái trống riêng, đồng bộ `Xóa hết` và `Bỏ khỏi đã chọn`.
+3. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật trên `vite preview`: thêm từ ở `Từ vựng lõi` + động từ ở `Động từ`, kiểm tra `Từ đã chọn` và `Động từ đã chọn` đếm tách biệt, `Bỏ khỏi đã chọn` & `Xóa hết` ở `Động từ đã chọn` không làm mất `Từ đã chọn`, `0` lỗi console/page.
