@@ -243,17 +243,19 @@ function SpeakBtn({
 function MarkBtns({
   wordId,
   labeled,
+  compact,
   onMark,
 }: {
   wordId: string;
   labeled?: boolean;
+  compact?: boolean;
   onMark?: (status: "known" | "unknown") => void;
 }) {
   const { marks, setMark } = useLesson();
   const cur = marks[wordId];
   const base =
     "inline-flex items-center justify-center gap-1 rounded-full font-semibold transition";
-  const sizeCls = labeled ? "px-4 py-2 text-sm min-h-10" : "h-9 w-9";
+  const sizeCls = labeled ? "px-4 py-2 text-sm min-h-10" : compact ? "h-8 w-8" : "h-9 w-9";
   return (
     <span className="inline-flex shrink-0 items-center gap-2">
       <button
@@ -952,18 +954,51 @@ type FlashSource =
   | "selectedVocab"
   | "selectedVerb"
   | "selectedKanji"
-  | "unknown"
   | "webAll"
   | "webKanji"
-  | "webUnknown"
   | "webStarred";
 
 function kanjiCompoundKey(kanjiChar: string, jp: string): string {
   return `${kanjiChar}:${jp.replace(/[\s　]/g, "")}`;
 }
 
-function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): FlashCardItem[] {
+function buildKanjiCompoundData(lesson: LessonContent) {
   const norm = (s: string) => s.replace(/[\s　]/g, "");
+  const kanjiCards: FlashCardItem[] = [];
+  const idByKey = new Map<string, string>();
+  const seenKanjiKey = new Set<string>();
+  let kjIndex = 0;
+  for (const k of lesson.kanji) {
+    const compounds = k.compounds.length
+      ? k.compounds
+      : [{ jp: k.char, reading: k.kun || k.on, vi: k.vi, inLesson: true }];
+    for (const c of compounds) {
+      const key = kanjiCompoundKey(k.char, c.jp);
+      if (!norm(c.jp) || seenKanjiKey.has(key)) continue;
+      seenKanjiKey.add(key);
+      const id = `${lesson.id}-kj-${kjIndex}`;
+      idByKey.set(key, id);
+      kanjiCards.push({
+        id,
+        jp: c.jp,
+        reading: c.reading,
+        vi: c.vi,
+        kind: "kanji" as const,
+        ex: "",
+        exVi: "",
+        kanjiChar: k.char,
+        kanjiOn: k.on,
+        kanjiKun: k.kun,
+        kanjiVi: k.vi,
+        inLesson: c.inLesson,
+      });
+      kjIndex += 1;
+    }
+  }
+  return { kanjiCards, idByKey };
+}
+
+function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): FlashCardItem[] {
   const vocabCards: FlashCardItem[] = lesson.vocabGroups.flatMap((g) =>
     g.items.map((item) => ({
       id: item.id,
@@ -990,35 +1025,7 @@ function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): Fl
     verb: v,
   }));
   if (!includeKanji) return [...vocabCards, ...verbCards];
-  const kanjiCards: FlashCardItem[] = [];
-  const seenKanjiKey = new Set<string>();
-  let kjIndex = 0;
-  for (const k of lesson.kanji) {
-    const compounds = k.compounds.length
-      ? k.compounds
-      : [{ jp: k.char, reading: k.kun || k.on, vi: k.vi, inLesson: true }];
-    for (const c of compounds) {
-      const key = kanjiCompoundKey(k.char, c.jp);
-      if (!norm(c.jp) || seenKanjiKey.has(key)) continue;
-      seenKanjiKey.add(key);
-      kanjiCards.push({
-        id: `${lesson.id}-kj-${kjIndex}`,
-        jp: c.jp,
-        reading: c.reading,
-        vi: c.vi,
-        kind: "kanji" as const,
-        ex: "",
-        exVi: "",
-        kanjiChar: k.char,
-        kanjiOn: k.on,
-        kanjiKun: k.kun,
-        kanjiVi: k.vi,
-        inLesson: c.inLesson,
-      });
-      kjIndex += 1;
-    }
-  }
-  return [...vocabCards, ...verbCards, ...kanjiCards];
+  return [...vocabCards, ...verbCards, ...buildKanjiCompoundData(lesson).kanjiCards];
 }
 
 function readLocalSet(key: string): Set<string> {
@@ -1094,6 +1101,7 @@ function Flashcards() {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [onlyUnknown, setOnlyUnknown] = useState(false);
 
   const resetPosition = useCallback(() => {
     setIndex(0);
@@ -1106,7 +1114,25 @@ function Flashcards() {
     return () => window.clearTimeout(t);
   }, [confirmClear]);
 
-  const deckBase = useMemo<FlashCardItem[]>(() => {
+  const isInSelectedVocab = useCallback(
+    (c: FlashCardItem) => c.kind === "vocab" && (selectedVocabIds.has(c.id) || marks[c.id] === "unknown"),
+    [selectedVocabIds, marks],
+  );
+  const isInSelectedVerb = useCallback(
+    (c: FlashCardItem) => c.kind === "verb" && (selectedVocabIds.has(c.id) || marks[c.id] === "unknown"),
+    [selectedVocabIds, marks],
+  );
+  const isInSelectedKanji = useCallback(
+    (c: FlashCardItem) =>
+      c.kind === "kanji" &&
+      !!c.kanjiChar &&
+      (selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)) || marks[c.id] === "unknown"),
+    [selectedKanjiChars, marks],
+  );
+
+  const isSelectedTab = source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji";
+
+  const deckBeforeFilter = useMemo<FlashCardItem[]>(() => {
     switch (source) {
       case "all":
         return allCards.filter((c) => c.kind !== "kanji");
@@ -1115,27 +1141,37 @@ function Flashcards() {
       case "reference":
         return allCards.filter((c) => c.kind === "vocab" && c.layer === "reference");
       case "selectedVocab":
-        return allCards.filter((c) => c.kind === "vocab" && selectedVocabIds.has(c.id));
+        return allCards.filter(isInSelectedVocab);
       case "selectedVerb":
-        return allCards.filter((c) => c.kind === "verb" && selectedVocabIds.has(c.id));
+        return allCards.filter(isInSelectedVerb);
       case "selectedKanji":
-        return allCards.filter(
-          (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
-        );
-      case "unknown":
-        return allCards.filter((c) => marks[c.id] === "unknown");
+        return allCards.filter(isInSelectedKanji);
       case "webAll":
         return webAllCards.filter((c) => c.kind === "verb" || c.kind === "kanji" || (c.kind === "vocab" && c.layer !== "reference"));
       case "webKanji":
         return webAllCards.filter((c) => c.kind === "kanji");
-      case "webUnknown":
-        return webAllCards.filter((c) => marks[c.id] === "unknown");
       case "webStarred":
         return webAllCards.filter((c) => webStarredIds.has(c.id));
       default:
         return allCards;
     }
-  }, [allCards, webAllCards, source, selectedVocabIds, selectedKanjiChars, marks, webStarredIds]);
+  }, [allCards, webAllCards, source, isInSelectedVocab, isInSelectedVerb, isInSelectedKanji, webStarredIds]);
+
+  const unknownInSelectedCount = useMemo(
+    () => (isSelectedTab ? deckBeforeFilter.filter((c) => marks[c.id] === "unknown").length : 0),
+    [isSelectedTab, deckBeforeFilter, marks],
+  );
+
+  useEffect(() => {
+    if (onlyUnknown && unknownInSelectedCount === 0) setOnlyUnknown(false);
+  }, [onlyUnknown, unknownInSelectedCount]);
+
+  const deckBase = useMemo<FlashCardItem[]>(() => {
+    if (isSelectedTab && onlyUnknown && unknownInSelectedCount > 0) {
+      return deckBeforeFilter.filter((c) => marks[c.id] === "unknown");
+    }
+    return deckBeforeFilter;
+  }, [isSelectedTab, onlyUnknown, unknownInSelectedCount, deckBeforeFilter, marks]);
 
   const deck = useMemo(() => {
     if (!shuffledIds) return deckBase;
@@ -1166,10 +1202,16 @@ function Flashcards() {
     (status: "known" | "unknown") => {
       setFlipped(false);
       if (deck.length <= 1) return;
-      if ((source === "unknown" || source === "webUnknown") && status === "known") return;
+      if (isSelectedTab && status === "known" && current) {
+        const wasPinned =
+          source === "selectedKanji"
+            ? !!current.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(current.kanjiChar, current.jp))
+            : selectedVocabIds.has(current.id);
+        if (onlyUnknown || !wasPinned) return;
+      }
       setIndex((i) => (i + 1) % deck.length);
     },
-    [deck.length, source],
+    [deck.length, isSelectedTab, source, onlyUnknown, current, selectedVocabIds, selectedKanjiChars],
   );
 
   useEffect(() => {
@@ -1211,12 +1253,9 @@ function Flashcards() {
   const allCount = allCards.filter((c) => c.kind !== "kanji").length;
   const coreCount = allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference")).length;
   const refCount = allCards.filter((c) => c.kind === "vocab" && c.layer === "reference").length;
-  const selectedVocabCount = allCards.filter((c) => c.kind === "vocab" && selectedVocabIds.has(c.id)).length;
-  const selectedVerbCount = allCards.filter((c) => c.kind === "verb" && selectedVocabIds.has(c.id)).length;
-  const selectedKanjiCardsCount = allCards.filter(
-    (c) => c.kind === "kanji" && !!c.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)),
-  ).length;
-  const unknownCount = allCards.filter((c) => marks[c.id] === "unknown").length;
+  const selectedVocabCount = allCards.filter(isInSelectedVocab).length;
+  const selectedVerbCount = allCards.filter(isInSelectedVerb).length;
+  const selectedKanjiCardsCount = allCards.filter(isInSelectedKanji).length;
 
   const frontIsJp = direction === "jp-vi";
 
@@ -1227,12 +1266,10 @@ function Flashcards() {
     { id: "selectedVocab", label: `Từ đã chọn (${selectedVocabCount})` },
     { id: "selectedVerb", label: `Động từ đã chọn (${selectedVerbCount})` },
     { id: "selectedKanji", label: `Kanji đã chọn (${selectedKanjiCardsCount})` },
-    { id: "unknown", label: `Chưa nhớ (${unknownCount})` },
     ...(lesson.no === 16
       ? ([
           { id: "webAll", label: `Hỗn hợp toàn web (${webAllCards.filter((c) => c.kind === "verb" || c.kind === "kanji" || (c.kind === "vocab" && c.layer !== "reference")).length})` },
           { id: "webKanji", label: `Kanji toàn web (${webAllCards.filter((c) => c.kind === "kanji").length})` },
-          { id: "webUnknown", label: `Chưa nhớ toàn web (${webAllCards.filter((c) => marks[c.id] === "unknown").length})` },
           { id: "webStarred", label: `Đã gắn sao toàn web (${webAllCards.filter((c) => webStarredIds.has(c.id)).length})` },
         ] satisfies { id: FlashSource; label: string }[])
       : []),
@@ -1309,13 +1346,12 @@ function Flashcards() {
               setSource(btn.id);
               setShuffledIds(null);
               setConfirmClear(false);
+              setOnlyUnknown(false);
               resetPosition();
             }}
             className={`rounded-full px-3.5 py-2 text-sm font-semibold ${
               source === btn.id
-                ? btn.id === "unknown" || btn.id === "webUnknown"
-                  ? "bg-[var(--bad)] text-white"
-                  : "bg-[var(--accent)] text-[var(--on-accent)]"
+                ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "bg-[var(--surface)] text-[var(--text)]"
             }`}
           >
@@ -1343,7 +1379,25 @@ function Flashcards() {
         <span className="text-sm font-semibold text-[var(--dim)]">
           {deck.length} thẻ
         </span>
-        {(source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji" || source === "unknown" || source === "webUnknown") && deckBase.length > 0 ? (
+        {isSelectedTab && unknownInSelectedCount > 0 ? (
+          <button
+            type="button"
+            aria-pressed={onlyUnknown}
+            onClick={() => {
+              setOnlyUnknown((v) => !v);
+              setConfirmClear(false);
+              resetPosition();
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+              onlyUnknown
+                ? "bg-[var(--bad)] text-white"
+                : "bg-[var(--surface)] text-[var(--text)]"
+            }`}
+          >
+            Chỉ chưa nhớ ({unknownInSelectedCount})
+          </button>
+        ) : null}
+        {isSelectedTab && deckBase.length > 0 ? (
           <button
             type="button"
             onClick={() => {
@@ -1351,20 +1405,19 @@ function Flashcards() {
                 setConfirmClear(true);
                 return;
               }
+              const targetIds = deckBase.map((c) => c.id);
               if (source === "selectedVocab" || source === "selectedVerb") {
-                clearSelectedVocabIds(deckBase.map((c) => c.id));
+                clearSelectedVocabIds(targetIds);
               } else if (source === "selectedKanji") {
                 clearSelectedKanjiKeys(
                   deckBase
                     .filter((c) => !!c.kanjiChar)
                     .map((c) => kanjiCompoundKey(c.kanjiChar!, c.jp)),
                 );
-              } else if (source === "unknown") {
-                clearUnknownMarks(deckBase.map((c) => c.id));
-              } else if (source === "webUnknown") {
-                clearUnknownMarks();
               }
+              clearUnknownMarks(targetIds);
               setConfirmClear(false);
+              setOnlyUnknown(false);
               setShuffledIds(null);
               resetPosition();
             }}
@@ -1382,15 +1435,15 @@ function Flashcards() {
 
       {source === "selectedVocab" && selectedVocabCount === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Chưa chọn từ nào. Vào Từ vựng bấm ＋ Flashcard để thêm.</p>
+          <p className="font-semibold">Chưa chọn từ nào. Vào Từ vựng bấm ＋ Flashcard hoặc ✕ Chưa nhớ để ôn tại đây.</p>
         </div>
       ) : source === "selectedVerb" && selectedVerbCount === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Chưa chọn động từ nào. Vào Động từ bấm ＋ Flashcard để thêm.</p>
+          <p className="font-semibold">Chưa chọn động từ nào. Vào Động từ bấm ＋ Flashcard hoặc ✕ Chưa nhớ để ôn tại đây.</p>
         </div>
       ) : source === "selectedKanji" && selectedKanjiCardsCount === 0 ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
-          <p className="font-semibold">Chưa chọn kanji nào. Vào Kanji bấm ＋ Flashcard để thêm.</p>
+          <p className="font-semibold">Chưa chọn kanji nào. Vào Kanji bấm ＋ Flashcard hoặc ✕ Chưa nhớ để ôn tại đây.</p>
         </div>
       ) : deck.length === 0 || !current ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
@@ -1476,7 +1529,7 @@ function Flashcards() {
                   ? "Chưa nhớ"
                   : "Chưa đánh dấu"}
             </span>
-            {source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji" ? (
+            {isSelectedTab ? (
               <>
                 <span>·</span>
                 <button
@@ -1484,10 +1537,12 @@ function Flashcards() {
                   className="underline"
                   onClick={() => {
                     if (source === "selectedVocab" || source === "selectedVerb") {
-                      toggleSelectedVocab(current.id);
+                      if (selectedVocabIds.has(current.id)) toggleSelectedVocab(current.id);
                     } else if (current.kanjiChar) {
-                      toggleSelectedKanjiChar(kanjiCompoundKey(current.kanjiChar, current.jp));
+                      const key = kanjiCompoundKey(current.kanjiChar, current.jp);
+                      if (selectedKanjiChars.has(key)) toggleSelectedKanjiChar(key);
                     }
+                    if (marks[current.id] === "unknown") setMark(current.id, null);
                     setFlipped(false);
                   }}
                 >
@@ -1533,6 +1588,7 @@ function KanjiSection() {
   const [hideJp, setHideJp] = useState(false);
   const [hideVi, setHideVi] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
+  const compoundIdByKey = useMemo(() => buildKanjiCompoundData(lesson).idByKey, [lesson]);
   const toggleReveal = (key: string) =>
     setRevealed((prev) => {
       const next = new Set(prev);
@@ -1574,6 +1630,7 @@ function KanjiSection() {
             onToggleReveal={toggleReveal}
             selectedKeys={selectedKanjiChars}
             onToggleCompound={toggleSelectedKanjiChar}
+            compoundIdByKey={compoundIdByKey}
           />
         ))}
       </div>
@@ -1590,6 +1647,7 @@ function KanjiCard({
   onToggleReveal,
   selectedKeys,
   onToggleCompound,
+  compoundIdByKey,
 }: {
   k: KanjiItem;
   index: number;
@@ -1599,6 +1657,7 @@ function KanjiCard({
   onToggleReveal: (key: string) => void;
   selectedKeys: Set<string>;
   onToggleCompound: (compoundKey: string) => void;
+  compoundIdByKey: Map<string, string>;
 }) {
   const [writeRun, setWriteRun] = useState(0);
   const mainHidden = hideJp && !revealed.has(`${k.char}:main`);
@@ -1650,16 +1709,17 @@ function KanjiCard({
         {k.compounds.map((c, j) => {
           const baseKey = `${k.char}:${c.jp}`;
           const compoundKey = kanjiCompoundKey(k.char, c.jp);
+          const compoundId = compoundIdByKey.get(compoundKey);
           const compoundSelected = selectedKeys.has(compoundKey);
           const jpHidden = hideJp && !revealed.has(`${baseKey}:jp`);
           const viHidden = hideVi && !revealed.has(`${baseKey}:vi`);
           return (
             <li
               key={c.jp}
-              className="kanji-compound flex items-center gap-2"
+              className="kanji-compound flex flex-wrap items-center gap-1.5 sm:gap-2"
               style={{ "--j": j } as CSSProperties}
             >
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 basis-40">
                 <button
                   type="button"
                   aria-label={jpHidden ? `Hiện từ ghép: ${c.jp}` : undefined}
@@ -1685,6 +1745,7 @@ function KanjiCard({
                   )}
                 </button>
               </span>
+              {compoundId ? <MarkBtns wordId={compoundId} compact /> : null}
               <button
                 type="button"
                 aria-label={`${compoundSelected ? "Bỏ" : "Thêm"} ${c.jp} vào Flashcard`}

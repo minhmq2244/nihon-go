@@ -59,3 +59,14 @@
   - Khi `selectedVerbCount === 0`: hiển thị hộp trống chuẩn `Chưa chọn động từ nào. Vào Động từ bấm ＋ Flashcard để thêm.`
   - Thanh công cụ hiện đủ `Trộn thẻ`, `Nhật → Việt`, `{deck.length} thẻ`, và nút `Xóa hết` (xác nhận 2 bước).
   - Chân thẻ hiện trạng thái nhớ + `Bỏ khỏi đã chọn` (+ `Bỏ đánh dấu nhớ` nếu có nhãn).
+
+---
+
+## 6. Quy chuẩn UI bổ sung (19/12/2026 - lần 2) — Ôn `Chưa nhớ` ngay trong từng mục đã chọn
+- **Thanh nguồn thẻ (`sourceButtons` trong `8. Flashcard`):**
+  1. `Tất cả (N)` · `Lõi (N)` · `Tham khảo (N)` · `Từ đã chọn (N)` · `Động từ đã chọn (N)` · `Kanji đã chọn (N)` *(gỡ bỏ hoàn toàn nút `Chưa nhớ (N)` và `Chưa nhớ toàn web (N)`)*
+- **Thanh công cụ khi mở `Từ đã chọn` / `Động từ đã chọn` / `Kanji đã chọn`:**
+  - Bổ sung nút pill **`Chỉ chưa nhớ (K)`** (hiện khi `K > 0`; bấm để lọc riêng các thẻ đang `marks[id] === "unknown"` ngay trong mục đó, style bật: `bg-[var(--bad)] text-white`, tắt: `bg-[var(--surface)] text-[var(--text)]`).
+  - Nút **`Xóa hết`** xóa sạch toàn bộ thẻ đang nằm trong mục đó (gỡ cả chọn lẫn nhãn `"unknown"` tương ứng).
+- **Trong `3. Kanji` (`KanjiCard`):**
+  - Thêm cụm `<MarkBtns wordId={kjId} />` (`✓ Đã nhớ / ✕ Chưa nhớ`) vào từng dòng từ ghép bên cạnh `＋ Flashcard` và `<SpeakBtn />`, bọc `flex-wrap` để không tràn ngang trên Mobile (`390×844`).

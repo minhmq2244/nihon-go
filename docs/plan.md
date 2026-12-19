@@ -48,3 +48,18 @@
 3. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật trên `vite preview`: thêm từ ở `Từ vựng lõi` + động từ ở `Động từ`, kiểm tra `Từ đã chọn` và `Động từ đã chọn` đếm tách biệt, `Bỏ khỏi đã chọn` & `Xóa hết` ở `Động từ đã chọn` không làm mất `Từ đã chọn`, `0` lỗi console/page.
+
+---
+
+## 4. Kế hoạch Đợt bổ sung (19/12/2026 - lần 2) — Đưa `Chưa nhớ` về từng mục đã chọn
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa `src/App.tsx`
+1. **Ca 1 (BA) & Ca 2 (UI/UX):** Hoàn thành đặc tả & thiết kế UI trong `docs/brief.md` và `docs/design-system.md`.
+2. **Ca 3 (Dev) — `src/App.tsx`:**
+   - Gỡ `"unknown"` và `"webUnknown"` khỏi `FlashSource` / `sourceButtons` / `deckBase`.
+   - Cập nhật `deckBase` và bộ đếm cho `selectedVocab`, `selectedVerb`, `selectedKanji` bao gồm cả `marks[c.id] === "unknown"`.
+   - Bổ sung bộ lọc cục bộ `onlyUnknownInSelected` (`Chỉ chưa nhớ (K)`) cho 3 tab đã chọn.
+   - Cập nhật `Bỏ khỏi đã chọn` và `Xóa hết` để dọn cả selection lẫn nhãn `"unknown"` của đúng các thẻ trong deck đó.
+   - Thêm `<MarkBtns>` theo ID chuẩn (`${lesson.id}-kj-${idx}`) vào từng dòng từ ghép trong `KanjiSection` / `KanjiCard`.
+3. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật trên `vite preview`: ấn `✕ Chưa nhớ` ở `Từ vựng lõi`, `Động từ` và `Kanji` → xác minh nhảy vào đúng từng tab (`Từ đã chọn`, `Động từ đã chọn`, `Kanji đã chọn`), không còn tab `Chưa nhớ` chung, thử lọc `Chỉ chưa nhớ`, thử `✓ Đã nhớ`, `Bỏ khỏi đã chọn`, `Xóa hết`, `0` lỗi console/page.

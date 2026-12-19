@@ -68,3 +68,20 @@
      - `Bỏ khỏi đã chọn` dưới chân thẻ gỡ đúng động từ đang xem khỏi `selectedVocabIds`.
      - `Xóa hết` (xác nhận 2 bước) khi đứng ở tab `Động từ đã chọn` chỉ xóa toàn bộ động từ đã chọn của bài hiện tại, không ảnh hưởng `Từ đã chọn` hay các bài khác.
      - Cập nhật câu hướng dẫn trống riêng cho `Từ đã chọn` và `Động từ đã chọn`.
+
+---
+
+## 5. Đợt bổ sung (19/12/2026 - lần 2) — Bỏ mục `Chưa nhớ` chung, đưa từ chưa nhớ về ôn ngay trong từng mục đã chọn
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. **Xóa mục `Chưa nhớ` chung trong `8. Flashcard`:**
+     - Gỡ pill `Chưa nhớ (N)` (và `Chưa nhớ toàn web (N)` ở Bài 16) khỏi `sourceButtons` để không còn gom lẫn Từ vựng, Động từ, Kanji vào một chỗ chung.
+     - Giữ nguyên bộ đếm tiến độ tổng `Đã nhớ X / Chưa nhớ Y` ở đầu bài học (`localStorage("nihongo16-marks")`).
+  2. **Tự động đưa thẻ `Chưa nhớ` về ôn ngay trong đúng mục tương ứng:**
+     - **`Từ đã chọn` (`selectedVocab`):** hiển thị mọi thẻ `vocab` (cả `Từ vựng lõi` lẫn `Tham khảo`) có `selectedVocabIds.has(id)` **hoặc** `marks[id] === "unknown"`.
+     - **`Động từ đã chọn` (`selectedVerb`):** hiển thị mọi thẻ `verb` có `selectedVocabIds.has(id)` **hoặc** `marks[id] === "unknown"`.
+     - **`Kanji đã chọn` (`selectedKanji`):** hiển thị mọi thẻ `kanji` có `selectedKanjiChars.has(kanjiCompoundKey(...))` **hoặc** `marks[id] === "unknown"`. Gắn thêm nút đánh dấu `✓ Đã nhớ / ✕ Chưa nhớ` (`MarkBtns`) ở từng dòng từ ghép trong `3. Kanji` (`KanjiCard`) để người học bấm `✕ Chưa nhớ` bên Kanji cũng tự vào `Kanji đã chọn`.
+  3. **Hành vi ôn, lọc & gỡ trong từng mục (`Từ đã chọn` / `Động từ đã chọn` / `Kanji đã chọn`):**
+     - Thêm nút lọc nhanh **`Chỉ chưa nhớ (K)`** trên thanh công cụ khi đang ở một trong 3 tab trên (cho phép ôn toàn bộ tab hoặc lọc riêng các thẻ đang `Chưa nhớ` của đúng mục đó).
+     - Khi bấm `✓ Đã nhớ` trên một thẻ trong 3 tab này: nếu thẻ đó vào tab qua `Chưa nhớ` (không bấm `＋ Flashcard` trước đó) thì tự động rời danh sách khi chuyển sang `Đã nhớ`; nếu được chọn qua `＋ Flashcard` thì vẫn giữ lại với trạng thái `Đã nhớ`.
+     - Khi bấm **`Bỏ khỏi đã chọn`** hoặc **`Xóa hết`** (2 bước xác nhận): xóa cả trạng thái chọn (`selectedVocabIds`/`selectedKanjiChars`) lẫn nhãn `"unknown"` của các thẻ trong bộ đang mở để bảo đảm thẻ luôn biến mất ngay lập tức và sạch hoàn toàn khỏi danh sách ôn.
