@@ -85,3 +85,15 @@
      - Thêm nút lọc nhanh **`Chỉ chưa nhớ (K)`** trên thanh công cụ khi đang ở một trong 3 tab trên (cho phép ôn toàn bộ tab hoặc lọc riêng các thẻ đang `Chưa nhớ` của đúng mục đó).
      - Khi bấm `✓ Đã nhớ` trên một thẻ trong 3 tab này: nếu thẻ đó vào tab qua `Chưa nhớ` (không bấm `＋ Flashcard` trước đó) thì tự động rời danh sách khi chuyển sang `Đã nhớ`; nếu được chọn qua `＋ Flashcard` thì vẫn giữ lại với trạng thái `Đã nhớ`.
      - Khi bấm **`Bỏ khỏi đã chọn`** hoặc **`Xóa hết`** (2 bước xác nhận): xóa cả trạng thái chọn (`selectedVocabIds`/`selectedKanjiChars`) lẫn nhãn `"unknown"` của các thẻ trong bộ đang mở để bảo đảm thẻ luôn biến mất ngay lập tức và sạch hoàn toàn khỏi danh sách ôn.
+
+---
+
+## 6. Đợt bổ sung (21/12/2026) — Phím tắt ngầm `R` phát lại từ đầu câu thoại đang nói (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. Trong trình phát hội thoại dùng chung cho toàn bộ **16 bài** (`DialogueFilmPlayer.tsx`), khi nhấn phím **`R`** (`e.code === "KeyR"`, không kèm `Ctrl`/`Meta`/`Alt` để giữ nguyên `Ctrl+R` tải lại trang, và bỏ qua khi đang gõ trong `INPUT`/`TEXTAREA`/`SELECT`/vùng nhập liệu):
+     - Hủy âm thanh hoặc khoảng nghỉ hiện tại của câu đang nói (`stateRef.current.idx`) và **phát lại câu đó từ đầu (`0.0s`)**.
+     - Nếu đang phát/tạm dừng theo mạch hội thoại liên tục (`playFrom`), phát lại xong câu hiện tại sẽ tiếp tục sang câu kế tiếp như bình thường; nếu đang nghe lẻ 1 câu (`playSingle`), chỉ phát lại câu đó.
+     - Không xử lý sự kiện giữ phím lặp (`!e.repeat`).
+  2. **Làm ngầm 100%:** không thêm nút bấm, biểu tượng hay dòng chữ mô tả phím tắt `R` lên màn hình.
+  3. Hoàn thiện & kiểm thử xong tự động commit và push thẳng lên nhánh `main` theo yêu cầu.

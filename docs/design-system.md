@@ -70,3 +70,9 @@
   - Nút **`Xóa hết`** xóa sạch toàn bộ thẻ đang nằm trong mục đó (gỡ cả chọn lẫn nhãn `"unknown"` tương ứng).
 - **Trong `3. Kanji` (`KanjiCard`):**
   - Thêm cụm `<MarkBtns wordId={kjId} />` (`✓ Đã nhớ / ✕ Chưa nhớ`) vào từng dòng từ ghép bên cạnh `＋ Flashcard` và `<SpeakBtn />`, bọc `flex-wrap` để không tràn ngang trên Mobile (`390×844`).
+
+---
+
+## 7. Quy chuẩn UI bổ sung (21/12/2026) — Phím tắt ngầm `R` trong `DialogueFilmPlayer`
+- **Giao diện hiển thị:** **Không thay đổi UI.** Không thêm nút bấm, badge hay dòng hướng dẫn phím tắt `R` trên sân khấu, thanh điều khiển hay danh sách script của hội thoại.
+- **Tương tác ngầm (`keydown`):** Khi người dùng nhấn phím `R` (không kèm `Ctrl/Meta/Alt`, không gõ trong input/textarea/select) lúc hội thoại đang nói (hoặc tạm dừng câu hiện tại), âm thanh lập tức phát lại từ đầu câu đó trên mọi bài `1–16`.

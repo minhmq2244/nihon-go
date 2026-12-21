@@ -63,3 +63,15 @@
 3. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật trên `vite preview`: ấn `✕ Chưa nhớ` ở `Từ vựng lõi`, `Động từ` và `Kanji` → xác minh nhảy vào đúng từng tab (`Từ đã chọn`, `Động từ đã chọn`, `Kanji đã chọn`), không còn tab `Chưa nhớ` chung, thử lọc `Chỉ chưa nhớ`, thử `✓ Đã nhớ`, `Bỏ khỏi đã chọn`, `Xóa hết`, `0` lỗi console/page.
+
+---
+
+## 5. Kế hoạch Đợt bổ sung (21/12/2026) — Phím tắt ngầm `R` phát lại câu thoại đang nói
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa `src/dialogue-film/DialogueFilmPlayer.tsx`
+1. **Ca 1 (BA) & Ca 2 (UI/UX):** Hoàn thành đặc tả & xác nhận không thay đổi giao diện hiển thị trong `docs/brief.md` và `docs/design-system.md`.
+2. **Ca 3 (Dev) — `src/dialogue-film/DialogueFilmPlayer.tsx`:**
+   - Thêm `seqPlaybackRef` phân biệt đang phát mạch liên tục (`playFrom`) hay phát đơn (`playSingle`).
+   - Bổ sung xử lý `e.code === "KeyR"` (không giữ phím, không `Ctrl/Meta/Alt`, ngoài ô nhập liệu) trong `onKeyDown` để gọi `playFrom(stateRef.current.idx)` (nếu đang chạy mạch/tạm dừng) hoặc `playSingle(stateRef.current.idx)` (nếu đang dừng/nghe đơn), áp dụng tự động cho cả **16 bài** ở cả tab `9. Hội thoại` lẫn tab `Hội thoại`.
+3. **Ca 4 (QA / QC) + Push:**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật (Playwright + `vite preview`) ở Bài 1, Bài 2, Bài 16: đang phát hội thoại ấn `R` xác minh audio reset về `currentTime = 0` và phát lại đúng câu đang nói, `Ctrl+R` không bị chặn, UI không hiện thêm nút hay chữ mô tả mới, `0` lỗi console/page, rồi commit và push thẳng lên `main`.

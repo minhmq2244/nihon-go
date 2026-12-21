@@ -85,6 +85,7 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     playing: false,
     paused: false,
     between: false,
+    sequence: false,
     mode: "all" as "all" | "shadow" | "role",
     role: "both" as "both" | "yui" | "ren",
     speed: 1,
@@ -211,6 +212,7 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     stateRef.current.playing = false;
     stateRef.current.paused = false;
     stateRef.current.between = false;
+    stateRef.current.sequence = false;
     clearTimer(gapTimerRef);
     clearTimer(safetyTimerRef);
     stopBuf();
@@ -402,6 +404,7 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       stateRef.current.playing = true;
       stateRef.current.paused = false;
       stateRef.current.between = false;
+      stateRef.current.sequence = true;
 
       setIdx(startIdx);
       setFinishOn(false);
@@ -584,12 +587,20 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     }
   }, []);
 
-  // Keyboard shortcuts: Space (play/pause), ArrowRight (next), ArrowLeft (prev)
+  const replayCurrentLine = useCallback(() => {
+    if (stateRef.current.sequence && (stateRef.current.playing || stateRef.current.paused)) {
+      playFrom(stateRef.current.idx);
+    } else {
+      playSingle(stateRef.current.idx);
+    }
+  }, [playFrom, playSingle]);
+
+  // Keyboard shortcuts: Space (play/pause), ArrowRight (next), ArrowLeft (prev), R (hidden replay current line)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (!t) return;
-      if (t.tagName === "SELECT" || t.tagName === "TEXTAREA") return;
+      if (t.isContentEditable || t.tagName === "SELECT" || t.tagName === "TEXTAREA") return;
       if (t.tagName === "INPUT" && (t as HTMLInputElement).type !== "range") return;
 
       if (e.code === "Space") {
@@ -601,11 +612,14 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       } else if (e.code === "ArrowLeft") {
         e.preventDefault();
         jumpTo(stateRef.current.idx - 1, stateRef.current.playing);
+      } else if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        if (!e.repeat) replayCurrentLine();
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [handleTogglePlay, jumpTo]);
+  }, [handleTogglePlay, jumpTo, replayCurrentLine]);
 
   const curLine = lesson.lines[idx] ?? lesson.lines[0];
   const curScene = lesson.scenes[curLine.s] ?? lesson.scenes[0];
