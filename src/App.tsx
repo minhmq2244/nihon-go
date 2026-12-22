@@ -67,11 +67,18 @@ import {
   ROADMAP_TOTALS,
   type Dialogue,
   type GrammarComparisonTable,
+  type GrammarItem,
   type KanjiItem,
   type LessonContent,
   type VerbItem,
   type VocabItem,
 } from "./lessons";
+import { COMPARISON_TABLES } from "./lessons/comparisons";
+import {
+  getGrammarComparisonHint,
+  getGrammarViPrompt,
+  type GrammarComparisonHint,
+} from "./grammar-flashcard";
 
 import { parseFuri } from "./furi";
 import {
@@ -933,7 +940,7 @@ type FlashCardItem = {
   jp: string;
   reading: string;
   vi: string;
-  kind: "vocab" | "verb" | "kanji";
+  kind: "vocab" | "verb" | "kanji" | "grammar";
   ex: string;
   exVi: string;
   groupId?: string;
@@ -945,17 +952,24 @@ type FlashCardItem = {
   kanjiKun?: string;
   kanjiVi?: string;
   inLesson?: boolean;
+  grammar?: GrammarItem;
+  grammarPromptVi?: string;
+  grammarHint?: GrammarComparisonHint | null;
+  lessonNo?: number;
 };
 
 type FlashSource =
   | "all"
   | "core"
   | "reference"
+  | "grammar"
   | "selectedVocab"
   | "selectedVerb"
   | "selectedKanji"
+  | "selectedGrammar"
   | "webAll"
   | "webKanji"
+  | "webGrammar"
   | "webStarred";
 
 function kanjiCompoundKey(kanjiChar: string, jp: string): string {
@@ -1037,6 +1051,30 @@ function readLocalSet(key: string): Set<string> {
   }
 }
 
+const ALL_COMPARISON_TABLES = Object.values(COMPARISON_TABLES);
+
+function buildLessonGrammarCards(lesson: LessonContent, useGlobalTables = false): FlashCardItem[] {
+  const tables = useGlobalTables
+    ? ALL_COMPARISON_TABLES
+    : lesson.comparisonTables?.length
+      ? lesson.comparisonTables
+      : ALL_COMPARISON_TABLES;
+  return lesson.grammar.map((g) => ({
+    id: g.id,
+    jp: g.title,
+    reading: g.title,
+    vi: g.useVi,
+    kind: "grammar" as const,
+    ex: g.examples[0]?.jp ?? "",
+    exVi: g.examples[0]?.vi ?? "",
+    layer: "core" as const,
+    grammar: g,
+    grammarPromptVi: getGrammarViPrompt(g),
+    grammarHint: getGrammarComparisonHint(g, tables),
+    lessonNo: lesson.no,
+  }));
+}
+
 function Flashcards() {
   const {
     marks,
@@ -1053,6 +1091,7 @@ function Flashcards() {
     lesson,
   } = useLesson();
   const allCards = useMemo<FlashCardItem[]>(() => buildLessonFlashCards(lesson, true), [lesson]);
+  const grammarCards = useMemo<FlashCardItem[]>(() => buildLessonGrammarCards(lesson, false), [lesson]);
 
   const webAllCards = useMemo<FlashCardItem[]>(() => {
     if (lesson.no !== 16) return [];
@@ -1080,6 +1119,21 @@ function Flashcards() {
     return list;
   }, [lesson.no]);
 
+  const webGrammarCards = useMemo<FlashCardItem[]>(() => {
+    if (lesson.no !== 16) return [];
+    const seenCanon = new Set<string>();
+    const list: FlashCardItem[] = [];
+    for (const l of LESSONS) {
+      for (const c of buildLessonGrammarCards(l, true)) {
+        const key = grammarCanonicalKey(c.jp);
+        if (seenCanon.has(key)) continue;
+        seenCanon.add(key);
+        list.push(c);
+      }
+    }
+    return list;
+  }, [lesson.no]);
+
   const webStarredIds = useMemo(() => {
     if (lesson.no !== 16) return new Set<string>();
     const out = new Set<string>();
@@ -1097,6 +1151,7 @@ function Flashcards() {
 
   const [source, setSource] = useState<FlashSource>("core");
   const [direction, setDirection] = useState<"jp-vi" | "vi-jp">("jp-vi");
+  const [grammarPriority, setGrammarPriority] = useState<0 | 1 | 2 | 3>(0);
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -1129,8 +1184,50 @@ function Flashcards() {
       (selectedKanjiChars.has(kanjiCompoundKey(c.kanjiChar, c.jp)) || marks[c.id] === "unknown"),
     [selectedKanjiChars, marks],
   );
+  const isInSelectedGrammar = useCallback(
+    (c: FlashCardItem) => c.kind === "grammar" && (selectedVocabIds.has(c.id) || marks[c.id] === "unknown"),
+    [selectedVocabIds, marks],
+  );
 
-  const isSelectedTab = source === "selectedVocab" || source === "selectedVerb" || source === "selectedKanji";
+  const isSelectedTab =
+    source === "selectedVocab" ||
+    source === "selectedVerb" ||
+    source === "selectedKanji" ||
+    source === "selectedGrammar";
+  const isGrammarSource =
+    source === "grammar" || source === "selectedGrammar" || source === "webGrammar";
+
+  const grammarDeckUnfiltered = useMemo<FlashCardItem[]>(() => {
+    if (source === "grammar") return grammarCards;
+    if (source === "selectedGrammar") return grammarCards.filter(isInSelectedGrammar);
+    if (source === "webGrammar") return webGrammarCards;
+    return [];
+  }, [source, grammarCards, webGrammarCards, isInSelectedGrammar]);
+
+  const grammarPriorityCounts = useMemo(() => {
+    if (!isGrammarSource) return { total: 0, p1: 0, p2: 0, p3: 0 };
+    let p1 = 0;
+    let p2 = 0;
+    let p3 = 0;
+    for (const c of grammarDeckUnfiltered) {
+      const p = c.grammar?.priority ?? 2;
+      if (p === 1) p1 += 1;
+      else if (p === 2) p2 += 1;
+      else p3 += 1;
+    }
+    return { total: grammarDeckUnfiltered.length, p1, p2, p3 };
+  }, [isGrammarSource, grammarDeckUnfiltered]);
+
+  useEffect(() => {
+    if (!isGrammarSource || grammarPriority === 0) return;
+    const count =
+      grammarPriority === 1
+        ? grammarPriorityCounts.p1
+        : grammarPriority === 2
+          ? grammarPriorityCounts.p2
+          : grammarPriorityCounts.p3;
+    if (count === 0) setGrammarPriority(0);
+  }, [isGrammarSource, grammarPriority, grammarPriorityCounts]);
 
   const deckBeforeFilter = useMemo<FlashCardItem[]>(() => {
     switch (source) {
@@ -1140,6 +1237,12 @@ function Flashcards() {
         return allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference"));
       case "reference":
         return allCards.filter((c) => c.kind === "vocab" && c.layer === "reference");
+      case "grammar":
+      case "selectedGrammar":
+      case "webGrammar":
+        return grammarPriority === 0
+          ? grammarDeckUnfiltered
+          : grammarDeckUnfiltered.filter((c) => (c.grammar?.priority ?? 2) === grammarPriority);
       case "selectedVocab":
         return allCards.filter(isInSelectedVocab);
       case "selectedVerb":
@@ -1155,7 +1258,17 @@ function Flashcards() {
       default:
         return allCards;
     }
-  }, [allCards, webAllCards, source, isInSelectedVocab, isInSelectedVerb, isInSelectedKanji, webStarredIds]);
+  }, [
+    allCards,
+    webAllCards,
+    source,
+    grammarDeckUnfiltered,
+    grammarPriority,
+    isInSelectedVocab,
+    isInSelectedVerb,
+    isInSelectedKanji,
+    webStarredIds,
+  ]);
 
   const unknownInSelectedCount = useMemo(
     () => (isSelectedTab ? deckBeforeFilter.filter((c) => marks[c.id] === "unknown").length : 0),
@@ -1253,9 +1366,11 @@ function Flashcards() {
   const allCount = allCards.filter((c) => c.kind !== "kanji").length;
   const coreCount = allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference")).length;
   const refCount = allCards.filter((c) => c.kind === "vocab" && c.layer === "reference").length;
+  const grammarCount = grammarCards.length;
   const selectedVocabCount = allCards.filter(isInSelectedVocab).length;
   const selectedVerbCount = allCards.filter(isInSelectedVerb).length;
   const selectedKanjiCardsCount = allCards.filter(isInSelectedKanji).length;
+  const selectedGrammarCount = grammarCards.filter(isInSelectedGrammar).length;
 
   const frontIsJp = direction === "jp-vi";
 
@@ -1263,13 +1378,16 @@ function Flashcards() {
     { id: "all", label: `Tất cả (${allCount})` },
     { id: "core", label: `Lõi (${coreCount})` },
     { id: "reference", label: `Tham khảo (${refCount})` },
+    { id: "grammar", label: `Ngữ pháp (${grammarCount})` },
     { id: "selectedVocab", label: `Từ đã chọn (${selectedVocabCount})` },
     { id: "selectedVerb", label: `Động từ đã chọn (${selectedVerbCount})` },
     { id: "selectedKanji", label: `Kanji đã chọn (${selectedKanjiCardsCount})` },
+    { id: "selectedGrammar", label: `Ngữ pháp đã chọn (${selectedGrammarCount})` },
     ...(lesson.no === 16
       ? ([
           { id: "webAll", label: `Hỗn hợp toàn web (${webAllCards.filter((c) => c.kind === "verb" || c.kind === "kanji" || (c.kind === "vocab" && c.layer !== "reference")).length})` },
           { id: "webKanji", label: `Kanji toàn web (${webAllCards.filter((c) => c.kind === "kanji").length})` },
+          { id: "webGrammar", label: `Ngữ pháp toàn web (${webGrammarCards.length})` },
           { id: "webStarred", label: `Đã gắn sao toàn web (${webAllCards.filter((c) => webStarredIds.has(c.id)).length})` },
         ] satisfies { id: FlashSource; label: string }[])
       : []),
@@ -1332,6 +1450,126 @@ function Flashcards() {
     );
   };
 
+  const renderGrammarFront = (card: FlashCardItem) => {
+    const g = card.grammar;
+    if (!g) return null;
+    if (frontIsJp) {
+      return (
+        <div className="flex w-full flex-col items-center justify-center text-center">
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5">
+            <PriorityBadge priority={g.priority} />
+            <ReviewBadge isReview={g.isReview} />
+            {source === "webGrammar" && card.lessonNo ? (
+              <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-bold text-[var(--dim)]">
+                Bài {card.lessonNo}
+              </span>
+            ) : null}
+          </div>
+          <p className="text-2xl font-bold leading-snug text-[var(--accent)] sm:text-3xl">
+            <Furi text={g.title} />
+          </p>
+          <div className="mt-3 w-full max-w-sm rounded-[var(--radius)] bg-[var(--surface2)] px-3.5 py-2.5 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--dim)]">Công thức nối</p>
+            <p className="jp mt-1 text-sm font-semibold leading-relaxed sm:text-base">{g.formula}</p>
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div className="flex w-full flex-col items-center justify-center text-center">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5">
+          <PriorityBadge priority={g.priority} />
+          <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-bold text-[var(--dim)]">
+            Đoán cấu trúc tiếng Nhật
+          </span>
+          {source === "webGrammar" && card.lessonNo ? (
+            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-bold text-[var(--dim)]">
+              Bài {card.lessonNo}
+            </span>
+          ) : null}
+        </div>
+        <p className="text-xl font-bold leading-snug sm:text-2xl">{card.grammarPromptVi ?? g.useVi}</p>
+        {g.examples[0]?.vi ? (
+          <div className="mt-3 w-full max-w-sm rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--surface2)]/70 px-3.5 py-2.5 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--dim)]">Ví dụ gợi ý</p>
+            <p className="mt-1 text-sm text-[var(--dim)]">“{g.examples[0].vi}”</p>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
+  const renderGrammarBack = (card: FlashCardItem) => {
+    const g = card.grammar;
+    if (!g) return null;
+    const hint = card.grammarHint;
+    return (
+      <>
+        <div className="w-full text-center">
+          <div className="mb-1.5 flex flex-wrap items-center justify-center gap-1.5">
+            <PriorityBadge priority={g.priority} />
+            <ReviewBadge isReview={g.isReview} />
+            {source === "webGrammar" && card.lessonNo ? (
+              <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--dim)]">
+                Bài {card.lessonNo}
+              </span>
+            ) : null}
+          </div>
+          {frontIsJp ? (
+            <>
+              <p className="text-lg font-bold leading-snug">{g.useVi}</p>
+              <p className="mt-1.5 text-sm font-semibold text-[var(--accent)]">
+                <Furi text={g.title} />
+              </p>
+              <p className="jp mt-0.5 text-xs text-[var(--dim)]">{g.formula}</p>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <p className="text-2xl font-bold text-[var(--accent)]">
+                  <Furi text={g.title} />
+                </p>
+                {g.examples[0]?.jp ? (
+                  <SpeakBtn text={g.examples[0].jp} label={`Nghe ví dụ 1 của mẫu ${g.title}`} size={16} />
+                ) : null}
+              </div>
+              <p className="jp mt-1 text-xs font-semibold text-[var(--peach)]">{g.formula}</p>
+              <p className="mt-2 text-sm leading-relaxed">{g.useVi}</p>
+            </>
+          )}
+        </div>
+
+        <div className="mt-3 w-full space-y-2 text-left">
+          {g.examples.slice(0, 2).map((ex, idx) => (
+            <div key={idx} className="flex items-start gap-2 rounded-[var(--radius)] bg-[var(--surface)] p-2.5">
+              <div className="min-w-0 flex-1 text-sm leading-relaxed">
+                <p className="jp font-medium">
+                  <Furi text={ex.jp} />
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--dim)]">{ex.vi}</p>
+              </div>
+              <SpeakBtn text={ex.jp} label={`Nghe ví dụ ${idx + 1} của mẫu ${g.title}`} size={15} />
+            </div>
+          ))}
+        </div>
+
+        {hint ? (
+          <div className="mt-2.5 w-full rounded-[var(--radius)] border border-[var(--teal)]/35 bg-[var(--surface)] p-2.5 text-left text-xs leading-relaxed">
+            <p className="font-bold text-[var(--teal)]">
+              Phân biệt nhanh{hint.peers.length > 0 ? ` · Dễ nhầm với ${hint.peers.join(" / ")}` : ""}
+            </p>
+            <p className="mt-1">
+              <span className="font-semibold">Dùng khi:</span> {hint.whenToUse}
+            </p>
+            <p className="mt-0.5 text-[var(--dim)]">
+              <span className="font-semibold text-[var(--text)]">Khác biệt:</span> {hint.difference}
+            </p>
+          </div>
+        ) : null}
+      </>
+    );
+  };
+
   return (
     <section aria-label="Flashcard" onClickCapture={blurClickedButton}>
       <SectionTitle no="8" title="Flashcard" />
@@ -1344,6 +1582,7 @@ function Flashcards() {
             aria-pressed={source === btn.id}
             onClick={() => {
               setSource(btn.id);
+              setGrammarPriority(0);
               setShuffledIds(null);
               setConfirmClear(false);
               setOnlyUnknown(false);
@@ -1359,6 +1598,73 @@ function Flashcards() {
           </button>
         ))}
       </div>
+
+      {isGrammarSource && grammarPriorityCounts.total > 0 ? (
+        <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Lọc mức ưu tiên ngữ pháp">
+          <button
+            type="button"
+            aria-pressed={grammarPriority === 0}
+            onClick={() => {
+              setGrammarPriority(0);
+              setShuffledIds(null);
+              resetPosition();
+            }}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+              grammarPriority === 0 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"
+            }`}
+          >
+            Tất cả ({grammarPriorityCounts.total})
+          </button>
+          {grammarPriorityCounts.p1 > 0 ? (
+            <button
+              type="button"
+              aria-pressed={grammarPriority === 1}
+              onClick={() => {
+                setGrammarPriority(1);
+                setShuffledIds(null);
+                resetPosition();
+              }}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                grammarPriority === 1 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"
+              }`}
+            >
+              Ưu tiên 1 ({grammarPriorityCounts.p1})
+            </button>
+          ) : null}
+          {grammarPriorityCounts.p2 > 0 ? (
+            <button
+              type="button"
+              aria-pressed={grammarPriority === 2}
+              onClick={() => {
+                setGrammarPriority(2);
+                setShuffledIds(null);
+                resetPosition();
+              }}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                grammarPriority === 2 ? "bg-[var(--teal)] text-white" : "bg-[var(--surface)] text-[var(--text)]"
+              }`}
+            >
+              Ưu tiên 2 ({grammarPriorityCounts.p2})
+            </button>
+          ) : null}
+          {grammarPriorityCounts.p3 > 0 ? (
+            <button
+              type="button"
+              aria-pressed={grammarPriority === 3}
+              onClick={() => {
+                setGrammarPriority(3);
+                setShuffledIds(null);
+                resetPosition();
+              }}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                grammarPriority === 3 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)] text-[var(--text)]"
+              }`}
+            >
+              Ưu tiên 3 ({grammarPriorityCounts.p3})
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button
@@ -1406,7 +1712,7 @@ function Flashcards() {
                 return;
               }
               const targetIds = deckBase.map((c) => c.id);
-              if (source === "selectedVocab" || source === "selectedVerb") {
+              if (source === "selectedVocab" || source === "selectedVerb" || source === "selectedGrammar") {
                 clearSelectedVocabIds(targetIds);
               } else if (source === "selectedKanji") {
                 clearSelectedKanjiKeys(
@@ -1445,13 +1751,20 @@ function Flashcards() {
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
           <p className="font-semibold">Chưa chọn kanji nào. Vào Kanji bấm ＋ Flashcard hoặc ✕ Chưa nhớ để ôn tại đây.</p>
         </div>
+      ) : source === "selectedGrammar" && selectedGrammarCount === 0 ? (
+        <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
+          <p className="font-semibold">Chưa chọn mẫu ngữ pháp nào. Vào Ngữ pháp bấm ＋ Flashcard hoặc ✕ Chưa nhớ để ôn tại đây.</p>
+        </div>
       ) : deck.length === 0 || !current ? (
         <div className="rounded-[var(--radius)] bg-[var(--surface)] p-8 text-center">
           <p className="font-semibold">Bộ thẻ này hiện chưa có thẻ nào.</p>
         </div>
       ) : (
         <>
-          <div key={`${source}:${current.id}:${index}`} className="card-advance flip-scene mx-auto h-[22rem] max-w-md">
+          <div
+            key={`${source}:${current.id}:${index}`}
+            className={`card-advance flip-scene mx-auto max-w-md ${current.kind === "grammar" ? "h-[26rem] sm:h-[25rem]" : "h-[22rem]"}`}
+          >
             <div
               className={`flip-inner cursor-pointer select-none ${flipped ? "flipped" : ""}`}
               role="button"
@@ -1466,7 +1779,9 @@ function Flashcards() {
               }}
             >
               <div className="flip-face overflow-y-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6">
-                {frontIsJp ? (
+                {current.kind === "grammar" ? (
+                  renderGrammarFront(current)
+                ) : frontIsJp ? (
                   <WordJp jp={current.jp} reading={current.reading} className="text-4xl font-bold" />
                 ) : (
                   <span className="text-center text-3xl font-bold">{current.vi}</span>
@@ -1479,21 +1794,27 @@ function Flashcards() {
                 <span aria-hidden="true" className="absolute bottom-3 right-3.5 text-[var(--dim)] opacity-60">
                   <RotateCcw size={16} />
                 </span>
-                {frontIsJp ? (
-                  <p className="w-full text-center">
-                    <span className="text-2xl font-bold">{current.vi}</span>
-                    <span className="jp mt-1 block text-base text-[var(--peach)]">{current.jp}（{current.reading}）</span>
-                    <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
-                  </p>
+                {current.kind === "grammar" ? (
+                  renderGrammarBack(current)
                 ) : (
-                  <p className="w-full text-center">
-                    <WordJp jp={current.jp} reading={current.reading} className="text-3xl font-bold" />
-                    <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
-                  </p>
+                  <>
+                    {frontIsJp ? (
+                      <p className="w-full text-center">
+                        <span className="text-2xl font-bold">{current.vi}</span>
+                        <span className="jp mt-1 block text-base text-[var(--peach)]">{current.jp}（{current.reading}）</span>
+                        <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
+                      </p>
+                    ) : (
+                      <p className="w-full text-center">
+                        <WordJp jp={current.jp} reading={current.reading} className="text-3xl font-bold" />
+                        <span className="mt-2 block"><SpeakBtn text={current.jp} label={`Nghe từ ${current.jp}`} /></span>
+                      </p>
+                    )}
+                    {current.kind === "verb" ? renderVerbDetail(current) : null}
+                    {current.kind === "kanji" ? renderKanjiDetail(current) : null}
+                    {renderExample(current)}
+                  </>
                 )}
-                {current.kind === "verb" ? renderVerbDetail(current) : null}
-                {current.kind === "kanji" ? renderKanjiDetail(current) : null}
-                {renderExample(current)}
               </div>
             </div>
           </div>
@@ -1536,7 +1857,7 @@ function Flashcards() {
                   type="button"
                   className="underline"
                   onClick={() => {
-                    if (source === "selectedVocab" || source === "selectedVerb") {
+                    if (source === "selectedVocab" || source === "selectedVerb" || source === "selectedGrammar") {
                       if (selectedVocabIds.has(current.id)) toggleSelectedVocab(current.id);
                     } else if (current.kanjiChar) {
                       const key = kanjiCompoundKey(current.kanjiChar, current.jp);
@@ -1893,7 +2214,7 @@ function InlineComparisonCard({ tbl }: { tbl: GrammarComparisonTable }) {
 }
 
 function GrammarSection() {
-  const { lesson } = useLesson();
+  const { lesson, selectedVocabIds, toggleSelectedVocab } = useLesson();
   const [starred, setStarred] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem(`nihongo16-starred-grammar-${lesson.id}`) ?? "[]") as string[]); } catch { return new Set(); }
   });
@@ -1956,10 +2277,29 @@ function GrammarSection() {
         ) : null}
       </div>
       {items.length === 0 ? <p role="status" className="rounded-[var(--radius)] bg-[var(--surface)] p-5 text-sm">{starredOnly ? "Chưa gắn sao mẫu nào. Bấm ☆ ở mẫu muốn học riêng." : "Không có mẫu ngữ pháp phù hợp bộ lọc."}</p> : <div className="space-y-4">
-        {items.map((g, i) => (
+        {items.map((g, i) => {
+          const isSelected = selectedVocabIds.has(g.id);
+          return (
           <div key={g.id} className="space-y-3">
             <article className={`overflow-hidden rounded-[var(--radius)] border bg-[var(--surface)] ${starred.has(g.id) ? "border-[var(--accent)]" : "border-[var(--border)]"}`}>
-              <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><PriorityBadge priority={g.priority} /><ReviewBadge isReview={g.isReview} /></div><h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3></div><button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-xl text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button></header>
+              <header className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Mẫu {i + 1}</p><PriorityBadge priority={g.priority} /><ReviewBadge isReview={g.isReview} /></div>
+                  <h3 className="mt-1 text-lg font-bold text-[var(--accent)]"><Furi text={g.title} /></h3>
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-1.5">
+                  <button type="button" aria-label={starred.has(g.id) ? `Bỏ sao ${g.title}` : `Gắn sao ${g.title}`} aria-pressed={starred.has(g.id)} onClick={() => toggleStar(g.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface2)] text-lg text-[var(--peach)]">{starred.has(g.id) ? "★" : "☆"}</button>
+                  <MarkBtns wordId={g.id} />
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => toggleSelectedVocab(g.id)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold ${isSelected ? "bg-[var(--teal)] text-white" : "bg-[var(--surface2)]"}`}
+                  >
+                    {isSelected ? "Đã thêm" : "＋ Flashcard"}
+                  </button>
+                </div>
+              </header>
               <div className="space-y-3 p-4">
                 <div className="rounded-[var(--radius)] bg-[var(--surface2)] p-3"><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Công thức</p><p className="jp mt-1 text-lg font-semibold">{g.formula}</p></div>
                 <div><p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Dùng để</p><p className="mt-1 leading-relaxed">{g.useVi}</p></div>
@@ -1970,7 +2310,8 @@ function GrammarSection() {
               <InlineComparisonCard key={tbl.id} tbl={tbl} />
             ))}
           </div>
-        ))}
+          );
+        })}
       </div>}
     </section>
   );

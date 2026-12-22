@@ -97,3 +97,25 @@
      - Không xử lý sự kiện giữ phím lặp (`!e.repeat`).
   2. **Làm ngầm 100%:** không thêm nút bấm, biểu tượng hay dòng chữ mô tả phím tắt `R` lên màn hình.
   3. Hoàn thiện & kiểm thử xong tự động commit và push thẳng lên nhánh `main` theo yêu cầu.
+
+---
+
+## 7. Đợt bổ sung (22/12/2026) — Flashcard Ngữ pháp 2 chiều trong mục `8. Flashcard` (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. **Tích hợp bộ thẻ Ngữ pháp vào `8. Flashcard` (`Flashcards` trong `src/App.tsx`):**
+     - Thêm nguồn thẻ **`Ngữ pháp (N)`** (`grammar`) và **`Ngữ pháp đã chọn (N)`** (`selectedGrammar`) ngay trong hàng nút chọn bộ thẻ của `8. Flashcard` (áp dụng cho cả **16 bài**).
+     - Tại **Bài 16**, bổ sung thêm nguồn **`Ngữ pháp toàn web (N)`** (`webGrammar`) gộp các mẫu ngữ pháp không trùng lặp của cả 16 bài (theo `grammarCanonicalKey`), hiển thị kèm nhãn bài nguồn.
+     - **Bộ lọc `Ưu tiên` ngay trong Flashcard:** Khi đang chọn một nguồn Ngữ pháp (`grammar`, `selectedGrammar`, hoặc `webGrammar`), hiển thị thêm hàng nút lọc **`Tất cả / Ưu tiên 1 / Ưu tiên 2 / Ưu tiên 3`** (chỉ hiện các mức có ít nhất 1 thẻ trong bộ hiện tại).
+  2. **Đồng bộ chọn & đánh dấu ở `5. Ngữ pháp` (`GrammarSection`):**
+     - Trên header mỗi thẻ mẫu trong `5. Ngữ pháp`, bổ sung nút **`✓ Đã nhớ / ✕ Chưa nhớ`** (`MarkBtns`) và nút **`＋ Flashcard` / `Đã thêm`** (`toggleSelectedVocab(g.id)`, tái sử dụng cùng cơ chế lưu an toàn trên `nihongo16-selected-vocab` và `nihongo16-marks` — đã xác nhận 232 `g.id` không trùng bất kỳ ID từ vựng/động từ nào và không ảnh hưởng bộ đếm `knownCount/unknownCount` của `lesson.allWords`).
+     - Tab **`Ngữ pháp đã chọn`** tự động gom các mẫu ngữ pháp trong bài có `＋ Flashcard` **hoặc** đang đánh dấu `✕ Chưa nhớ` (`marks[g.id] === "unknown"`), giữ đồng nhất toàn bộ trải nghiệm: nút lọc **`Chỉ chưa nhớ (K)`**, **`Bỏ khỏi đã chọn`** (gỡ cả chọn lẫn nhãn `unknown`), **`Xóa hết`** (2 bước xác nhận), và tự động rời tab khi chuyển từ `Chưa nhớ` sang `Đã nhớ` nếu không ghim `＋ Flashcard`.
+  3. **Nội dung 2 chiều `Nhật → Việt` và `Việt → Nhật` trên thẻ Ngữ pháp (`grammar`):**
+     - **Chiều `Nhật → Việt`:**
+       - *Mặt trước:* Nhãn `Ưu tiên 1/2/3` (nếu có) + tên cấu trúc tiếng Nhật (`g.title`, hỗ trợ bật/tắt Furigana) + **công thức nối** (`g.formula`).
+       - *Mặt sau:* Ý nghĩa/cách dùng tiếng Việt (`g.useVi`), khối tên mẫu + công thức nhắc lại + nút nghe câu ví dụ 1, tối đa 2 ví dụ (`jp` có `<Furi>` + `vi` + `<SpeakBtn>`), và khối **Phân biệt nhanh** (nếu mẫu khớp với bảng trong `lesson.comparisonTables`, trích ngắn `whenToUse` / `difference` của mẫu đó và liệt kê các mẫu dễ nhầm cùng nhóm).
+     - **Chiều `Việt → Nhật`:**
+       - *Mặt trước:* Nhãn `Ưu tiên 1/2/3` + **mô tả cách dùng tiếng Việt sạch không lộ tiếng Nhật** (chuẩn hóa bỏ/diễn giải sạch mọi ký tự Nhật trong 22 mục `useVi` chứa kana/kanji, ví dụ *"Cách nói không muốn làm hành động gì đó (dạng phủ định mong muốn)"*) + **nghĩa tiếng Việt của 1 ví dụ gợi ý** (`examples[0].vi`, ẩn phần tiếng Nhật để tự suy luận ra cấu trúc).
+       - *Mặt sau:* Đáp án tiếng Nhật (**tên cấu trúc + công thức nối**) + giải nghĩa đầy đủ + tối đa 2 ví dụ có Furigana & `<SpeakBtn>` + khối **Phân biệt nhanh** (nếu có).
+     - *Âm thanh:* Nút `<SpeakBtn>` trên thẻ ngữ pháp đọc **câu ví dụ mẫu** của cấu trúc đó (tên cấu trúc dùng `<Furi>` rõ nét, tránh máy đọc sai dấu `〜`).
+     - *Phím tắt:* Giữ nguyên toàn bộ phím tắt Flashcard hiện có (`Space` lật thẻ, `←`/`→` chuyển thẻ, `↑`/`2` Đã nhớ, `↓`/`1` Chưa nhớ).

@@ -75,3 +75,23 @@
 3. **Ca 4 (QA / QC) + Push:**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật (Playwright + `vite preview`) ở Bài 1, Bài 2, Bài 16: đang phát hội thoại ấn `R` xác minh audio reset về `currentTime = 0` và phát lại đúng câu đang nói, `Ctrl+R` không bị chặn, UI không hiện thêm nút hay chữ mô tả mới, `0` lỗi console/page, rồi commit và push thẳng lên `main`.
+
+---
+
+## 6. Kế hoạch Đợt bổ sung (22/12/2026) — Flashcard Ngữ pháp 2 chiều trong mục `8. Flashcard`
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa mã nguồn
+1. **Ca 1 (BA / PM) & Ca 2 (UI / UX):** Hoàn thành đặc tả & thiết kế UI trong `docs/brief.md` và `docs/design-system.md`.
+2. **Ca 3 (Dev) — Tách module nhỏ gọn & nối vào `src/App.tsx`:**
+   - **Bước 3.1 — Helper dữ liệu & làm sạch gợi ý tiếng Việt (`src/grammar-flashcard.ts`):**
+     - Viết helper chuẩn hóa `getGrammarViPrompt(g: GrammarItem): string` bảo đảm mặt trước chiều `Việt → Nhật` **không bị lộ chữ tiếng Nhật** (xử lý toàn bộ 22 mục `useVi` đang chứa kana/kanji + câu mô tả chung) và trích xuất gợi ý phân biệt từ `lesson.comparisonTables` (`getGrammarComparisonHint(g, comparisonTables)`).
+     - Kiểm tra bằng script node/tsx rằng 100% trong 232 mục ngữ pháp có `getGrammarViPrompt` sạch ký tự tiếng Nhật (`〜`, hiragana, katakana, kanji).
+   - **Bước 3.2 — Nâng cấp `GrammarSection` trong `src/App.tsx`:**
+     - Kết nối `selectedVocabIds`, `toggleSelectedVocab` từ `useLesson()` và thêm `<MarkBtns wordId={g.id} />` + nút `＋ Flashcard` / `Đã thêm` vào từng thẻ mẫu trong `5. Ngữ pháp`.
+   - **Bước 3.3 — Nâng cấp `Flashcards` trong `src/App.tsx`:**
+     - Mở rộng `FlashCardItem` thêm `kind: "grammar"` và metadata ngữ pháp (`grammar`, `grammarPromptVi`, `comparisonHint`, `lessonNo`); thêm nguồn `"grammar"`, `"selectedGrammar"`, `"webGrammar"` vào `FlashSource` và `buildLessonFlashCards` (hoặc builder riêng đi kèm).
+     - Bổ sung thanh lọc `Ưu tiên 1 / 2 / 3` khi đang đứng ở nguồn Ngữ pháp, cập nhật `isSelectedTab` gồm cả `"selectedGrammar"`, đồng bộ `Chỉ chưa nhớ (K)`, `Bỏ khỏi đã chọn`, `Xóa hết`.
+     - Dựng mặt trước & mặt sau chuẩn 2 chiều (`Nhật → Việt` & `Việt → Nhật`) với Furigana, `<SpeakBtn>` đọc ví dụ, và thẻ phân biệt nhanh.
+3. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Chạy script kiểm tra 232/232 prompt `Việt → Nhật` không chứa ký tự tiếng Nhật lộ đáp án.
+   - Kiểm thử Chrome thật trên Desktop (`1280×800`) và Mobile (`390×844`) tại Bài 1, Bài 2, Bài 16: chọn `＋ Flashcard` & `✕ Chưa nhớ` bên `5. Ngữ pháp`, chuyển sang `8. Flashcard` kiểm tra các tab `Ngữ pháp`, `Ngữ pháp đã chọn`, `Ngữ pháp toàn web`, lọc `Ưu tiên 1/2/3`, lọc `Chỉ chưa nhớ`, đổi chiều `Nhật → Việt` ↔ `Việt → Nhật`, phím `Space` / mũi tên, `Bỏ khỏi đã chọn`, `Xóa hết`, `0` lỗi console/page, không tràn ngang.

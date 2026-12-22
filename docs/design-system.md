@@ -76,3 +76,22 @@
 ## 7. Quy chuẩn UI bổ sung (21/12/2026) — Phím tắt ngầm `R` trong `DialogueFilmPlayer`
 - **Giao diện hiển thị:** **Không thay đổi UI.** Không thêm nút bấm, badge hay dòng hướng dẫn phím tắt `R` trên sân khấu, thanh điều khiển hay danh sách script của hội thoại.
 - **Tương tác ngầm (`keydown`):** Khi người dùng nhấn phím `R` (không kèm `Ctrl/Meta/Alt`, không gõ trong input/textarea/select) lúc hội thoại đang nói (hoặc tạm dừng câu hiện tại), âm thanh lập tức phát lại từ đầu câu đó trên mọi bài `1–16`.
+
+---
+
+## 8. Quy chuẩn UI bổ sung (22/12/2026) — Flashcard Ngữ pháp trong `8. Flashcard`
+- **Hàng nút chọn nguồn thẻ (`sourceButtons`):**
+  1. `Tất cả (N)` · `Lõi (N)` · `Tham khảo (N)` · `Ngữ pháp (N)` · `Từ đã chọn (N)` · `Động từ đã chọn (N)` · `Kanji đã chọn (N)` · `Ngữ pháp đã chọn (N)`
+  2. Ở Bài 16 bổ sung cuối hàng: `Hỗn hợp toàn web (N)` · `Kanji toàn web (N)` · **`Ngữ pháp toàn web (N)`** · `Đã gắn sao toàn web (N)`.
+- **Thanh lọc phụ khi mở nguồn Ngữ pháp (`grammar`, `selectedGrammar`, `webGrammar`):**
+  - Ngay dưới hàng nút nguồn thẻ (trên thanh công cụ `Trộn thẻ`, `Nhật → Việt`), hiện hàng pill nhỏ gọn lọc theo mức ưu tiên: **`Tất cả (N)`**, **`Ưu tiên 1 (N)`**, **`Ưu tiên 2 (N)`**, **`Ưu tiên 3 (N)`** (chỉ hiện các mức có > 0 thẻ).
+- **Thiết kế thẻ Flashcard Ngữ pháp (`flip-scene`, chiều cao tối ưu `min-h-[24rem]` hoặc giữ `h-[24rem]` cân đối mobile/desktop để đọc đủ công thức & ví dụ không bị chật):**
+  - **Chiều `Nhật → Việt`:**
+    - *Mặt trước:* Hàng badge gọn trên cùng (`Ưu tiên 1/2/3` + `Bài X` nếu ở chế độ toàn web); chính giữa là **Tên cấu trúc** (`text-2xl sm:text-3xl font-bold text-[var(--accent)]`, dùng `<Furi>`) và hộp **Công thức nối** (`rounded-[var(--radius)] bg-[var(--surface2)] px-3.5 py-2 text-sm font-semibold jp`).
+    - *Mặt sau:* Ý nghĩa **Dùng để** (`text-lg font-bold`), nhắc gọn **Tên mẫu + Công thức**, khối **Ví dụ (tối đa 2 câu)** với `<Furi>` + nghĩa Việt + `<SpeakBtn>` bên cạnh mỗi ví dụ, và hộp **Phân biệt nhanh** (nền nhấn nhẹ `border-[var(--teal)]/35 bg-[var(--surface)]`) nếu mẫu có trong bảng so sánh dễ nhầm.
+  - **Chiều `Việt → Nhật`:**
+    - *Mặt trước:* Hàng badge gọn trên cùng (`Ưu tiên 1/2/3` + nhãn `Đoán cấu trúc tiếng Nhật`); chính giữa là **Gợi ý cách dùng tiếng Việt** đã làm sạch tiếng Nhật (`text-xl sm:text-2xl font-bold leading-snug`), kèm một khung phụ bên dưới hiện **Ví dụ gợi ý (chỉ tiếng Việt)** giúp người học hình dung tình huống tự nhiên để nhớ ra mẫu Nhật.
+    - *Mặt sau:* Đáp án lớn (**Tên cấu trúc** + **Công thức nối**), nhắc lại `Dùng để`, tối đa 2 **Ví dụ tiếng Nhật có Furigana + `<SpeakBtn>`**, và hộp **Phân biệt nhanh** (nếu có).
+- **Trên thẻ mẫu trong `5. Ngữ pháp` (`GrammarSection`):**
+  - Cụm thao tác góc phải header từng mẫu gồm: nút **`★ / ☆`**, **`<MarkBtns>` (`✓` / `✕`)**, và nút **`＋ Flashcard` / `Đã thêm`** (cùng style pill `bg-[var(--teal)] text-white` khi đã chọn, `bg-[var(--surface2)]` khi chưa chọn — đồng nhất 100% với `1. Từ vựng` và `4. Động từ`).
+- **Màu sắc & Dark mode:** Giữ nguyên hệ màu `--accent` (`#123a5c` / `#f5a623`), `--teal` (`#0e7c7b` / `#3ec6c2`), `--surface`, `--surface2`, `--border`; không thêm chữ rườm rà.
