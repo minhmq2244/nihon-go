@@ -120,3 +120,10 @@
       - *Thể đi kèm & Cách chia:* lưới/danh sách 4 dòng gọn gàng (`Động từ`, `Tính từ い`, `Tính từ な`, `Danh từ`), ghi rõ dạng khẳng định/phủ định/hiện tại/quá khứ hoặc **`không dùng`**.
       - *Ví dụ:* đúng 2 câu ví dụ ngắn, `<Furi>` theo công tắc chung, dịch tiếng Việt ngay dưới; chỉ hiện nút nghe nếu có MP3 thu sẵn thật.
       - *Dễ nhầm:* 1–2 câu nêu điểm khác cốt lõi với mẫu dễ nhầm.
+
+---
+
+## 10. Quy chuẩn UI bổ sung (24/12/2026 - lần 2) — Chạm đúp khoảng trắng bong bóng hội thoại để đọc lại câu
+- **Phạm vi tương tác trên `.dlg-bubble` (`DialogueFilmPlayer.tsx`):**
+  - Toàn bộ vùng nền trắng bên trong bong bóng thoại (vùng đệm, thanh `YUI / REN`, khoảng trống cạnh câu JP và dòng dịch `.vi`), **trừ các nút cụm từ `.chunk`**, phản hồi cử chỉ **nhấp đúp chuột (`dblclick`)** hoặc **chạm hai lần (`double-tap`)** bằng cách phát lại chính câu thoại hiện tại từ `0.0s`.
+- **Giữ sạch giao diện:** Không thêm nút hay chữ hướng dẫn rườm rà; bổ sung `user-select: none` / `touch-action: manipulation` trên `.dlg-bubble` để thao tác chạm/nhấp đúp mượt mà trên cả điện thoại lẫn máy tính.

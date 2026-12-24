@@ -78,6 +78,8 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const explainRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const bubbleLastTapRef = useRef<{ ts: number; x: number; y: number }>({ ts: 0, x: 0, y: 0 });
+  const bubbleTouchHandledAtRef = useRef(0);
 
   // Playback mutable refs so async audio / timers always read fresh state
   const stateRef = useRef({
@@ -635,6 +637,33 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     }, 30);
   };
 
+  const isBubbleBlankArea = (target: EventTarget | null) => {
+    const el = target as HTMLElement | null;
+    return !(el && typeof el.closest === "function" && el.closest("button.chunk"));
+  };
+
+  const handleBubbleDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isBubbleBlankArea(e.target)) return;
+    if (Date.now() - bubbleTouchHandledAtRef.current < 500) return;
+    window.getSelection?.()?.removeAllRanges();
+    replayCurrentLine();
+  };
+
+  const handleBubbleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isBubbleBlankArea(e.target) || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0]!;
+    const now = Date.now();
+    const prev = bubbleLastTapRef.current;
+    if (now - prev.ts <= 400 && Math.hypot(t.clientX - prev.x, t.clientY - prev.y) <= 32) {
+      bubbleLastTapRef.current = { ts: 0, x: 0, y: 0 };
+      bubbleTouchHandledAtRef.current = now;
+      if (e.cancelable) e.preventDefault();
+      replayCurrentLine();
+      return;
+    }
+    bubbleLastTapRef.current = { ts: now, x: t.clientX, y: t.clientY };
+  };
+
   const handleSpeedChange = (val: number) => {
     setSpeed(val);
     stateRef.current.speed = val;
@@ -737,6 +766,8 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
         <div
           key={`bubble-${lesson.no}-${idx}`}
           className={`dlg-bubble pop ${curLine.w === "y" ? "from-yui" : "from-ren"}${isLineMuted ? " muted" : ""}`}
+          onDoubleClick={handleBubbleDoubleClick}
+          onTouchEnd={handleBubbleTouchEnd}
         >
           <div className="who">
             <span>{curLine.w === "y" ? "ユイ YUI" : "レン REN"}</span>

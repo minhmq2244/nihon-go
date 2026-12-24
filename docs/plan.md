@@ -113,3 +113,14 @@
 3. **Ca 4 (QA / QC):**
    - Kiểm tra dữ liệu tất cả 16 bài (`npm run typecheck`, `npm run build`, `git diff --check`, script thống kê 16 bài: số mẫu gốc = số mẫu phần ôn, tổng số câu hỏi, danh sách mẫu bổ sung cách chia).
    - Kiểm thử Chrome thật (Playwright + `vite preview`) trên tất cả **16 bài**, bấm `Tráo câu hỏi` 3 lần liên tiếp ở Bài 1, test `Hiện/Ẩn` từng thẻ & tất cả, đánh dấu `Đã nhớ/Chưa nhớ` + reload xác minh thứ tự `Chưa nhớ` lên đầu & tiến độ `Đã nhớ X/Y`, Dark mode + Mobile `390×844` không tràn ngang, `0` lỗi console/page.
+
+---
+
+## 8. Kế hoạch Đợt bổ sung (24/12/2026 - lần 2) — Nhấn đúp / chạm 2 lần vào khoảng trắng bong bóng hội thoại đọc lại câu
+- **Giai đoạn:** Ca 1 & Ca 2 xong — Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa mã nguồn
+1. **Ca 3 (Dev) — `src/dialogue-film/DialogueFilmPlayer.tsx` & `src/dialogue-film/dialogue-film.css`:**
+   - Thêm xử lý `onDoubleClick` (chuột/desktop) và double-tap thông minh qua `onTouchEnd` (`<= 320ms`, khoảng cách `<= 30px`, khử trùng để không kích hoạt kép với `onDoubleClick`) lên `.dlg-bubble`, bỏ qua khi mục tiêu là `button.chunk`, gọi `replayCurrentLine()`.
+   - Bổ sung `user-select: none; touch-action: manipulation;` nhẹ cho `.dlg-bubble` (hoặc chặn selection khi double-click) để không bị bôi đen văn bản hay zoom trang khi chạm đúp trên điện thoại.
+2. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật (Playwright) ở Desktop (`dblclick` khoảng trắng `.dlg-bubble` + `dblclick` mobile tap simulation trên Bài 1, Bài 2, Bài 16): xác nhận reset `currentTime = 0` đọc lại đúng câu hiện tại, bấm 1 lần vào cụm `button.chunk` vẫn mở giải thích bình thường và không phát lại nhầm, `0` lỗi console/page.

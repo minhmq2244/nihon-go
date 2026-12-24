@@ -143,3 +143,13 @@
      - Nút **`Đã nhớ`** và **`Chưa nhớ`** lưu riêng theo `localStorage("nihongo16-grammar-review-marks")` (theo từng `lesson.id` + `question.id`), không đụng `nihongo16-marks` / `Sổ từ` / `Flashcard`; câu `Chưa nhớ` có viền amber và lên đầu khi mở lại trang, câu `Đã nhớ` mờ đi (`opacity-60`) nhưng không xóa.
      - Phím tắt: `Space` hiện/ẩn đáp án thẻ đang chọn, `ArrowUp` / `ArrowDown` chuyển thẻ đang chọn, `S` tráo câu hỏi.
      - Tối giản chữ hướng dẫn; dùng màu sắc chuẩn web (`#123a5c`, `#0e7c7b`, `#e8930c`, `#eef3f7`) + Dark mode, responsive không tràn ngang mobile.
+
+---
+
+## 9. Đợt bổ sung (24/12/2026 - lần 2) — Nhấn đúp / chạm hai lần vào khoảng trắng bong bóng hội thoại để đọc lại câu đó (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. Trong `DialogueFilmPlayer.tsx` (dùng chung cho cả **16 bài** ở mục `10. Hội thoại` và tab `Hội thoại`), khi người dùng **nhấn đúp chuột (`dblclick`)** trên máy tính hoặc **chạm hai lần liên tiếp (`double-tap` trong `<= 320ms`, khoảng cách `<= 30px`)** trên màn hình cảm ứng vào **vùng khoảng trắng của bong bóng hội thoại (`.dlg-bubble`)** — không bấm trúng các nút cụm từ bấm giải thích (`button.chunk`):
+     - Gọi lại hàm phát lại câu hiện tại (`replayCurrentLine()`): hủy đoạn audio/khoảng nghỉ hiện tại của câu đó và **phát lại đúng câu đang hiển thị từ đầu (`0.0s`)** bằng file MP3 thật.
+     - Nếu đang phát/tạm dừng theo mạch hội thoại liên tục, phát xong câu đó tiếp tục sang câu sau như bình thường; nếu đang dừng hoặc xem tĩnh câu đó, đọc lại 1 câu đó.
+  2. Chặn bôi đen chữ ngoài ý muốn khi nhấp đúp và chặn zoom trang khi double-tap vào `.dlg-bubble`, vẫn giữ nguyên chức năng bấm 1 lần vào từng cụm `button.chunk` để xem giải thích, phím tắt `R` và không thêm chữ/nút thừa trên giao diện.
