@@ -119,3 +119,27 @@
        - *Mặt sau:* Đáp án tiếng Nhật (**tên cấu trúc + công thức nối**) + giải nghĩa đầy đủ + tối đa 2 ví dụ có Furigana & `<SpeakBtn>` + khối **Phân biệt nhanh** (nếu có).
      - *Âm thanh:* Nút `<SpeakBtn>` trên thẻ ngữ pháp đọc **câu ví dụ mẫu** của cấu trúc đó (tên cấu trúc dùng `<Furi>` rõ nét, tránh máy đọc sai dấu `〜`).
      - *Phím tắt:* Giữ nguyên toàn bộ phím tắt Flashcard hiện có (`Space` lật thẻ, `←`/`→` chuyển thẻ, `↑`/`2` Đã nhớ, `↓`/`1` Chưa nhớ).
+
+---
+
+## 8. Đợt bổ sung (24/12/2026) — Mục “Ôn ngữ pháp” lý thuyết trong cả 16 bài
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Mục tiêu & Phạm vi (100% lý thuyết, 0% bài tập):**
+  1. **Vị trí trên thanh mục lục bên trái (`HOC_SECTIONS` trong `src/App.tsx`):**
+     - Bổ sung mục **`Ôn ngữ pháp`** (`id: "onnguphap"`) vào mỗi bài học (`1–16`), đặt ngay sau **`Ngữ pháp`** và trước **`Đọc hiểu`** (tịnh tiến số hiển thị `6. Ôn ngữ pháp`, `7. Đọc hiểu`, `8. Câu hỏi nhanh`, `9. Flashcard`, `10. Hội thoại`; giữ nguyên hoàn toàn `id`, tên, dữ liệu và tiến độ mọi mục cũ).
+  2. **Nguồn dữ liệu & Thứ tự ưu tiên:**
+     - Lấy trọn vẹn **232 mục ngữ pháp** hiện có trên cả **16 bài** (`lesson.grammar`), **không tự thêm mẫu ngoài bài**, **không bỏ sót mẫu nào**, **không sửa nội dung ngữ pháp gốc** trong `src/lessons/lesson01..16.ts` và `src/data.ts`.
+     - Mặc định sắp theo **`Ưu tiên 1` → `Ưu tiên 2` → `Ưu tiên 3`** (giữ thứ tự tương đối trong từng mức ưu tiên); riêng các câu đang gắn nhãn **`Chưa nhớ`** sẽ tự động được **đưa lên đầu danh sách** ở lần mở trang sau.
+  3. **Cấu trúc câu hỏi lý thuyết cho mỗi mẫu (đánh số `Câu 1, Câu 2, Câu 3...`):**
+     - **Câu hỏi cách dùng:** `“[Tên mẫu] dùng để làm gì?”` → 1 câu tiếng Việt ngắn nêu rõ chức năng & sắc thái (từ `useVi`).
+     - **Câu hỏi thể đi kèm & cách chia:** `“[Tên mẫu] đi với thể nào? Cách chia ra sao?”` → trình bày đủ 4 loại từ (**Động từ**, **Tính từ い**, **Tính từ な**, **Danh từ**), có dạng khẳng định / phủ định / hiện tại / quá khứ khi mẫu áp dụng; loại từ không áp dụng ghi rõ **`không dùng`**, không để trống. Với các mẫu gốc chỉ ghi công thức tóm tắt, bổ sung đầy đủ kiến thức chia chuẩn N5–N4 ở lớp hiển thị ôn tập (`src/grammar-theory-review.ts`) và kê danh sách rõ ràng trong báo cáo cuối.
+     - **Câu hỏi ví dụ:** `“Cho ví dụ dùng [Tên mẫu].”` → đúng **2 câu ví dụ ngắn** đời sống từ dữ liệu mẫu (`examples.slice(0, 2)`), hiển thị Furigana (theo công tắc chung của web) và dịch tiếng Việt ngay dưới. *(Trong trường hợp hiếm mẫu gốc chỉ có 1 ví dụ, giữ/bổ sung đủ 2 câu ngắn tự nhiên cùng mức.)*
+     - **Câu hỏi dễ nhầm (chỉ tạo khi mẫu có mẫu dễ nhầm thật sự):** `“[Tên mẫu] khác [mẫu dễ nhầm] ở điểm nào?”` → 1–2 câu ngắn nêu điểm khác cốt lõi (trích từ `lesson.comparisonTables` / `COMPARISON_TABLES` hoặc cặp đối chiếu thực sự).
+  4. **Tương tác, Trạng thái & Ràng buộc cứng:**
+     - **Tuyệt đối không bài tập** dưới mọi hình thức (không điền chỗ trống, không trắc nghiệm, không dịch câu, không chấm điểm).
+     - **Không dùng `window.speechSynthesis` (giọng đọc máy) trong phần này:** chỉ hiển thị nút nghe ví dụ ở câu nào có file MP3 thu sẵn thật trong `src/tts-manifest.json` (bản kiểm tra trước cho thấy 1/464 ví dụ có MP3 thu sẵn — 463 câu còn lại ẩn nút nghe theo đúng ràng buộc).
+     - Mỗi câu hỏi là 1 thẻ đóng/mở riêng (mặc định chỉ hiện câu hỏi, bấm vào thẻ hoặc nút `Hiện đáp án` để mở/đóng).
+     - Thanh đầu trang gồm: bộ đếm + thanh tiến độ **`Đã nhớ X/Y câu`**, ô tìm kiếm theo tên mẫu ngữ pháp trong bài, nút **`Tráo câu hỏi`** (xáo trộn toàn bộ câu hỏi trong bài, tự ẩn toàn bộ đáp án đang mở, đánh số lại `Câu 1, Câu 2...`; bấm nhiều lần phải đổi mới mỗi lần), nút **`Hiện tất cả đáp án / Ẩn tất cả đáp án`**.
+     - Nút **`Đã nhớ`** và **`Chưa nhớ`** lưu riêng theo `localStorage("nihongo16-grammar-review-marks")` (theo từng `lesson.id` + `question.id`), không đụng `nihongo16-marks` / `Sổ từ` / `Flashcard`; câu `Chưa nhớ` có viền amber và lên đầu khi mở lại trang, câu `Đã nhớ` mờ đi (`opacity-60`) nhưng không xóa.
+     - Phím tắt: `Space` hiện/ẩn đáp án thẻ đang chọn, `ArrowUp` / `ArrowDown` chuyển thẻ đang chọn, `S` tráo câu hỏi.
+     - Tối giản chữ hướng dẫn; dùng màu sắc chuẩn web (`#123a5c`, `#0e7c7b`, `#e8930c`, `#eef3f7`) + Dark mode, responsive không tràn ngang mobile.

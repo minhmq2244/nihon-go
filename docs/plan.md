@@ -95,3 +95,21 @@
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Chạy script kiểm tra 232/232 prompt `Việt → Nhật` không chứa ký tự tiếng Nhật lộ đáp án.
    - Kiểm thử Chrome thật trên Desktop (`1280×800`) và Mobile (`390×844`) tại Bài 1, Bài 2, Bài 16: chọn `＋ Flashcard` & `✕ Chưa nhớ` bên `5. Ngữ pháp`, chuyển sang `8. Flashcard` kiểm tra các tab `Ngữ pháp`, `Ngữ pháp đã chọn`, `Ngữ pháp toàn web`, lọc `Ưu tiên 1/2/3`, lọc `Chỉ chưa nhớ`, đổi chiều `Nhật → Việt` ↔ `Việt → Nhật`, phím `Space` / mũi tên, `Bỏ khỏi đã chọn`, `Xóa hết`, `0` lỗi console/page, không tràn ngang.
+
+---
+
+## 7. Kế hoạch Đợt bổ sung (24/12/2026) — Mục “Ôn ngữ pháp” lý thuyết (16 bài)
+- **Giai đoạn:** Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa mã nguồn
+1. **Ca 1 (BA / PM) & Ca 2 (UI / UX):** Hoàn thành đặc tả & thiết kế UI trong `docs/brief.md` và `docs/design-system.md`.
+2. **Ca 3 (Dev) — Xây dựng module lý thuyết chuẩn N5–N4 & UI:**
+   - **Bước 3.1 — Kiểm toán 232 mẫu ngữ pháp (`lesson01..16.ts`):**
+     - Rà tất cả 232 mẫu ở cả 16 bài về: (a) thông tin chia 4 loại từ (Động từ / Tính từ い / Tính từ な / Danh từ, khẳng định/phủ định, hiện tại/quá khứ, `"không dùng"` cho loại không dùng); (b) đủ 2 câu ví dụ ngắn; (c) mẫu dễ nhầm thực sự từ bảng so sánh.
+   - **Bước 3.2 — Module dữ liệu câu hỏi `src/grammar-theory-review.ts`:**
+     - Viết `buildLessonTheoryQuestions(lesson)` sắp theo `Ưu tiên 1 → 2 → 3`, tạo đủ Câu 1 (Cách dùng), Câu 2 (Thể đi kèm & chia 4 loại từ đầy đủ), Câu 3 (2 Ví dụ ngắn có Furigana + nghĩa Việt), Câu 4 (So sánh khác biệt — chỉ khi có mẫu dễ nhầm thật sự).
+     - Cung cấp hàm phát audio an toàn **chỉ phát MP3 thu sẵn** (`playRecordedExampleMp3(jp)`) dựa vào `src/tts-manifest.json`, tuyệt đối không gọi `window.speechSynthesis`.
+   - **Bước 3.3 — Component `GrammarTheoryReviewSection` & gắn vào `src/App.tsx`:**
+     - Cập nhật `HOC_SECTIONS` thêm `{ id: "onnguphap", no: "6", label: "Ôn ngữ pháp" }` ngay sau `Ngữ pháp` và trước `Đọc hiểu` (cập nhật số hiển thị `7..10` cho `Đọc hiểu`, `Câu hỏi nhanh`, `Flashcard`, `Hội thoại`; giữ nguyên hoàn toàn `id`, dữ liệu, `localStorage`).
+     - Hoàn thiện state `localStorage("nihongo16-grammar-review-marks")`, sắp câu `Chưa nhớ` lên đầu lúc mở trang, `Tráo câu hỏi` (đổi thứ tự + ẩn mọi đáp án + đánh số lại `Câu 1..Y`), `Hiện tất cả / Ẩn tất cả`, thanh tiến độ `Đã nhớ X/Y câu`, ô tìm kiếm theo tên mẫu, nút `Đã nhớ`/`Chưa nhớ`, phím tắt `Space` / `ArrowUp` / `ArrowDown` / `S`, hỗ trợ Furigana + Dark mode.
+3. **Ca 4 (QA / QC):**
+   - Kiểm tra dữ liệu tất cả 16 bài (`npm run typecheck`, `npm run build`, `git diff --check`, script thống kê 16 bài: số mẫu gốc = số mẫu phần ôn, tổng số câu hỏi, danh sách mẫu bổ sung cách chia).
+   - Kiểm thử Chrome thật (Playwright + `vite preview`) trên tất cả **16 bài**, bấm `Tráo câu hỏi` 3 lần liên tiếp ở Bài 1, test `Hiện/Ẩn` từng thẻ & tất cả, đánh dấu `Đã nhớ/Chưa nhớ` + reload xác minh thứ tự `Chưa nhớ` lên đầu & tiến độ `Đã nhớ X/Y`, Dark mode + Mobile `390×844` không tràn ngang, `0` lỗi console/page.

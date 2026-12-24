@@ -94,6 +94,7 @@ unlockSpeechOnFirstTap,
 import teacherImg from "./assets/teacher.webp";
 import studentImg from "./assets/student.webp";
 import { DialogueFilmPlayer } from "./dialogue-film/DialogueFilmPlayer";
+import { GrammarTheoryReviewSection } from "./GrammarTheoryReviewSection";
 
 /* Ban standalone chay local: khong con server cua ban demo Muse.
    PersonalWord la kieu du lieu cua So tu, luu bang localStorage
@@ -1572,7 +1573,7 @@ function Flashcards() {
 
   return (
     <section aria-label="Flashcard" onClickCapture={blurClickedButton}>
-      <SectionTitle no="8" title="Flashcard" />
+      <SectionTitle no="9" title="Flashcard" />
 
       <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Chọn bộ thẻ flashcard">
         {sourceButtons.map((btn) => (
@@ -2906,7 +2907,7 @@ function ReadingSection() {
     setChosenByReading((all) => ({ ...all, [readingIdx]: updater(all[readingIdx] ?? {}) }));
   return (
     <section aria-label="Đọc hiểu">
-      <SectionTitle no="6" title={`Đọc hiểu · ${reading.title}`} />
+      <SectionTitle no="7" title={`Đọc hiểu · ${reading.title}`} />
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Chọn bài đọc">
         {readings.map((_r, i) => (
           <button
@@ -3065,7 +3066,7 @@ function QuizSection({ bestScore, bestTotal, onSaveScore }: { bestScore: number 
 
   return (
     <section aria-label="Câu hỏi nhanh">
-      <SectionTitle no="7" title={`Câu hỏi nhanh (${quiz.length} câu)`} />
+      <SectionTitle no="8" title={`Câu hỏi nhanh (${quiz.length} câu)`} />
       {bestScore !== null ? (
         <p className="mb-4 inline-block rounded-full bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold">
           Điểm cao nhất: <span className="text-[var(--accent)]">{bestScore}/{bestTotal}</span>
@@ -5300,7 +5301,7 @@ function HomeSection({
 /* ------------------------------ App chính ------------------------------ */
 
 type MainTab = "hoc" | "nghe" | "noi" | "hoithoai" | "doc" | "baitap" | "lotrinh" | "huongdan";
-type HocSection = "muctieu" | "tuvung" | "thamkhao" | "kanji" | "dongtu" | "nguphap" | "doc" | "quiz" | "flashcard" | "hoithoai" | "sodem" | "loi";
+type HocSection = "muctieu" | "tuvung" | "thamkhao" | "kanji" | "dongtu" | "nguphap" | "onnguphap" | "doc" | "quiz" | "flashcard" | "hoithoai" | "sodem" | "loi";
 
 const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
   { id: "tuvung", no: "1", label: "Từ vựng lõi" },
@@ -5308,10 +5309,11 @@ const HOC_SECTIONS: { id: HocSection; no: string; label: string }[] = [
   { id: "kanji", no: "3", label: "Kanji" },
   { id: "dongtu", no: "4", label: "Động từ" },
   { id: "nguphap", no: "5", label: "Ngữ pháp" },
-  { id: "doc", no: "6", label: "Đọc hiểu" },
-  { id: "quiz", no: "7", label: "Câu hỏi nhanh" },
-  { id: "flashcard", no: "8", label: "Flashcard" },
-  { id: "hoithoai", no: "9", label: "Hội thoại" },
+  { id: "onnguphap", no: "6", label: "Ôn ngữ pháp" },
+  { id: "doc", no: "7", label: "Đọc hiểu" },
+  { id: "quiz", no: "8", label: "Câu hỏi nhanh" },
+  { id: "flashcard", no: "9", label: "Flashcard" },
+  { id: "hoithoai", no: "10", label: "Hội thoại" },
 ];
 
 function studySectionLabel(section: HocSection) {
@@ -5937,6 +5939,7 @@ export function App() {
                 {hocSection === "kanji" ? <KanjiSection key={lesson.id} /> : null}
                 {hocSection === "dongtu" ? <VerbsSection key={lesson.id} /> : null}
                 {hocSection === "nguphap" ? <GrammarSection key={lesson.id} /> : null}
+                {hocSection === "onnguphap" ? <GrammarTheoryReviewSection key={lesson.id} lesson={lesson} furigana={furigana} /> : null}
                 {hocSection === "doc" ? <ReadingSection key={lesson.id} /> : null}
                 {hocSection === "quiz" ? (
                   <QuizSection

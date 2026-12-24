@@ -95,3 +95,28 @@
 - **Trên thẻ mẫu trong `5. Ngữ pháp` (`GrammarSection`):**
   - Cụm thao tác góc phải header từng mẫu gồm: nút **`★ / ☆`**, **`<MarkBtns>` (`✓` / `✕`)**, và nút **`＋ Flashcard` / `Đã thêm`** (cùng style pill `bg-[var(--teal)] text-white` khi đã chọn, `bg-[var(--surface2)]` khi chưa chọn — đồng nhất 100% với `1. Từ vựng` và `4. Động từ`).
 - **Màu sắc & Dark mode:** Giữ nguyên hệ màu `--accent` (`#123a5c` / `#f5a623`), `--teal` (`#0e7c7b` / `#3ec6c2`), `--surface`, `--surface2`, `--border`; không thêm chữ rườm rà.
+
+---
+
+## 9. Quy chuẩn UI bổ sung (24/12/2026) — Trang “Ôn ngữ pháp” lý thuyết (16 bài)
+- **Vị trí trên mục lục (`HOC_SECTIONS`):**
+  - `5. Ngữ pháp` → **`6. Ôn ngữ pháp`** → `7. Đọc hiểu` → `8. Câu hỏi nhanh` → `9. Flashcard` → `10. Hội thoại`.
+- **Cấu trúc đầu trang (tối giản, không chữ hướng dẫn dài):**
+  - `<SectionTitle no="6" title="Ôn ngữ pháp" />`
+  - Khối tiến độ nhỏ gọn: nhãn **`Đã nhớ X/Y câu`** + thanh progress nền `--surface2`, lấp đầy `--good`.
+  - Thanh điều khiển:
+    1. Ô tìm kiếm theo tên mẫu ngữ pháp (`placeholder="Tìm theo tên mẫu ngữ pháp..."`, nút xóa `X` khi có text).
+    2. Nút **`Tráo câu hỏi`** (pill `bg-[var(--surface)] border border-[var(--border)]`, icon `Shuffle`).
+    3. Nút **`Hiện tất cả đáp án`** / **`Ẩn tất cả đáp án`** (toggle rõ ràng).
+- **Thiết kế thẻ câu hỏi lý thuyết (mỗi câu 1 thẻ riêng biệt):**
+  - Nền thẻ: mặc định `bg-[var(--surface)] border border-[var(--border)]`; trạng thái **`Chưa nhớ`**: viền amber nổi bật (`border-2 border-[var(--peach)]`); trạng thái **`Đã nhớ`**: làm mờ nhẹ (`opacity-60`) nhưng giữ nguyên trong danh sách. Thẻ đang chọn bằng bàn phím/bấm có viền nhấn nhẹ `ring-2 ring-[var(--accent)]/40`.
+  - Phần đầu thẻ (luôn hiển thị):
+    - Hàng nhãn trên: **`Câu {idx + 1}`**, badge **`Ưu tiên 1/2/3`**, tên mẫu ngữ pháp (`text-xs font-semibold text-[var(--dim)]`), nhãn trạng thái nếu có (`Chưa nhớ` màu `--peach` / `Đã nhớ` màu `--good`).
+    - Nội dung câu hỏi chữ đậm rõ nét (`text-base sm:text-lg font-bold`).
+    - Hàng nút hành động góc phải/dưới gọn gàng (bọc `flex-wrap` không tràn mobile): nút **`Hiện đáp án` / `Ẩn đáp án`**, nút **`Đã nhớ`**, nút **`Chưa nhớ`**. Bấm trực tiếp vào vùng thẻ (trừ nút bấm) cũng bật/tắt đáp án.
+  - Phần đáp án (chỉ hiển thị khi mở):
+    - Khối nền phân tách `border-t border-[var(--border)] bg-[var(--surface2)]/65 p-4` tùy theo dạng câu:
+      - *Cách dùng:* câu trả lời tiếng Việt ngắn gọn.
+      - *Thể đi kèm & Cách chia:* lưới/danh sách 4 dòng gọn gàng (`Động từ`, `Tính từ い`, `Tính từ な`, `Danh từ`), ghi rõ dạng khẳng định/phủ định/hiện tại/quá khứ hoặc **`không dùng`**.
+      - *Ví dụ:* đúng 2 câu ví dụ ngắn, `<Furi>` theo công tắc chung, dịch tiếng Việt ngay dưới; chỉ hiện nút nghe nếu có MP3 thu sẵn thật.
+      - *Dễ nhầm:* 1–2 câu nêu điểm khác cốt lõi với mẫu dễ nhầm.
