@@ -127,3 +127,17 @@
 - **Phạm vi tương tác trên `.dlg-bubble` (`DialogueFilmPlayer.tsx`):**
   - Toàn bộ vùng nền trắng bên trong bong bóng thoại (vùng đệm, thanh `YUI / REN`, khoảng trống cạnh câu JP và dòng dịch `.vi`), **trừ các nút cụm từ `.chunk`**, phản hồi cử chỉ **nhấp đúp chuột (`dblclick`)** hoặc **chạm hai lần (`double-tap`)** bằng cách phát lại chính câu thoại hiện tại từ `0.0s`.
 - **Giữ sạch giao diện:** Không thêm nút hay chữ hướng dẫn rườm rà; bổ sung `user-select: none` / `touch-action: manipulation` trên `.dlg-bubble` để thao tác chạm/nhấp đúp mượt mà trên cả điện thoại lẫn máy tính.
+
+---
+
+## 11. Quy chuẩn UI bổ sung (27/12/2026) — Hàng nút bộ thẻ `9. Flashcard`
+- **Thứ tự hàng nút nguồn thẻ (`sourceButtons`):**
+  1. `Tất cả (N)`
+  2. **`Danh từ (N)`** *(mặc định chọn sẵn khi mở `9. Flashcard`)*
+  3. **`Tính từ (N)`**
+  4. **`Trạng từ (N)`**
+  5. **`Câu nói ngắn hay dùng (N)`**
+  6. **`Động từ (N)`**
+  7. `Tham khảo (N)` · `Ngữ pháp (N)` · `Từ đã chọn (N)` · `Động từ đã chọn (N)` · `Kanji đã chọn (N)` · `Ngữ pháp đã chọn (N)`
+  8. *(Bài 16 giữ nguyên thêm `Hỗn hợp toàn web`, `Kanji toàn web`, `Ngữ pháp toàn web`, `Đã gắn sao toàn web` ở cuối)*
+- **Phong cách:** Giữ nguyên pill `rounded-full px-3.5 py-2 text-sm font-semibold`, tự động xuống dòng bằng `flex-wrap gap-2`, không tràn ngang trên Mobile `390×844`.

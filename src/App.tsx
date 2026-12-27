@@ -947,6 +947,7 @@ type FlashCardItem = {
   groupId?: string;
   groupTitle?: string;
   layer?: "core" | "n4" | "reference";
+  pos?: Exclude<VocabPosFilter, "all">;
   verb?: VerbItem;
   kanjiChar?: string;
   kanjiOn?: string;
@@ -961,7 +962,11 @@ type FlashCardItem = {
 
 type FlashSource =
   | "all"
-  | "core"
+  | "noun"
+  | "adjective"
+  | "adverb"
+  | "phrase"
+  | "verb"
   | "reference"
   | "grammar"
   | "selectedVocab"
@@ -1026,6 +1031,7 @@ function buildLessonFlashCards(lesson: LessonContent, includeKanji: boolean): Fl
       groupId: g.id,
       groupTitle: g.title,
       layer: item.layer ?? "core",
+      pos: classifyVocabPos(item, g.title),
     })),
   );
   const verbCards: FlashCardItem[] = lesson.verbs.map((v) => ({
@@ -1150,7 +1156,7 @@ function Flashcards() {
     return out;
   }, [lesson.no, lesson.id, starredVocab, starredVerbs]);
 
-  const [source, setSource] = useState<FlashSource>("core");
+  const [source, setSource] = useState<FlashSource>("noun");
   const [direction, setDirection] = useState<"jp-vi" | "vi-jp">("jp-vi");
   const [grammarPriority, setGrammarPriority] = useState<0 | 1 | 2 | 3>(0);
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
@@ -1234,8 +1240,15 @@ function Flashcards() {
     switch (source) {
       case "all":
         return allCards.filter((c) => c.kind !== "kanji");
-      case "core":
-        return allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference"));
+      case "noun":
+      case "adjective":
+      case "adverb":
+      case "phrase":
+        return allCards.filter(
+          (c) => c.kind === "vocab" && c.layer !== "reference" && c.pos === source,
+        );
+      case "verb":
+        return allCards.filter((c) => c.kind === "verb");
       case "reference":
         return allCards.filter((c) => c.kind === "vocab" && c.layer === "reference");
       case "grammar":
@@ -1365,7 +1378,11 @@ function Flashcards() {
   };
 
   const allCount = allCards.filter((c) => c.kind !== "kanji").length;
-  const coreCount = allCards.filter((c) => c.kind === "verb" || (c.kind === "vocab" && c.layer !== "reference")).length;
+  const nounCount = allCards.filter((c) => c.kind === "vocab" && c.layer !== "reference" && c.pos === "noun").length;
+  const adjCount = allCards.filter((c) => c.kind === "vocab" && c.layer !== "reference" && c.pos === "adjective").length;
+  const advCount = allCards.filter((c) => c.kind === "vocab" && c.layer !== "reference" && c.pos === "adverb").length;
+  const phraseCount = allCards.filter((c) => c.kind === "vocab" && c.layer !== "reference" && c.pos === "phrase").length;
+  const verbCount = allCards.filter((c) => c.kind === "verb").length;
   const refCount = allCards.filter((c) => c.kind === "vocab" && c.layer === "reference").length;
   const grammarCount = grammarCards.length;
   const selectedVocabCount = allCards.filter(isInSelectedVocab).length;
@@ -1377,7 +1394,11 @@ function Flashcards() {
 
   const sourceButtons: { id: FlashSource; label: string }[] = [
     { id: "all", label: `Tất cả (${allCount})` },
-    { id: "core", label: `Lõi (${coreCount})` },
+    { id: "noun", label: `Danh từ (${nounCount})` },
+    { id: "adjective", label: `Tính từ (${adjCount})` },
+    { id: "adverb", label: `Trạng từ (${advCount})` },
+    { id: "phrase", label: `Câu nói ngắn hay dùng (${phraseCount})` },
+    { id: "verb", label: `Động từ (${verbCount})` },
     { id: "reference", label: `Tham khảo (${refCount})` },
     { id: "grammar", label: `Ngữ pháp (${grammarCount})` },
     { id: "selectedVocab", label: `Từ đã chọn (${selectedVocabCount})` },

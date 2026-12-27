@@ -153,3 +153,18 @@
      - Gọi lại hàm phát lại câu hiện tại (`replayCurrentLine()`): hủy đoạn audio/khoảng nghỉ hiện tại của câu đó và **phát lại đúng câu đang hiển thị từ đầu (`0.0s`)** bằng file MP3 thật.
      - Nếu đang phát/tạm dừng theo mạch hội thoại liên tục, phát xong câu đó tiếp tục sang câu sau như bình thường; nếu đang dừng hoặc xem tĩnh câu đó, đọc lại 1 câu đó.
   2. Chặn bôi đen chữ ngoài ý muốn khi nhấp đúp và chặn zoom trang khi double-tap vào `.dlg-bubble`, vẫn giữ nguyên chức năng bấm 1 lần vào từng cụm `button.chunk` để xem giải thích, phím tắt `R` và không thêm chữ/nút thừa trên giao diện.
+
+---
+
+## 10. Đợt bổ sung (27/12/2026) — Tách tab `Lõi` trong `9. Flashcard` theo từng từ loại (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. Bỏ nút/nguồn tổng hợp **`Lõi (N)`** (`core`) trong `9. Flashcard` (`Flashcards` ở `src/App.tsx`) trên cả **16 bài**.
+  2. Thay thế bằng **5 nút theo đúng từng từ loại**:
+     - **`Danh từ (N)`** (`noun`) — chỉ lấy các từ trong `Từ vựng lõi` (`layer !== "reference"`) phân loại là `noun` bởi `classifyVocabPos(item, groupTitle)`.
+     - **`Tính từ (N)`** (`adjective`) — chỉ lấy các từ trong `Từ vựng lõi` phân loại là `adjective`.
+     - **`Trạng từ (N)`** (`adverb`) — chỉ lấy các từ trong `Từ vựng lõi` phân loại là `adverb`.
+     - **`Câu nói ngắn hay dùng (N)`** (`phrase`) — chỉ lấy các từ trong `Từ vựng lõi` phân loại là `phrase`.
+     - **`Động từ (N)`** (`verb`) — lấy toàn bộ động từ của bài (`c.kind === "verb"`, khớp mục `4. Động từ`).
+  3. **Tab mặc định:** Khi vừa mở `9. Flashcard`, mặc định chọn **`Danh từ`** (`"noun"`).
+  4. **Giữ nguyên toàn bộ phần còn lại:** Không thay đổi **`Tất cả (N)`**, **`Tham khảo (N)`**, **`Ngữ pháp (N)`**, **`Từ đã chọn (N)`**, **`Động từ đã chọn (N)`**, **`Kanji đã chọn (N)`**, **`Ngữ pháp đã chọn (N)`**, các tab toàn web ở Bài 16 (`Hỗn hợp toàn web`, `Kanji toàn web`, `Ngữ pháp toàn web`, `Đã gắn sao toàn web`), khóa `localStorage`, hay thao tác thẻ/phím tắt.

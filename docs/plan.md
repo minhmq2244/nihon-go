@@ -124,3 +124,15 @@
 2. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật (Playwright) ở Desktop (`dblclick` khoảng trắng `.dlg-bubble` + `dblclick` mobile tap simulation trên Bài 1, Bài 2, Bài 16): xác nhận reset `currentTime = 0` đọc lại đúng câu hiện tại, bấm 1 lần vào cụm `button.chunk` vẫn mở giải thích bình thường và không phát lại nhầm, `0` lỗi console/page.
+
+---
+
+## 9. Kế hoạch Đợt bổ sung (27/12/2026) — Tách tab `Lõi` trong `9. Flashcard` theo từng từ loại
+- **Giai đoạn:** Ca 1 & Ca 2 xong — Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa mã nguồn
+1. **Ca 3 (Dev) — `src/App.tsx`:**
+   - Thêm trường `pos?: VocabPos` vào `FlashCardItem` và gán qua `classifyVocabPos(item, g.title)` ngay trong `buildLessonFlashCards`.
+   - Cập nhật `FlashSource`: bỏ `"core"`, thêm `"noun" | "adjective" | "adverb" | "phrase" | "verb"`; đặt state mặc định `useState<FlashSource>("noun")`.
+   - Cập nhật `deckBeforeFilter`, bộ đếm số lượng từng loại, và `sourceButtons` để hiển thị đủ `Danh từ (N)`, `Tính từ (N)`, `Trạng từ (N)`, `Câu nói ngắn hay dùng (N)`, `Động từ (N)` thay cho `Lõi (N)`, giữ nguyên tất cả các tab khác và Bài 16 toàn web.
+2. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật (Playwright + `vite preview`) trên Bài 1, Bài 2, Bài 16 (Desktop `1280×800` & Mobile `390×844`): xác nhận không còn nút `Lõi`, tab mặc định là `Danh từ`, số thẻ của `Danh từ / Tính từ / Trạng từ / Câu nói ngắn hay dùng / Động từ` khớp chính xác với mục `1. Từ vựng lõi` + `4. Động từ`, lật/trộn/đánh dấu thẻ hoạt động bình thường, không tràn ngang, `0` lỗi console/page.
