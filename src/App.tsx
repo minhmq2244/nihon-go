@@ -80,7 +80,14 @@ import {
   type GrammarComparisonHint,
 } from "./grammar-flashcard";
 
-import { parseFuri } from "./furi";
+import { parseFuri, plainText } from "./furi";
+import { FILM_LESSONS } from "./dialogue-film/lessons-data";
+import {
+  getLessonAppearanceMap,
+  tokenizeFuriWithVocab,
+  type VocabAppearanceList,
+  type VocabIndexEntry,
+} from "./vocab-crossref";
 import {
 friendlyVoiceName,
 japaneseVoices,
@@ -147,6 +154,8 @@ interface LessonState {
   toggleStarredVerb: (id: string) => void;
   furigana: boolean;
   lesson: LessonContent;
+  appearanceMap: Map<string, VocabAppearanceList>;
+  openContext: (target: { section: "doc" | "hoithoai"; readingIdx?: number; lineIdx?: number }) => void;
 }
 
 const LessonCtx = createContext<LessonState>({
@@ -165,6 +174,8 @@ const LessonCtx = createContext<LessonState>({
   toggleStarredVerb: () => {},
   furigana: true,
   lesson: LESSONS[0]!,
+  appearanceMap: new Map(),
+  openContext: () => {},
 });
 
 function useLesson() {
@@ -378,6 +389,124 @@ function classifyVocabPos(item: VocabItem, groupTitle: string): Exclude<VocabPos
   return "noun";
 }
 
+function VocabRefBadges({ wordId }: { wordId: string }) {
+  const { appearanceMap, openContext } = useLesson();
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const refs = appearanceMap.get(wordId);
+  if (!refs || (refs.dialogues.length === 0 && refs.readings.length === 0)) return null;
+
+  const shownDialogues = refs.dialogues.slice(0, 2);
+  const shownReadings = refs.readings
+    .filter((r, i, arr) => arr.findIndex((x) => x.readingIdx === r.readingIdx) === i)
+    .slice(0, 2);
+  const activeDlg = shownDialogues.find((d) => `d:${d.lineIdx}` === openKey);
+  const activeRead = shownReadings.find((r) => `r:${r.readingIdx}:${r.paragraphIdx}` === openKey);
+
+  const playDialogueMp3 = (audioPath: string) => {
+    const base =
+      typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
+        ? import.meta.env.BASE_URL
+        : "./";
+    const audio = new Audio(`${base}${audioPath}`);
+    audio.play().catch(() => undefined);
+  };
+
+  return (
+    <div className="mt-1.5">
+      <div className="flex flex-wrap items-center gap-1">
+        {shownDialogues.map((d) => {
+          const key = `d:${d.lineIdx}`;
+          const active = openKey === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              aria-expanded={active}
+              onClick={() => setOpenKey((cur) => (cur === key ? null : key))}
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition ${
+                active
+                  ? "border-[var(--teal)] bg-[var(--teal)] text-white"
+                  : "border-[var(--teal)]/35 bg-[var(--teal-soft)] text-[var(--teal)] hover:bg-[var(--teal)]/15"
+              }`}
+            >
+              Hội thoại #{d.lineIdx + 1}
+            </button>
+          );
+        })}
+        {shownReadings.map((r) => {
+          const key = `r:${r.readingIdx}:${r.paragraphIdx}`;
+          const active = openKey === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              aria-expanded={active}
+              onClick={() => setOpenKey((cur) => (cur === key ? null : key))}
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition ${
+                active
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+                  : "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)]/15"
+              }`}
+            >
+              Bài đọc {r.readingIdx + 1}
+            </button>
+          );
+        })}
+      </div>
+
+      {activeDlg ? (
+        <div className="mt-2 rounded-[var(--radius)] border border-[var(--teal)]/35 bg-[var(--surface2)] p-2.5 text-xs leading-relaxed">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold text-[var(--teal)]">
+              Hội thoại · Câu {activeDlg.lineIdx + 1} ({activeDlg.speaker === "y" ? "Yui" : "Ren"})
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label={`Nghe câu hội thoại ${activeDlg.lineIdx + 1}`}
+                onClick={() => playDialogueMp3(activeDlg.audio)}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--peach)]"
+              >
+                <Volume2 size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => openContext({ section: "hoithoai", lineIdx: activeDlg.lineIdx })}
+                className="rounded-full bg-[var(--surface)] px-2 py-0.5 font-semibold text-[var(--teal)] underline"
+              >
+                Mở câu này
+              </button>
+            </div>
+          </div>
+          <p className="jp mt-1 text-sm font-medium"><Furi text={activeDlg.jp} /></p>
+          <p className="mt-0.5 text-[var(--dim)]">{activeDlg.vi}</p>
+        </div>
+      ) : null}
+
+      {activeRead ? (
+        <div className="mt-2 rounded-[var(--radius)] border border-[var(--accent)]/30 bg-[var(--surface2)] p-2.5 text-xs leading-relaxed">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold text-[var(--accent)]">
+              Bài đọc {activeRead.readingIdx + 1} · {activeRead.readingTitle}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <SpeakBtn text={activeRead.jp} label={`Nghe đoạn ${activeRead.paragraphIdx + 1} bài đọc ${activeRead.readingIdx + 1}`} size={14} />
+              <button
+                type="button"
+                onClick={() => openContext({ section: "doc", readingIdx: activeRead.readingIdx })}
+                className="rounded-full bg-[var(--surface)] px-2 py-0.5 font-semibold text-[var(--accent)] underline"
+              >
+                Mở bài đọc
+              </button>
+            </div>
+          </div>
+          <p className="jp mt-1 text-sm font-medium"><Furi text={activeRead.jp} /></p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function VocabSection({ reference = false }: { reference?: boolean }) {
   const { lesson, selectedVocabIds, toggleSelectedVocab, starredVocab, toggleStarredVocab } = useLesson();
   const [hideJp, setHideJp] = useState(false);
@@ -504,18 +633,22 @@ function VocabSection({ reference = false }: { reference?: boolean }) {
     );
   };
 
-  const renderExampleCell = (item: VocabItem) =>
-    item.ex ? (
-      <div className="flex items-start gap-2">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed">
-          <Furi text={item.ex} />
-          {item.exVi ? <span className="mt-0.5 block text-xs text-[var(--dim)]">{item.exVi}</span> : null}
-        </p>
-        <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={15} />
-      </div>
-    ) : (
-      <span className="text-xs text-[var(--dim)]">—</span>
-    );
+  const renderExampleCell = (item: VocabItem) => (
+    <div className="space-y-1">
+      {item.ex ? (
+        <div className="flex items-start gap-2">
+          <p className="min-w-0 flex-1 text-sm leading-relaxed">
+            <Furi text={item.ex} />
+            {item.exVi ? <span className="mt-0.5 block text-xs text-[var(--dim)]">{item.exVi}</span> : null}
+          </p>
+          <SpeakBtn text={item.ex} label={`Nghe ví dụ của ${item.jp}`} size={15} />
+        </div>
+      ) : (
+        <span className="text-xs text-[var(--dim)]">—</span>
+      )}
+      <VocabRefBadges wordId={item.id} />
+    </div>
+  );
 
   const renderVocabCard = (item: VocabItem, groupTitle: string) => (
     <li key={item.id} className="rounded-[var(--radius)] bg-[var(--surface)] p-3.5">
@@ -865,18 +998,19 @@ function VerbsSection() {
                       </span>
                       <span className="jp text-sm text-[var(--peach)]">{v.particle}</span>
                     </p>
-                    <button
-                      type="button"
-                      aria-label={viHidden ? `Hiện nghĩa: ${v.jp}` : undefined}
-                      onClick={() => viHidden && toggleReveal(v.id + ":vi")}
-                      className="mt-0.5 block text-left"
-                    >
-                      {viHidden ? (
-                        <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
-                      ) : (
-                        <span className="text-sm text-[var(--peach)]">{v.vi}</span>
-                      )}
-                    </button>
+                      <button
+                        type="button"
+                        aria-label={viHidden ? `Hiện nghĩa: ${v.jp}` : undefined}
+                        onClick={() => viHidden && toggleReveal(v.id + ":vi")}
+                        className="mt-0.5 block text-left"
+                      >
+                        {viHidden ? (
+                          <span className="text-sm tracking-widest text-[var(--dim)]">・・・・・・</span>
+                        ) : (
+                          <span className="text-sm text-[var(--peach)]">{v.vi}</span>
+                        )}
+                      </button>
+                      <VocabRefBadges wordId={v.id} />
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
@@ -2906,12 +3040,26 @@ function SpeakingSection() {
 
 /* ------------------------------ Đọc hiểu ------------------------------ */
 
-function ReadingSection() {
-  const { lesson } = useLesson();
-  const readings = useMemo(() => (lesson.readings?.length ? lesson.readings.slice(0, 3) : [lesson.reading]), [lesson]);
+function ReadingSection({ initialTarget }: { initialTarget?: { lessonId: string; readingIdx: number; seq: number } | null }) {
+  const { lesson, furigana, selectedVocabIds, toggleSelectedVocab } = useLesson();
+  const readings = useMemo(() => (lesson.readings?.length ? lesson.readings : [lesson.reading]), [lesson]);
   const [readingIdx, setReadingIdx] = useState(0);
   const [readingRate, setReadingRate] = useState(1);
   const [readingPlaying, setReadingPlaying] = useState(false);
+  const [selectedToken, setSelectedToken] = useState<{ paraIdx: number; entry: VocabIndexEntry } | null>(null);
+
+  useEffect(() => {
+    setSelectedToken(null);
+  }, [readingIdx, lesson.id]);
+
+  useEffect(() => {
+    if (!initialTarget || initialTarget.lessonId !== lesson.id) return;
+    if (initialTarget.readingIdx >= 0 && initialTarget.readingIdx < readings.length) {
+      setReadingIdx(initialTarget.readingIdx);
+      setSelectedToken(null);
+    }
+  }, [initialTarget, lesson.id, readings.length]);
+
   const reading = readings[Math.min(readingIdx, Math.max(0, readings.length - 1))] ?? lesson.reading;
   const toggleReadingAudio = () => {
     if (readingPlaying) {
@@ -2926,6 +3074,12 @@ function ReadingSection() {
   const chosen = chosenByReading[readingIdx] ?? {};
   const setChosen = (updater: (c: Record<number, number>) => Record<number, number>) =>
     setChosenByReading((all) => ({ ...all, [readingIdx]: updater(all[readingIdx] ?? {}) }));
+
+  const tokenizedParagraphs = useMemo(
+    () => reading.paragraphs.map((p) => tokenizeFuriWithVocab(p, lesson)),
+    [reading.paragraphs, lesson],
+  );
+
   return (
     <section aria-label="Đọc hiểu">
       <SectionTitle no="7" title={`Đọc hiểu · ${reading.title}`} />
@@ -2973,12 +3127,108 @@ function ReadingSection() {
           </div>
           <span className="text-xs font-semibold text-[var(--dim)]">{reading.paragraphs.length} câu · {reading.questions.length} câu hỏi</span>
         </div>
-        {reading.paragraphs.map((p, i) => (
-          <div key={i} className="mb-3 flex items-start gap-2 last:mb-0">
-            <p className="min-w-0 flex-1 text-lg leading-loose"><Furi text={p} /></p>
-            <SpeakBtn text={p} label={`Nghe câu ${i + 1} của bài đọc`} rate={readingRate} size={16} />
-          </div>
-        ))}
+        {reading.paragraphs.map((p, i) => {
+          const toks = tokenizedParagraphs[i] ?? [];
+          const activeEntry = selectedToken?.paraIdx === i ? selectedToken.entry : null;
+          return (
+            <div key={i} className="mb-3 last:mb-0">
+              <div className="flex items-start gap-2">
+                <p className="jp min-w-0 flex-1 text-lg leading-loose">
+                  {toks.map((tok, ti) => {
+                    const content = tok.segs.map((s, si) =>
+                      s.reading && furigana ? (
+                        <ruby key={si}>
+                          {s.base}
+                          <rt>{s.reading}</rt>
+                        </ruby>
+                      ) : (
+                        <span key={si}>{s.base}</span>
+                      ),
+                    );
+                    if (tok.kind === "vocab" && tok.entry) {
+                      const entry = tok.entry;
+                      const isPicked = activeEntry?.id === entry.id;
+                      return (
+                        <button
+                          key={ti}
+                          type="button"
+                          onClick={() =>
+                            setSelectedToken((cur) =>
+                              cur?.paraIdx === i && cur.entry.id === entry.id ? null : { paraIdx: i, entry },
+                            )
+                          }
+                          aria-label={`Tra từ ${entry.jp}: ${entry.vi}`}
+                          className={`inline rounded border-b border-dashed px-0.5 text-left transition ${
+                            isPicked
+                              ? "border-[var(--teal)] bg-[var(--teal-soft)] font-semibold"
+                              : "border-[var(--teal)]/65 hover:bg-[var(--teal-soft)]/70"
+                          }`}
+                        >
+                          {content}
+                        </button>
+                      );
+                    }
+                    return <span key={ti}>{content}</span>;
+                  })}
+                </p>
+                <SpeakBtn text={p} label={`Nghe câu ${i + 1} của bài đọc`} rate={readingRate} size={16} />
+              </div>
+
+              {activeEntry ? (
+                <div
+                  role="region"
+                  aria-label={`Thông tin từ ${activeEntry.jp}`}
+                  className="mt-2 rounded-[var(--radius)] border border-[var(--teal)]/45 bg-[var(--surface2)] p-3 text-sm"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <WordJp jp={activeEntry.jp} reading={activeEntry.reading} className="text-lg font-bold" />
+                        <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--teal)]">
+                          {activeEntry.kind === "verb"
+                            ? `Động từ${activeEntry.verb ? ` · Nhóm ${activeEntry.verb.group}` : ""}`
+                            : activeEntry.layer === "reference"
+                              ? "Tham khảo"
+                              : "Từ vựng lõi"}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-semibold text-[var(--peach)]">{activeEntry.vi}</p>
+                      {activeEntry.verb ? (
+                        <p className="jp mt-1 text-xs text-[var(--dim)]">
+                          ます: {activeEntry.verb.masu} · て: {activeEntry.verb.te} · {activeEntry.verb.particle}
+                        </p>
+                      ) : null}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <SpeakBtn text={plainText(activeEntry.jp)} label={`Nghe từ ${activeEntry.jp}`} size={15} />
+                      <MarkBtns wordId={activeEntry.id} />
+                      <button
+                        type="button"
+                        aria-pressed={selectedVocabIds.has(activeEntry.id)}
+                        onClick={() => toggleSelectedVocab(activeEntry.id)}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          selectedVocabIds.has(activeEntry.id)
+                            ? "bg-[var(--teal)] text-white"
+                            : "bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--border)]"
+                        }`}
+                      >
+                        {selectedVocabIds.has(activeEntry.id) ? "Đã thêm" : "＋ Flashcard"}
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Đóng tra cứu"
+                        onClick={() => setSelectedToken(null)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)]"
+                      >
+                        <X size={15} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
       </article>
       <div className="mt-4 space-y-4">
         {reading.questions.map((q, qi) => {
@@ -5573,6 +5823,38 @@ export function App() {
     setStarredRevision((r) => r + 1);
   }, [lesson.id]);
 
+  const [tab, setTab] = useState<MainTab>("hoc");
+  const [hocSection, setHocSection] = useState<HocSection>("tuvung");
+  const [readingTarget, setReadingTarget] = useState<{ lessonId: string; readingIdx: number; seq: number } | null>(null);
+  const [lineTarget, setLineTarget] = useState<{ lessonNo: number; lineIdx: number; seq: number } | null>(null);
+
+  const appearanceMap = useMemo(
+    () => getLessonAppearanceMap(lesson, FILM_LESSONS.find((d) => d.no === lesson.no)),
+    [lesson],
+  );
+
+  const openContext = useCallback(
+    (target: { section: "doc" | "hoithoai"; readingIdx?: number; lineIdx?: number }) => {
+      setHocSection(target.section);
+      setTab("hoc");
+      if (target.section === "doc" && typeof target.readingIdx === "number") {
+        setReadingTarget((prev) => ({
+          lessonId: lesson.id,
+          readingIdx: target.readingIdx!,
+          seq: (prev?.seq ?? 0) + 1,
+        }));
+      } else if (target.section === "hoithoai" && typeof target.lineIdx === "number") {
+        setLineTarget((prev) => ({
+          lessonNo: lesson.no,
+          lineIdx: target.lineIdx!,
+          seq: (prev?.seq ?? 0) + 1,
+        }));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [lesson.id, lesson.no],
+  );
+
   const ctxValue = useMemo<LessonState>(
     () => ({
       marks,
@@ -5590,6 +5872,8 @@ export function App() {
       toggleStarredVerb,
       furigana,
       lesson,
+      appearanceMap,
+      openContext,
     }),
     [
       marks,
@@ -5607,11 +5891,10 @@ export function App() {
       toggleStarredVerb,
       furigana,
       lesson,
+      appearanceMap,
+      openContext,
     ],
   );
-
-  const [tab, setTab] = useState<MainTab>("hoc");
-  const [hocSection, setHocSection] = useState<HocSection>("tuvung");
 
   const openStudySection = (section: HocSection) => {
     setHocSection(section);
@@ -5961,7 +6244,7 @@ export function App() {
                 {hocSection === "dongtu" ? <VerbsSection key={lesson.id} /> : null}
                 {hocSection === "nguphap" ? <GrammarSection key={lesson.id} /> : null}
                 {hocSection === "onnguphap" ? <GrammarTheoryReviewSection key={lesson.id} lesson={lesson} furigana={furigana} /> : null}
-                {hocSection === "doc" ? <ReadingSection key={lesson.id} /> : null}
+                {hocSection === "doc" ? <ReadingSection key={lesson.id} initialTarget={readingTarget} /> : null}
                 {hocSection === "quiz" ? (
                   <QuizSection
                     key={lesson.id}
@@ -5975,6 +6258,9 @@ export function App() {
                   <DialogueFilmPlayer
                     key={lesson.id}
                     lessonNo={lesson.no}
+                    initialLineTarget={lineTarget}
+                    selectedVocabIds={selectedVocabIds}
+                    onToggleSelectedVocab={toggleSelectedVocab}
                     onSelectLesson={(n) => setLessonId(`l${n}`)}
                   />
                 ) : null}
@@ -5989,10 +6275,13 @@ export function App() {
             <DialogueFilmPlayer
               key={lesson.id}
               lessonNo={lesson.no}
+              initialLineTarget={lineTarget}
+              selectedVocabIds={selectedVocabIds}
+              onToggleSelectedVocab={toggleSelectedVocab}
               onSelectLesson={(n) => setLessonId(`l${n}`)}
             />
           ) : null}
-          {view === "lesson" && tab === "doc" ? <ReadingSection key={lesson.id} /> : null}
+          {view === "lesson" && tab === "doc" ? <ReadingSection key={lesson.id} initialTarget={readingTarget} /> : null}
           {view === "lesson" && tab === "baitap" ? (
             <QuizSection key={lesson.id} bestScore={progress.data?.bestScore ?? null} bestTotal={progress.data?.bestTotal ?? null} onSaveScore={saveBestScore} />
           ) : null}

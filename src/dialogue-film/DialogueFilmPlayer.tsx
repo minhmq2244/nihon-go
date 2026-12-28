@@ -3,11 +3,16 @@ import { Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, X } from "lucid
 import { getLineChunks, type ClickableChunk } from "./chunk-engine";
 import { FILM_LESSONS, type FilmLessonData } from "./lessons-data";
 import { SceneSvgStage } from "./SceneSvgStage";
+import { LESSONS } from "../lessons";
+import { findVocabEntriesInChunk } from "../vocab-crossref";
 import "./dialogue-film.css";
 
 interface DialogueFilmPlayerProps {
   lessonNo: number;
   onSelectLesson?: (lessonNo: number) => void;
+  initialLineTarget?: { lessonNo: number; lineIdx: number; seq: number } | null;
+  selectedVocabIds?: Set<string>;
+  onToggleSelectedVocab?: (id: string) => void;
 }
 
 const SCENE_BADGE_CLASSES = ["s1", "s2", "s3", "s4"] as const;
@@ -31,6 +36,9 @@ function filmSceneAssetPath(baseUrl: string, lessonNo: number, sceneNum: number)
 export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   lessonNo,
   onSelectLesson,
+  initialLineTarget,
+  selectedVocabIds,
+  onToggleSelectedVocab,
 }) => {
   const lesson: FilmLessonData = useMemo(
     () => FILM_LESSONS.find((l) => l.no === lessonNo) ?? FILM_LESSONS[0],
@@ -248,6 +256,20 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       }
     };
   }, [lesson, stopAllPlayback]);
+
+  useEffect(() => {
+    if (!initialLineTarget || initialLineTarget.lessonNo !== lessonNo) return;
+    const { lineIdx } = initialLineTarget;
+    if (lineIdx >= 0 && lineIdx < lesson.lines.length) {
+      stopAllPlayback();
+      setIdx(lineIdx);
+      setFresh(false);
+      setStarted(true);
+      setShadowPromptOn(false);
+      setFinishOn(false);
+      setSelectedChunk(null);
+    }
+  }, [initialLineTarget, lessonNo, lesson.lines.length, stopAllPlayback]);
 
   const checkMuted = useCallback(
     (lineIdx: number, curMode = stateRef.current.mode, curRole = stateRef.current.role) => {
@@ -628,6 +650,11 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   const hasFilmImages = FILM_IMAGE_SCENES.has(`${lesson.no}-${curLine.s + 1}`);
   const isLineMuted = checkMuted(idx);
   const chunks = useMemo(() => getLineChunks(lesson.no, idx, curLine), [lesson.no, idx, curLine]);
+  const appLesson = useMemo(() => LESSONS.find((l) => l.no === lessonNo), [lessonNo]);
+  const matchedChunkVocab = useMemo(() => {
+    if (!selectedChunk || !appLesson) return [];
+    return findVocabEntriesInChunk(selectedChunk.chunk.plain, appLesson);
+  }, [selectedChunk, appLesson]);
 
   const handleSelectChunk = (chunk: ClickableChunk) => {
     if (playing && !paused) pausePlayback();
@@ -903,6 +930,50 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
               <span className="jp">{selectedChunk.chunk.explain.e}</span>
             </div>
           </div>
+          {matchedChunkVocab.length > 0 ? (
+            <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface2)]/70 p-2.5">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--teal)]">
+                Tham chiếu từ trong bài học ({matchedChunkVocab.length})
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {matchedChunkVocab.map((item) => {
+                  const isSel = selectedVocabIds?.has(item.id) ?? false;
+                  const kindLabel =
+                    item.kind === "verb"
+                      ? "Động từ"
+                      : item.layer === "reference"
+                        ? "Tham khảo"
+                        : "Từ vựng lõi";
+                  return (
+                    <div
+                      key={item.id}
+                      className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs"
+                    >
+                      <span className="jp font-bold text-[var(--accent)]">{item.jp}</span>
+                      <span className="text-[var(--dim)]">— {item.vi}</span>
+                      <span className="rounded-full bg-[var(--surface2)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--teal)]">
+                        {kindLabel}
+                      </span>
+                      {onToggleSelectedVocab ? (
+                        <button
+                          type="button"
+                          aria-pressed={isSel}
+                          onClick={() => onToggleSelectedVocab(item.id)}
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            isSel
+                              ? "bg-[var(--teal)] text-white"
+                              : "bg-[var(--surface2)] text-[var(--text)] hover:bg-[var(--border)]"
+                          }`}
+                        >
+                          {isSel ? "Đã thêm" : "＋ Flashcard"}
+                        </button>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
           <button
             type="button"
             className="dlg-exp-replay"

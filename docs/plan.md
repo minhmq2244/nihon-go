@@ -136,3 +136,24 @@
 2. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật (Playwright + `vite preview`) trên Bài 1, Bài 2, Bài 16 (Desktop `1280×800` & Mobile `390×844`): xác nhận không còn nút `Lõi`, tab mặc định là `Danh từ`, số thẻ của `Danh từ / Tính từ / Trạng từ / Câu nói ngắn hay dùng / Động từ` khớp chính xác với mục `1. Từ vựng lõi` + `4. Động từ`, lật/trộn/đánh dấu thẻ hoạt động bình thường, không tràn ngang, `0` lỗi console/page.
+
+---
+
+## 10. Kế hoạch Đợt bổ sung (27/12/2026 - lần 2) — Tham chiếu chéo 2 chiều (16 bài) & Phủ 100% Bài 1 trong Đọc hiểu
+- **Giai đoạn:** Ca 1 & Ca 2 xong — Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa mã nguồn
+1. **Ca 3 (Dev):**
+   - **Bước 3.1 — Engine lập chỉ mục & nhận diện từ trong câu (`src/vocab-crossref.ts`):**
+     - Xây dựng `buildLessonVocabIndex(lesson)` và `tokenizeTextWithVocab(plainJp, lesson)` dùng chung cho cả 16 bài: tạo từ điển khớp dài nhất trước (*longest-match first*) cho tất cả mục trong `lesson.vocabGroups` + `lesson.verbs` (gồm dạng từ điển, `masu`, `te`, gốc chia động từ/tính từ).
+     - Xây dựng `findVocabAppearances(itemIdOrWord, lesson, filmLesson)`: tìm chính xác các câu trong `FILM_LESSONS` và `lesson.readings` chứa từ/động từ đó (lọc theo ranh giới kanji/kana hợp lý để tránh khớp nhầm).
+   - **Bước 3.2 — Nâng cấp `ReadingSection`, `VocabSection`, `VerbsSection` trong `src/App.tsx`:**
+     - Gỡ `.slice(0, 3)` trong `ReadingSection`; tách đoạn văn `<Furi>` thành các span/button bấm được cho những từ khớp từ vựng/động từ của bài, hiển thị thẻ tra cứu nhanh (`nghĩa + nhóm + SpeakBtn + MarkBtns + ＋ Flashcard`) ngay dưới câu/đoạn đang chọn.
+     - Trong `VocabSection` và `VerbsSection`: hiển thị chip `Hội thoại #X` / `Bài đọc #Y` cho các từ có xuất hiện; bấm chip mở popover/card xem ngay câu ngữ cảnh + dịch Việt + nghe âm thanh (ưu tiên MP3 hội thoại thật) hoặc chuyển tab tới mục đó.
+   - **Bước 3.3 — Nâng cấp `DialogueFilmPlayer.tsx`:**
+     - Trong `.dlg-explain`, đối chiếu `chunk.plain` với `buildLessonVocabIndex` của bài học hiện tại để hiện thêm thẻ liên kết `Từ vựng / Động từ của bài` kèm `＋ Flashcard`.
+   - **Bước 3.4 — Mở rộng `LESSON1_READINGS` (`src/lesson1-readings.ts`) đạt mốc 100% phủ Bài 1:**
+     - Kiểm kê chính xác `147` từ vựng lõi và `23` động từ còn thiếu ở Bài 1 (Hội thoại + Đọc hiểu 1–3).
+     - Viết bổ sung các bài đọc mới (`Bài đọc 4..N`) theo các tình huống trường học tự nhiên (tủ giày – bãi xe – hành lang, thư viện – tìm hiểu – mượn/trả sách, phòng giáo viên – xin phép – nộp bài, hoạt động ngoại khóa/kết bạn) để đưa tổng độ phủ Bài 1 lên **219/219 từ lõi (100%)** và **55/55 động từ (100%)**, kèm bộ câu hỏi hiểu bài & furigana chuẩn.
+2. **Ca 4 (QA / QC):**
+   - Chạy script kiểm toán độ phủ **Bài 1**: xác minh `219/219` từ vựng lõi và `55/55` động từ xuất hiện trong `Hội thoại + Đọc hiểu`, `0` lỗi furigana.
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật trên Desktop (`1280×800`) & Mobile (`390×844`) cho Bài 1, Bài 2, Bài 16: bấm tra từ trong `7. Đọc hiểu`, bấm chip `Hội thoại / Bài đọc` trong `1. Từ vựng` và `4. Động từ`, bấm cụm `.chunk` trong `10. Hội thoại` thấy liên kết từ bài, `0` lỗi console/page, không tràn ngang.

@@ -141,3 +141,15 @@
   7. `Tham khảo (N)` · `Ngữ pháp (N)` · `Từ đã chọn (N)` · `Động từ đã chọn (N)` · `Kanji đã chọn (N)` · `Ngữ pháp đã chọn (N)`
   8. *(Bài 16 giữ nguyên thêm `Hỗn hợp toàn web`, `Kanji toàn web`, `Ngữ pháp toàn web`, `Đã gắn sao toàn web` ở cuối)*
 - **Phong cách:** Giữ nguyên pill `rounded-full px-3.5 py-2 text-sm font-semibold`, tự động xuống dòng bằng `flex-wrap gap-2`, không tràn ngang trên Mobile `390×844`.
+
+---
+
+## 12. Quy chuẩn UI bổ sung (27/12/2026 - lần 2) — Tham chiếu chéo 2 chiều `Từ vựng ↔ Đọc hiểu / Hội thoại`
+- **Trong `7. Đọc hiểu` (`ReadingSection`):**
+  - Các từ/động từ thuộc bài học nằm trong đoạn văn đọc hiểu được đánh dấu bằng **gạch chân nét đứt màu `--teal`** (`border-b border-dashed border-[var(--teal)]/75 cursor-pointer hover:bg-[var(--teal-soft)] rounded px-0.5`), giữ nguyên hiển thị `<Furi>` trên từng chữ kanji.
+  - Khi bấm vào 1 từ được gạch chân, mở **Thẻ tra cứu nhanh** ngay bên dưới đoạn văn (`rounded-[var(--radius)] border border-[var(--teal)]/45 bg-[var(--surface2)] p-3.5`): hiển thị chữ Nhật + Furigana, nghĩa tiếng Việt màu `--peach`, badge loại (`Từ vựng lõi` / `Tham khảo` / `Động từ`), `<SpeakBtn>`, `<MarkBtns>` và nút `＋ Flashcard` / `Đã thêm`, nút đóng `X`.
+- **Trong `1. Từ vựng lõi`, `2. Tham khảo`, `4. Động từ`:**
+  - Trên mỗi dòng/thẻ từ có xuất hiện trong ngữ cảnh của bài, hiện các **chip tham chiếu nhỏ gọn** (`text-[11px] font-semibold rounded-full bg-[var(--surface2)] border border-[var(--border)] px-2 py-0.5`): ví dụ `Hội thoại #12` (màu `--teal`), `Bài đọc 4` (màu `--accent`).
+  - Bấm chip mở khung xem nhanh câu ngữ cảnh ngay tại dòng đó (câu tiếng Nhật `<Furi>`, dịch Việt, nút nghe MP3 hội thoại thật hoặc `SpeakBtn`, và link nhỏ `Mở trong Đọc hiểu` / `Mở trong Hội thoại`).
+- **Trong `10. Hội thoại` (`.dlg-explain`):**
+  - Bổ sung dòng chip **`Từ trong bài học:`** ngay dưới lưới giải thích nếu cụm vừa bấm chứa từ vựng/động từ thuộc bài, cho phép bấm **`＋ Flashcard`** trực tiếp ngay tại khung giải thích.

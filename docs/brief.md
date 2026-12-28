@@ -168,3 +168,18 @@
      - **`Động từ (N)`** (`verb`) — lấy toàn bộ động từ của bài (`c.kind === "verb"`, khớp mục `4. Động từ`).
   3. **Tab mặc định:** Khi vừa mở `9. Flashcard`, mặc định chọn **`Danh từ`** (`"noun"`).
   4. **Giữ nguyên toàn bộ phần còn lại:** Không thay đổi **`Tất cả (N)`**, **`Tham khảo (N)`**, **`Ngữ pháp (N)`**, **`Từ đã chọn (N)`**, **`Động từ đã chọn (N)`**, **`Kanji đã chọn (N)`**, **`Ngữ pháp đã chọn (N)`**, các tab toàn web ở Bài 16 (`Hỗn hợp toàn web`, `Kanji toàn web`, `Ngữ pháp toàn web`, `Đã gắn sao toàn web`), khóa `localStorage`, hay thao tác thẻ/phím tắt.
+
+---
+
+## 11. Đợt bổ sung (27/12/2026 - lần 2) — Hệ thống Tham chiếu chéo 2 chiều (16 bài) & Phủ 100% Từ vựng/Động từ vào Đọc hiểu (Mốc chuẩn Bài 1)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Mục tiêu & Phạm vi:**
+  1. **Mảng A — Tham chiếu chéo 2 chiều trên giao diện (chạy tự động cho toàn bộ 16 bài):**
+     - **Từ `7. Đọc hiểu` (`ReadingSection`) → tra ngược về `Từ vựng / Động từ`:** Tự động phân tích từng câu trong đoạn đọc hiểu (`paragraphs`) dựa trên bộ từ vựng (`Từ vựng lõi`, `Tham khảo`) và động từ của bài học hiện tại (khớp cả nguyên dạng, furigana, thể `ます/て/た/ない`, gốc kanji). Các từ nhận diện được sẽ bấm trực tiếp ngay trên văn bản để mở **Thẻ tra cứu ngữ cảnh** ngay dưới đoạn văn gồm: chữ Nhật + Furigana, nghĩa tiếng Việt, nhãn nguồn (`Từ vựng lõi` / `Tham khảo` / `Động từ` + nhóm/thể chia), nút nghe `<SpeakBtn>`, nút `＋ Flashcard` (`toggleSelectedVocab`) và `✓ Đã nhớ / ✕ Chưa nhớ` (`MarkBtns`).
+     - **Từ `1. Từ vựng lõi`, `2. Tham khảo`, `4. Động từ` → tham chiếu sang `Hội thoại` & `Đọc hiểu`:** Tự động lập chỉ mục cho mỗi từ/động từ xem xuất hiện ở câu nào trong `10. Hội thoại` (`FILM_LESSONS`) và `7. Đọc hiểu` (`lesson.readings`), hiển thị các chip nhỏ gọn ngay trên từng mục từ (vd `Hội thoại #5`, `Bài đọc 2`). Bấm vào chip mở khung xem nhanh câu ngữ cảnh có `<Furi>`, dịch tiếng Việt, nút nghe (phát MP3 thật nếu là câu hội thoại; `SpeakBtn` nếu là bài đọc) và nút nhảy thẳng tới tab `Đọc hiểu` / `Hội thoại` tương ứng.
+     - **Từ `10. Hội thoại` (`DialogueFilmPlayer.tsx`) → liên kết về `Từ vựng / Động từ` của bài:** Trong bảng giải thích `.dlg-explain` khi bấm cụm từ, tự động hiện các thẻ từ vựng/động từ của bài khớp trong cụm kèm nút `＋ Flashcard` đồng bộ trực tiếp.
+  2. **Mảng B — Phủ 100% Từ vựng lõi & Động từ trong ngữ cảnh cho Bài 1 làm mốc chuẩn (`src/lesson1-readings.ts` & bỏ giới hạn 3 bài đọc trong `ReadingSection`):**
+     - Giữ nguyên toàn bộ **40 câu Hội thoại & MP3** đã thu âm ổn định và **3 bài đọc gốc** của Bài 1.
+     - Bỏ `.slice(0, 3)` trong `ReadingSection` (`src/App.tsx`) để hiển thị toàn bộ bài đọc của từng bài.
+     - Bổ sung các bài đọc mở rộng tự nhiên theo chủ đề Trường học ngay trong `LESSON1_READINGS` (`Bài đọc 4, 5, 6...`, kèm đủ câu hỏi hiểu bài & furigana chuẩn) để đưa độ phủ thực tế tại **Bài 1** từ **33% từ lõi / 58% động từ** lên **100% (219/219 từ vựng lõi và 55/55 động từ)** xuất hiện trong Hội thoại hoặc Đọc hiểu.
+     - Giữ nguyên toàn bộ dữ liệu tiến độ, `Sổ từ`, `Flashcard`, `Ôn ngữ pháp`, `localStorage`.
