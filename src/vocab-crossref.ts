@@ -290,12 +290,24 @@ function getCompiledMatcher(lesson: LessonContent): CompiledMatcher {
 }
 
 /**
- * Tách một chuỗi có furigana (`漢字《かんじ》`) thành các token giữ nguyên `<ruby>`
+ * Chuyển HTML `<ruby>漢字<rt>かんじ</rt></ruby>` (như trong dữ liệu Hội thoại `line.h`)
+ * về định dạng chuẩn `漢字《かんじ》` và loại bỏ thẻ HTML dư thừa.
+ */
+export function htmlRubyToFuri(input: string): string {
+  if (!input.includes("<")) return input;
+  return input
+    .replace(/<rp>[^<]*<\/rp>/gi, "")
+    .replace(/<ruby\b[^>]*>\s*([^<]+?)\s*<rt\b[^>]*>\s*([^<]+?)\s*<\/rt>\s*<\/ruby>/gi, "$1《$2》")
+    .replace(/<[^>]+>/g, "");
+}
+
+/**
+ * Tách một chuỗi có furigana (`漢字《かんじ》` hoặc `<ruby>`) thành các token giữ nguyên `<ruby>`
  * tại từng ký tự, cho phép bấm từng từ vựng/động từ đã học trong đoạn văn.
  */
 export function tokenizeFuriWithVocab(furiText: string, lesson: LessonContent): ReadingToken[] {
   const { byFirstChar } = getCompiledMatcher(lesson);
-  const segs = parseFuri(furiText);
+  const segs = parseFuri(htmlRubyToFuri(furiText));
 
   let plain = "";
   const charMeta: { segIdx: number; offsetInSeg: number }[] = [];
@@ -418,7 +430,7 @@ export function getLessonAppearanceMap(
 
   if (filmLesson) {
     filmLesson.lines.forEach((line, lineIdx) => {
-      const jpWithFuri = line.h || line.jp;
+      const jpWithFuri = htmlRubyToFuri(line.h || line.jp);
       const linePlain = plainText(jpWithFuri);
       const lineCompact = linePlain.replace(/[\s　]/g, "");
       const seen = new Set<string>();

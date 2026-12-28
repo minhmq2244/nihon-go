@@ -157,3 +157,4 @@
    - Chạy script kiểm toán độ phủ **Bài 1**: xác minh `219/219` từ vựng lõi và `55/55` động từ xuất hiện trong `Hội thoại + Đọc hiểu`, `0` lỗi furigana.
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật trên Desktop (`1280×800`) & Mobile (`390×844`) cho Bài 1, Bài 2, Bài 16: bấm tra từ trong `7. Đọc hiểu`, bấm chip `Hội thoại / Bài đọc` trong `1. Từ vựng` và `4. Động từ`, bấm cụm `.chunk` trong `10. Hội thoại` thấy liên kết từ bài, `0` lỗi console/page, không tràn ngang.
+   - **Bản vá triệt để (28/12/2026):** Bổ sung `htmlRubyToFuri` vào `src/vocab-crossref.ts` (khôi phục chỉ mục cho mọi từ ghép có thẻ `<ruby>` ở cả 16 bài và hiển thị sạch Furigana ở hộp xem nhanh câu hội thoại), kiểm chứng trực tiếp từ `割り箸` Bài 2 (`Hội thoại #25`) trên Chrome, rồi commit và push lên `main`.

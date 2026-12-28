@@ -183,3 +183,4 @@
      - Bỏ `.slice(0, 3)` trong `ReadingSection` (`src/App.tsx`) để hiển thị toàn bộ bài đọc của từng bài.
      - Bổ sung các bài đọc mở rộng tự nhiên theo chủ đề Trường học ngay trong `LESSON1_READINGS` (`Bài đọc 4, 5, 6...`, kèm đủ câu hỏi hiểu bài & furigana chuẩn) để đưa độ phủ thực tế tại **Bài 1** từ **33% từ lõi / 58% động từ** lên **100% (219/219 từ vựng lõi và 55/55 động từ)** xuất hiện trong Hội thoại hoặc Đọc hiểu.
      - Giữ nguyên toàn bộ dữ liệu tiến độ, `Sổ từ`, `Flashcard`, `Ôn ngữ pháp`, `localStorage`.
+     - **Bản vá triệt để (28/12/2026):** Chuyển đổi `<ruby>...<rt>...</rt></ruby>` trong `line.h` của Hội thoại 16 bài về định dạng `《...》` (`htmlRubyToFuri`) để nhận diện đầy đủ mọi từ ghép nhiều chữ (như `割り箸` tại Bài 2 Câu 25) và hiển thị sạch Furigana trên khung xem nhanh.

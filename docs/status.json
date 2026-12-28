@@ -1,4 +1,4 @@
 {
   "phase": "qa",
-  "task": "Hoàn tất và đẩy Tham chiếu chéo 2 chiều (16 bài) + Phủ 100% Bài 1 lên nhánh main"
+  "task": "Đã sửa triệt để lỗi thẻ <ruby> ở tham chiếu Hội thoại 16 bài (tăng từ 610 lên 833 liên kết) và đẩy lên main"
 }
