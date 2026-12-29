@@ -153,3 +153,12 @@
   - Bấm chip mở khung xem nhanh câu ngữ cảnh ngay tại dòng đó (câu tiếng Nhật `<Furi>`, dịch Việt, nút nghe MP3 hội thoại thật hoặc `SpeakBtn`, và link nhỏ `Mở trong Đọc hiểu` / `Mở trong Hội thoại`).
 - **Trong `10. Hội thoại` (`.dlg-explain`):**
   - Bổ sung dòng chip **`Từ trong bài học:`** ngay dưới lưới giải thích nếu cụm vừa bấm chứa từ vựng/động từ thuộc bài, cho phép bấm **`＋ Flashcard`** trực tiếp ngay tại khung giải thích.
+
+---
+
+## 13. Quy chuẩn UI bổ sung (29/12/2026) — Nút `Chưa nhớ (K)` trên thanh công cụ mọi nhóm `9. Flashcard`
+- **Thanh công cụ (`Trộn thẻ`, `Nhật → Việt`, đếm thẻ):**
+  - Luôn hiển thị nút pill **`Chưa nhớ (K)`** ngay cạnh `{deck.length} thẻ` ở **mọi nhóm thẻ** (`Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`, `Động từ`, `Tham khảo`, `Ngữ pháp`, `Tất cả`, 4 tab `* đã chọn`, và các tab toàn web Bài 16):
+    - Khi `K === 0`: `disabled opacity-45 cursor-not-allowed bg-[var(--surface)] text-[var(--dim)]` (cho thấy rõ nhóm thẻ luôn có mục Chưa nhớ riêng).
+    - Khi `K > 0` và chưa bật lọc: `border border-[var(--peach)]/45 bg-[var(--surface)] text-[var(--peach)] hover:bg-[var(--surface2)]`.
+    - Khi đang bật lọc `onlyUnknown`: `bg-[var(--bad)] text-white`.

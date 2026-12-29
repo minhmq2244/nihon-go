@@ -1418,21 +1418,21 @@ function Flashcards() {
     webStarredIds,
   ]);
 
-  const unknownInSelectedCount = useMemo(
-    () => (isSelectedTab ? deckBeforeFilter.filter((c) => marks[c.id] === "unknown").length : 0),
-    [isSelectedTab, deckBeforeFilter, marks],
+  const unknownInDeckCount = useMemo(
+    () => deckBeforeFilter.filter((c) => marks[c.id] === "unknown").length,
+    [deckBeforeFilter, marks],
   );
 
   useEffect(() => {
-    if (onlyUnknown && unknownInSelectedCount === 0) setOnlyUnknown(false);
-  }, [onlyUnknown, unknownInSelectedCount]);
+    if (onlyUnknown && unknownInDeckCount === 0) setOnlyUnknown(false);
+  }, [onlyUnknown, unknownInDeckCount]);
 
   const deckBase = useMemo<FlashCardItem[]>(() => {
-    if (isSelectedTab && onlyUnknown && unknownInSelectedCount > 0) {
+    if (onlyUnknown && unknownInDeckCount > 0) {
       return deckBeforeFilter.filter((c) => marks[c.id] === "unknown");
     }
     return deckBeforeFilter;
-  }, [isSelectedTab, onlyUnknown, unknownInSelectedCount, deckBeforeFilter, marks]);
+  }, [onlyUnknown, unknownInDeckCount, deckBeforeFilter, marks]);
 
   const deck = useMemo(() => {
     if (!shuffledIds) return deckBase;
@@ -1463,12 +1463,15 @@ function Flashcards() {
     (status: "known" | "unknown") => {
       setFlipped(false);
       if (deck.length <= 1) return;
-      if (isSelectedTab && status === "known" && current) {
-        const wasPinned =
-          source === "selectedKanji"
-            ? !!current.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(current.kanjiChar, current.jp))
-            : selectedVocabIds.has(current.id);
-        if (onlyUnknown || !wasPinned) return;
+      if (status === "known") {
+        if (onlyUnknown) return;
+        if (isSelectedTab && current) {
+          const wasPinned =
+            source === "selectedKanji"
+              ? !!current.kanjiChar && selectedKanjiChars.has(kanjiCompoundKey(current.kanjiChar, current.jp))
+              : selectedVocabIds.has(current.id);
+          if (!wasPinned) return;
+        }
       }
       setIndex((i) => (i + 1) % deck.length);
     },
@@ -1841,24 +1844,25 @@ function Flashcards() {
         <span className="text-sm font-semibold text-[var(--dim)]">
           {deck.length} thẻ
         </span>
-        {isSelectedTab && unknownInSelectedCount > 0 ? (
-          <button
-            type="button"
-            aria-pressed={onlyUnknown}
-            onClick={() => {
-              setOnlyUnknown((v) => !v);
-              setConfirmClear(false);
-              resetPosition();
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
-              onlyUnknown
-                ? "bg-[var(--bad)] text-white"
-                : "bg-[var(--surface)] text-[var(--text)]"
-            }`}
-          >
-            Chỉ chưa nhớ ({unknownInSelectedCount})
-          </button>
-        ) : null}
+        <button
+          type="button"
+          aria-pressed={onlyUnknown}
+          disabled={unknownInDeckCount === 0}
+          onClick={() => {
+            setOnlyUnknown((v) => !v);
+            setConfirmClear(false);
+            resetPosition();
+          }}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+            onlyUnknown
+              ? "bg-[var(--bad)] text-white"
+              : unknownInDeckCount > 0
+                ? "border border-[var(--peach)]/45 bg-[var(--surface)] text-[var(--peach)] hover:bg-[var(--surface2)]"
+                : "cursor-not-allowed border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] opacity-55"
+          }`}
+        >
+          Chưa nhớ ({unknownInDeckCount})
+        </button>
         {isSelectedTab && deckBase.length > 0 ? (
           <button
             type="button"

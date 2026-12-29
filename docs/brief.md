@@ -184,3 +184,15 @@
      - Bổ sung các bài đọc mở rộng tự nhiên theo chủ đề Trường học ngay trong `LESSON1_READINGS` (`Bài đọc 4, 5, 6...`, kèm đủ câu hỏi hiểu bài & furigana chuẩn) để đưa độ phủ thực tế tại **Bài 1** từ **33% từ lõi / 58% động từ** lên **100% (219/219 từ vựng lõi và 55/55 động từ)** xuất hiện trong Hội thoại hoặc Đọc hiểu.
      - Giữ nguyên toàn bộ dữ liệu tiến độ, `Sổ từ`, `Flashcard`, `Ôn ngữ pháp`, `localStorage`.
      - **Bản vá triệt để (28/12/2026):** Chuyển đổi `<ruby>...<rt>...</rt></ruby>` trong `line.h` của Hội thoại 16 bài về định dạng `《...》` (`htmlRubyToFuri`) để nhận diện đầy đủ mọi từ ghép nhiều chữ (như `割り箸` tại Bài 2 Câu 25) và hiển thị sạch Furigana trên khung xem nhanh.
+
+---
+
+## 12. Đợt bổ sung (29/12/2026) — Mục lọc `Chưa nhớ (K)` ngay trong mọi nhóm thẻ `9. Flashcard` (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1 & 2)
+- **Yêu cầu nghiệp vụ:**
+  1. Mở rộng bộ lọc **`Chưa nhớ (K)`** (đến nay mới chỉ có ở 4 tab `* đã chọn`) cho **tất cả mọi nhóm thẻ** trong `9. Flashcard` trên cả 16 bài: `Tất cả`, `Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`, `Động từ`, `Tham khảo`, `Ngữ pháp`, `Từ đã chọn`, `Động từ đã chọn`, `Kanji đã chọn`, `Ngữ pháp đã chọn`, và các tab toàn web ở Bài 16 (`Hỗn hợp toàn web`, `Kanji toàn web`, `Ngữ pháp toàn web`, `Đã gắn sao toàn web`).
+  2. Khi người học bấm **`✕ Chưa nhớ`** (hoặc phím `↓`/`1`) ở bất kỳ nhóm thẻ nào (ví dụ `Trạng từ (10)`):
+     - Số đếm trên nút **`Chưa nhớ (K)`** ngay tại thanh công cụ của đúng nhóm thẻ đó tăng lên tức thì theo số thẻ trong nhóm đang mang nhãn `marks[id] === "unknown"`.
+     - Bấm vào nút **`Chưa nhớ (K)`** để lọc chỉ ôn các thẻ chưa nhớ của chính nhóm thẻ đó (bấm lại để quay về toàn bộ nhóm).
+     - Khi đang bật lọc `Chưa nhớ (K)` và bấm **`✓ Đã nhớ`**, thẻ vừa nhớ tự động rời khỏi danh sách `Chưa nhớ` mà không nhảy cóc thẻ tiếp theo; khi hết thẻ chưa nhớ (`K === 0`), bộ lọc tự tắt trả về danh sách bình thường của nhóm.
+  3. Giữ nguyên hành vi nút `Xóa hết` và `Bỏ khỏi đã chọn` chỉ dành cho 4 tab `* đã chọn`, và giữ nguyên toàn bộ `localStorage` cũ (`nihongo16-marks`, `nihongo16-selected-vocab`, `nihongo16-selected-kanji`).

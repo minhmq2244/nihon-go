@@ -158,3 +158,16 @@
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật trên Desktop (`1280×800`) & Mobile (`390×844`) cho Bài 1, Bài 2, Bài 16: bấm tra từ trong `7. Đọc hiểu`, bấm chip `Hội thoại / Bài đọc` trong `1. Từ vựng` và `4. Động từ`, bấm cụm `.chunk` trong `10. Hội thoại` thấy liên kết từ bài, `0` lỗi console/page, không tràn ngang.
    - **Bản vá triệt để (28/12/2026):** Bổ sung `htmlRubyToFuri` vào `src/vocab-crossref.ts` (khôi phục chỉ mục cho mọi từ ghép có thẻ `<ruby>` ở cả 16 bài và hiển thị sạch Furigana ở hộp xem nhanh câu hội thoại), kiểm chứng trực tiếp từ `割り箸` Bài 2 (`Hội thoại #25`) trên Chrome, rồi commit và push lên `main`.
+
+---
+
+## 11. Kế hoạch Đợt bổ sung (29/12/2026) — Bộ lọc `Chưa nhớ (K)` cho mọi nhóm thẻ `9. Flashcard`
+- **Giai đoạn:** Ca 1 & Ca 2 xong — Chờ User DUYỆT (Chốt chặn 1 & 2) trước khi sửa `src/App.tsx`
+1. **Ca 3 (Dev) — `src/App.tsx`:**
+   - Mở rộng `unknownInDeckCount` tính trên `deckBeforeFilter` cho **mọi** `FlashSource` (thay vì giới hạn `isSelectedTab`).
+   - Mở rộng `deckBase` lọc theo `onlyUnknown` khi `onlyUnknown && unknownInDeckCount > 0` cho mọi nhóm thẻ.
+   - Mở rộng `advanceAfterMark`: khi đang bật `onlyUnknown` và bấm `Đã nhớ` ở bất kỳ nhóm nào, giữ nguyên `index` (trượt sang thẻ chưa nhớ tiếp theo không bỏ sót thẻ).
+   - Hiển thị nút pill **`Chưa nhớ (K)`** ngay trên thanh công cụ cho **tất cả các nhóm thẻ** (disable nhẹ khi `K === 0`, bật đỏ/amber rõ nét khi đang lọc `onlyUnknown`).
+2. **Ca 4 (QA / QC):**
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
+   - Kiểm thử Chrome thật (Playwright + `vite preview`) trên Bài 1, Bài 2 (`Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`, `Động từ`, `Ngữ pháp`), Bài 16: xác nhận thấy nút `Chưa nhớ (0)` trên mọi nhóm thẻ; bấm `✕ Chưa nhớ` ở `Trạng từ` → thấy `Chưa nhớ (1)` ngay tại `Trạng từ` → bấm lọc còn `1 thẻ` → bấm `✓ Đã nhớ` → tự thoát về `10 thẻ` (`Chưa nhớ (0)`); kiểm tra `Từ đã chọn`, `0` lỗi console/page, không tràn ngang mobile.
