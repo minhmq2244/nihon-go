@@ -171,3 +171,24 @@
 2. **Ca 4 (QA / QC):**
    - Chạy `npm run typecheck`, `npm run build`, `git diff --check`.
    - Kiểm thử Chrome thật (Playwright + `vite preview`) trên Bài 1, Bài 2 (`Danh từ`, `Tính từ`, `Trạng từ`, `Câu nói ngắn hay dùng`, `Động từ`, `Ngữ pháp`), Bài 16: xác nhận thấy nút `Chưa nhớ (0)` trên mọi nhóm thẻ; bấm `✕ Chưa nhớ` ở `Trạng từ` → thấy `Chưa nhớ (1)` ngay tại `Trạng từ` → bấm lọc còn `1 thẻ` → bấm `✓ Đã nhớ` → tự thoát về `10 thẻ` (`Chưa nhớ (0)`); kiểm tra `Từ đã chọn`, `0` lỗi console/page, không tràn ngang mobile.
+
+---
+
+## 12. Kế hoạch Đợt bổ sung (31/12/2026) — Sửa triệt để giọng nói, 640 MP3 & bộ phát Hội thoại (16 bài)
+- **Giai đoạn:** Ca 1 & Ca 2 xong — Chờ User DUYỆT (Chốt chặn 1, 2 & 3 — tái cấu trúc luồng audio `DialogueFilmPlayer.tsx` + thu lại toàn bộ 640 MP3)
+1. **Ca 3 (Dev) — Chuẩn hoá Reading Text & Thu lại toàn bộ 640 MP3 (`scripts/` + `public/assets/dialogue-audio/` + `src/dialogue-film/lessons-data.ts`):**
+   - Viết script Python xuất `readingText` cho toàn bộ 640 câu (`16 bài × 4 cảnh × 10 câu`) bằng cách kết hợp `line.h` (furigana theo ngữ cảnh từng chữ kanji) + bộ quy tắc chuẩn hoá số đếm, lượng từ, giờ giấc, ngày tháng, giá tiền, tên ga/địa danh, từ katakana dài, từ nhiều cách đọc (`遅/入/空/飯/一/傘/箸/出/来/着/降/開/分別/熱/間/今日/明日/大人/一人/二人/何/...`), trợ từ `は/へ/を` và ngắt nhịp tự nhiên; xuất log đối chiếu từng câu đã chuẩn hoá.
+   - Thu mới 100% cả 640 file MP3 bằng `edge-tts` với tham số đồng nhất:
+     - `y` (Yui) → `ja-JP-NanamiNeural` (`rate="-4%"`, `pitch="+0Hz"`, `volume="+0%"`)
+     - `r` (Ren) → `ja-JP-KeitaNeural` (`rate="-4%"`, `pitch="+0Hz"`, `volume="+0%"`)
+   - Lưu theo đúng quy ước `public/assets/dialogue-audio/bai{NN}-canh{C}-cau{NN}-{yui|ren}.mp3`, kiểm tra từng file hợp lệ (kích thước > 3KB, đọc chính xác thời lượng thật `dur` từ MPEG frames).
+   - Cập nhật `audio` và `dur` chính xác cho toàn bộ 640 câu trong `src/dialogue-film/lessons-data.ts` (giữ nguyên `jp`, `h`, `vi`, `emo`, `w`, `s`), sau khi xác minh đủ 640 file mới trên ổ đĩa thì dọn các thư mục tên cũ `bai-01..bai-16/`.
+2. **Ca 3 (Dev) — Tái cấu trúc Bộ phát duy nhất trong `src/dialogue-film/DialogueFilmPlayer.tsx` (Chốt 3):**
+   - Xoá `fallbackWebAudio` và `AudioBufferSourceNode` gây méo cao độ khi chỉnh tốc độ.
+   - Sử dụng duy nhất `HTMLAudioElement` với `preservesPitch = true` (`mozPreservesPitch`, `webkitPreservesPitch`), token huỷ race-condition (`tokenRef`) chặt chẽ khi bấm câu liên tiếp / đổi cảnh / đổi bài.
+   - Bỏ `safetyTimer` ngắt câu giữa chừng khi audio đang phát; thay bằng trạng thái tải (`loading` khi `loadstart`/`waiting` vượt >200ms) và retry tự động (tối đa 2 lần, cách nhau ngắn) khi lỗi `error`/stall; nếu retry vẫn thất bại mới dừng và hiện thông báo lỗi kèm nút **Nghe lại**.
+   - Đảm bảo Space tạm dừng/tiếp tục đúng vị trí giữa câu (`audio.pause()` / `audio.play()` giữ nguyên `currentTime`), `Shadowing` nghỉ đúng ~2 giây (chỉnh `0–5s`), `Đóng vai` tắt tiếng đúng vai đã chọn. Không dùng `speechSynthesis` ở bất kỳ nhánh nào.
+3. **Ca 4 (QA / QC) — Kiểm tra toàn diện 16 bài & Báo cáo duy nhất:**
+   - Rà soát script kiểm toán `lessons-data.ts` vs `public/assets/dialogue-audio/*.mp3`: đúng `640/640` file chuẩn tên, `0` file thừa/thiếu, 1 profile MPEG thống nhất toàn cục.
+   - Chạy `npm run typecheck`, `npm run build`, `git diff --check`, `grep speechSynthesis` trong hội thoại (`0` kết quả).
+   - Chạy Playwright trên `vite preview` kiểm chứng tất cả 7 hạng mục: phát liên tục trọn vẹn 1 cảnh mỗi bài (cả 16 bài), spot-check ≥5 câu/bài, bấm đầu/giữa/cuối & 10 lần click nhanh liên tiếp không dính câu cũ, pause/resume giữa câu, đổi tốc độ `0.5x/1x/1.5x` (`preservesPitch = true`), shadowing + role-play + Space, tải lại & chuyển bài giữ nguyên tiến độ, và kiểm thử kịch bản lỗi mạng hiện đúng loading + retry + báo lỗi + nút Nghe lại.

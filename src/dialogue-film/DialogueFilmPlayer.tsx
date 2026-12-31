@@ -71,7 +71,10 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
 
   const [shadowPromptOn, setShadowPromptOn] = useState(false);
   const [finishOn, setFinishOn] = useState(false);
-  const [audioNote, setAudioNote] = useState<string | null>(null);
+  const [audioStatus, setAudioStatus] = useState<{
+    kind: "loading" | "retrying" | "error";
+    message: string;
+  } | null>(null);
   const [sceneBanner, setSceneBanner] = useState<{
     key: string;
     num: string;
@@ -112,16 +115,25 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   stateRef.current.speed = speed;
   stateRef.current.gap = gap;
 
-  const actxRef = useRef<AudioContext | null>(null);
-  const bufSrcRef = useRef<AudioBufferSourceNode | null>(null);
-  const bufCacheRef = useRef<Record<string, AudioBuffer>>({});
-  const gapTimerRef = useRef<{
+  const retryTimerRef = useRef<{
     id: number | null;
     rem: number;
     startedAt: number;
     fn: (() => void) | null;
   }>({ id: null, rem: 0, startedAt: 0, fn: null });
-  const safetyTimerRef = useRef<{
+  const loadIndicatorTimerRef = useRef<{
+    id: number | null;
+    rem: number;
+    startedAt: number;
+    fn: (() => void) | null;
+  }>({ id: null, rem: 0, startedAt: 0, fn: null });
+  const stallTimerRef = useRef<{
+    id: number | null;
+    rem: number;
+    startedAt: number;
+    fn: (() => void) | null;
+  }>({ id: null, rem: 0, startedAt: 0, fn: null });
+  const gapTimerRef = useRef<{
     id: number | null;
     rem: number;
     startedAt: number;
@@ -192,28 +204,32 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     [],
   );
 
-  const stopBuf = useCallback(() => {
-    if (bufSrcRef.current) {
-      try {
-        bufSrcRef.current.onended = null;
-        bufSrcRef.current.stop();
-        bufSrcRef.current.disconnect();
-      } catch {
-        // Ignore already-stopped source
-      }
-      bufSrcRef.current = null;
-    }
+  const applyPreservesPitch = useCallback((el: HTMLAudioElement) => {
+    const anyEl = el as HTMLAudioElement & {
+      preservesPitch?: boolean;
+      mozPreservesPitch?: boolean;
+      webkitPreservesPitch?: boolean;
+    };
+    anyEl.preservesPitch = true;
+    anyEl.mozPreservesPitch = true;
+    anyEl.webkitPreservesPitch = true;
   }, []);
 
   const killAudioElement = useCallback(() => {
     const el = audioRef.current;
     if (!el) return;
+    el.onloadstart = null;
+    el.oncanplay = null;
+    el.onplaying = null;
+    el.onwaiting = null;
     el.onended = null;
     el.onerror = null;
     try {
       el.pause();
+      el.removeAttribute("src");
+      el.load();
     } catch {
-      // Ignore
+      // Ignore media teardown quirks
     }
   }, []);
 
@@ -224,28 +240,26 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     stateRef.current.between = false;
     stateRef.current.sequence = false;
     clearTimer(gapTimerRef);
-    clearTimer(safetyTimerRef);
-    stopBuf();
+    clearTimer(retryTimerRef);
+    clearTimer(loadIndicatorTimerRef);
+    clearTimer(stallTimerRef);
     killAudioElement();
-    if (actxRef.current && actxRef.current.state === "suspended") {
-      actxRef.current.resume().catch(() => undefined);
-    }
+    setAudioStatus(null);
     setPlaying(false);
     setPaused(false);
     setBetween(false);
-  }, [clearTimer, killAudioElement, stopBuf]);
+  }, [clearTimer, killAudioElement]);
 
   // Reset when lessonNo changes + clean up on unmount
   useEffect(() => {
     stopAllPlayback();
-    bufCacheRef.current = {};
     lastSceneRef.current = lesson.lines[0]?.s ?? 0;
     setIdx(0);
     setFresh(true);
     setStarted(false);
     setShadowPromptOn(false);
     setFinishOn(false);
-    setAudioNote(null);
+    setAudioStatus(null);
     setSceneBanner(null);
     setSelectedChunk(null);
 
@@ -281,17 +295,6 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     [lesson.lines],
   );
 
-  const getAudioCtx = useCallback((): AudioContext | null => {
-    if (typeof window === "undefined") return null;
-    const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctor) return null;
-    if (!actxRef.current) actxRef.current = new Ctor();
-    if (actxRef.current.state === "suspended") {
-      actxRef.current.resume().catch(() => undefined);
-    }
-    return actxRef.current;
-  }, []);
-
   const playMp3Line = useCallback(
     (lineIdx: number, myToken: number, onFinish: () => void) => {
       const line = lesson.lines[lineIdx];
@@ -300,90 +303,149 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
         return;
       }
 
-      const audioSrc = `${baseUrl}${line.audio}`;
+      const baseAudioSrc = `${baseUrl}${line.audio}`;
+      const MAX_RETRIES = 2;
       let done = false;
+
+      const clearLoadAndRetryTimers = () => {
+        clearTimer(retryTimerRef);
+        clearTimer(loadIndicatorTimerRef);
+        clearTimer(stallTimerRef);
+      };
+
       const fin = () => {
         if (done || myToken !== stateRef.current.token) return;
         done = true;
-        clearTimer(safetyTimerRef);
+        clearLoadAndRetryTimers();
+        setAudioStatus(null);
         onFinish();
       };
 
-      const maxMs = Math.max(4000, ((line.dur || 4) / stateRef.current.speed) * 1000 + 2500);
-      setTimer(safetyTimerRef, fin, maxMs);
-
-      const fallbackWebAudio = () => {
+      const failHard = () => {
         if (done || myToken !== stateRef.current.token) return;
-        const ctx = getAudioCtx();
-        if (!ctx) {
-          setAudioNote("Trình duyệt không phát được file âm thanh MP3 của câu này.");
-          fin();
-          return;
-        }
-        const playDecoded = (buf: AudioBuffer) => {
-          if (done || myToken !== stateRef.current.token) return;
-          stopBuf();
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          src.playbackRate.value = stateRef.current.speed;
-          src.connect(ctx.destination);
-          bufSrcRef.current = src;
-          setTimer(safetyTimerRef, fin, (buf.duration / stateRef.current.speed) * 1000 + 1400);
-          src.onended = () => {
-            if (bufSrcRef.current === src) bufSrcRef.current = null;
-            fin();
-          };
-          src.start(0);
-        };
-
-        const cached = bufCacheRef.current[audioSrc];
-        if (cached) {
-          playDecoded(cached);
-          return;
-        }
-        fetch(audioSrc)
-          .then((res) => {
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return res.arrayBuffer();
-          })
-          .then((arr) => ctx.decodeAudioData(arr))
-          .then((buf) => {
-            bufCacheRef.current[audioSrc] = buf;
-            playDecoded(buf);
-          })
-          .catch(() => {
-            setAudioNote("Không thể tự phát âm thanh (trình duyệt đang chặn hoặc thiếu file MP3). Hãy bấm Phát ▶.");
-            fin();
-          });
+        done = true;
+        clearLoadAndRetryTimers();
+        killAudioElement();
+        stateRef.current.playing = false;
+        stateRef.current.paused = false;
+        stateRef.current.between = false;
+        stateRef.current.sequence = false;
+        setPlaying(false);
+        setPaused(false);
+        setBetween(false);
+        setAudioStatus({
+          kind: "error",
+          message: `Không tải được âm thanh câu ${lineIdx + 1}. Vui lòng kiểm tra kết nối và bấm Nghe lại.`,
+        });
       };
 
-      const el = audioRef.current;
-      if (!el) {
-        fallbackWebAudio();
-        return;
-      }
+      const startAttempt = (attempt: number) => {
+        if (done || myToken !== stateRef.current.token) return;
+        const el = audioRef.current;
+        if (!el) {
+          failHard();
+          return;
+        }
 
-      killAudioElement();
-      stopBuf();
-      setAudioNote(null);
+        clearLoadAndRetryTimers();
+        killAudioElement();
 
-      el.src = audioSrc;
-      el.currentTime = 0;
-      el.playbackRate = stateRef.current.speed;
-      el.onended = () => fin();
-      el.onerror = () => fallbackWebAudio();
-
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch((err: unknown) => {
-          const name = (err as { name?: string })?.name;
-          if (myToken === stateRef.current.token && name !== "AbortError") {
-            fallbackWebAudio();
+        const scheduleRetry = () => {
+          if (done || myToken !== stateRef.current.token) return;
+          clearLoadAndRetryTimers();
+          if (attempt < MAX_RETRIES) {
+            const nextAttempt = attempt + 1;
+            setAudioStatus({
+              kind: "retrying",
+              message: `Đang thử tải lại âm thanh (${nextAttempt}/${MAX_RETRIES})...`,
+            });
+            setTimer(
+              retryTimerRef,
+              () => startAttempt(nextAttempt),
+              nextAttempt * 450,
+            );
+          } else {
+            failHard();
           }
-        });
-      }
+        };
+
+        if (attempt === 0) {
+          setAudioStatus(null);
+          setTimer(
+            loadIndicatorTimerRef,
+            () => {
+              if (!done && myToken === stateRef.current.token) {
+                setAudioStatus({
+                  kind: "loading",
+                  message: "Đang tải âm thanh...",
+                });
+              }
+            },
+            220,
+          );
+        }
+
+        // Guard stalled network requests so loading never hangs silently forever
+        setTimer(stallTimerRef, scheduleRetry, 10000);
+
+        const src = attempt === 0 ? baseAudioSrc : `${baseAudioSrc}?retry=${attempt}`;
+        el.src = src;
+        el.playbackRate = stateRef.current.speed;
+        applyPreservesPitch(el);
+
+        el.onwaiting = () => {
+          if (done || myToken !== stateRef.current.token) return;
+          setAudioStatus((prev) =>
+            prev?.kind === "retrying"
+              ? prev
+              : { kind: "loading", message: "Đang tải âm thanh..." },
+          );
+        };
+        el.oncanplay = () => {
+          if (done || myToken !== stateRef.current.token) return;
+          clearTimer(loadIndicatorTimerRef);
+          clearTimer(stallTimerRef);
+          applyPreservesPitch(el);
+          el.playbackRate = stateRef.current.speed;
+          setAudioStatus(null);
+        };
+        el.onplaying = () => {
+          if (done || myToken !== stateRef.current.token) return;
+          clearTimer(loadIndicatorTimerRef);
+          clearTimer(stallTimerRef);
+          applyPreservesPitch(el);
+          el.playbackRate = stateRef.current.speed;
+          setAudioStatus(null);
+        };
+        el.onended = () => fin();
+        el.onerror = () => scheduleRetry();
+
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch((err: unknown) => {
+            if (done || myToken !== stateRef.current.token) return;
+            const name = (err as { name?: string })?.name;
+            if (name === "AbortError") return;
+            if (name === "NotAllowedError") {
+              clearLoadAndRetryTimers();
+              stateRef.current.playing = false;
+              stateRef.current.paused = false;
+              setPlaying(false);
+              setPaused(false);
+              setAudioStatus({
+                kind: "error",
+                message: "Trình duyệt cần bạn bấm trực tiếp để phát âm thanh.",
+              });
+              return;
+            }
+            scheduleRetry();
+          });
+        }
+      };
+
+      startAttempt(0);
     },
-    [baseUrl, clearTimer, getAudioCtx, killAudioElement, lesson.lines, setTimer, stopBuf],
+    [applyPreservesPitch, baseUrl, clearTimer, killAudioElement, lesson.lines, setTimer],
   );
 
   const maybeShowSceneCard = useCallback(
@@ -419,9 +481,11 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       }
 
       clearTimer(gapTimerRef);
-      clearTimer(safetyTimerRef);
-      stopBuf();
+      clearTimer(retryTimerRef);
+      clearTimer(loadIndicatorTimerRef);
+      clearTimer(stallTimerRef);
       killAudioElement();
+      setAudioStatus(null);
 
       const myToken = ++stateRef.current.token;
       stateRef.current.idx = startIdx;
@@ -498,7 +562,6 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
       selectedChunk,
       setTimer,
       stopAllPlayback,
-      stopBuf,
     ],
   );
 
@@ -543,11 +606,8 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     stateRef.current.paused = true;
     setPaused(true);
     suspendTimer(gapTimerRef);
-    suspendTimer(safetyTimerRef);
+    suspendTimer(stallTimerRef);
     audioRef.current?.pause();
-    if (actxRef.current && actxRef.current.state === "running") {
-      actxRef.current.suspend().catch(() => undefined);
-    }
   }, [suspendTimer]);
 
   const resumePlayback = useCallback(() => {
@@ -555,23 +615,19 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
     stateRef.current.paused = false;
     setPaused(false);
     resumeTimer(gapTimerRef);
-    resumeTimer(safetyTimerRef);
-    if (actxRef.current && actxRef.current.state === "suspended") {
-      actxRef.current.resume().catch(() => undefined);
-    }
     const el = audioRef.current;
     if (
       !stateRef.current.between &&
       !checkMuted(stateRef.current.idx) &&
       el &&
       el.src &&
-      !el.ended &&
-      !bufSrcRef.current
+      !el.ended
     ) {
+      applyPreservesPitch(el);
       el.playbackRate = stateRef.current.speed;
       el.play().catch(() => undefined);
     }
-  }, [checkMuted, resumeTimer]);
+  }, [applyPreservesPitch, checkMuted, resumeTimer]);
 
   const jumpTo = useCallback(
     (targetIdx: number, autoplay: boolean) => {
@@ -694,8 +750,10 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
   const handleSpeedChange = (val: number) => {
     setSpeed(val);
     stateRef.current.speed = val;
-    if (audioRef.current) audioRef.current.playbackRate = val;
-    if (bufSrcRef.current) bufSrcRef.current.playbackRate.value = val;
+    if (audioRef.current) {
+      applyPreservesPitch(audioRef.current);
+      audioRef.current.playbackRate = val;
+    }
   };
 
   const rootClass = [
@@ -1103,9 +1161,22 @@ export const DialogueFilmPlayer: React.FC<DialogueFilmPlayerProps> = ({
           ))}
         </div>
 
-        {audioNote ? (
-          <div className="dlg-audio-note" role="status">
-            {audioNote}
+        {audioStatus ? (
+          <div
+            className={`dlg-audio-note ${audioStatus.kind}`}
+            role={audioStatus.kind === "error" ? "alert" : "status"}
+          >
+            <span>{audioStatus.message}</span>
+            {audioStatus.kind === "error" ? (
+              <button
+                type="button"
+                className="dlg-audio-retry-btn"
+                onClick={replayCurrentLine}
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                Nghe lại
+              </button>
+            ) : null}
           </div>
         ) : null}
 

@@ -196,3 +196,29 @@
      - Bấm vào nút **`Chưa nhớ (K)`** để lọc chỉ ôn các thẻ chưa nhớ của chính nhóm thẻ đó (bấm lại để quay về toàn bộ nhóm).
      - Khi đang bật lọc `Chưa nhớ (K)` và bấm **`✓ Đã nhớ`**, thẻ vừa nhớ tự động rời khỏi danh sách `Chưa nhớ` mà không nhảy cóc thẻ tiếp theo; khi hết thẻ chưa nhớ (`K === 0`), bộ lọc tự tắt trả về danh sách bình thường của nhóm.
   3. Giữ nguyên hành vi nút `Xóa hết` và `Bỏ khỏi đã chọn` chỉ dành cho 4 tab `* đã chọn`, và giữ nguyên toàn bộ `localStorage` cũ (`nihongo16-marks`, `nihongo16-selected-vocab`, `nihongo16-selected-kanji`).
+
+---
+
+## 13. Đợt bổ sung (31/12/2026) — Chuẩn hoá giọng nói, file MP3 và bộ phát Hội thoại (16 bài)
+- **Giai đoạn:** Ca 1 (BA / PM) — Chờ User DUYỆT (Chốt chặn 1, 2 & 3)
+- **Vấn đề hiện tại được kiểm kê từ source thật:**
+  1. **640 file MP3 hiện có không đồng nhất:** Dù `16 bài × 4 cảnh × 10 câu = 640 câu` đều có file tương ứng, kiểm tra MPEG frame cho thấy lẫn tới **4 profile mã hoá/tốc độ khác nhau** (`302`, `91`, `243`, `4` file), tạo cảm giác cùng một nhân vật bị đổi giọng giữa các câu/bài, và toàn bộ dùng tên cũ `bai-XX/canh-Y-cau-ZZ.mp3`.
+  2. **Lỗi bộ phát (`src/dialogue-film/DialogueFilmPlayer.tsx`):**
+     - `safetyTimer` ngắt cứng câu ở `(line.dur || 4) / speed + 2.5s`, gây cắt dở câu nếu tải mạng chậm hoặc ước lượng `dur` ngắn hơn thực tế.
+     - `fallbackWebAudio` dùng Web Audio `AudioBufferSourceNode.playbackRate`, làm **méo cao độ** khi đổi tốc độ `0.5x–1.5x`.
+     - `el.onerror` không có trạng thái `"Đang tải âm thanh..."`, không tự thử lại khi lỗi mạng và bỏ qua thẳng sang câu kế tiếp, gây cảm giác bấm nghe bị im hoặc nhảy cóc câu.
+  3. **Cách đọc chữ Kanji/số đếm khi thu TTS:** Các câu hội thoại có chữ nhiều cách đọc (`遅/入/空/飯/一/傘/箸/出/来/着/降/開/分別/熱/間`, số giờ, ngày tháng, lượng từ, giá tiền, tên ga, katakana dài, trợ từ `は`/`へ`/`を`) cần bản text đọc chuẩn hoá theo ngữ cảnh `line.h` trước khi thu âm.
+- **Yêu cầu nghiệp vụ bắt buộc:**
+  1. **Bảng nhân vật → giọng cố định toàn web (16 bài):**
+     - Chỉ có 2 nhân vật trong `FILM_LESSONS` (không có nhân vật phụ):
+       - **Yui (`w: "y"`):** `ja-JP-NanamiNeural` (Nữ trẻ, nhẹ nhàng, thân thiện — 1 giọng duy nhất).
+       - **Ren (`w: "r"`):** `ja-JP-KeitaNeural` (Nam trẻ, rõ ràng, thân thiện — 1 giọng duy nhất).
+     - Thu bằng cùng dịch vụ (`edge-tts`), cùng tham số cố định (`rate: -4%`, `pitch: +0Hz`, `volume: +0%`).
+  2. **Chuẩn hoá Reading Text trước khi thu & đặt tên file chuẩn:**
+     - Tạo bản **Reading Text** riêng cho từng câu từ dữ liệu `line.jp` + ngữ cảnh furigana `line.h` (bộ chuẩn hoá từ điển + ruby + trợ từ/số đếm/lượng từ/giờ/tiền/ga tàu/katakana/dấu ngắt ý), **giữ nguyên 100%** script hiển thị (`jp`, `h`, `vi`), khung cảnh và bong bóng.
+     - Quy ước tên file cố định cho toàn bộ 640 câu: `public/assets/dialogue-audio/bai{NN}-canh{C}-cau{NN}-{nhanvat}.mp3` (ví dụ `bai01-canh1-cau01-yui.mp3`), cập nhật khớp `line.audio` và `line.dur` thật (đọc trực tiếp từ MPEG frames) trong `src/dialogue-film/lessons-data.ts`.
+  3. **Một bộ phát duy nhất, cấm `speechSynthesis` trong Hội thoại:**
+     - Dùng thuần `HTMLAudioElement` (`preservesPitch = true`), xoá bỏ `fallbackWebAudio` (tránh méo tiếng) và bỏ timeout cắt ngang câu đang phát.
+     - Tự động thử lại khi lỗi tải (tối đa 2 lần thử lại), hiển thị trạng thái tải rõ ràng khi tải chậm và khung báo lỗi + nút **Nghe lại** nếu vẫn lỗi (tuyệt đối không fallback `speechSynthesis` hay im lặng nhảy câu).
+     - Đảm bảo bấm câu lẻ, bấm nhanh liên tục 10 lần, đổi cảnh/bài, tạm dừng/nghe tiếp giữa câu, tốc độ `0.5x–1.5x`, Spacebar, Shadowing (~2s chỉnh được), Đóng vai tắt đúng vai.
+  4. **Giữ nguyên toàn bộ dữ liệu học & `localStorage` cũ.**

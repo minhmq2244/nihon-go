@@ -1236,6 +1236,11 @@
 }
 
 .dlg-audio-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
   text-align: center;
   margin-top: 10px;
   font-size: 13px;
@@ -1245,6 +1250,43 @@
   border: 1px solid rgba(232, 147, 12, 0.4);
   padding: 8px 14px;
   border-radius: 14px;
+}
+
+.dlg-audio-note.loading,
+.dlg-audio-note.retrying {
+  color: var(--dlg-muted);
+  background: var(--dlg-soft);
+  border-color: rgba(14, 124, 123, 0.35);
+}
+
+.dlg-audio-note.error {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.4);
+}
+
+[data-theme="dark"] .dlg-player .dlg-audio-note.error {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.dlg-audio-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 999px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.dlg-audio-retry-btn:hover {
+  background: #991b1b;
 }
 
 .dlg-mode-row {

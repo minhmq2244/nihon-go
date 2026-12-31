@@ -162,3 +162,13 @@
     - Khi `K === 0`: `disabled opacity-45 cursor-not-allowed bg-[var(--surface)] text-[var(--dim)]` (cho thấy rõ nhóm thẻ luôn có mục Chưa nhớ riêng).
     - Khi `K > 0` và chưa bật lọc: `border border-[var(--peach)]/45 bg-[var(--surface)] text-[var(--peach)] hover:bg-[var(--surface2)]`.
     - Khi đang bật lọc `onlyUnknown`: `bg-[var(--bad)] text-white`.
+
+---
+
+## 14. Quy chuẩn UI bổ sung (31/12/2026) — Trạng thái tải & báo lỗi/nghe lại trong `10. Hội thoại`
+- **Giữ nguyên bố cục khung phim, bong bóng thoại, thanh điều khiển, nút `Dịch/Không dịch`, bảng giải thích cụm và danh sách phụ đề không tự cuộn.**
+- **Thanh trạng thái tải / thử lại / lỗi âm thanh (`.dlg-audio-note`):**
+  - **Khi đang tải chậm (`audioState === "loading"`):** Hiện pill nhẹ ngay trên cụm mode với nhãn `"Đang tải âm thanh..."` (màu chữ `--dim`, không gây rung giật layout, không im lặng khiến người học tưởng treo).
+  - **Khi đang tự thử lại (`audioState === "retrying"`):** Hiện thông báo rõ `"Đang kết nối lại âm thanh (lần X/2)..."`.
+  - **Khi lỗi sau khi thử lại (`audioState === "error"`):** Hiện khung viền `--bad` (`bg-[var(--bad)]/10 border-[var(--bad)]/40 text-[var(--bad)]`) nêu rõ `"Không tải được file âm thanh câu này."` kèm nút pill **`Nghe lại`** bấm phát lại đúng câu đang đứng (tuyệt đối không fallback `speechSynthesis` hay tự nhảy câu).
+  - **Phát ở tốc độ `0.5x – 1.5x`:** Thuộc tính `preservesPitch = true` trên `<audio>` giữ nguyên âm sắc/cao độ giọng gốc của Yui và Ren.
